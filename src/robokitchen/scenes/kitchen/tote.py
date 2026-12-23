@@ -13,6 +13,9 @@ def reinforce(stage):
 
     root = stage.GetPrimAtPath("/World/tote")
     mesh = stage.GetPrimAtPath("/World/tote/sim_mesh")
+    # Allow for fabric folds between simulation nodes.
+    mesh.GetAttribute("physxCollision:contactOffset").Set(0.012)
+    mesh.GetAttribute("physxCollision:restOffset").Set(0.0075)
     skin = next(p for p in root.GetChildren() if p.HasCustomDataKey("toteRegions"))
     if not omni.physx.get_physx_cooking_interface().cook_auto_deformable_body(
         "/World/tote"
