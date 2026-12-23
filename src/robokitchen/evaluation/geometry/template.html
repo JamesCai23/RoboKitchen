@@ -1,0 +1,28 @@
+<!doctype html><html lang="zh"><meta charset="UTF-8"><title>USD · 穿模审计</title>
+<style>body{color:#e5efef;background:#10171a;max-width:1500px;margin:auto;padding:24px;font:15px/1.65 system-ui,sans-serif}
+a,b{color:#8fe6ce}h1{font-size:24px}small{color:#aec4c5;display:block}td,th{text-align:left;padding:8px;border-bottom:1px solid #304246;overflow-wrap:anywhere}td:nth-child(3),td:nth-child(4){min-width:118px}table{width:100%;border-collapse:collapse;font-size:14px}button,select,input{color:#def2ef;background:#23383a;border:1px solid #547777;border-radius:6px;padding:7px 12px;margin:3px}section{padding:12px;background:#1b282d;margin:14px 0;border-radius:10px}summary{cursor:pointer}strong{color:#ffc37c}</style>
+<h1>几何检查　/　穿模与接触</h1>
+<div id="meta"></div>
+<section>可见几何与物理碰撞体按相同类别配对。形状相交深度按毫米显示，网格顶点嵌入深度是采样估计，表面相交与完全包含可能没有深度。深度不能直接当成修复所需位移。静态重叠包括设计上的拼接。动态表示至少一个对象有时变数据。<br>
+<a href="events.csv">下载区间</a> · <a href="audit.json">范围与未测对象</a> · <a href="raw.json">所有记录</a></section>
+<div>
+<select id="mode"><option value="dynamic">动态</option><option value="static">静态</option><option value="">全部</option></select>
+<select id="kind"><option value="defect">疑似穿模</option><option value="self_crossing">单网格自交</option><option value="surface">网格表面待查</option><option value="touch">接触或容差内</option><option value="allowed">允许重叠</option><option value="">全部</option></select>
+<select id="layer"><option value="">所有层</option><option value="render">可见</option><option value="collision">碰撞体</option></select>
+<input type="search" id="search" placeholder="按路径筛选"><input id="frame" type="number" placeholder="时间码">
+<button id="prev">上页</button><button id="next">下页</button><span id="count"></span></div>
+<div id="results"></div>
+<script>
+let [s,events,pairs]=__DATA__,page=0;
+const $=k=>document.getElementById(k), esc=x=>String(x??'—').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+$('meta').innerHTML='<b>'+esc(s.source)+'</b> · '+esc(s.status)+' · '+s.samples+' 个时刻 · '+s.shapes+' 个形状 · 容差 '+s.tolerance_mm+' mm<br>未豁免区间　<strong>动态 '+s.dynamic_intervals+'　静态 '+s.static_intervals+'</strong>　表面待查 '+s.surface_intervals+'　允许 '+s.allowed_intervals+'　未测 '+Object.keys(s.skipped).length+'　使用控制网格 '+s.control_cages.length
+function show(){
+ const kind=$('kind').value,mode=$('mode').value,layer=$('layer').value,t=$('frame').value,q=$('search').value.toLowerCase()
+ let hits=events.filter(e=>(!mode||(mode==='dynamic')===e.dynamic)&&(!layer||e.layer==='both'||e.layer===layer)&&(!kind||(kind==='allowed'?e.allowed:!e.allowed&&(kind==='defect'?!['touch','surface'].includes(e.kind):kind===e.kind)))&&(t===''||(+t>=e.first&&+t<=e.last))&&(e.a+' '+e.b).toLowerCase().includes(q))
+ page=Math.max(0,Math.min(page,Math.ceil(hits.length/80)-1))
+ $('count').textContent='共 '+hits.length+' 个区间 · 第 '+(page+1)+' 页'
+ $('results').innerHTML='<table><thead><tr><th>路径 A</th><th>路径 B</th><th>类型 / 层</th><th>起止 / 采样数</th><th>峰值帧</th><th>深度 mm</th><th>世界坐标 m</th></tr></thead><tbody>'+hits.slice(page*80,page*80+80).map(e=>'<tr><td>'+esc(e.a)+'</td><td>'+esc(e.b)+'</td><td>'+esc(e.kind)+'<small>'+esc(e.layer)+' '+esc(e.allowed||'')+'</small></td><td>'+e.first+' – '+e.last+'<small>'+e.samples+' 次</small></td><td>'+(pairs&&Number.isInteger(e.peak)?'<a href="'+pairs+'/'+String(e.peak).padStart(4,'0')+'.jpg">#'+e.peak+'</a>':e.peak)+'</td><td>'+(e.kind==='self_crossing'?'交线 '+esc(e.crossing_length_mm)+' mm<small>三角面 '+esc(e.triangles?.join(' / '))+'，共 '+esc(e.pairs_at_peak)+' 对</small>':esc(e.depth_mm))+'</td><td>'+esc(e.point_m?.map(x=>x.toFixed(3)).join(', '))+'</td></tr>').join('')+'</tbody></table>'
+}
+for(let el of document.querySelectorAll('input,select'))el.oninput=()=>{page=0;show()}
+$('prev').onclick=()=>{page--;show()};$('next').onclick=()=>{page++;show()};show()
+</script></html>

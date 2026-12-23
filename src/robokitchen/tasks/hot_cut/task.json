@@ -1,0 +1,20 @@
+{
+  "hz": 60,
+  "duration_s": 1.35,
+  "contact_s": 0.20,
+  "load_end_s": 0.72,
+  "warm_C": 92,
+  "condition_s": 65,
+  "pan_C": 155,
+  "feed_m_s": 0.036,
+  "blade_length_m": 0.115,
+  "samples": {
+    "zucchini": {"offset_mm": 2.0, "yaw_deg": 16},
+    "mushroom": {"offset_mm": -3.0, "yaw_deg": -12},
+    "eggplant": {"offset_mm": 1.5, "yaw_deg": 27}
+  },
+  "tools": {
+    "turner": {"width_mm": 3.5, "load_N": 8},
+    "knife": {"width_mm": 0.25, "load_N": 12}
+  }
+}

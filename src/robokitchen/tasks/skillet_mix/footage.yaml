@@ -1,0 +1,27 @@
+id: diethood-uUPDnzVI
+title: Skillet Zucchini and Mushrooms
+publisher: Katerina Petrovska, Diethood
+source: https://diethood.com/skillet-zucchini-mushrooms/
+media: https://content.jwplatform.com/videos/uUPDnzVI.mp4
+duration_s: 46.068
+events:
+  - [5, 7, fat, 倒油并加入黄油]
+  - [7, 11, zucchini, 半月片滑入锅中，撒黑胡椒]
+  - [11, 16, stir, 木铲推动西葫芦，转入盘里暂存]
+  - [17, 22, onion, 第二次加黄油，炒洋葱碎]
+  - [23, 26, mushrooms, 加入整颗白蘑菇，翻滚]
+  - [26, 32, season, 加蒜和香草，翻炒至可见深色斑点]
+  - [32, 35, return, 西葫芦回锅混炒]
+  - [35, 41, broth, 加蔬菜高汤，翻动，蒸汽遮挡锅面]
+  - [41, 46, serve, 浅色碗装盘，撒装饰碎]
+limits: 有跳剪。热过程参考菜谱用时，剂量与切片数量是缩量假设。未模拟最后的帕玛森奶酪。
+last_observed_s: 46
+sample_period_s: 1
+sampling_note: 全片约 46 秒，按约 1 秒间隔核对放料、翻炒、回锅与装盘。菜谱给出各段烹饪时长。
+ingredients: [zucchini, mushroom, oil, butter, onion, salt, pepper, garlic, herbs, broth, parsley]
+coverage: same_ingredients_partial_process
+review:
+  gaps:
+    - 原片锅内覆盖率更高，需对照菜的堆叠、翻面及铲面接触。
+    - 食材的实测水分、中心温度与色卡、火力和铲面力均未知。
+    - 批量转移尚缺铲出与倾倒容器接触。黄油按液态油水分量加入。

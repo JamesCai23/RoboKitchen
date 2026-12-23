@@ -1,0 +1,27 @@
+# Validation protocol
+
+## Package and scene
+
+The release test built a clean wheel, installed it in a separate directory and verified a download of revision `0d8c7b6b3c4578ecf710b32b86d3ffc2a2399af6`. All 124 payload entries and the manifest matched their SHA-256 digests. Every USD stage resolved within the dataset. The original asset migration was checked layer by layer by reversing the asset-path remap before comparison. The cooktop entry contains 4,783 prims. Each PI replay contains 4,446 prims. Both versions of the playback retain their authored samples. The original 1,079-frame simulation MP4 decodes to the end and matches the archive byte for byte. The robot-free interactive deployment is a separate session configuration.
+
+The unit suite ran against the wheel in Linux with Python 3.12, USD 25.11, MuJoCo 3.8, NumPy 2.5, SciPy 1.17, manifold3d 3.5, python-fcl 0.7, libigl 2.6 and trimesh 4.11. Native checks use Isaac Sim 6.0.1.0. CPU and native smoke tests run the first 260 thermal ticks through loading and a turner stroke. A passing native smoke test requires a nonzero measured tool load, no escapes, and all 260 feedback samples. The separate hot-cut run exercises three foods under cold turner, hot turner and cold knife loads. It uses a prescribed stroke and live support forces. It does not test arm manipulation.
+
+## Initial scene clearance
+
+The same static frame was tested with `robokitchen-geometry --mode both --times 0 --tol-mm 1`. No pair exemptions were used.
+
+| Revision | Explicit intervals over tolerance | Change |
+| --- | ---: | --- |
+| Migrated | 45 | Static render overlaps at the soffit, wall bracket, apple stem and can stack |
+| First fit | 1 | Soffit flush to upper cabinet top, outlet moved, tab clearance, shortened apple stem |
+| Released | 0 | Rolled the apple away from the zucchini, preserving the original stem geometry |
+
+The released result is **review**. 4,010 shapes generated 6,982 narrow-phase tests. The report distinguishes 790 surface intersections with no conclusive depth, 347 touches and 11 unsupported BasisCurves. Intra-body construction details were out of scope. The static result provides no guarantee for continuous motion. Only the live kitchen uses this stronger sublayer. The PI replay still references the original base layer.
+
+## Recipe and feedback
+
+Use the same seed 43 and 830 s schedule for comparisons. PhysX uses 300 Hz with additional substeps during strokes and settling. The thermal clock is 20 Hz. The default controller uses hot-core and softening feedback for transfers. It estimates conduction and radiation across a shallow air gap, raises the pan target while mushroom cores are cool, and withdraws the turner when measured food resistance exceeds 1.15 N. The gap model assumes projected area, an effective 2 mm cutoff and a decaying view factor. Both sides of the transfer enter the energy ledger. These are design estimates without experimental calibration.
+
+The recipe requires every piece delivered and seasoned, no escape, and at least two thirds of **each ingredient** in the interval [1.5, 2.5). Scores are continuous estimates derived from the food state. The policy never reads the final score. The dosages are scaled estimates. Portions can leave before the final broth and garnish. The recipe criterion checks salt, aroma and particulate uptake, without requiring every piece to receive every late addition.
+
+The native fixed schedule yielded 8/16 zucchini and 8/12 mushrooms in band. Adding batch transfers alone yielded 12/16 and 7/12. That candidate is a failed control. Its 702 saved film frames had sampled visible depths up to 0.74 mm for food and 0.76 mm for the turner. A separate full episode witness reached 9.50 mm of PhysX proxy overlap at 743.54 s, outside the edit. This is why the runtime ledger, independent hull check and visible mesh audit are reported separately.
