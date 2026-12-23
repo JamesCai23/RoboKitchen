@@ -15,7 +15,8 @@
 ## Why Kitchen?
 
 - **Real-time & time-sensitive:** Cooking imposes strict temporal constraints. Agents must act under wall-clock deadlines and respond to emergent events as they unfold.
-- **Omni-modal & multi-physics:** Cooking cannot be solved by vision alone—agents must perceive coupled **visual, mechanical, thermal, and acoustic** cues (e.g., browning, cutting resistance, heat, and sizzle). Existing robotics benchmarks rarely model fine-grained ingredients, utensils, or these non-mechanical dynamics.
+- **Inherently omni-modal:** Judging doneness, heat, and tool contact requires coupled **visual, acoustic, thermal, and mechanical** feedback—making kitchens a natural testbed beyond vision-only robotics.
+- **Hard-to-simulate multi-physics:** Thermal, mechanical, and chemical state transitions continuously reshape the scene. Existing benchmarks rarely model fine-grained ingredients, utensils, or non-mechanical dynamics.
 - **Core household milestone:** Reliable manipulation and multi-step cooking are foundational capabilities for general-purpose household robots.
 
 ---
