@@ -34,10 +34,6 @@ class Motion(Protocol):
 
 
 def create(name, spec, *, stage=None, geometry=None) -> Motion:
-    if name == "mujoco":
-        from .mujoco.batch import Dynamics
-
-        return Dynamics(spec)
     if name == "isaacsim":
         if stage is None or geometry is None:
             raise ValueError("Isaac Sim needs a stage and collision geometry")

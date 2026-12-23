@@ -10,7 +10,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 from robokitchen.tasks.skillet_mix import CFG, DT, NZ, N
-from robokitchen.tasks.skillet_mix.shots import SHOTS, edit
+from robokitchen.video.shots import SHOTS, edit
 
 from .skillet import view
 

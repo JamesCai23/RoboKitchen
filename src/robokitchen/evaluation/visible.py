@@ -15,7 +15,7 @@ import numpy as np
 from robokitchen.backends.isaacsim.geometry import Piece, spatula, tool_pose
 from robokitchen.solvers.contact.batch import PAN, PLATE, RESERVE
 from robokitchen.tasks.skillet_mix import DT, N
-from robokitchen.tasks.skillet_mix.shots import SHOTS, edit
+from robokitchen.video.shots import SHOTS, edit
 
 from .geometry.embedding import embedded, solid
 from .geometry.shapes import tree

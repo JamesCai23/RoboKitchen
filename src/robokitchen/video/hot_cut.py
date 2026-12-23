@@ -9,7 +9,7 @@ import cv2
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-from robokitchen.tasks.hot_cut.trial import variants
+from robokitchen.behaviors.interaction.cutting import variants
 
 W, H = 1440, 810
 DARK = "#16262b"
@@ -115,7 +115,7 @@ def field(data, t, draw_mesh, centre, scale):
     return Image.fromarray(cv2.resize(img, (CW, CH), interpolation=cv2.INTER_AREA))
 
 
-def movie(cache, output):
+def movie(cache, output, preview=False):
     cv2.setNumThreads(1)
     raster = build(cache)
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -147,7 +147,11 @@ def movie(cache, output):
         "+faststart",
         str(output),
     ]
-    with subprocess.Popen(cmd, stdin=subprocess.PIPE) as proc:
+    from contextlib import nullcontext
+
+    with (
+        nullcontext() if preview else subprocess.Popen(cmd, stdin=subprocess.PIPE)
+    ) as proc:
         for page, kind in enumerate(NAMES):
             sets = []
             for label, item, tool, warm in variants():
@@ -167,7 +171,7 @@ def movie(cache, output):
             scale = min(
                 8600.0, (CW - 32) / np.ptp(q[:, 0]), (CH - 30) / np.ptp(q[:, 1])
             )
-            for t in range(len(sets[0]["trace"])):
+            for t in [18] if preview else range(len(sets[0]["trace"])):
                 im = Image.new("RGB", (W, H), "#101d22")
                 d = ImageDraw.Draw(im)
                 text(
@@ -283,9 +287,95 @@ def movie(cache, output):
                 )
                 if t == 18:
                     im.save(cache / (kind + ".png"))
-                proc.stdin.write(im.tobytes())
+                if not preview:
+                    proc.stdin.write(im.tobytes())
             for _ in range(14):
-                proc.stdin.write(im.tobytes())
+                if not preview:
+                    proc.stdin.write(im.tobytes())
+        if preview:
+            return
         proc.stdin.close()
         if proc.wait():
             raise RuntimeError("Encoder failed")
+
+
+def single(folder, preview):
+    """Encode one guided cut using its deformed surfaces and measured load."""
+    with np.load(folder / "cut.npz") as f:
+        data = dict(f)
+    raster = build(folder)
+    pos = np.concatenate(
+        [v.reshape(-1, 3) for key, v in data.items() if key.endswith("_xyz")]
+    )
+    q = pos @ BASIS.T
+    centre = np.linalg.solve(BASIS, 0.5 * (q.min(0) + q.max(0)))
+    scale = min(8600.0, (CW - 32) / np.ptp(q[:, 0]), (CH - 30) / np.ptp(q[:, 1]))
+    dest = folder / "cut.mp4"
+
+    def frame(t):
+        im = Image.new("RGB", (520, 500), "#101d22")
+        draw = ImageDraw.Draw(im)
+        text(draw, 40, 23, "ZUCCHINI   /   KNIFE", 19, MINT, "bold")
+        text(draw, 480, 23, "1/3 SPEED", 16, GRAY, "mono", "ra")
+        im.paste(field(data, t, raster, centre, scale), (40, 66))
+        sec, force, depth, peak, *_ = data["trace"][t]
+        text(
+            draw,
+            40,
+            417,
+            f"{sec:.2f} s    {force:.2f} N    {depth * 1000:.1f} mm feed",
+            17,
+            INK,
+            "mono",
+        )
+        text(
+            draw,
+            40,
+            453,
+            "Two fragments" if t >= len(data["whole_xyz"]) else "One piece",
+            18,
+            MINT,
+            "bold",
+        )
+        text(draw, 480, 453, f"{peak:.2f} mm peak", 17, GRAY, "mono", "ra")
+        return im
+
+    n = len(data["trace"])
+    preview_path = folder / "cut.png"
+    frame(min(n - 1, len(data["whole_xyz"]) + 5)).save(preview_path)
+    if preview:
+        return preview_path
+    with subprocess.Popen(
+        [
+            "ffmpeg",
+            "-loglevel",
+            "error",
+            "-y",
+            "-f",
+            "rawvideo",
+            "-pix_fmt",
+            "rgb24",
+            "-s",
+            "520x500",
+            "-r",
+            "20",
+            "-i",
+            "-",
+            "-c:v",
+            "libx264",
+            "-threads",
+            "2",
+            "-pix_fmt",
+            "yuv420p",
+            "-movflags",
+            "+faststart",
+            str(dest),
+        ],
+        stdin=subprocess.PIPE,
+    ) as proc:
+        for t in range(n):
+            proc.stdin.write(frame(t).tobytes())
+        proc.stdin.close()
+        if proc.wait():
+            raise RuntimeError("Cut encoder failed")
+    return dest

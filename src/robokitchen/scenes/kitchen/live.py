@@ -170,6 +170,8 @@ class LiveKitchen:
                     "volume_ml",
                     "residual_ml",
                     "missed_ml",
+                    "overflow_ml",
+                    "airborne_ml",
                 ]
             },
         )

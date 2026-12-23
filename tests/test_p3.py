@@ -3,9 +3,9 @@
 import numpy as np
 import pytest
 from robokitchen.solvers.deformable.fracture import Edge, Front
-from robokitchen.tasks.hot_cut.controls import Fixture, deformation
-from robokitchen.tasks.hot_cut.specimen import sample, skillet
-from robokitchen.tasks.hot_cut.trial import CFG, HotCut, stroke
+from robokitchen.behaviors.interaction.cutting.controls import Fixture, deformation
+from robokitchen.behaviors.interaction.cutting.specimen import sample, skillet
+from robokitchen.behaviors.interaction.cutting.trial import CFG, HotCut, stroke
 
 
 def finish(front):

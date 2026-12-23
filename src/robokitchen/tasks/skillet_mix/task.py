@@ -3,16 +3,15 @@
 from dataclasses import dataclass, replace
 
 import numpy as np
-from pxr import Usd
 
 from robokitchen.behaviors.cooking.mixture import Load
 from robokitchen.materials.fluid import INGREDIENTS
-from robokitchen.scenes.kitchen.surfaces import ASSET, pan_surface, pose
+from robokitchen.scenes.kitchen.surfaces import pan_surface, pose
 from robokitchen.solvers.ports import Solvers
 
 from . import CFG, DT, Controls, KitchenRuntime
 from .dynamics import PAN, PLATE, Dynamics, sweep
-from .outcome import assess
+from .evaluator import assess
 
 
 @dataclass(frozen=True)
@@ -70,15 +69,13 @@ class Task:
         audio=True,
         room=True,
         flex=True,
-        backend="mujoco",
-        stage=None,
+        stage,
         solvers=Solvers(),
         contact_layer_m=0.0,
     ):
         self.solvers = solvers
         self.contact_layer_m = contact_layer_m
-        self.backend = backend
-        self.stage = stage if stage is not None else Usd.Stage.Open(str(ASSET))
+        self.stage = stage
         self.sheet = pose(self.stage, "sheet")
         self.audio, self.room, self.flex = audio, room, flex
         self.world = None
@@ -95,7 +92,6 @@ class Task:
         try:
             self.b = Dynamics(
                 seed,
-                backend=self.backend,
                 stage=self.stage,
                 contact_layer_m=self.contact_layer_m,
             )
@@ -198,8 +194,8 @@ class Task:
             "scale": f.scale.copy(),
             "attached": d.attached.copy(),
             "pressure": b.press.copy(),
-            "water": d.water.depth,
-            "oil": d.oil.depth,
+            "water": d.water.depth.copy(),
+            "oil": d.oil.depth.copy(),
         }
 
     def close(self):

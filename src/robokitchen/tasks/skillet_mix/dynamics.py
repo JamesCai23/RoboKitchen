@@ -59,16 +59,12 @@ def sweep(t, angle, *, inward=False):
     )
 
 
-def batch_spec(seed, backend):
-    # The native skillet has a long +X handle. The old MuJoCo fixture
-    # is a handleless disk. Preserve its measured replay as a control.
+def batch_spec(seed):
     clouds = tuple(hulls())
-    bowl_x = BOWL[0]
-    if backend == "isaacsim":
-        reach = max(float(np.linalg.norm(c, axis=1).max()) for c in clouds)
-        handle = np.linalg.norm(cookware("skillet")["grip_end_m"])
-        # Maximum commanded tip radius + tool length, rim radius and clearance.
-        bowl_x = np.ceil((max(handle, 0.112 + reach) + 0.148 + 0.025) * 100) / 100
+    reach = max(float(np.linalg.norm(c, axis=1).max()) for c in clouds)
+    handle = np.linalg.norm(cookware("skillet")["grip_end_m"])
+    # Maximum commanded tip radius + tool length, rim radius and clearance.
+    bowl_x = np.ceil((max(handle, 0.112 + reach) + 0.148 + 0.025) * 100) / 100
     return BatchSpec(
         *geometry(seed),
         HALF,
@@ -81,21 +77,14 @@ def batch_spec(seed, backend):
     )
 
 
-def Dynamics(seed, *, backend="mujoco", stage=None, contact_layer_m=0.0):
-    spec = batch_spec(seed, backend)
-    geometry_factory = None
-    if contact_layer_m and backend != "isaacsim":
-        raise ValueError("Contact layers require the native skillet")
-    if backend == "isaacsim":
-        from robokitchen.backends.isaacsim.native import (
-            batch_stage,  # Kit scene adapter
-        )
+def Dynamics(seed, *, stage, contact_layer_m=0.0):
+    from robokitchen.backends.isaacsim.native import batch_stage
 
-        geometry_factory = batch_stage
-        if contact_layer_m:
-            from robokitchen.backends.isaacsim.hulls import contact_layer
+    geometry_factory = batch_stage
+    if contact_layer_m:
+        from robokitchen.backends.isaacsim.hulls import contact_layer
 
-            def geometry_factory(stage, spec):
-                return contact_layer(batch_stage(stage, spec), contact_layer_m)
+        def geometry_factory(stage, spec):
+            return contact_layer(batch_stage(stage, spec), contact_layer_m)
 
-    return create(backend, spec, stage=stage, geometry=geometry_factory)
+    return create("isaacsim", batch_spec(seed), stage=stage, geometry=geometry_factory)

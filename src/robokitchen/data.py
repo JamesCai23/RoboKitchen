@@ -6,8 +6,8 @@ import os
 from pathlib import Path
 
 DATASET = "JamesCai678/RoboKitchen"
-REVISION = "8546ad74a20e068f5ef137beb36abdf785423a5b"
-MANIFEST = "dd2db13499d2a3f84c1b6e21205f2a7b8a8c69185209af92f7704ca259ac373f"
+REVISION = "8245491bf1d0a650b47072861096f996263a75ed"
+MANIFEST = "086d6a7c0023fbfe72347da1b9d3d06edb6f526f473c2555b5de0f9196a74515"
 
 
 def root():

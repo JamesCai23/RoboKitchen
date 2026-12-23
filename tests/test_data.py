@@ -26,7 +26,7 @@ def test_reject_corruption(tmp_path, monkeypatch):
 
 
 def test_release_layers():
-    from robokitchen.renderers.visual.replay import inspect
+    from robokitchen.video.replay import inspect
 
     files = data.check_stages()
     assert files["scenes/kitchen_01/scene.usda"] > 4000

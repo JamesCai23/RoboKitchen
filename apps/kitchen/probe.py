@@ -5,11 +5,12 @@ import os
 import traceback
 from pathlib import Path
 import numpy as np
-from worker import app, Kitchen, carb, PhysicsSchemaTools, P
+from worker import app, Kitchen, carb
+from pxr import UsdGeom, PhysicsSchemaTools, UsdPhysics as P
 
 
 def exercise(folder):
-    k = Kitchen()
+    k = Kitchen(app)
 
     def advance(steps):
         while steps:
@@ -102,6 +103,32 @@ def exercise(folder):
         "initial": k.live.stats,
     }
     print("PROBE WAIT", len(cold), max((drift[x], x) for x in cold), flush=True)
+    k.camera("table")
+    snapshot("tote")
+    mesh = UsdGeom.Mesh(k.tote)
+    tags = np.asarray(k.tote.GetCustomDataByKey("toteRegions"))
+    rest = np.asarray(mesh.GetPointsAttr().Get(0))
+
+    def bag():
+        x = np.asarray(mesh.GetPointsAttr().Get())
+        tr = np.array(mesh.ComputeLocalToWorldTransform(0))
+        world = x @ tr[:3, :3] + tr[3, :3]
+        pos, rot = k.read("tote_insert")
+        return (world - pos) @ rot
+
+    first = bag()
+    # Select the upper reinforced band by rest height in the authored asset.
+    rim = (tags == 3) & (rest[:, 2] > 0.31)
+    assert rim.sum() > 50
+
+    def height(x):
+        return round(1000 * float(x[rim, 2].mean() - x[:, 2].min()), 2)
+
+    stats["bag_mm"] = {"standing": height(first)}
+    stats["groceries_m"] = {
+        n: xyz(n).tolist() for n in ("banana", "zucchini_00", "squash_tip", "pasta")
+    }
+    print("PROBE BAG", stats["bag_mm"], stats["groceries_m"], flush=True)
     k.camera("pantry")
     snapshot("pantry")
     for view in ("room", "prep", "terrace", "stove", "sink", "fridge"):
@@ -148,7 +175,7 @@ def exercise(folder):
     print("PROBE FLOW", stats["off"], flush=True)
 
     # Push each rigid body at its own origin and sample the measured PhysX pose.
-    def lift(names, acceleration):
+    def lift(names, acceleration, cap=24.0):
         for n in names:
             obj = bodies[n]
             key = PhysicsSchemaTools.sdfPathToInt(str(obj.GetPath()))
@@ -156,12 +183,15 @@ def exercise(folder):
             k.sim.apply_force_at_pos(
                 k.sid,
                 key,
-                carb.Float3(0.0, 0.0, min(24.0, float(mass * acceleration))),
+                carb.Float3(0.0, 0.0, min(cap, float(mass * acceleration))),
                 carb.Float3(*xyz(n).tolist()),
                 "Force",
             )
         k.step(1)
 
+    k.camera("table")
+    snapshot("standing")
+    stats["bag_mm"]["after_appliances"] = height(bag())
     ref = watch(items)
     for _ in range(3):
         lift(items, 14)
@@ -201,6 +231,23 @@ def exercise(folder):
         sorted((x, n) for n, x in stats["up_force_delta_mm"].items())[:9],
         flush=True,
     )
+    k.pick([0.45, 0.55])
+    stats["table_pick"] = k.selected
+    print("PROBE PICK", k.selected, flush=True)
+    k.release()
+    origin = xyz("tote_insert").copy()
+    before = bag()
+    # Loaded groceries weigh about 37 N. Use the viewer's upper range.
+    for _ in range(6):
+        lift(["tote_insert"], 360, cap=70.0)
+    moved = bag()
+    stats["bag_mm"].update(
+        lift=round(1000 * float(xyz("tote_insert")[2] - origin[2]), 2),
+        panel_motion=round(
+            1000 * float(np.max(np.linalg.norm((moved - before)[tags == 0], axis=1))), 2
+        ),
+    )
+    print("PROBE TOTE", stats["bag_mm"], flush=True)
     k.reset()
     advance(20)
     stats["reset"] = k.live.stats
@@ -221,6 +268,12 @@ def exercise(folder):
     assert not stats["reset"]["volume_ml"]
     assert min(stats["up_force_delta_mm"].values()) > 0.5
     assert min((lifts | retry).values()) > 0.5
+    for name in ("standing", "after_appliances"):
+        assert stats["bag_mm"][name] > 265
+    assert stats["table_pick"] == "tote_insert"
+    assert stats["bag_mm"]["lift"] > 1 and stats["bag_mm"]["panel_motion"] > 0.1
+    for pos in stats["groceries_m"].values():
+        assert np.linalg.norm(np.array(pos[:2]) - [0.95, -2.32]) < 0.22
     print("PROBE PASS", flush=True)
 
 

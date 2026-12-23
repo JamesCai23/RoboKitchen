@@ -1,88 +1,51 @@
 # RoboKitchen
 
-Explore a reconstructed kitchen, replay the 45-second π₁ scene with its recorded camera, or cook zucchini and mushrooms in a live skillet. The cooking task follows [Skillet Zucchini and Mushrooms by Katerina Petrovska](https://diethood.com/skillet-zucchini-mushrooms/). The π₁ clip supplies the room and the original replay. The cooking reference is a separate edited demonstration.
+Reconstruct a kitchen from a robot demonstration. Give a policy a cooking, preparation or cleanup instruction. Evaluate what happened to the food and appliances in Isaac Sim.
 
-[Versioned assets](https://huggingface.co/datasets/JamesCai678/RoboKitchen/tree/8546ad74a20e068f5ef137beb36abdf785423a5b) · [Recipe and timings](src/robokitchen/tasks/skillet_mix/task.yaml) · [Observed video events](src/robokitchen/tasks/skillet_mix/footage.yaml) · [Evaluation](docs/validation.md)
+[Kitchen assets](https://huggingface.co/datasets/JamesCai678/RoboKitchen) · [Interactive viewer](apps/kitchen/README.md) · [Robot tasks](docs/tasks.md) · [Video guide](docs/video.md) · [Validation](docs/validation.md)
 
-## Start on CPU
+## Quick start
 
-Use Linux with Python 3.12 and a C++17 compiler. A first launch compiles the air solver into the user cache. The optional finite-strain lattice kernel also needs Eigen 3 headers. No compilation writes into the package.
+Use Linux, Python 3.12, an RTX GPU and a working Isaac Sim Python environment. We tested Isaac Sim 6.0.1.0. Install the [Isaac Sim Python packages](https://docs.isaacsim.omniverse.nvidia.com/latest/installation/install_python.html) first and complete NVIDIA's license setup. The native solvers use a C++17 compiler and Eigen 3. The videos use FFmpeg with libx264, DejaVu and WenQuanYi Zen Hei.
 
 ```sh
-python -m venv .venv
-source .venv/bin/activate
-python -m pip install -e '.[cpu,data,test,review]'
+git clone https://github.com/JamesCai23/RoboKitchen.git
+cd RoboKitchen
+# In your Isaac Sim environment, on Ubuntu
+sudo apt-get install g++ libeigen3-dev ffmpeg fonts-dejavu-core fonts-wqy-zenhei
+python -m pip install -e '.[data,live]'
 hf auth login
 robokitchen fetch
 robokitchen verify --usd
-robokitchen replay
-robokitchen smoke --backend mujoco
-python -m pytest -q
 ```
 
-The dataset is access-controlled. Use a Hugging Face account that can read it. The default location is `~/.cache/robokitchen/<revision>`. For an existing download, set `ROBOKITCHEN_ASSETS` to the directory containing `manifest.json` before starting Python. Fetch and verify pin both the revision and the manifest digest. Verification checks all payload files. The extra USD check opens layers and rejects unresolved references and dependencies outside the dataset. No USD, URDF, texture, capture, solver data archive or video is stored in Git.
-
-## Isaac Sim
-
-Use a Linux Python environment with a working Isaac Sim installation. Tested with Isaac Sim 6.0.1.0 and Python 3.12. Install this package with `python -m pip install -e '.[data,review]'` in that environment. The data directory can be shared across environments. The CLI uses a single-device Kit process, CPU PhysX, a per-user lock and a Linux memory, disk and GPU monitor. Choose a free physical GPU with the GPU environment variable. The launcher uses device zero by default.
+Use a Hugging Face account with dataset access. The default download is `~/.cache/robokitchen/<revision>`. For an existing copy, set `ROBOKITCHEN_ASSETS` to the directory containing `manifest.json`. The CLI checks the pinned manifest and payload hashes. Use `GPU` to select an available physical GPU, default 0.
 
 ```sh
-robokitchen smoke
-robokitchen cook --out runs/service
-robokitchen review runs/service
-robokitchen film runs/service --preview
-robokitchen film runs/service
-robokitchen cut --out runs/cut
-robokitchen render 0 539 1078 --out runs/pi1
+robokitchen tasks
+robokitchen run slice_zucchini --video
 ```
 
-Film captures one still per shot with `--preview`. The full command encodes `cook.mp4` with a stereo track and a shot table. It needs FFmpeg, DejaVu Sans Mono and WenQuanYi Zen Hei on Linux. Measurements are recorded during cooking. Film reads them offline. For a fixed-schedule control use `robokitchen cook --baseline --out runs/control`. Use different output folders for each trial. `review` checks the episode ledgers, prints recipe readiness separately and runs FCL on selected saved PhysX poses. MuJoCo is a reduced comparison backend without native contact patches.
+This runs the assisted reference policy, evaluates the recorded episode and writes `evaluation.json` and `cut.mp4` under `runs/slice_zucchini/`. Use a fresh `--out` for each repeat. Pass `--policy my_policy:act` to run a local Python controller. The current interface exposes tool and appliance commands. Arm planning and grasping remain separate work.
 
-## Interactive kitchen
+| Task | Instruction | What counts as success |
+| --- | --- | --- |
+| [slice_zucchini](src/robokitchen/tasks/slice_zucchini) | Cut a supported sample in two and release the knife. | One material split, bounded load, release and conservation checks. |
+| [skillet_mix](src/robokitchen/tasks/skillet_mix) | Sauté zucchini and mushrooms, season, plate and shut off the burner. | All 28 pieces seasoned and served, tool contact, heat off and at least two thirds of each ingredient in the target band. |
+| [clean_kitchen](src/robokitchen/tasks/clean_kitchen) | Turn off the stove and tap, drain the sink and close both refrigerator doors. | Verify measured power, flow, water balance and door angles over the final second. No spills at any time. |
 
-The [live viewer](apps/kitchen/README.md) launches a robot-free Isaac Sim camera with spring forces, mobile controls and ten camera views. Start with empty pans, turn the four gas rings on independently, fill or drain the sink, and move the groceries in both refrigerator compartments. See the [scene builder](tools/kitchen/README.md) for the asset layout and product references. The runtime and viewer stay in this repository. Meshes, textures, USD layers and archival footage stay on Hugging Face.
+## Scene Real2Sim from a robot video demo
 
-## Scene and policy API
+The π₁ demo supplies the room layout, prop placement, robot motion and camera reference. [Kitchen 01](https://huggingface.co/datasets/JamesCai678/RoboKitchen/tree/8245491bf1d0a650b47072861096f996263a75ed/scenes/kitchen_01) includes an interactive USD scene and the original 1,079-frame simulation replay. The [viewer](apps/kitchen/README.md) starts with empty pans, movable groceries and no robot. Its session layer leaves the recorded take intact.
 
-* Open `scenes/kitchen_01/scene.usda` in Isaac Sim for the layered interactive kitchen. Python owns room and food evolution. A skillet rollout mounts a session-only local physics scene containing the source skillet, turner, portions and serving vessel. Room state stays bound to the kitchen.
-* Open `scenes/kitchen_01/pi1/playback.usdc`, choose `/World/director` and scrub frame 0 through 1078. Physics is disabled for the recorded bodies. `robokitchen replay` prints the camera and archived simulation video paths. `render` captures selected frames with RTX. The alternate playback is adjacent. The original PI source video is excluded.
-* Ingredient meshes, appearance, estimated internal tissue volumes and photo provenance live in `assets/<ingredient>/`. Cookware mass and geometry come from the stage and the material tables. The archived ALOHA URDF requires its own ROS mesh dependencies. The USD replay uses its packaged visual link library.
+GitHub holds the simulator, policies, evaluators and video tools. Hugging Face holds the scene, assets, textures, replay and [scene authoring scripts](https://huggingface.co/datasets/JamesCai678/RoboKitchen/tree/8245491bf1d0a650b47072861096f996263a75ed/authoring/kitchen_01). You can load the published scene directly.
 
-```python
-from robokitchen.tasks.skillet_mix.task import Task
-from robokitchen.tasks.skillet_mix.service import Service
+## Task Real2Sim from a recipe or cooking video
 
-with Task(backend="mujoco") as env:
-    service = Service()
-    for tick in range(260):
-        env.step(service.command(env))
-    observation = env.observe()
-    print(observation["t"], observation["core_C"])
-```
+[Skillet Zucchini and Mushrooms](https://diethood.com/skillet-zucchini-mushrooms/) supplies a separate cooking demonstration. We map [observed events](src/robokitchen/tasks/skillet_mix/footage.yaml) to a [recipe](src/robokitchen/tasks/skillet_mix/recipe.yaml) with ingredient amounts, timing and heat targets. The 46-second edit skips cooking time. The simulated recipe spans 830 seconds. Each task pairs its instruction and initial state with an evaluator, following the [RoboWild task format](https://github.com/xlang-ai/RoboWild/tree/369116eb3d5c2434f3b7bd83507a69b80be58fd7/source/robowild/robowild/tasks/robowild/01-01).
 
-The feedback controller uses the simulator's tissue and coating estimates. Its command method can transfer eligible cohorts directly via the motion backend. Each transfer releases bodies above the target and lets them settle. Use `env.expert()` for the scheduled control or submit an `Action` to `step` for your own policy. No robot arm performs these transfers.
+## Omni-modal simulation and cooking behavior
 
-| Code in src/robokitchen | Responsibility |
-| --- | --- |
-| core, scenes | World, clock, state, events and kitchen binding |
-| backends | MuJoCo and Isaac Sim motion, contact readback and session layers |
-| materials, solvers | Food profiles, energy, atmosphere, liquid film, deformation and fracture |
-| behaviors | Appliance models, exchanges, food response and transfers |
-| tasks | Recipe, service policy, hot-cut trials and recording |
-| renderers | Spatial audio, trace-driven cookware rendering and recorded-camera playback |
-| evaluation | Conservation, contact and outcome checks |
+PhysX supplies motion and contacts. The cooking solvers update heat, moisture, oil, seasoning, softening, browning and charring over time. Contact, evaporation and appliance state drive visual changes and spatial audio. The skillet video combines saved states, rendered frames and synthesized sound.
 
-The full skillet uses 28 rigid bodies with local tissue response. Its collision hulls stay fixed during each episode. The separate hot-cut task uses live fragment creation with heated and cold material controls. Arbitrary fracture inside the 28-body task remains outside the current implementation. Ingredients and thermal coefficients are modeled estimates. Water and oil are thin films. Onion, herbs and seasonings contribute inventory rather than separate resolved bodies. Real-time factors exclude Kit startup and offline rendering.
-
-## Inspect a recording or another USD scene
-
-```sh
-robokitchen review runs/service --visible
-robokitchen film-cut runs/cut
-robokitchen-geometry --scene /path/to/scene.usda --out runs/geometry --mode both --times 0
-robokitchen-geometry --scene /path/to/scene.usda --out runs/geometry --check
-```
-
-The first command recomputes ingredient counts from `pieces.csv`, checks the episode ledger, tests collision proxies at 702 recorded poses and inspects the actual deformed meal meshes in each shot. See `clearance.json` and `visible.json`. The visible pass covers displayed food pairs and the turner. It measures the deepest sampled embedded vertex in either direction only where two triangle surfaces intersect. Mesh containment without a crossing, pan and serving bowl depths, self-intersections and motion between frames need separate checks.
-
-The standalone geometry command works without the RoboKitchen dataset. Install the cpu and review extras. Give each audit a new output folder. It creates a browsable report with prim pairs and timestamps, records unsupported schemas, and hashes the stage and its source layers. The check command verifies evidence integrity. Read the actual status in `audit.json` or use `--strict` during a scan. For animation, replace `--times 0` with `--start 0 --end 60 --step 0.5 --knots`. Limit a costly scan with `--focus '/World/Tool/*'`. To inspect nonincident triangles within visible meshes, choose `--mode render --self-crossings`. Sampled geometry cannot prove continuous clearance.
+The 28 portions use rigid collision hulls with local material deformation. The guided knife task creates new fragments. In-pan fracture, individual spice grains and physical grasp-and-serve actions are outside the current model. Material and cooking parameters are estimates. See [measurements and limitations](docs/validation.md).

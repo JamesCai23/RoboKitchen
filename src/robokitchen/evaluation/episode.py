@@ -4,22 +4,21 @@ def require(ok, message):
 
 
 def validate_backend(row):
-    require(row["backend"] in ("mujoco", "isaacsim"), "Unsupported backend")
-    if row["backend"] == "isaacsim":
-        require(row["feedback_ticks"] == row["ticks"], "Missing PhysX feedback")
-        require(
-            row["friction_rounding_error"] <= 1e-6
-            and row["mass_readback_error_kg"] < 1e-7
-            and row["friction_readback_error"] < 1e-5,
-            "Invalid PhysX material readback",
-        )
-        require(
-            row["held_pan_force_max_component_N"] <= 1e-5,
-            "Transferred food still touches the skillet",
-        )
+    require(row["backend"] == "isaacsim", "Unsupported backend")
+    require(row["feedback_ticks"] == row["ticks"], "Missing PhysX feedback")
+    require(
+        row["friction_rounding_error"] <= 1e-6
+        and row["mass_readback_error_kg"] < 1e-7
+        and row["friction_readback_error"] < 1e-5,
+        "Invalid PhysX material readback",
+    )
+    require(
+        row["held_pan_force_max_component_N"] <= 1e-5,
+        "Transferred food still touches the skillet",
+    )
 
 
-def check_full(r):
+def check_full(r, *, require_recipe=True):
     """Numerical integrity, independent of recipe outcome."""
     from robokitchen.tasks.skillet_mix import CFG, DT, N
 
@@ -28,18 +27,19 @@ def check_full(r):
         and r["duration_s"] == CFG["duration_s"],
         "Incomplete episode",
     )
-    require(r["events"] == [a[1] for a in CFG["actions"]], "Transfer sequence")
-    require(r["escaped"] == 0 and r["served"] == N, "Missing bodies")
-    require(
-        0 < r["contact_pieces"] <= N
-        and r["peak_force_N"] > 0
-        and 0 < r["max_strain"] <= 0.24,
-        "No valid tool response",
-    )
-    require(
-        r["audio_rms"] > 0 and r["plated_oil_g"] > 0 and r["last"]["vent_g"] > 0,
-        "Missing audio, oil or steam",
-    )
+    if require_recipe:
+        require(r["events"] == [a[1] for a in CFG["actions"]], "Transfer sequence")
+        require(r["escaped"] == 0 and r["served"] == N, "Missing bodies")
+        require(
+            0 < r["contact_pieces"] <= N
+            and r["peak_force_N"] > 0
+            and 0 < r["max_strain"] <= 0.24,
+            "No valid tool response",
+        )
+        require(
+            r["audio_rms"] > 0 and r["plated_oil_g"] > 0 and r["last"]["vent_g"] > 0,
+            "Missing audio, oil or steam",
+        )
     for k, tolerance in dict(
         energy_error_J=1e-4,
         inventory_error_g=1e-6,
@@ -58,7 +58,7 @@ def verify_portions(folder, stats):
     import numpy as np
 
     from robokitchen.tasks.skillet_mix import NZ, N
-    from robokitchen.tasks.skillet_mix.outcome import assess
+    from robokitchen.tasks.skillet_mix.evaluator import assess
 
     with (folder / "pieces.csv").open(newline="") as stream:
         rows = list(csv.DictReader(stream))

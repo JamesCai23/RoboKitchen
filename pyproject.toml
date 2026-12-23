@@ -4,13 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "robokitchen"
-version = "0.1.0"
-description = "Cook in a reconstructed kitchen with interchangeable motion backends"
+version = "0.3.0"
+description = "Robot tasks and cooking physics in an Isaac Sim kitchen"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = ["numpy>=2", "scipy>=1.13", "Pillow>=10", "PyYAML>=6", "manifold3d>=3.4"]
 [project.optional-dependencies]
-cpu = ["mujoco>=3.3", "usd-core>=25.5"]
+usd = ["usd-core>=25.5"]
 data = ["huggingface-hub>=0.30"]
 live = ["aiohttp>=3.10", "opencv-python-headless>=4.10"]
 review = ["libigl>=2.6","python-fcl==0.7.0.11","opencv-python-headless>=4.10","rtree>=1.3","mapbox-earcut>=1.0","trimesh>=4"]

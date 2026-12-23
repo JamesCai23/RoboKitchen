@@ -1,8 +1,37 @@
 # Validation protocol
 
-## Interactive kitchen update
+## 0.3 · Instruction tasks and interactive kitchen
 
-The current live entry uses [dataset 8546ad7](https://huggingface.co/datasets/JamesCai678/RoboKitchen/tree/8546ad74a20e068f5ef137beb36abdf785423a5b). All 161 payload hashes and the manifest matched remote Git or LFS metadata. The manifest, scene entry and furnished layer were also downloaded and checked byte for byte. The 29 USD stages resolve within the package. The PI replay files are unchanged.
+[Dataset 8245491](https://huggingface.co/datasets/JamesCai678/RoboKitchen/tree/8245491bf1d0a650b47072861096f996263a75ed) adds the scene authoring sources beside the existing assets. All 168 manifest entries were checked. The 29 USD stages resolved within the package. A separate rebuild from the dataset copy used the included beef asset. The interactive entry opened with 5,553 prims.
+
+| Check | Recorded evidence |
+| --- | --- |
+| [Preparation](../src/robokitchen/tasks/slice_zucchini) | The guided stroke split at tick 28 with 410.12 mm² exposed and a 7.47 N split load. Zero feed and zero force left one body and failed the contact and split checks. |
+| [Cleanup](../src/robokitchen/tasks/clean_kitchen) | Supplied 395.44 mL, drained 378.15 mL, residual basin water 17.29 mL. Four burners off, tap off, both doors closed, no spills. The 24 s and 50 s development runs failed at 65.94 mL and 30.99 mL respectively. The 125 s task allows the last film of water to drain. All runs used the same 20 mL threshold. |
+| [Cooking](../src/robokitchen/tasks/skillet_mix) | Rescored two archived 830 s recordings. The feedback run passed with 15/16 and 12/12 ready. The earlier batch transfer control failed with 12/16 and 7/12. A separate new smoke test covered 260 steps. |
+| [Tote](../src/robokitchen/scenes/kitchen/tote.py) | The upper webbing averaged 334 mm above the bottom after settling and 328 mm after the appliance cycle. The camera picked the cloth. Six 60 Hz upward pulses at 64.8 N on its mobile insert moved the insert up 77 mm. This checks a short lift, not sustained carrying. |
+| [Viewer probe](../apps/kitchen/probe.py) | 87 individual force responses including stacked items, 65 cold products retained after door cycling, four burners, pan temperatures, faucet, drain and reset passed together. |
+
+These are observations from specific runs. GPU cloth dynamics can vary. The cooking result checks archived state with the new evaluator. It is independent of the guide's smoke test.
+
+### Reproduction
+
+Use the [main installation](../README.md) with `python -m pip install -e '.[review,test]'` for the full test and geometry suite. To run an offline geometry audit in a separate Python environment, install `.[usd,review]` there. Keep standalone usd-core out of the Isaac Sim environment.
+
+```sh
+python -m pytest -q
+robokitchen verify --smoke
+robokitchen verify --fracture
+robokitchen eval runs/skillet_mix --geometry
+robokitchen-geometry --scene /path/to/scene.usda --out runs/geometry --mode both --times 0
+robokitchen-geometry --scene /path/to/scene.usda --out runs/geometry --check
+```
+
+The episode audit checks collision proxies and visible meshes at the saved poses. The standalone command needs no kitchen dataset. It creates a browsable report, records unsupported schemas and hashes source layers. Read `audit.json` for the result. The `--check` flag verifies report integrity. For animation use `--start 0 --end 60 --step 0.5 --knots` in place of `--times 0`. To inspect nonincident triangles of a single mesh, use `--mode render --self-crossings`. Sampling cannot exclude collisions between frames.
+
+## Earlier interactive kitchen measurements
+
+The previous interactive release used [dataset 8546ad7](https://huggingface.co/datasets/JamesCai678/RoboKitchen/tree/8546ad74a20e068f5ef137beb36abdf785423a5b). All 161 payload hashes and the manifest matched remote Git or LFS metadata. The manifest, scene entry and furnished layer were also downloaded and checked byte for byte. The 29 USD stages resolve within the package. The PI replay files are unchanged.
 
 The [viewer probe](../apps/kitchen/README.md) opens a fresh Isaac Sim session with no robot and no food in the cookware. The results below describe a single run. The effect sizes are simulation outputs with uncalibrated mass, power, heating and flow parameters.
 
@@ -20,7 +49,7 @@ The native probe measures individual displacement, not successful extraction of 
 
 The release test built a clean wheel, installed it in a separate directory and verified a download of revision `0d8c7b6b3c4578ecf710b32b86d3ffc2a2399af6`. All 124 payload entries and the manifest matched their SHA-256 digests. Every USD stage resolved within the dataset. The original asset migration was checked layer by layer by reversing the asset-path remap before comparison. The cooktop entry contains 4,783 prims. Each PI replay contains 4,446 prims. Both versions of the playback retain their authored samples. The original 1,079-frame simulation MP4 decodes to the end and matches the archive byte for byte. The robot-free interactive deployment is a separate session configuration.
 
-The unit suite ran against the wheel in Linux with Python 3.12, USD 25.11, MuJoCo 3.8, NumPy 2.5, SciPy 1.17, manifold3d 3.5, python-fcl 0.7, libigl 2.6 and trimesh 4.11. Native checks use Isaac Sim 6.0.1.0. CPU and native smoke tests run the first 260 thermal ticks through loading and a turner stroke. A passing native smoke test requires a nonzero measured tool load, no escapes, and all 260 feedback samples. The separate hot-cut run exercises three foods under cold turner, hot turner and cold knife loads. It uses a prescribed stroke and live support forces. It does not test arm manipulation.
+The unit suite ran against the wheel in Linux with Python 3.12, USD 25.11, NumPy 2.5, SciPy 1.17, manifold3d 3.5, python-fcl 0.7, libigl 2.6 and trimesh 4.11. Native checks use Isaac Sim 6.0.1.0. The historical smoke tests ran the first 260 thermal ticks through loading and a turner stroke. A passing native smoke test requires a nonzero measured tool load, no escapes, and all 260 feedback samples. The separate hot-cut run exercises three foods under cold turner, hot turner and cold knife loads. It uses a prescribed stroke and live support forces. It does not test arm manipulation.
 
 ## Initial scene clearance
 

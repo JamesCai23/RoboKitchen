@@ -23,9 +23,6 @@ doses:
   - [825, 1, parsley, 0.45]
 actions: [[4, load], [214, reserve], [340, mushrooms], [640, return], [824, plate]]
 duration_s: 830
-target:
-  score_band: [1.5, 2.5]
-  min_fraction_each: 0.6666666666666666
 # Desired centre-of-pan temperature. Feedback controls the actual burner dial.
 pan_targets:
   - [0, 145]

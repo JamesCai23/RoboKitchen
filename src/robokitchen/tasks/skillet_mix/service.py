@@ -21,9 +21,6 @@ class Service:
         clock = round(env.world.elapsed_s, 4)
         b = env.b
         f = env.d.f
-        if self.finish and clock == 0:
-            env.d.gap_exchange = True
-            b.yield_on_contact = True
         active = b.where == PAN
         ready_for_service = (env.d.attached > 0).all(axis=0)
         # Ingredients retain core heat after a transfer. Use core softening

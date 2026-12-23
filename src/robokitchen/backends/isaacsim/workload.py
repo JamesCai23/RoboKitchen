@@ -144,7 +144,7 @@ def run(args, *, worker=None):
             def interrupt(sig, frame):
                 raise KeyboardInterrupt
 
-            signal.signal(signal.SIGTERM, interrupt)
+            previous = signal.signal(signal.SIGTERM, interrupt)
             strikes = 0
             try:
                 while child.poll() is None:
@@ -168,6 +168,7 @@ def run(args, *, worker=None):
                     except subprocess.TimeoutExpired:
                         continue
             finally:
+                signal.signal(signal.SIGTERM, previous)
                 if child.poll() is None:
                     child.terminate()
                     try:

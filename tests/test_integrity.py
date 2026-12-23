@@ -5,7 +5,7 @@ import pytest
 
 from robokitchen.evaluation.episode import verify_portions
 from robokitchen.tasks.skillet_mix import N, NZ
-from robokitchen.tasks.skillet_mix.outcome import assess
+from robokitchen.tasks.skillet_mix.evaluator import assess
 
 
 def test_reject_manipulated_metrics(tmp_path):

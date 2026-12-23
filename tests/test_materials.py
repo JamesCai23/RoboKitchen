@@ -71,13 +71,13 @@ def test_solver_dependencies():
             "-c",
             "import robokitchen.materials.food, robokitchen.materials.fluid, sys; assert 'robokitchen.solvers' not in sys.modules; "
             "import robokitchen.solvers.ports, robokitchen.behaviors.cooking.mixture; "
-            "assert not {'mujoco','pxr','omni','scene','skillet'} & sys.modules.keys()",
+            "assert not {'pxr','omni','scene','skillet'} & sys.modules.keys()",
         ],
         check=True,
     )
 
 
-def test_world_factories():
+def test_world_factories(monkeypatch):
     from robokitchen.tasks.skillet_mix.task import Action, Task
 
     called = []
@@ -92,7 +92,27 @@ def test_world_factories():
     solvers = Solvers(
         **{key: spy(key) for key in ("film", "air", "tissue", "plume", "compression")}
     )
-    with Task(solvers=solvers, audio=False) as env:
+    from pxr import Usd
+    from robokitchen.scenes.kitchen.surfaces import ASSET
+    from robokitchen.solvers.contact.batch import Batch
+    from robokitchen.tasks.skillet_mix.dynamics import batch_spec
+
+    class EmptyPan(Batch):
+        # Only exercises the empty first tick before the first transfer.
+        def step(self, tip):
+            assert tip is None
+
+        def resize(self, *args):
+            pass
+
+        def close(self):
+            pass
+
+    monkeypatch.setattr(
+        "robokitchen.tasks.skillet_mix.task.Dynamics",
+        lambda seed, **_: EmptyPan(batch_spec(seed)),
+    )
+    with Task(stage=Usd.Stage.Open(str(ASSET)), solvers=solvers, audio=False) as env:
         with pytest.raises(ValueError):
             env.step(Action(g=1))
         assert not env.world.closed and env.world.tick == 0
@@ -109,7 +129,7 @@ def test_world_factories():
             "plume",
             "tissue",
         ]
-        from robokitchen.renderers.visual import snapshot
+        from robokitchen.video.snapshot import snapshot
 
         current_tick = env.world.tick
         saved = snapshot(env)

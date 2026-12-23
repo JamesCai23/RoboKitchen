@@ -1,5 +1,6 @@
 """Launched as a guarded child process. Import USD after starting Kit."""
 
+import json
 import os
 import sys
 import traceback
@@ -7,7 +8,9 @@ from pathlib import Path
 
 
 def main():
-    command, out, marker, baseline, *frames = sys.argv[1:]
+    command, dest, marker, options = sys.argv[1:]
+    out = Path(dest)
+    options = json.loads(options)
     del sys.argv[1:]
     gpu = int(os.environ.get("GPU", "0"))
     os.environ["CUDA_VISIBLE_DEVICES"] = str(gpu)
@@ -35,32 +38,51 @@ def main():
 
         from robokitchen.data import asset_path
 
-        ctx = omni.usd.get_context()
-        file = "pi1/playback.usdc" if command == "render" else "scene.usda"
-        if not ctx.open_stage(str(asset_path("scenes/kitchen_01/" + file))):
-            raise RuntimeError(f"Cannot open {file}")
-        for _ in range(6):
-            app.update()
-        stage = ctx.get_stage()
-        stage.SetEditTarget(stage.GetSessionLayer())
-        if command == "film":
-            from robokitchen.renderers.visual.skillet import render
+        from robokitchen import tasks
 
-            render(stage, Path(out), preview=baseline == "1")
-        elif command == "render":
-            from robokitchen.renderers.visual.replay import render
-
-            render(app, stage, Path(out), list(map(int, frames)))
+        name = options.get("task")
+        spec = tasks.config(name) if name else {}
+        if spec.get("runtime") == "interactive":
+            # The live scene owns its stage, including interactive GPU dynamics.
+            stage = None
         else:
-            from robokitchen.cli import run_task
+            ctx = omni.usd.get_context()
+            file = spec.get("scene", "scenes/kitchen_01/scene.usda")
+            if command == "pi1":
+                file = "scenes/kitchen_01/pi1/playback.usdc"
+            if not ctx.open_stage(str(asset_path(file))):
+                raise RuntimeError(f"Cannot open {file}")
+            for _ in range(6):
+                app.update()
+            stage = ctx.get_stage()
+            stage.SetEditTarget(stage.GetSessionLayer())
+        if command == "run":
+            tasks.run(name, app, stage, out, options["policy"])
+        elif command == "smoke":
+            from robokitchen.tasks.skillet_mix.runtime import smoke
 
-            run_task(command, "isaacsim", Path(out), stage, baseline == "1")
+            smoke(stage, out)
+        elif command == "fracture":
+            from robokitchen.video.fracture import run
+
+            run(stage, out)
+        elif command == "skillet":
+            from robokitchen.video.skillet import render
+
+            render(stage, out, preview=options["preview"])
+        elif command == "pi1":
+            from robokitchen.video.replay import render
+
+            render(app, stage, out, options["frames"])
+        else:
+            raise ValueError(command)
         Path(marker).touch()
         print("SIM_COMPLETE", flush=True)
     except BaseException:
         traceback.print_exc()
+        app.close(exit_code=1)
         raise
-    finally:
+    else:
         app.close()
 
 

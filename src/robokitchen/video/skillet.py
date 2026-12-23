@@ -18,7 +18,7 @@ from robokitchen.backends.isaacsim.geometry import (
 from robokitchen.backends.isaacsim.mesh import _mesh, _surface
 from robokitchen.scenes.kitchen.surfaces import pose, prim
 from robokitchen.tasks.skillet_mix import CFG, DT, N
-from robokitchen.tasks.skillet_mix.shots import SHOTS, edit
+from robokitchen.video.shots import SHOTS, edit
 
 from .film import Oil, _basis, _Pose, _pose, _vec3
 

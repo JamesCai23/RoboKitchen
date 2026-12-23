@@ -26,12 +26,13 @@ Keep this trusted socket private. Do not publish it to the Internet. An operator
 * **Fridge** gives separate buttons for the lower and upper doors. Pulling a door by hand releases its motor assist. Bottles and packages are independent bodies. Drag the items themselves or pull a crisper.
 * **More** includes Freezer, Pantry, Prep and Glass door. Open the freezer before inspecting it closely. In Glass door, drag the brass pull to the right.
 * Room, Drawers and Table offer wider or lower views. WASD flies relative to the camera, Q and E lower and raise it. Hold Shift to move faster.
+* In **Table**, drag the tote by its visible cloth. Try 60–70 N for the loaded bag. The default 24 N can move individual items but may be too low to lift the groceries together.
 * Right drag rotates the camera. Left drag applies a damped spring at a raycast hit on a dynamic rigid body. Look mode swaps the buttons. Scroll to fly. While holding a handle, scroll up to pull and down to push. On touch screens use pinch for depth.
 * The slider caps force at 1–80 N. A second mass-dependent cap protects light objects. The overlay shows applied force and distance traveled by the grab point. Space pauses, F enters fullscreen. Reset reloads the scene for everyone.
 * A single viewer controls the shared view at a time. Control becomes available after four seconds of inactivity or on disconnect. Missing drag and key updates expire after about 0.65 seconds.
 * The worker integrates at 60 Hz in simulation time with at most five steps per rendered frame. Slow frames can slow the clock. A few seconds without viewers pauses updates. After another 300 seconds the worker exits and releases its memory and the shared lock. The next viewer starts a fresh session. RK_IDLE_SECONDS configures this delay.
 
-The camera flies freely within a bounded volume and can pass through scene geometry. The bag deforms passively under gravity and contact. Static architectural surfaces and appliance fixtures stay fixed. The dishwasher panel, electrical outlets and kettle markings are visual details. Direct cloth dragging, recipe control, food fracture and sound are outside this viewer.
+The camera flies freely within a bounded volume and can pass through scene geometry. The loaded tote has a moving 180 g insert. A few stitched seam and base points follow it. The panels and handles remain cloth. Picking the fabric moves the reinforcement through a force at the sole. The constrained seams limit compression. Static architectural surfaces and appliance fixtures stay fixed. The dishwasher panel, electrical outlets and kettle markings are visual details. Independent handle pinching, recipe control, food fracture and sound are outside this viewer.
 
 ## Runtime and verification
 
