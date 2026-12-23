@@ -1,7 +1,6 @@
 # RoboKitchen
 
-Reconstruct a kitchen from a robot demonstration. Give a policy a cooking, preparation or cleanup instruction. Evaluate what happened to the food and appliances in Isaac Sim.
-
+Omni-modal Simulation Gym for Robotics from Kitchen Demos.
 [Kitchen assets](https://huggingface.co/datasets/JamesCai678/RoboKitchen) · [Interactive viewer](apps/kitchen/README.md) · [Robot tasks](docs/tasks.md) · [Video guide](docs/video.md) · [Validation](docs/validation.md)
 
 ```
