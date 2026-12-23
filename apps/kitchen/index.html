@@ -67,6 +67,47 @@
         <div id="selection" hidden>
           <b id="object"></b><span id="load"></span><span id="travel"></span>
         </div>
+        <div id="controls" hidden>
+          <div id="burners" hidden>
+            <div class="row">
+              <button data-gas="0">Front L</button
+              ><button data-gas="1">Rear L</button
+              ><button data-gas="2">Front R</button
+              ><button data-gas="3">Rear R</button
+              ><button id="off">All off</button>
+            </div>
+            <div class="row">
+              <label for="gas">Flame</label
+              ><input
+                id="gas"
+                type="range"
+                min="0"
+                max="100"
+                value="0"
+              /><output id="watts"></output><span id="panTemp"></span>
+            </div>
+          </div>
+          <div id="plumbing" hidden>
+            <div class="row">
+              <button id="tap">Water</button
+              ><input
+                aria-label="Water flow"
+                id="water"
+                type="range"
+                min="0"
+                max="100"
+                value="0"
+              /><output id="rate"></output><button id="drain">Drain</button
+              ><span id="volume"></span>
+            </div>
+          </div>
+          <div id="cooler" hidden>
+            <div class="row">
+              <button id="fridge">Fridge</button
+              ><button id="freezer">Freezer</button>
+            </div>
+          </div>
+        </div>
         <div id="spot" hidden></div>
         <div id="notice" role="status" hidden></div>
         <div id="splash">Connecting to Isaac Sim…</div>
@@ -110,6 +151,13 @@
           ><button data-view="sink">Sink</button
           ><button data-view="drawers">Drawers</button
           ><button data-view="table">Table</button>
+          <select id="extra" aria-label="Additional camera views">
+            <option value="">More</option>
+            <option value="freezer">Freezer</option>
+            <option value="pantry">Pantry</option>
+            <option value="prep">Prep</option>
+            <option value="terrace">Glass door</option>
+          </select>
         </nav>
       </div>
       <div class="tips">

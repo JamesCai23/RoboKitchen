@@ -501,3 +501,181 @@ form {
     padding-inline: 8px;
   }
 }
+#controls {
+  position: absolute;
+  bottom: 3%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 9px;
+  background: #101614eb;
+  border: 1px solid #ffffff22;
+  border-radius: 14px;
+  backdrop-filter: blur(14px);
+  box-shadow: 0 5px 25px #0002;
+  font:
+    14px Outfit,
+    system-ui,
+    sans-serif;
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+#controls button {
+  font-size: 14px;
+  min-height: 32px;
+  padding: 0 12px;
+  background: #313a36;
+  color: white;
+}
+#controls button:hover {
+  background: #43524b;
+}
+#controls button[aria-pressed="true"] {
+  outline: 1px solid #9cecc2;
+  color: #a9f0c9;
+}
+#controls button[data-gas]:before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 100%;
+  background: #87958e;
+}
+#controls button.heating:before {
+  background: #6bc7ff;
+  box-shadow: 0 0 8px #49baff;
+}
+#controls output,
+#controls span {
+  font: 12px var(--mono);
+  color: #ccdad5;
+  width: auto;
+  margin: 0 5px;
+}
+#controls label {
+  color: #d7e0db;
+  margin: 0 3px;
+}
+#controls input {
+  width: 105px;
+}
+#burners .row + .row {
+  margin: 9px 3px 4px;
+  justify-content: space-between;
+}
+#extra {
+  appearance: auto;
+  background: #262c2a;
+  color: #e2eae6;
+  border: 1px solid #38413d;
+  border-radius: 7px;
+  font:
+    14px Outfit,
+    system-ui,
+    sans-serif;
+  padding: 6px 4px;
+  margin-left: 5px;
+  cursor: pointer;
+  width: 94px;
+}
+#controls:not([hidden]) ~ #notice {
+  bottom: 23%;
+}
+@media (max-width: 1160px) {
+  nav button {
+    padding-inline: 7px;
+  }
+  nav svg {
+    display: none;
+  }
+  .tools {
+    gap: 11px;
+  }
+  #extra {
+    max-width: 87px;
+  }
+}
+@media (max-width: 960px) {
+  nav button {
+    padding-inline: 5px;
+    font-size: 13px;
+  }
+  .tools {
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+  #limit input {
+    width: 85px;
+  }
+}
+@media (max-width: 800px) {
+  #controls {
+    transform: translateX(-50%) scale(0.83);
+    transform-origin: center bottom;
+  }
+}
+@media (max-width: 570px) {
+  #controls {
+    transform: translateX(-50%) scale(0.7);
+    bottom: 1%;
+  }
+  nav button {
+    font-size: 12px;
+    padding-inline: 3px;
+    min-width: 0;
+  }
+  #extra {
+    font-size: 12px;
+    max-width: 62px;
+    margin-left: 0;
+  }
+  nav {
+    overflow: auto;
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .tools {
+    flex-wrap: nowrap;
+  }
+  #controls {
+    transform: translateX(-50%) scale(0.75);
+  }
+}
+/* Leave the controls clear of the real knobs even when the canvas is short. */
+@container (max-height: 610px) {
+  #controls:has(#burners:not([hidden])) {
+    bottom: auto;
+    top: 2%;
+    transform-origin: center top;
+  }
+}
+@media (max-width: 1060px) {
+  #controls:has(#burners:not([hidden])) {
+    bottom: auto;
+    top: 2%;
+    transform-origin: center top;
+  }
+}
+/* Use the extra space below a letterboxed image on narrow portrait screens. */
+@media (max-aspect-ratio: 4/5) and (min-height: 580px) {
+  #screen {
+    overflow: visible;
+  }
+  #controls,
+  #controls:has(#burners:not([hidden])) {
+    bottom: auto;
+    top: calc(100% + 10px);
+    transform-origin: center top;
+  }
+}
+@media (max-width: 380px) {
+  #controls button {
+    padding-inline: 8px;
+  }
+  #controls input {
+    width: 80px;
+  }
+}

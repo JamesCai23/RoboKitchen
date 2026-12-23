@@ -65,6 +65,7 @@ function update(m) {
       ? ""
       : (100 * m.travel).toFixed(1) + " cm";
   }
+  if (m.appliances) showControls(m);
   meta = m;
 }
 async function paint() {
@@ -246,6 +247,7 @@ document.onvisibilitychange = () => {
   } else connect();
 };
 window.onkeydown = (e) => {
+  if (e.target.tagName === "SELECT") return;
   if (e.altKey || e.metaKey || e.ctrlKey || $("confirm").open) return;
   const k = e.key.toLowerCase();
   if (["a", "w", "s", "d", "q", "e", "shift"].includes(k)) {
@@ -299,9 +301,110 @@ presets.forEach(
       clearDrag();
       send("view", p.dataset.view);
       p.blur();
-      if (["drawers", "fridge"].includes(p.dataset.view))
+      if (p.dataset.view === "drawers")
         notice("Hold a handle and scroll up to pull it toward you", 3300);
     }),
 );
+let station = "",
+  burner = 0;
+const rings = [...document.querySelectorAll("[data-gas]")];
+const setValve = (name, x) => {
+  if (meta?.paused) {
+    notice("Resume the simulation to change controls");
+    return;
+  }
+  send("valve", name, x);
+};
+function showControls(m) {
+  const data = m.appliances;
+  if (m.view !== "free") station = m.view;
+  const isStove = station === "stove",
+    isSink = station === "sink",
+    cold = ["fridge", "freezer"].includes(station);
+  $("controls").hidden = !(isStove || isSink || cold);
+  $("burners").hidden = !isStove;
+  $("plumbing").hidden = !isSink;
+  $("cooler").hidden = !cold;
+  if (m.view !== "free" && m.view !== meta?.view) {
+    $("extra").value = [...$("extra").options].some((o) => o.value === m.view)
+      ? m.view
+      : "";
+  }
+  if (isStove) {
+    // Picks may be shorter than a rendered frame.
+    if (m.dial_pick && m.dial_pick[0] !== meta?.dial_pick?.[0])
+      burner = m.dial_pick[1];
+    rings.forEach((b, i) => {
+      b.setAttribute("aria-pressed", burner === i);
+      b.classList.toggle("heating", data.burners_W[i] > 5);
+    });
+    if (document.activeElement !== $("gas"))
+      $("gas").value = 100 * data.targets["dial_" + burner];
+    $("watts").value = (data.burners_W[burner] / 1000).toFixed(2) + " kW";
+    $("panTemp").textContent =
+      "Skillet " +
+      Math.round(data.pans_C.skillet) +
+      "°  ·  Wok " +
+      Math.round(data.pans_C.wok) +
+      "°";
+  }
+  if (isSink) {
+    if (document.activeElement !== $("water"))
+      $("water").value = 100 * data.targets.tap;
+    $("rate").value = (0.06 * data.flow_ml_s).toFixed(1) + " L/min";
+    $("volume").textContent = (data.volume_ml / 1000).toFixed(2) + " L";
+    $("tap").textContent = data.targets.tap > 0.05 ? "Water off" : "Water on";
+    $("drain").textContent = data.drain > 0.5 ? "Plug sink" : "Drain sink";
+  }
+  if (cold) {
+    for (const k of ["fridge", "freezer"]) {
+      $(k).textContent = (data.degrees[k] > 25 ? "Close " : "Open ") + k;
+    }
+  }
+  if (
+    m.name &&
+    m.name in data.degrees &&
+    (m.name === "tap" || m.name.startsWith("dial_"))
+  ) {
+    $("load").textContent = Math.round(data.degrees[m.name]) + "°";
+    $("travel").textContent = "Drag up or click";
+  }
+}
+rings.forEach(
+  (b, i) =>
+    (b.onclick = () => {
+      burner = i;
+      const key = "dial_" + i;
+      setValve(key, meta.appliances.targets[key] > 0.05 ? 0 : 0.8);
+      b.blur();
+    }),
+);
+$("off").onclick = () => rings.forEach((_, i) => setValve("dial_" + i, 0));
+for (const id of ["gas", "water"]) {
+  const apply = (e) =>
+    setValve(
+      id === "gas" ? "dial_" + burner : "tap",
+      Number(e.target.value) * 0.01,
+    );
+  $(id).oninput = apply;
+  $(id).onchange = (e) => {
+    apply(e);
+    e.target.blur();
+  };
+}
+$("tap").onclick = () =>
+  setValve("tap", meta.appliances.targets.tap > 0.05 ? 0 : 1);
+$("drain").onclick = () =>
+  setValve("drain", meta.appliances.drain > 0.5 ? 0 : 1);
+for (const name of ["fridge", "freezer"])
+  $(name).onclick = () =>
+    setValve(name, meta.appliances.degrees[name] > 25 ? 0 : 1);
+$("extra").onchange = (e) => {
+  if (e.target.value) {
+    clearDrag();
+    send("view", e.target.value);
+  }
+  e.target.blur();
+};
 connect();
 controls();

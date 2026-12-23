@@ -17,7 +17,18 @@ from aiohttp import web, WSMsgType
 ROOT = Path(__file__).resolve().parent
 CACHE = Path(os.environ.get("RK_STATE", f"/dev/shm/rk-{os.getuid()}"))
 KEYS = {"w", "a", "s", "d", "e", "q", "shift"}
-VIEWS = {"room", "drawers", "stove", "fridge", "sink", "table"}
+VIEWS = {
+    "prep",
+    "pantry",
+    "terrace",
+    "freezer",
+    "room",
+    "drawers",
+    "stove",
+    "fridge",
+    "sink",
+    "table",
+}
 
 
 @web.middleware
@@ -52,6 +63,24 @@ def valid(a):
         return not args
     if op == "view":
         return len(args) == 1 and type(args[0]) == str and args[0] in VIEWS
+    if op == "valve":
+        return (
+            len(args) == 2
+            and type(args[0]) == str
+            and args[0]
+            in {
+                "dial_0",
+                "dial_1",
+                "dial_2",
+                "dial_3",
+                "tap",
+                "drain",
+                "fridge",
+                "freezer",
+            }
+            and type(args[1]) in (float, int)
+            and 0 <= args[1] <= 1
+        )
     if op == "keys":
         return (
             len(args) == 1

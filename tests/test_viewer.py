@@ -27,6 +27,11 @@ def test_command_allowlist():
         ["look", 1.0, -0.3],
         ["wheel", -0.35],
         ["view", "sink"],
+        *[["view", name] for name in ("prep", "pantry", "freezer", "terrace")],
+        *[
+            ["valve", name, 0.5]
+            for name in ("dial_0", "dial_3", "tap", "drain", "freezer", "fridge")
+        ],
     ]
     bad = [
         [],
@@ -35,6 +40,14 @@ def test_command_allowlist():
         ["ping"],
         ["view", "/World"],
         ["view", []],
+        ["valve", "dial_4", 1],
+        ["valve", "/World/oil", 1],
+        ["valve", [], 0],
+        ["valve", "tap"],
+        *[
+            ["valve", "tap", v]
+            for v in (-0.1, 1.01, True, "1", float("nan"), float("inf"))
+        ],
         ["stop", 1],
         ["power", False],
         ["look", float("nan"), 0],

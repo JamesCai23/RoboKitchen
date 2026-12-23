@@ -414,6 +414,10 @@ class _Visuals:
                 sh.CreateInput("opacity", t.Float).Set(opacity)
                 sh.CreateInput("ior", t.Float).Set(1.333)
                 sh.CreateInput("metallic", t.Float).Set(metallic)
+                if name == "aeratedWater":
+                    sh.CreateInput("emissiveColor", t.Color3f).Set(
+                        Gf.Vec3f(0.06, 0.11, 0.15)
+                    )
                 mat.CreateSurfaceOutput().ConnectToSource(
                     sh.ConnectableAPI(), "surface"
                 )
@@ -437,7 +441,7 @@ class _Visuals:
                 S.MaterialBindingAPI.Apply(m.GetPrim()).Bind(mat)
                 return m
 
-            jet = material("aeratedWater", (0.39, 0.59, 0.64), 0.54, 0.12)
+            jet = material("aeratedWater", (0.59, 0.79, 0.88), 0.72, 0.085)
             water = material("clearWater", (0.25, 0.34, 0.38), 0.18, 0.055)
             self.opacity = stage.GetPrimAtPath(
                 self.base + "/clearWater/surface"
@@ -532,9 +536,9 @@ class _Visuals:
             shape.CreateRadiusAttr(1.0)
             S.MaterialBindingAPI.Apply(shape.GetPrim()).Bind(jet)
             self.pts.CreatePrototypesRel().SetTargets([shape.GetPath()])
-            self.pts.CreateProtoIndicesAttr()
-            self.pts.CreatePositionsAttr()
-            self.pts.CreateScalesAttr()
+            self.pts.CreateProtoIndicesAttr([])
+            self.pts.CreatePositionsAttr([])
+            self.pts.CreateScalesAttr([])
             self.pts.MakeInvisible()
             self.theta = np.arange(n)[None, :] * (2 * math.pi / n)
             self.ring = np.linspace(0.0, 1.0, self.jet_rings)

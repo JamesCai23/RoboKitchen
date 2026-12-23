@@ -1,6 +1,6 @@
 # Live kitchen
 
-The viewer streams 1152 × 648 RTX frames from a shared Isaac Sim session. It opens the versioned kitchen in an anonymous USD session layer, hides the recorded robot and actuators, releases position drives and keeps the joint limits. It uses GPU dynamics and a cloth preset tuned for an interactive frame budget. It leaves the dataset and π₁ replay unchanged.
+The viewer streams 1152 × 648 RTX frames from a shared Isaac Sim session. It opens the versioned kitchen in an anonymous USD session layer, hides the recorded robot and actuators, releases the recorded drives and keeps joint limits. Interactive handles and valves have their own controls. It uses GPU dynamics and a cloth preset tuned for an interactive frame budget. It leaves the dataset and π₁ replay unchanged.
 
 ## Run locally
 
@@ -21,10 +21,24 @@ Keep this trusted socket private. Do not publish it to the Internet. An operator
 
 ## Operate
 
-* Choose a preset to jump to the stove, fridge, table, sink, drawers or room. WASD flies relative to the camera, Q and E lower and raise it. Hold Shift to move faster.
+* **Stove** starts with an empty skillet and wok on the two front burners. Click a gas knob or drag it right or up to raise the flame. On the fascia the two left knobs operate the left pair and the last two operate the right pair. The extra oven knob does not operate a gas ring. Alternatively press a burner button, then adjust Flame. Press it again to close it, or choose All off. Power and the two mean metal temperatures come from the simulation.
+* **Sink** lets you click or drag the small lever beside the spout. Water on and the flow slider also control it. Plug sink closes the drain. Drain sink reopens it. The outlet follows the faucet. The readouts show litres per minute and water stored in the basin.
+* **Fridge** gives separate buttons for the lower and upper doors. Pulling a door by hand releases its motor assist. Bottles and packages are independent bodies. Drag the items themselves or pull a crisper.
+* **More** includes Freezer, Pantry, Prep and Glass door. Open the freezer before inspecting it closely. In Glass door, drag the brass pull to the right.
+* Room, Drawers and Table offer wider or lower views. WASD flies relative to the camera, Q and E lower and raise it. Hold Shift to move faster.
 * Right drag rotates the camera. Left drag applies a damped spring at a raycast hit on a dynamic rigid body. Look mode swaps the buttons. Scroll to fly. While holding a handle, scroll up to pull and down to push. On touch screens use pinch for depth.
 * The slider caps force at 1–80 N. A second mass-dependent cap protects light objects. The overlay shows applied force and distance traveled by the grab point. Space pauses, F enters fullscreen. Reset reloads the scene for everyone.
 * A single viewer controls the shared view at a time. Control becomes available after four seconds of inactivity or on disconnect. Missing drag and key updates expire after about 0.65 seconds.
 * The worker integrates at 60 Hz in simulation time with at most five steps per rendered frame. Slow frames can slow the clock. A few seconds without viewers pauses updates. After another 300 seconds the worker exits and releases its memory and the shared lock. The next viewer starts a fresh session. RK_IDLE_SECONDS configures this delay.
 
-The camera flies freely within a bounded volume and can pass through scene geometry. Static surfaces remain fixed. The bag deforms passively under gravity and contact. Direct cloth vertex dragging, appliance heat, food fracture, recipe control and sound are outside this viewer. Use the separate task commands for those experiments.
+The camera flies freely within a bounded volume and can pass through scene geometry. The bag deforms passively under gravity and contact. Static architectural surfaces and appliance fixtures stay fixed. The dishwasher panel, electrical outlets and kettle markings are visual details. Direct cloth dragging, recipe control, food fracture and sound are outside this viewer.
+
+## Runtime and verification
+
+The live solver reads actual joint angles after PhysX integration. A stuck knob cannot light a gas ring from a requested target alone. A reduced combustion model supplies energy to the pan grids using the measured pan positions and orientations. Flame geometry is a display of the solver state. Water uses airborne parcels and a depth field, including outflow and overflow. It does not resolve arbitrary objects intercepting the stream or filling a held cup. The turner retains its broad contact envelope across the visual slots. Opening a USD in isolation loads the geometry and joints. Use this runtime for appliance effects.
+
+Run the native probe with the viewer idle. It uses the same workload guard and a separate scene session. It writes JPEG views and an acceptance report to RK_REPORT. It does not need a browser.
+
+```sh
+GPU=0 RK_REPORT="$PWD/runs/kitchen-probe" python apps/kitchen/supervisor.py probe
+```

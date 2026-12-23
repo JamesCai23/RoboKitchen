@@ -1,8 +1,8 @@
 # RoboKitchen
 
-A reconstructed kitchen with two independent entry points. Replay the 45-second π₁ kitchen scene with its recorded camera, or cook zucchini and mushrooms in a live skillet. The cooking task follows [Skillet Zucchini and Mushrooms by Katerina Petrovska](https://diethood.com/skillet-zucchini-mushrooms/). The π₁ clip supplies the room and the original replay. The cooking reference is a separate edited demonstration.
+Explore a reconstructed kitchen, replay the 45-second π₁ scene with its recorded camera, or cook zucchini and mushrooms in a live skillet. The cooking task follows [Skillet Zucchini and Mushrooms by Katerina Petrovska](https://diethood.com/skillet-zucchini-mushrooms/). The π₁ clip supplies the room and the original replay. The cooking reference is a separate edited demonstration.
 
-[Versioned assets](https://huggingface.co/datasets/JamesCai678/RoboKitchen/tree/0d8c7b6b3c4578ecf710b32b86d3ffc2a2399af6) · [Recipe and timings](src/robokitchen/tasks/skillet_mix/task.yaml) · [Observed video events](src/robokitchen/tasks/skillet_mix/footage.yaml) · [Evaluation](docs/validation.md)
+[Versioned assets](https://huggingface.co/datasets/JamesCai678/RoboKitchen/tree/8546ad74a20e068f5ef137beb36abdf785423a5b) · [Recipe and timings](src/robokitchen/tasks/skillet_mix/task.yaml) · [Observed video events](src/robokitchen/tasks/skillet_mix/footage.yaml) · [Evaluation](docs/validation.md)
 
 ## Start on CPU
 
@@ -40,7 +40,7 @@ Film captures one still per shot with `--preview`. The full command encodes `coo
 
 ## Interactive kitchen
 
-The [live viewer](apps/kitchen/README.md) launches a robot-free Isaac Sim camera with spring forces, mobile controls and six views. It uses the same versioned data. The runtime and viewer stay in this repository. Meshes, textures, USD layers and archival footage stay on Hugging Face.
+The [live viewer](apps/kitchen/README.md) launches a robot-free Isaac Sim camera with spring forces, mobile controls and ten camera views. Start with empty pans, turn the four gas rings on independently, fill or drain the sink, and move the groceries in both refrigerator compartments. See the [scene builder](tools/kitchen/README.md) for the asset layout and product references. The runtime and viewer stay in this repository. Meshes, textures, USD layers and archival footage stay on Hugging Face.
 
 ## Scene and policy API
 

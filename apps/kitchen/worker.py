@@ -27,14 +27,20 @@ import omni.replicator.core as rep
 from pxr import Gf, PhysxSchema, PhysicsSchemaTools, UsdGeom, UsdPhysics as P, UsdUtils
 from scipy.spatial.transform import Rotation
 
+from robokitchen.scenes.kitchen.live import LiveKitchen
+
 cv2.setNumThreads(1)
 CACHE = Path(os.environ["RK_STATE"])
 ASSET = Path(os.environ["ROBOKITCHEN_ASSETS"]) / "scenes/kitchen_01/scene.usda"
 PRESETS = {
     "room": ([1.49, -3.84, 1.72], [-0.44, -0.54, 0.94]),
+    "pantry": ([-0.73, -0.44, 1.39], [-0.96, 0.52, 1.03]),
+    "prep": ([-0.3, -0.62, 1.8], [-0.26, 0.31, 0.914]),
+    "terrace": ([-0.61, -0.75, 1.54], [0.0, -4.40, 1.23]),
+    "freezer": ([-0.05, -2.38, 1.64], [-1.45, -1.99, 1.49]),
     "table": ([1.59, -3.14, 1.44], [0.99, -2.32, 0.91]),
-    "stove": ([-0.21, -1.06, 1.64], [-1.43, -0.88, 0.97]),
-    "sink": ([0.48, -1.31, 1.60], [0.50, 0.23, 0.91]),
+    "stove": ([-0.20, -0.94, 1.38], [-1.43, -0.83, 0.965]),
+    "sink": ([0.74, -0.94, 1.57], [0.62, 0.37, 0.971]),
     "fridge": ([0.86, -2.50, 1.20], [-1.36, -2.02, 0.98]),
     "drawers": ([0.98, -1.21, 1.07], [1.36, 0.06, 0.60]),
 }
@@ -87,6 +93,7 @@ class Kitchen:
             self.rgb.detach(self.rp)
             self.rp.destroy()
             self.sim.detach_stage()
+            self.live = None
             self.cam = None
             self.op = None
             self.stage = None
@@ -95,6 +102,7 @@ class Kitchen:
             self.ctx.close_stage()
             for _ in range(4):
                 app.update()
+        self.dial_pick = None
         self.generation += 1
         self.keys.clear()
         self.paused = False
@@ -135,6 +143,9 @@ class Kitchen:
         tote.GetAttribute("physxDeformableBody:solverPositionIterationCount").Set(26)
         tote.GetAttribute("physxDeformableBody:collisionIterationMultiplier").Set(2)
         tote.GetAttribute("physxDeformableBody:collisionPairUpdateFrequency").Set(1)
+        self.live = LiveKitchen(stage)
+        for k in self.live.doors:
+            self.live.free_door(k)
         self.cam = UsdGeom.Camera.Define(stage, "/World/FreeCamera")
         self.cam.CreateHorizontalApertureAttr(36.0)
         self.cam.CreateVerticalApertureAttr(20.25)
@@ -164,6 +175,8 @@ class Kitchen:
         self.cam.CreateFocalLengthAttr(18.0 / math.tan(math.radians(self.fov * 0.5)))
 
     def release(self):
+        self.turned = False
+        self.control = None
         self.grab = None
         self.selected = None
         self.force = 0.0
@@ -204,6 +217,15 @@ class Kitchen:
         center, R = pose
         point = np.array(list(hit["position"]), float)
         mass = float(obj.GetAttribute("physics:mass").Get() or 1.0)
+        self.live.free_door(self.selected)
+        if self.selected in self.live.valves:
+            if not self.paused:
+                if self.selected in self.live.dials:
+                    self.dial_pick = (self.frames, self.live.dials.index(self.selected))
+                self.control = (self.selected, xy, self.live.targets[self.selected])
+                self.fixed = False
+                self.held = time.monotonic()
+            return
         self.depth = float(hit["distance"])
         self.pointer = xy
         self.grab = (
@@ -237,12 +259,24 @@ class Kitchen:
                 self.view = "free"
         elif op == "power":
             self.power = float(a[1])
+        elif op == "valve" and not self.paused:
+            self.live.set(a[1], a[2])
         elif op == "pick":
             self.pick(a[1:])
+        elif op == "drag" and self.control:
+            name, xy, start = self.control
+            diff = 3.5 * (a[1] - xy[0] + xy[1] - a[2])
+            self.held = time.monotonic()
+            if abs(diff) > 0.045 or self.live.targets[name] != start:
+                self.live.set(name, start + diff)
+                self.turned = True
         elif op == "drag" and self.grab:
             self.pointer = a[1:]
             self.held = time.monotonic()
         elif op == "release":
+            if self.control and not self.turned:
+                name, _, start = self.control
+                self.live.set(name, 0 if start > 0.05 else 0.85)
             self.release()
         elif op == "stop":
             self.release()
@@ -271,7 +305,7 @@ class Kitchen:
                 / max(1.0, np.linalg.norm(v))
             )
             self.view = "free"
-        self.eye = np.clip(self.eye, [-1.88, -4.40, 0.14], [1.81, 0.65, 2.53])
+        self.eye = np.clip(self.eye, [-1.88, -4.24, 0.14], [1.81, 0.65, 2.53])
 
     def apply(self):
         if time.monotonic() - self.held > 0.65:
@@ -302,7 +336,13 @@ class Kitchen:
             "Force",
         )
 
+    def read(self, key):
+        p, r = self.pose("/World/" + key)
+        return p, r.as_matrix()
+
     def step(self, n):
+        if self.control and time.monotonic() - self.held > 0.65:
+            self.release()
         for _ in range(n):
             if self.grab:
                 self.apply()
@@ -310,6 +350,7 @@ class Kitchen:
             self.sim.fetch_results()
             self.t += dt
         self.eng.update_transformations(False, True, True)
+        self.live.update(self.read, n * dt)
 
     def frame(self):
         self.cam_pose()
@@ -410,6 +451,8 @@ def run():
                 force=round(env.force, 3),
                 travel=round(env.travel, 4),
                 power=env.power,
+                appliances=env.live.stats,
+                dial_pick=env.dial_pick,
                 at=time.time(),
             )
             header = json.dumps(info, allow_nan=False, separators=(",", ":")).encode()
@@ -420,10 +463,12 @@ def run():
         time.sleep(max(0.001, 1 / 18 - time.monotonic() + start))
 
 
-try:
-    run()
-except BaseException:
-    traceback.print_exc()
-    raise
-finally:
-    app.close()
+if __name__ == "__main__":
+    try:
+        run()
+    except BaseException:
+        traceback.print_exc()
+        app.close(exit_code=1)
+        raise
+    else:
+        app.close()

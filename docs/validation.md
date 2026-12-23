@@ -1,6 +1,22 @@
 # Validation protocol
 
-## Package and scene
+## Interactive kitchen update
+
+The current live entry uses [dataset 8546ad7](https://huggingface.co/datasets/JamesCai678/RoboKitchen/tree/8546ad74a20e068f5ef137beb36abdf785423a5b). All 161 payload hashes and the manifest matched remote Git or LFS metadata. The manifest, scene entry and furnished layer were also downloaded and checked byte for byte. The 29 USD stages resolve within the package. The PI replay files are unchanged.
+
+The [viewer probe](../apps/kitchen/README.md) opens a fresh Isaac Sim session with no robot and no food in the cookware. The results below describe a single run. The effect sizes are simulation outputs with uncalibrated mass, power, heating and flow parameters.
+
+| Check | Measured result |
+| --- | --- |
+| Door retention | Both doors opened to 100.94 degrees and closed to under 0.1 degrees. The largest net shift of 65 stock items after cycling was 5.821 mm. |
+| Independent movement | 87 rigid bodies responded to an upward force applied one at a time for three 60 Hz ticks. The first test used 18 N/kg. Nine responses under 1 mm were repeated at 45 N/kg. Both use a 24 N cap. Smallest final upward motion was 1.62 mm. |
+| Heating | The front left burner delivered 869 W on the low command. Full settings reached about 2.03 kW per burner. The skillet and wok rose from 22 °C to 29.11 and 27.45 °C. The off command brought power back to zero. |
+| Sink | Full flow reached 6.30 L/min. After the plug and drain sequence 603.65 mL supplied matched 200.13 mL drained plus 403.51 mL retained within rounding. Reset cleared the water. |
+| Static geometry | 7,351 pair checks at time zero. The three geometry iterations yielded 61, 3 and 0 explicit intervals above 1 mm. The last audit still requires review of 884 surface-only intervals. Ten BasisCurves and the bag simulation mesh were skipped. This does not certify dynamic clearance. |
+
+The native probe measures individual displacement, not successful extraction of every product from behind other objects. A separate 260-tick Isaac Sim skillet smoke test on the furnished scene returned all 260 readbacks, with a peak force of 0.192 N and no escaped food. The earlier whole-recipe validation below is independent of this viewer check.
+
+## Original package and scene
 
 The release test built a clean wheel, installed it in a separate directory and verified a download of revision `0d8c7b6b3c4578ecf710b32b86d3ffc2a2399af6`. All 124 payload entries and the manifest matched their SHA-256 digests. Every USD stage resolved within the dataset. The original asset migration was checked layer by layer by reversing the asset-path remap before comparison. The cooktop entry contains 4,783 prims. Each PI replay contains 4,446 prims. Both versions of the playback retain their authored samples. The original 1,079-frame simulation MP4 decodes to the end and matches the archive byte for byte. The robot-free interactive deployment is a separate session configuration.
 

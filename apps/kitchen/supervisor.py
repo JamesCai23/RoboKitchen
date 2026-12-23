@@ -23,13 +23,16 @@ def prepare():
     return dest
 
 
-def serve():
+def serve(probe=False):
     dest = prepare()
     gpu = str(int(os.environ.get("GPU", "0")))
     os.environ.update(
         GPU=gpu, CUDA_VISIBLE_DEVICES=gpu, ROBOKITCHEN_ASSETS=str(data.root())
     )
     data.verify()
+    if probe:
+        os.environ.setdefault("RK_REPORT", str(Path("runs/kitchen-probe").resolve()))
+        return run([], worker=Path(__file__).with_name("probe.py").resolve())
     first = True
     while True:
         try:
@@ -57,5 +60,7 @@ if __name__ == "__main__":
         server.main()
     elif sys.argv[1:] == ["sim"]:
         serve()
+    elif sys.argv[1:] == ["probe"]:
+        raise SystemExit(serve(probe=True))
     else:
-        raise SystemExit("Specify web or sim")
+        raise SystemExit("Specify web, sim or probe")
