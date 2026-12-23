@@ -11,7 +11,7 @@
 [Kitchen Assets](https://huggingface.co/datasets/JamesCai678/RoboKitchen) · [Interactive Viewer](apps/kitchen/README.md) · [Robot Tasks](docs/tasks.md) · [Video Guide](docs/video.md) · [Validation](docs/validation.md) · [Real-Time Checks](docs/realtime.md)
 
 <!-- 建议在此处放置一张项目主视觉 GIF 或架构图 -->
-<!-- <img src="docs/assets/teaser.gif" width="100%" alt="RoboKitchen Teaser"> -->
+<!-- <img src="robokitchen_banner.svg" width="100%" alt="RoboKitchen Teaser"> -->
 
 </div>
 
