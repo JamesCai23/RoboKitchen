@@ -1,6 +1,6 @@
 # RoboKitchen
 
-**Omni-modal Simulation Gym for Robotics from Any Kitchen Demos.**   
+**Omni-modal Simulation Gym for Robotics from Kitchen.**   
 
 [Kitchen assets](https://huggingface.co/datasets/JamesCai678/RoboKitchen) · [Interactive viewer](apps/kitchen/README.md) · [Robot tasks](docs/tasks.md) · [Video guide](docs/video.md) · [Validation](docs/validation.md)
 
