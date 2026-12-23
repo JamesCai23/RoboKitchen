@@ -30,6 +30,8 @@ dt = 1 / 60
 
 
 class Kitchen:
+    tote_profile = "live"
+
     def __init__(self, app):
         self.app = app
         self.ctx = omni.usd.get_context()
@@ -68,6 +70,9 @@ class Kitchen:
         a = math.tan(math.radians(self.fov * 0.5))
         v = f + a * ((2 * xy[0] - 1) * r + (1 - 2 * xy[1]) * H / W * u)
         return v / np.linalg.norm(v)
+
+    def prepare(self, stage):
+        """Optional session-only fixtures, before physics attachment."""
 
     def reset(self):
         if self.generation:
@@ -128,7 +133,8 @@ class Kitchen:
         tote.GetAttribute("physxDeformableBody:collisionPairUpdateFrequency").Set(1)
         from robokitchen.scenes.kitchen.tote import reinforce
 
-        self.tote = reinforce(stage)
+        self.tote = reinforce(stage, self.tote_profile)
+        self.prepare(stage)
         self.live = LiveKitchen(stage)
         for k in self.live.doors:
             self.live.free_door(k)
@@ -334,6 +340,7 @@ class Kitchen:
         force = spring * (target - anchor) - 30.0 * mass * v
         size = np.linalg.norm(force)
         force *= min(1.0, min(self.power, mass * 55) / max(size, 1.0e-8))
+        self.drag_force = force
         self.force = float(np.linalg.norm(force))
         self.travel = float(np.linalg.norm(anchor - self.initial))
         self.hit = anchor.tolist()

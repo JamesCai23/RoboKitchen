@@ -26,6 +26,21 @@ def main():
     check.add_argument(
         "--fracture", action="store_true", help="Run nine hot/cold material controls"
     )
+    check.add_argument(
+        "--tote",
+        metavar="CASE",
+        nargs="*",
+        help="Run all tote checks or list case IDs to select tests",
+    )
+    check.add_argument(
+        "--profile",
+        choices=["live", "wide", "seams", "balanced"],
+        help="Tote construction for the isolated test",
+    )
+    check.add_argument("--repeat", type=int, help="Repeat each tote case from reset")
+    check.add_argument(
+        "--out", type=Path, help="New tote evidence directory (default runs/tote)"
+    )
     ls = sub.add_parser(
         "tasks", help="List robot instructions or show a task specification"
     )
@@ -61,7 +76,32 @@ def main():
     if a.command == "fetch":
         print(data.fetch())
     elif a.command == "verify":
+        if a.tote is None and any(x is not None for x in (a.repeat, a.profile, a.out)):
+            parser.error("--repeat, --profile and --out require --tote")
+        if a.tote is not None:
+            from .evaluation.tote import CASES, evaluate
+
+            names = a.tote or list(CASES)
+            if len(set(names)) != len(names) or set(names) - CASES.keys():
+                parser.error("Select distinct tote cases from " + ", ".join(CASES))
+            if a.repeat is not None and a.repeat < 1:
+                parser.error("--repeat must be positive")
+            target = a.out or Path("runs/tote")
+            if target.exists() and any(target.iterdir()):
+                parser.error(
+                    "Select an empty --out directory to avoid mixing tote trials"
+                )
         print(data.verify())
+        if a.tote is not None:
+            launch(
+                "tote",
+                target,
+                names=names,
+                repeats=a.repeat or 1,
+                profile=a.profile or "live",
+            )
+            evaluate(target)
+            print(target / "evaluation.json")
         if a.usd:
             print(json.dumps(data.check_stages(), indent=2))
         for name in ("smoke", "fracture"):
@@ -87,6 +127,14 @@ def main():
             launch("run", folder, task=a.name, policy=a.policy)
         else:
             folder = a.folder
+        if a.command == "eval" and (folder / "tote.json").exists():
+            if a.geometry:
+                parser.error("--geometry is specific to skillet episodes")
+            from .evaluation.tote import evaluate
+
+            evaluate(folder)
+            print(folder / "evaluation.json")
+            return
         result = tasks.evaluate(folder)
         print(json.dumps(result, indent=2))
         if a.command == "eval" and a.geometry:

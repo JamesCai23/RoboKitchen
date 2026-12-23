@@ -26,7 +26,7 @@ Keep this trusted socket private. Do not publish it to the Internet. An operator
 * **Fridge** gives separate buttons for the lower and upper doors. Pulling a door by hand releases its motor assist. Bottles and packages are independent bodies. Drag the items themselves or pull a crisper.
 * **More** includes Freezer, Pantry, Prep and Glass door. Open the freezer before inspecting it closely. In Glass door, drag the brass pull to the right.
 * Room, Drawers and Table offer wider or lower views. WASD flies relative to the camera, Q and E lower and raise it. Hold Shift to move faster.
-* In **Table**, drag the tote by its visible cloth. Try 60–70 N for the loaded bag. The default 24 N can move individual items but may be too low to lift the groceries together.
+* In **Table**, drag the tote by its visible cloth. Begin with a small movement. Even at the default 24 N limit, some upward drags tip the loaded bag. Heavy pulls can cause groceries to pass through the cloth. See the [load tests](../../docs/tote.md).
 * Right drag rotates the camera. Left drag applies a damped spring at a raycast hit on a dynamic rigid body. Look mode swaps the buttons. Scroll to fly. While holding a handle, scroll up to pull and down to push. On touch screens use pinch for depth.
 * The slider caps force at 1–80 N. A second mass-dependent cap protects light objects. The overlay shows applied force and distance traveled by the grab point. Space pauses, F enters fullscreen. Reset reloads the scene for everyone.
 * A single viewer controls the shared view at a time. Control becomes available after four seconds of inactivity or on disconnect. Missing drag and key updates expire after about 0.65 seconds.

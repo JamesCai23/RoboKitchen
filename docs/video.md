@@ -7,6 +7,7 @@ All capture, shot selection, playback and encoding code is in [robokitchen.video
 | `robokitchen video runs/slice_zucchini` | `cut.mp4` at one third speed, showing local deformation, knife feed, force and fragment count |
 | `robokitchen video runs/skillet_mix` | RTX shots from saved poses and material fields, a shot table and `cook.mp4` with stereo audio |
 | `robokitchen video runs/clean_kitchen` | `cleanup.mp4` with 5 Hz action shots and a 20× view of the long drain. The time, water ledger and burner power are printed on screen. |
+| `robokitchen video runs/tote` | [Tote tests](tote.md) with recorded Table frames, payload paths and motion charts in `tote.mp4` |
 | `robokitchen video pi1` | Copies the archived simulation clip to `runs/pi1/pi1.mp4` after checking its USD camera track |
 | `robokitchen video pi1 --frames 0 539 1078` | Renders the selected director frames in RTX. Only π₁ accepts `--frames` and an output directory on the video command. |
 

@@ -42,7 +42,7 @@ def main():
 
         name = options.get("task")
         spec = tasks.config(name) if name else {}
-        if spec.get("runtime") == "interactive":
+        if command == "tote" or spec.get("runtime") == "interactive":
             # The live scene owns its stage, including interactive GPU dynamics.
             stage = None
         else:
@@ -58,6 +58,10 @@ def main():
             stage.SetEditTarget(stage.GetSessionLayer())
         if command == "run":
             tasks.run(name, app, stage, out, options["policy"])
+        elif command == "tote":
+            from robokitchen.backends.isaacsim.tote import run
+
+            run(app, out, **options)
         elif command == "smoke":
             from robokitchen.tasks.skillet_mix.runtime import smoke
 

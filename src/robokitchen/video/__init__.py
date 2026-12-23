@@ -28,6 +28,10 @@ def publish(source, *, preview=False, frames=None, out=None):
             "--frames and --out are for pi1. Episode videos stay in their run directory."
         )
     folder = Path(source)
+    if (folder / "tote.json").exists():
+        from .tote import render
+
+        return render(folder, preview)
     task = identify(folder)
     if task == "skillet_mix":
         launch("skillet", folder, preview=preview)
