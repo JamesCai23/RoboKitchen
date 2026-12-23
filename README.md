@@ -1,17 +1,14 @@
 <div align="center">
 
-# RoboKitchen
+<img src="robokitchen_banner.svg" width="82%" alt="RoboKitchen: An Omni-Modal Simulation Gym for Kitchen Robotics">
 
-**An Omni-Modal Simulation Gym for Kitchen Robotics**
+<br/>
 
 [![Hugging Face Dataset](https://img.shields.io/badge/🤗_Dataset-RoboKitchen-yellow)](https://huggingface.co/datasets/JamesCai678/RoboKitchen)
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-blue.svg)](https://www.python.org/)
 [![Isaac Sim](https://img.shields.io/badge/Isaac_Sim-6.0.1.0-76B900.svg)](https://docs.isaacsim.omniverse.nvidia.com/)
 
 [Kitchen Assets](https://huggingface.co/datasets/JamesCai678/RoboKitchen) · [Interactive Viewer](apps/kitchen/README.md) · [Robot Tasks](docs/tasks.md) · [Video Guide](docs/video.md) · [Validation](docs/validation.md) · [Real-Time Checks](docs/realtime.md)
-
-<!-- 建议在此处放置一张项目主视觉 GIF 或架构图 -->
-<!-- <img src="robokitchen_banner.svg" width="100%" alt="RoboKitchen Teaser"> -->
 
 </div>
 
