@@ -1,5 +1,9 @@
 # Validation protocol
 
+## 0.4 · Five kitchens
+
+The [release scorecard](qualification.md) records the paired data pin, room checks, task-level physical feasibility and five separate robot clock trials. Use [the reproduction commands](robot-tasks.md#reproduce-the-checks) to test a single room or the full set. The earlier measurements below retain their original workload and data versions.
+
 ## Interactive tote · reinforced webbing
 
 The [load protocol](tote.md) produced 31 Isaac Sim recordings across 23 conditions. A separate kitchen regression exercised 87 movable bodies and the appliances. The upper webbing averaged 348 mm after settling and 347 mm after that cycle.

@@ -8,7 +8,7 @@
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-blue.svg)](https://www.python.org/)
 [![Isaac Sim](https://img.shields.io/badge/Isaac_Sim-6.0.1.0-76B900.svg)](https://docs.isaacsim.omniverse.nvidia.com/)
 
-[Kitchen Assets](https://huggingface.co/datasets/JamesCai678/RoboKitchen) · [Interactive Viewer](apps/kitchen/README.md) · [50 Robot Tasks](docs/robot-tasks.md) · [Room Guide](docs/rooms.md) · [Video Guide](docs/video.md) · [Validation](docs/validation.md) · [Real-Time Checks](docs/realtime.md)
+[Kitchen Assets](https://huggingface.co/datasets/JamesCai678/RoboKitchen) · [Interactive Viewer](apps/kitchen/README.md) · [50 Robot Tasks](docs/robot-tasks.md) · [Room Guide](docs/rooms.md) · [Measured Results](docs/qualification.md) · [Video Guide](docs/video.md) · [Validation](docs/validation.md) · [Real-Time Checks](docs/realtime.md)
 
 </div>
 
@@ -39,6 +39,8 @@ The [HF dataset](https://huggingface.co/datasets/JamesCai678/RoboKitchen) holds 
 | [Interactive kitchen](apps/kitchen/README.md) | Explore Kitchen 01, pick up groceries and operate appliances without a robot. | Explore contacts, cloth, water and heat by hand. |
 
 **20 cooking, 15 preparation, 10 cleanup and 5 pick-and-place episodes.** The [task catalogue](docs/robot-tasks.md) describes the families and their variations. A private fixture tests physical feasibility with forces and drives. The robot interface exposes six methods and no appliance commands. Autonomous task completion remains an open evaluation.
+
+[Release checks](docs/qualification.md) cover all 50 goals with private physical fixtures. Each kitchen also passed a short, paced 20 Hz robot check with one multimodal observation per second. These two measurements answer different questions. See the scorecard for per-task throughput, client lag and utensil tests.
 
 ## Quick start
 
