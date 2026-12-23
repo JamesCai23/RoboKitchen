@@ -107,7 +107,9 @@ def stitches(xyz, tags, faces):
 
 def reinforce(stage, profile="webbing"):
     import omni.physx
-    from pxr import UsdGeom as G, UsdPhysics as P, Gf, Vt
+    from pxr import Gf, Vt
+    from pxr import UsdGeom as G
+    from pxr import UsdPhysics as P
 
     root = stage.GetPrimAtPath("/World/tote")
     mesh = stage.GetPrimAtPath("/World/tote/sim_mesh")
@@ -143,13 +145,19 @@ def reinforce(stage, profile="webbing"):
     base.MakeInvisible()
     P.CollisionAPI.Apply(base.GetPrim())
     P.FilteredPairsAPI.Apply(p).CreateFilteredPairsRel().AddTarget(root.GetPath())
-    # Clear the apple and bottles before the first contact solve. Move all
-    # linked sections together to preserve the authored joint offsets.
-    for k in ["squash_tip"] + [f"zucchini_{i:02d}" for i in range(12)]:
-        a = stage.GetPrimAtPath("/World/" + k).GetAttribute("xformOp:translate")
-        a.Set(a.Get() + Gf.Vec3d(0, 0.015, 0.048))
-    a = stage.GetPrimAtPath("/World/banana").GetAttribute("xformOp:translate")
-    a.Set(a.Get() + Gf.Vec3d(-0.022, 0.035, 0.033))
+    # Keep the historical session adjustment only on the old packing revision.
+    # The current room authors all support poses together in the USD reset layer.
+    version = root.GetAttribute("packing:version").Get()
+    if version is None:
+        # Clear the apple and bottles before the first contact solve. Move all
+        # linked sections together to preserve the authored joint offsets.
+        for k in ["squash_tip"] + [f"zucchini_{i:02d}" for i in range(12)]:
+            a = stage.GetPrimAtPath("/World/" + k).GetAttribute("xformOp:translate")
+            a.Set(a.Get() + Gf.Vec3d(0, 0.015, 0.048))
+        a = stage.GetPrimAtPath("/World/banana").GetAttribute("xformOp:translate")
+        a.Set(a.Get() + Gf.Vec3d(-0.022, 0.035, 0.033))
+    elif version != 1:
+        raise ValueError(f"Unsupported packing version {version}")
     ids = np.flatnonzero((tags == 3) & (xyz[:, 2] > 0.05))[::12]
     ids = np.r_[ids, np.flatnonzero(xyz[:, 2] < 0.004)[::32]]
     if profile in ("balanced", "seams", "webbing"):
@@ -183,7 +191,7 @@ def reinforce(stage, profile="webbing"):
 
 def clips(stage, rest, tags, names, reinforced=False, visible=True):
     """Attach free, force-driven test masses to the tagged ends of the straps."""
-    from pxr import UsdGeom, UsdPhysics, PhysxSchema, Gf, Vt
+    from pxr import Gf, PhysxSchema, UsdGeom, UsdPhysics, Vt
 
     origin = stage.GetPrimAtPath("/World/tote").GetAttribute("xformOp:translate").Get()
     for tag, name in zip((-2, 2), names):
@@ -220,7 +228,8 @@ def tie(stage, tag, prim):
     """Two unilateral strap lengths per grip. Shoulder positions are in the
     insert frame, near the measured mesh-to-web joins on each side.
     """
-    from pxr import Gf, UsdPhysics as P
+    from pxr import Gf
+    from pxr import UsdPhysics as P
 
     for i, x in enumerate((-0.042, 0.122) if tag == -2 else (-0.106, 0.06)):
         center = Gf.Vec3f(

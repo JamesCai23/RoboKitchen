@@ -2,6 +2,7 @@
 
 import numpy as np
 
+from robokitchen.behaviors.appliances import induction
 from robokitchen.behaviors.appliances.cabinets import Cabinets
 from robokitchen.behaviors.appliances.stove import Combustion, Sheet, prim
 from robokitchen.solvers.atmosphere.field import Volume
@@ -33,23 +34,55 @@ class System:
         self.sites = np.array(s["sites"])
         self.hood = prim(stage, "over_range")
         self.receiver = prim(stage, "sheet")
-        self.burner = Combustion(prim(stage, "range"), s)
-        self.cab = Cabinets(stage if visual else None)
+        stove = prim(stage, "range")
+        self.induction = stove.GetAttribute("thermal:technology").Get() == "induction"
+        self.burner = None if self.induction else Combustion(stove, s)
+        if self.induction:
+            s["transfer"] = 0.84
+            self.full_scale = np.array(
+                [
+                    prim(stage, k + "/joint").GetAttribute("physics:upperLimit").Get()
+                    for k in s["dials"]
+                ],
+                float,
+            )
+            if not np.all(np.isfinite(self.full_scale) & (self.full_scale > 0)):
+                raise ValueError("Invalid induction control limits")
+        self.cab = Cabinets(stage, visual=visual)
         self.sheet = Sheet(self.receiver, s)
         self.air = air_factory(self.grid)
         self.smoke = smoke
         self.kernels = [self.air.kernel(pt + [0, 0, 0.18]) for pt in self.sites]
         self.room_sources = [
             block(self.air, *pair)
-            for pair in (
-                ([-1.20, -1.36, 0.22], [-0.52, -0.26, 1.43]),
-                ([-1.13, -2.54, 0.14], [-0.43, -1.52, 1.85]),
-                ([-1.4, -2.44, 1.81], [-0.85, -1.61, 2.43]),
+            for pair in self.meta["config"].get(
+                "heat_source_boxes_m",
+                (
+                    ([-1.20, -1.36, 0.22], [-0.52, -0.26, 1.43]),
+                    ([-1.13, -2.54, 0.14], [-0.43, -1.52, 1.85]),
+                    ([-1.4, -2.44, 1.81], [-0.85, -1.61, 2.43]),
+                ),
             )
         ]
         self.ambient = 22.0
         self.joules = self.water = self.elapsed = self.methane = self.co2 = 0.0
         self.fire = None
+
+    def source(self, dt, angles, deck):
+        if not self.induction:
+            return self.burner.burn(dt, angles)
+        # Model a single upright induction-compatible load on the thermal deck.
+        # The separate live session queries both moving vessels directly.
+        zero = np.zeros(len(self.sites))
+        pan = getattr(deck, "pan", None)
+        weight = zero[:, None]
+        if hasattr(pan, "inner") and hasattr(deck, "origin"):
+            weight = induction.coupling(
+                pan, self.sites, (deck.origin, np.eye(3)), self.s["transfer"]
+            )
+        result = induction.supply(angles, [weight], self.s["power_W"], self.full_scale)
+        result.update(fuel_kg_s=zero, co2_kg_s=zero, water_kg_s=zero, o2_kg_s=zero)
+        return result
 
     def advance(
         self,
@@ -68,7 +101,7 @@ class System:
         if not 0 < dt <= 0.05 or not 0 <= fan <= 600 or not 0 <= smoke_test <= 100:
             raise ValueError("Check units dt in seconds, hood m3/h, smoke in mg/s")
         pos, R = pose
-        fire = self.burner.burn(dt, angles)
+        fire = self.source(dt, angles, deck)
         self.fire = fire
         W = fire["power_W"]
         inside = self.cab.sheet_inside(pos)
@@ -92,7 +125,11 @@ class System:
                 near = self.air.sample(origin)
             except ValueError:
                 near = (self.ambient, 0, 8.22)
-            footprint = self.sheet.weights(self.sites, pose)
+            footprint = (
+                np.zeros((len(W), *self.sheet.T.shape))
+                if self.induction
+                else self.sheet.weights(self.sites, pose)
+            )
         captured, heat, evap, release = self.sheet.step(
             dt,
             footprint,
@@ -200,7 +237,8 @@ class System:
             **air,
             **aerosol,
             **(deck.last if deck is not None else {}),
-            gas_W=float(W.sum()),
+            gas_W=0.0 if self.induction else float(W.sum()),
+            induction_W=float(W.sum()) if self.induction else 0.0,
             to_tray_W=float(captured.sum()),
             sheet_mean_C=float(t.mean()),
             sheet_hot_C=float(t.max()),

@@ -1,10 +1,16 @@
 """Interactive kitchen shared by the browser and appliance tasks. Import after Kit starts."""
 
-import math, time
+import math
+import time
+
+import carb
+import cv2
 import numpy as np
-import carb, cv2, omni.physx, omni.usd
+import omni.physx
 import omni.replicator.core as rep
-from pxr import Gf, PhysxSchema, PhysicsSchemaTools, UsdGeom, UsdPhysics as P, UsdUtils
+import omni.usd
+from pxr import Gf, PhysicsSchemaTools, PhysxSchema, UsdGeom, UsdUtils
+from pxr import UsdPhysics as P
 from scipy.spatial.transform import Rotation
 
 from robokitchen.scenes.kitchen.live import LiveKitchen
@@ -31,6 +37,8 @@ dt = 1 / 60
 
 class Kitchen:
     tote_profile = "webbing"
+    with_robot = False
+    asset = ASSET
 
     def __init__(self, app, *, adaptive_tote=False):
         self.adaptive_tote = adaptive_tote
@@ -75,6 +83,8 @@ class Kitchen:
     def prepare(self, stage):
         """Optional session-only fixtures, before physics attachment."""
 
+    independent = False
+
     def reset(self):
         self.idle_tote = None
         if self.generation:
@@ -96,20 +106,21 @@ class Kitchen:
         self.generation += 1
         self.keys.clear()
         self.paused = False
-        if not self.ctx.open_stage(str(ASSET)):
+        if not self.ctx.open_stage(str(self.asset)):
             raise RuntimeError("Cannot open kitchen")
         stage = self.ctx.get_stage()
         self.stage = stage
         stage.SetEditTarget(stage.GetSessionLayer())
-        for p in list(stage.GetPrimAtPath("/World").GetChildren()):
-            if p.GetName().startswith("robot_") or p.GetName() in (
-                "actuators",
-                "robot_collisions",
-            ):
-                p.SetActive(False)
-        # The recorded robot is absent. Leave the limits and joint friction in place.
+        if not self.with_robot:
+            for p in list(stage.GetPrimAtPath("/World").GetChildren()):
+                if p.GetName().startswith("robot_") or p.GetName() in (
+                    "actuators",
+                    "robot_collisions",
+                ):
+                    p.SetActive(False)
+        # Retain the arm servos in robot episodes. Other joints remain passive.
         for p in stage.Traverse():
-            if not p.IsA(P.Joint):
+            if not p.IsA(P.Joint) or str(p.GetPath()).startswith("/World/actuators/"):
                 continue
             for drive in ("linear", "angular"):
                 a = p.GetAttribute("drive:" + drive + ":physics:stiffness")
@@ -118,33 +129,39 @@ class Kitchen:
                     p.GetAttribute("drive:" + drive + ":physics:damping").Set(
                         14.0 if drive == "linear" else 0.035
                     )
-        assert not any(
+        assert self.with_robot or not any(
             str(p.GetPath()).startswith("/World/robot_") for p in stage.Traverse()
         )
-        ps = PhysxSchema.PhysxSceneAPI.Apply(stage.GetPrimAtPath("/World/physics"))
-        ps.CreateEnableGPUDynamicsAttr(True)
-        ps.CreateBroadphaseTypeAttr("GPU")
-        ps.CreateSolverTypeAttr("TGS")
-        tote = stage.GetPrimAtPath("/World/tote")
-        mat = stage.GetPrimAtPath("/World/cloth_material")
-        mat.GetAttribute("omniphysics:surfaceBendStiffness").Set(54.0)
-        mat.GetAttribute("omniphysics:surfaceStretchStiffness").Set(55000.0)
-        mat.GetAttribute("omniphysics:surfaceShearStiffness").Set(9100.0)
-        tote.GetAttribute("physxDeformableBody:solverPositionIterationCount").Set(26)
-        tote.GetAttribute("physxDeformableBody:collisionIterationMultiplier").Set(2)
-        tote.GetAttribute("physxDeformableBody:collisionPairUpdateFrequency").Set(1)
-        from robokitchen.scenes.kitchen.tote import reinforce
+        if self.independent:
+            self.substeps = 2
+            self.prepare(stage)
+        else:
+            ps = PhysxSchema.PhysxSceneAPI.Apply(stage.GetPrimAtPath("/World/physics"))
+            ps.CreateEnableGPUDynamicsAttr(True)
+            ps.CreateBroadphaseTypeAttr("GPU")
+            ps.CreateSolverTypeAttr("TGS")
+            tote = stage.GetPrimAtPath("/World/tote")
+            mat = stage.GetPrimAtPath("/World/cloth_material")
+            mat.GetAttribute("omniphysics:surfaceBendStiffness").Set(54.0)
+            mat.GetAttribute("omniphysics:surfaceStretchStiffness").Set(55000.0)
+            mat.GetAttribute("omniphysics:surfaceShearStiffness").Set(9100.0)
+            tote.GetAttribute("physxDeformableBody:solverPositionIterationCount").Set(
+                26
+            )
+            tote.GetAttribute("physxDeformableBody:collisionIterationMultiplier").Set(2)
+            tote.GetAttribute("physxDeformableBody:collisionPairUpdateFrequency").Set(1)
+            from robokitchen.scenes.kitchen.tote import reinforce
 
-        self.substeps = 2 if self.tote_profile == "webbing" else 1
-        # Resolve external effort throughout TGS iterations, including the
-        # interval where a slack strap becomes taut against a loaded tote.
-        if self.tote_profile == "webbing":
-            ps.CreateEnableExternalForcesEveryIterationAttr(True)
-        self.tote = reinforce(stage, self.tote_profile)
-        self.prepare(stage)
-        self.live = LiveKitchen(stage)
-        for k in self.live.doors:
-            self.live.free_door(k)
+            self.substeps = 2 if self.tote_profile == "webbing" else 1
+            # Resolve external effort throughout TGS iterations, including the
+            # interval where a slack strap becomes taut against a loaded tote.
+            if self.tote_profile == "webbing":
+                ps.CreateEnableExternalForcesEveryIterationAttr(True)
+            self.tote = reinforce(stage, self.tote_profile)
+            self.prepare(stage)
+            self.live = LiveKitchen(stage)
+            for k in self.live.doors:
+                self.live.free_door(k)
         self.cam = UsdGeom.Camera.Define(stage, "/World/FreeCamera")
         self.cam.CreateHorizontalApertureAttr(36.0)
         self.cam.CreateVerticalApertureAttr(20.25)
@@ -173,7 +190,7 @@ class Kitchen:
             rep.orchestrator.step(rt_subframes=4, delta_time=0.0, pause_timeline=True)
         print("KITCHEN READY", self.generation, self.sid, flush=True)
 
-    def settle_tote(self, seconds=8):
+    def settle_tote(self, seconds=14):
         """Optional viewer warmup. Every kitchen subsystem advances together."""
         if not self.idle_tote:
             return
@@ -208,8 +225,9 @@ class Kitchen:
         x = self.eng.get_rigidbody_transformation(path)
         if not x.get("ret_val"):
             return None
-        return np.array(list(x["position"]), float), Rotation.from_quat(
-            list(x["rotation"])
+        p, q = x["position"], x["rotation"]
+        return np.array((p[0], p[1], p[2]), float), Rotation.from_quat(
+            (q[0], q[1], q[2], q[3])
         )
 
     def pick(self, xy):
@@ -230,12 +248,12 @@ class Kitchen:
         region = 0
         if fabric is not None:
             depth, region = fabric
-            hit = dict(
-                hit=True,
-                rigidBody="/World/tote_insert",
-                distance=depth,
-                position=self.eye + depth * direction,
-            )
+            hit = {
+                "hit": True,
+                "rigidBody": "/World/tote_insert",
+                "distance": depth,
+                "position": self.eye + depth * direction,
+            }
         if not hit.get("hit"):
             return
         path = hit.get("rigidBody") or hit.get("collision")
@@ -467,13 +485,16 @@ class Kitchen:
             self.sim.simulate(h, self.t)
             self.sim.fetch_results()
             self.t += h
-        self.eng.update_transformations(False, True, True)
-        self.live.update(self.read, n * dt)
+        if not self.independent:
+            self.eng.update_transformations(False, True, True)
+        self.live.update(self.read, n * dt, publish=not self.with_robot)
 
-    def rgb_frame(self):
+    def rgb_frame(self, *, wait=False):
+        if self.independent:
+            self.eng.update_transformations(False, True, True)
         self.cam_pose()
         rep.orchestrator.step(
-            rt_subframes=1, delta_time=0.0, pause_timeline=True, wait_for_render=False
+            rt_subframes=1, delta_time=0.0, pause_timeline=True, wait_for_render=wait
         )
         image = self.rgb.get_data()
         if image.ndim != 3 or not image.size:

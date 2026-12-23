@@ -1,0 +1,27 @@
+category: prep
+scene: scenes/kitchen_03/scene.usda
+instruction: Audit the top, third and second drawers of the west stack, in that order. Open each
+  beyond 60% for half a second, then close it before the next. Finish with the controls off and hold
+  for one second.
+recipe: Start at the handle, pull straight, pause and return it into the frame. Finish one drawer
+  before reaching for the next.
+parking_m:
+- -0.72
+- -1.5
+- 0
+heading_rad: 3.14159
+hold_ticks: 20
+control_hz: 20
+max_steps: 13200
+max_calls: 2640
+timeout_s: 660
+watch:
+- WestDrawersDraw0
+- WestDrawersDraw2
+- WestDrawersDraw1
+goal:
+  type: access
+  order:
+  - WestDrawersDraw0
+  - WestDrawersDraw2
+  - WestDrawersDraw1

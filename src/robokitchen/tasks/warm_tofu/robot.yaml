@@ -1,0 +1,44 @@
+category: cook
+scene: scenes/kitchen_05/scene.usda
+instruction: Poach the tofu in the frying pan. Preheat to 75–100 °C before adding the raw piece.
+  Keep the pan below 105 °C. Keep it pale and tender with at least 26 seconds of contact and a serving
+  core of at least 54 °C. Leave some of the initial 42 mL in the vessel without spilling. Shut off
+  heat for half a second before removing it. Lift at least 8 cm and release flat at counter coordinates
+  (-0.232, -1.68, 0.91) m in the room frame, within 38 mm. Finish with the controls off and hold
+  for one second.
+recipe: Use the heat image to approach 88 °C. Transfer from prep to the centre of the vessel. Regulate
+  heat using the pan surface, cooking sound and appearance. Allow the centre to warm and soften.
+  Keep it pale and tender. Turn down fully before moving to the pass.
+parking_m:
+- 0.46
+- -0.82
+- 0
+heading_rad: 3.141593
+hold_ticks: 20
+control_hz: 20
+max_steps: 21000
+max_calls: 4200
+timeout_s: 1050
+watch:
+- gas0
+portion: tofu
+liquid_ml: 42
+goal:
+  type: dish
+  pan: frypan
+  dial: gas0
+  method: poach
+  full_W: 1056.0
+  entry_C:
+  - 75
+  - 100
+  target_C: 88
+  ceiling_C: 105
+  serve_C: 54
+  soft: 0.22
+  brown:
+  - 0
+  - 0.07
+  contact_s: 26
+  tol_m: 0.038
+  lift_m: 0.08

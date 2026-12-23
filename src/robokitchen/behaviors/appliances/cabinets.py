@@ -69,6 +69,8 @@ class Cabinets:
         freezer_C=-18.0,
         oven_params=None,
         cold_params=None,
+        *,
+        visual=True,
     ):
         self.stage = stage
         self.oven = dict(OVEN_DEFAULTS)
@@ -93,8 +95,10 @@ class Cabinets:
                 raise ValueError("Invalid COP")
             if name.endswith("Emissivity") and value > 1:
                 raise ValueError("Invalid emissivity")
-        if stage is not None:
+        if stage is not None and visual:
             self._bind()
+        else:
+            self.stage = None
         self._build()
         self.reset()
 

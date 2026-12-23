@@ -1,7 +1,9 @@
-"""A flamelet display for the existing four gas rings. All coordinates in metres."""
+"""A flamelet display for the authored gas rings. All coordinates in metres."""
 
-from pxr import UsdGeom as G, UsdShade as U, Gf, Vt, Sdf, UsdLux
 import numpy as np
+from pxr import Gf, Sdf, UsdLux, Vt
+from pxr import UsdGeom as G
+from pxr import UsdShade as U
 
 
 def coating(stage, name, emission, alpha):
@@ -38,8 +40,9 @@ class Jets:
         self.phi = (np.arange(n) + 0.5)[:, None, None] * (2 * np.pi / n)
         self.theta = np.arange(k)[None, None, :] * (2 * np.pi / k)
         self.axis = np.array([0, 0.25, 0.58, 1])[None, :, None]
-        for i in range(4):
-            path = f"/World/flame_{i}"
+        stove = stage.GetPrimAtPath("/World/range")
+        for target in stove.GetRelationship("thermal:sites").GetTargets():
+            path = str(target)
             root = stage.GetPrimAtPath(path)
             for p in root.GetChildren():
                 if p.GetName().startswith("turned_"):

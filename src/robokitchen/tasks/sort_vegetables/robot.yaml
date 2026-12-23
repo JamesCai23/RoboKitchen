@@ -1,0 +1,42 @@
+category: prep
+scene: scenes/kitchen_01/scene.usda
+instruction: Swap both prep pieces by lifting each clear of the board by 3 cm. Stage them flat in the
+  front left and right corners, mushroom left, zucchini right. Aim 11 cm in from each side and 9 cm
+  from the front edge, within 3 cm.
+recipe: Use the front of the cutting board, clear of the knife. Pick one piece and use free space before
+  swapping sides. Lift the second piece into the vacant corner. Check both pieces after releasing them.
+parking_m:
+- 0.3
+- -0.62
+- 0
+heading_rad: 1.5707963267948966
+hold_ticks: 12
+control_hz: 20
+max_steps: 3200
+max_calls: 640
+food:
+  green:
+    kind: zucchini
+    support: board
+    xy_m:
+    - -0.122
+    - -0.068
+  cap:
+    kind: mushroom
+    support: board
+    xy_m:
+    - 0.123
+    - -0.068
+goal:
+  type: board
+  targets_m:
+    green:
+    - 0.135
+    - -0.105
+    cap:
+    - -0.135
+    - -0.105
+  tolerance_m: 0.029
+  lift_m: 0.03
+  guards: []
+  max_disturbance_m: 0.01

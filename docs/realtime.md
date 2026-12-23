@@ -12,11 +12,13 @@ robokitchen run slice_zucchini --timing latency --latency-ms 100 --out runs/cut-
 robokitchen eval runs/cut-delay
 ```
 
-The viewer and interactive cleanup use the complete kitchen. The skillet task uses its own pan-local PhysX scene and thermal solver. The cutting task uses its own support and fracture fixture. These tests measure different workloads. No robot arm, vision model or network transport participates in the local control tests.
+The viewer and interactive cleanup use the complete kitchen. The skillet task uses its own pan-local PhysX scene and thermal solver. The assisted cutting task uses its own support and fracture fixture. The experimental split_zucchini robot task integrates three physical portions into Kitchen 01. See the [integration check](harness.md#guided-integration-check). These tests measure different workloads. The assisted timings below exclude a robot arm, vision model and network transport. See [robot timing](harness.md#measured-behavior) for the separate ALOHA Tracer 2 workload.
+
+The public [pan clock check](robot-tasks.md#run-the-public-interface) uses the robot gateway with planning, lift motion, RGB, thermal and stereo audio. Keep its paced result separate from viewer throughput and unpaced feasibility controllers.
 
 ## Rest and wake
 
-Only the interactive web worker, timed cleanup runs and the dedicated benchmark opt into adaptive cloth. The ordinary tote stress suite and archival replay retain their original settings. The worker advances the complete room for up to eight simulated seconds at startup or reset so the loaded bag can settle before starting the wall clock.
+The interactive web worker, timed cleanup runs, robot episodes and the dedicated benchmark opt into adaptive cloth. The ordinary tote stress suite and archival replay retain their original settings. The worker advances the complete room for up to eight simulated seconds at startup or reset so the loaded bag can settle before starting the wall clock.
 
 The gate checks insert pose, payload bounds, translation and rotation over a quiet window, nearby rigid bodies and active grabs. It only handles the original loaded tote on its table. The visible surface stays at its last simulated pose. The cloth simulation mesh, stitched attachments, strap masses and tension joints leave the solver together. The sole and all 27 grocery bodies retain their original dynamic and collision settings. PhysX decides whether those bodies go to sleep.
 

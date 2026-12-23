@@ -16,7 +16,7 @@ The [load protocol](tote.md) produced 31 Isaac Sim recordings across 23 conditio
 
 These are observations from a small sample. Item-center checks do not certify full surface clearance. The live viewer uses an assisted two-handle pickup. The recorded robot does not perform this grasp.
 
-## 0.3 · Instruction tasks and interactive kitchen
+## 0.3 · Archived instruction tasks and interactive kitchen
 
 The [runtime dataset](https://huggingface.co/datasets/JamesCai678/RoboKitchen/tree/d8887ef079334bd830a1a3343e19deecdb854737) contains 161 files in its manifest. All 29 USD stages resolved within the package. The interactive scene opened with 5,553 prims and the π₁ replay retained all 1,079 frames.
 

@@ -4,12 +4,15 @@ import numpy as np
 from pxr import UsdGeom, UsdPhysics
 from scipy.spatial.transform import Rotation
 
+from robokitchen.behaviors.appliances import induction
 from robokitchen.behaviors.appliances.sink import Sink
 from robokitchen.behaviors.appliances.stove import Combustion, grab, prim
 from robokitchen.materials import metal
 from robokitchen.renderers.visual.burners import Jets
 from robokitchen.solvers.thermal.metal import Pan
 from robokitchen.solvers.thermal.thermo import REF
+
+from .surfaces import bound_spec
 
 
 def pose(p):
@@ -36,16 +39,25 @@ class LiveKitchen:
                 for p in stove.GetRelationship("thermal:sites").GetTargets()
             ]
         )
-        self.gas = Combustion(
-            stove,
-            dict(
-                dials=self.dials,
-                threshold_deg=grab(stove, "thermal:ignitionDegrees"),
-                full_deg=grab(stove, "thermal:fullScaleDegrees"),
-            ),
+        self.induction = stove.GetAttribute("thermal:technology").Get() == "induction"
+        self.gas = (
+            None
+            if self.induction
+            else Combustion(
+                stove,
+                dict(
+                    dials=self.dials,
+                    threshold_deg=grab(stove, "thermal:ignitionDegrees"),
+                    full_deg=grab(stove, "thermal:fullScaleDegrees"),
+                ),
+            )
         )
-        self.transfer = grab(stove, "thermal:transfer")
-        self.jets = Jets(stage)
+        self.transfer = 0.84 if self.induction else grab(stove, "thermal:transfer")
+        self.jets = None if self.induction else Jets(stage)
+        if self.induction:
+            self.rated_W = grab(stove, "thermal:maxPowerW")
+            for path in stove.GetRelationship("thermal:sites").GetTargets():
+                UsdGeom.Imageable(stage.GetPrimAtPath(path)).MakeInvisible()
         self.sink = Sink(stage)
         self.valves = {}
         self.doors = {}
@@ -77,14 +89,8 @@ class LiveKitchen:
         self.pans = {}
         for k in ["skillet", "wok"]:
             obj = prim(stage, k)
-            spec = metal.spec(k)
-            spec.update(
-                mass_kg=grab(obj, "physics:mass"),
-                heat_capacity_JkgK=grab(obj, "thermal:specificHeatJkgK"),
-                emissivity=grab(obj, "thermal:emissivity"),
-                conductivity_WmK=grab(obj, "thermal:conductivityWmK"),
-            )
-            self.pans[k] = Pan(spec, lambda r: metal.profile(k, r))
+            spec = bound_spec(obj, k)
+            self.pans[k] = Pan(spec, lambda r: metal.profile(k, r, spec))
         self.stats = {}
 
     def free_door(self, name):
@@ -109,7 +115,13 @@ class LiveKitchen:
         self.targets[name] = float(np.clip(value, 0, 1))
         drive.GetTargetPositionAttr().Set(self.targets[name] * limit)
 
-    def update(self, read, dt):
+    def publish(self):
+        if self.jets is not None:
+            self.jets.draw(self, self.surfaces)
+        self.sink.publish()
+        self.light.Set(4800.0 if self.opened else 0.0)
+
+    def update(self, read, dt, *, publish=True):
         if not dt:
             return
         self.elapsed += dt
@@ -125,12 +137,25 @@ class LiveKitchen:
             rot[name] = opening(
                 self.rest[name], read(name)[1], 0 if name == "tap" else 1, limit
             )
-        self.fire = self.gas.burn(dt, [rot[k] for k in self.dials])
+        angles = [rot[k] for k in self.dials]
         here = {k: read(k) for k in self.pans}
-        weights = [
-            pan.flame_map(self.sites, here[k], self.transfer)
-            for k, pan in self.pans.items()
-        ]
+        if self.induction:
+            weights = [
+                induction.coupling(pan, self.sites, here[k], self.transfer)
+                for k, pan in self.pans.items()
+            ]
+            self.fire = induction.supply(
+                angles,
+                weights,
+                self.rated_W,
+                [self.valves[key][1] for key in self.dials],
+            )
+        else:
+            self.fire = self.gas.burn(dt, angles)
+            weights = [
+                pan.flame_map(self.sites, here[k], self.transfer)
+                for k, pan in self.pans.items()
+            ]
         budget = np.maximum(1.0, sum(a.sum(axis=1) for a in weights) / self.transfer)
         surfaces = []
         for (k, pan), w in zip(self.pans.items(), weights):
@@ -141,17 +166,18 @@ class LiveKitchen:
                     *here[k],
                     lambda r, k=k: np.where(
                         r <= self.pans[k].spec["radius_m"],
-                        metal.profile(k, r) - self.pans[k].spec["thickness_m"],
+                        metal.profile(k, r, self.pans[k].spec)
+                        - self.pans[k].spec["thickness_m"],
                         1.0,
                     ),
                 )
             )
-        self.jets.draw(self, surfaces)
+        self.surfaces = surfaces
         p, r = read("faucet")
         water = self.sink.step(dt, rot["tap"], p + r @ self.tip)
-        self.sink.publish()
-        opened = any(rot[k] > 5 for k in self.doors)
-        self.light.Set(4800.0 if opened else 0.0)
+        self.opened = any(rot[k] > 5 for k in self.doors)
+        if publish:
+            self.publish()
         self.stats = dict(
             degrees={n: round(x, 2) for n, x in rot.items()},
             targets=dict(self.targets),

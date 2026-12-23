@@ -95,7 +95,7 @@ def problems(s, starting):
     return trouble
 
 
-def run(args, *, worker=None):
+def run(args, *, worker=None, timeout_s=None):
     gpu = int(os.environ.get("GPU", "0"))
     home = Path.home() / ".cache" / "real2sim"
     home.mkdir(parents=True, exist_ok=True)
@@ -146,8 +146,11 @@ def run(args, *, worker=None):
 
             previous = signal.signal(signal.SIGTERM, interrupt)
             strikes = 0
+            started = time.monotonic()
             try:
                 while child.poll() is None:
+                    if timeout_s is not None and time.monotonic() - started > timeout_s:
+                        raise TimeoutError("Kit exceeded the worker wall budget")
                     try:
                         s = status(gpu, child.pid)
                         why = problems(s, False)

@@ -66,7 +66,7 @@ class KitchenRuntime(World):
             from .audio import KitchenAudio
 
             self.mic = Microphone(audio_seed)
-            self.mixer = KitchenAudio()
+            self.mixer = KitchenAudio(stage)
             self.contacts = Contacts(audio_seed)
 
     def bind(self, deck, kind=None):
@@ -93,12 +93,16 @@ class KitchenRuntime(World):
         if self.closed:
             raise RuntimeError("Closed kitchen")
         angles = np.asarray(controls.angles, dtype=float)
+        if angles.shape == (4,) and not angles.any():
+            angles = np.zeros(len(self.room.sites))
         if (
-            angles.shape != (4,)
+            angles.shape != (len(self.room.sites),)
             or not np.isfinite(angles).all()
             or not 0 <= controls.fan <= 600
         ):
-            raise ValueError("Expected four finite dial readings and valid hood flow")
+            raise ValueError(
+                "Expected one finite reading per burner and valid hood flow"
+            )
         deck = self.deck
         if self.mic is not None:
             from .audio import SEATS
@@ -163,7 +167,7 @@ class KitchenRuntime(World):
                         }
                     )
         else:
-            power = self.room.burner.burn(self.dt, angles)["power_W"]
+            power = self.room.source(self.dt, angles, deck)["power_W"]
             deck.step(self.dt, self.room.sites, power, self.room.s["transfer"])
             state = {}
         frame.observations.update(state)
@@ -192,6 +196,8 @@ class KitchenRuntime(World):
                 if deck is not None
                 else {"pan_C": 22.0, "oil_g": 0.0, "burner_W": state["gas_W"]}
             )
+            if self.room.induction:
+                r = dict(r, burner_W=0.0)
             dry = self.mic.step(r, self.dt)
             origin = deck.origin if deck is not None else self.room.sites[0]
             pcm = self.mixer.step(dry, origin, controls.fan, seat)

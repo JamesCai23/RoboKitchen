@@ -1,0 +1,23 @@
+category: pick_place
+scene: scenes/kitchen_04/scene.usda
+instruction: Transfer the raw pepper from the prep counter to the pass without warming it. Lift at
+  least 9 cm and release flat at counter coordinates (1.77, -0.219, 0.927) m in the room frame, within
+  28 mm. Finish with the controls off and hold for one second.
+recipe: Approach the short sides, pinch above the countertop and clear the rim before translating.
+  Move the base as needed. Lower, release and withdraw.
+parking_m:
+- 1.04
+- -0.496
+- 0
+heading_rad: 0
+hold_ticks: 20
+control_hz: 20
+max_steps: 13200
+max_calls: 2640
+timeout_s: 660
+watch: []
+portion: pepper
+goal:
+  type: plate
+  tol_m: 0.027999999999999997
+  lift_m: 0.09

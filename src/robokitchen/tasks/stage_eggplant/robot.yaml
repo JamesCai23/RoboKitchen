@@ -1,0 +1,23 @@
+category: pick_place
+scene: scenes/kitchen_05/scene.usda
+instruction: Transfer the raw eggplant from the prep counter to the pass without warming it. Lift
+  at least 10 cm and release flat at counter coordinates (-0.232, -1.68, 0.91) m in the room frame,
+  within 26 mm. Finish with the controls off and hold for one second.
+recipe: Approach the short sides, pinch above the countertop and clear the rim before translating.
+  Move the base as needed. Lower, release and withdraw.
+parking_m:
+- 0.43
+- -1.43
+- 0
+heading_rad: 3.141593
+hold_ticks: 20
+control_hz: 20
+max_steps: 13200
+max_calls: 2640
+timeout_s: 660
+watch: []
+portion: eggplant
+goal:
+  type: plate
+  tol_m: 0.025999999999999995
+  lift_m: 0.1

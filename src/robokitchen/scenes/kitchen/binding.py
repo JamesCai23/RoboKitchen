@@ -1,6 +1,7 @@
 """Read authored thermal properties once and drive heat exchange from measured PhysX poses."""
 
 import json
+from pathlib import Path
 
 from pxr import Usd
 from pxr import UsdGeom as G
@@ -12,7 +13,13 @@ HERE = asset_path("scenes/kitchen_01")
 
 
 def compile_stage(stage, config=None):
-    cfg = json.loads((HERE / "kitchen.json").read_text()) if config is None else config
+    cfg = config
+    if cfg is None:
+        root = stage.GetRootLayer().realPath
+        sidecar = (Path(root).parent if root else HERE) / "kitchen.json"
+        if not sidecar.is_file():
+            sidecar = HERE / "kitchen.json"
+        cfg = json.loads(sidecar.read_text())
     if G.GetStageMetersPerUnit(stage) != 1 or G.GetStageUpAxis(stage) != "Z":
         raise ValueError("Require a normalized SI Z-up root layer")
     cache = G.BBoxCache(Usd.TimeCode.Default(), ["default", "render", "proxy"])

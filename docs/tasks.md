@@ -1,4 +1,6 @@
-# Robot instructions and evaluation
+# Assisted simulation tasks
+
+For physical arm control see the [50 robot tasks](robot-tasks.md) and [coding-agent harness](harness.md). These three assisted examples exercise simulator features independently. Their commands and private observations stay outside the robot workspace.
 
 ```sh
 robokitchen tasks
@@ -8,7 +10,7 @@ robokitchen eval runs/close
 robokitchen video runs/close
 ```
 
-Each [task directory](../src/robokitchen/tasks) contains `config.yaml` for the instruction, scene, start state, command budget and tolerances, `runtime.py` for control and observations, and `evaluator.py` for scoring. Run the same policy contract on a fresh episode or evaluate saved evidence without launching Kit. The built-in controllers use guided motions and appliance drives. They do not command robot joints.
+Each assisted [task directory](../src/robokitchen/tasks) contains `config.yaml` for the instruction, scene, start state, command budget and tolerances, `runtime.py` for control and observations, and `evaluator.py` for scoring. Run the same policy contract on a fresh episode or evaluate saved evidence without launching Kit. The built-in controllers use guided motions and appliance drives. They do not command robot joints.
 
 ## Write a policy
 

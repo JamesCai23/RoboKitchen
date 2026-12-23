@@ -8,97 +8,86 @@
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-blue.svg)](https://www.python.org/)
 [![Isaac Sim](https://img.shields.io/badge/Isaac_Sim-6.0.1.0-76B900.svg)](https://docs.isaacsim.omniverse.nvidia.com/)
 
-[Kitchen Assets](https://huggingface.co/datasets/JamesCai678/RoboKitchen) · [Interactive Viewer](apps/kitchen/README.md) · [Robot Tasks](docs/tasks.md) · [Video Guide](docs/video.md) · [Validation](docs/validation.md) · [Real-Time Checks](docs/realtime.md)
+[Kitchen Assets](https://huggingface.co/datasets/JamesCai678/RoboKitchen) · [Interactive Viewer](apps/kitchen/README.md) · [50 Robot Tasks](docs/robot-tasks.md) · [Room Guide](docs/rooms.md) · [Video Guide](docs/video.md) · [Validation](docs/validation.md) · [Real-Time Checks](docs/realtime.md)
 
 </div>
 
+**Can a robot get dinner ready while the kitchen keeps running?**
+
+A robot sears zucchini while a mushroom softens in a second pan. It has twenty seconds to get both into the bowl. While the policy thinks, the burners keep heating. [Try this task](src/robokitchen/tasks/two_pan_finish/robot.yaml) or [watch the π₁ reconstruction](https://huggingface.co/datasets/JamesCai678/RoboKitchen/blob/5d80f62bd096d217762bec21c2911609552574ef/scenes/kitchen_01/pi1/simulation.mp4).
+
 ## Why Kitchen?
 
-- **Real-time & time-sensitive:** Cooking imposes strict temporal constraints. Agents must act under wall-clock deadlines and respond to emergent events as they unfold.
-- **Inherently omni-modal:** Judging doneness, heat, and tool contact requires coupled **visual, acoustic, thermal, and mechanical** feedback—making kitchens a natural testbed beyond vision-only robotics.
-- **Hard-to-simulate multi-physics:** Thermal, mechanical, and chemical state transitions continuously reshape the scene. Existing benchmarks rarely model fine-grained ingredients, utensils, or non-mechanical dynamics.
-- **Core household milestone:** Reliable manipulation and multi-step cooking are foundational capabilities for general-purpose household robots.
+RoboKitchen brings **five kitchens and 50 robot tasks** into Isaac Sim. The policy can see a pan, hear a change in the sizzle and request a thermal image registered to the camera. Cooking, moving objects and managing multiple appliances all share a clock. The evaluator reports task success and timing validity separately.
 
-> **Repository layout:** This GitHub repo hosts the simulator, policies, evaluators, and video utilities. The [Hugging Face dataset](https://huggingface.co/datasets/JamesCai678/RoboKitchen) hosts the ready-to-load USD scenes, 3D assets, materials, robot models, and $\pi_1$ replay.
----
+| [Kitchen](docs/rooms.md) | Example challenge |
+| --- | --- |
+| 01 · π₁ | Coordinate a wok and a skillet, or split a supported vegetable |
+| 02 · FOTILE | Simmer tofu on gas and serve it across the alcove |
+| 03 · Mobile ALOHA | Poach a scallop on induction and avoid browning |
+| 04 · Helix | Sear beef or check cold storage without dislodging the stock |
+| 05 · TidyBot++ | Manage a three-door cold chain or brown a scallop in the apartment kitchen |
 
-## Quick Start
+The [HF dataset](https://huggingface.co/datasets/JamesCai678/RoboKitchen) holds scene geometry, bindings, material profiles, the robot and archived playback. This repository holds the simulators, robot interface, scoring and video utilities.
 
-### Prerequisites
+## What you can run
 
-- **OS & Hardware:** Linux (Ubuntu tested) with an NVIDIA RTX GPU
-- **Python & Simulator:** Python 3.12 and a working [Isaac Sim Python environment](https://docs.isaacsim.omniverse.nvidia.com/latest/installation/install_python.html) with NVIDIA's license configured (tested on **Isaac Sim 6.0.1.0**)
-- **System Dependencies:** A C++17 compiler and Eigen 3 (for native solvers); FFmpeg with `libx264`, DejaVu, and WenQuanYi Zen Hei fonts (for video rendering)
+| Entry point | What happens | What it measures |
+| --- | --- | --- |
+| [Robot episode](docs/harness.md) | Drive an ALOHA Tracer 2 with a mobile base, lift, two arms and two grippers. Try [50 tasks](docs/robot-tasks.md), from precise placement to simultaneous cooking in two pans. | Contact history, temperature, serving order and sustained final state. Timing is scored separately. |
+| [Assisted tasks](docs/tasks.md) | Run a guided cut, a 28-piece skillet recipe or kitchen cleanup. | Material fracture, cooking and seasoning, or appliance state and water balance. |
+| [Interactive kitchen](apps/kitchen/README.md) | Explore Kitchen 01, pick up groceries and operate appliances without a robot. | Explore contacts, cloth, water and heat by hand. |
 
-### 1. Install & Fetch Assets
+**20 cooking, 15 preparation, 10 cleanup and 5 pick-and-place episodes.** The [task catalogue](docs/robot-tasks.md) describes the families and their variations. A private fixture tests physical feasibility with forces and drives. The robot interface exposes six methods and no appliance commands. Autonomous task completion remains an open evaluation.
+
+## Quick start
+
+Use Linux, Python 3.12, an RTX GPU and a working Isaac Sim Python environment. We tested Isaac Sim 6.0.1.0. Install the [Isaac Sim Python packages](https://docs.isaacsim.omniverse.nvidia.com/latest/installation/install_python.html) first and complete NVIDIA's license setup. The native solvers use a C++17 compiler and Eigen 3. The videos use FFmpeg with libx264, DejaVu and WenQuanYi Zen Hei.
 
 ```sh
 git clone https://github.com/JamesCai23/RoboKitchen.git
 cd RoboKitchen
-
-# Inside your Isaac Sim environment (Ubuntu)
+# In your Isaac Sim environment, on Ubuntu
 sudo apt-get install g++ libeigen3-dev ffmpeg fonts-dejavu-core fonts-wqy-zenhei
 python -m pip install -e '.[data,live]'
-
-# Authenticate and download assets
 hf auth login
 robokitchen fetch
 robokitchen verify --usd
 ```
 
-- **Dataset access:** Requires a Hugging Face account with access to the dataset. The CLI automatically verifies pinned manifest and payload hashes.
-- **Asset cache:** Assets download to `~/.cache/robokitchen/<revision>` by default. To reuse an existing copy, set `ROBOKITCHEN_ASSETS` to the directory containing `manifest.json`.
-- **GPU selection:** Set `GPU` to select an available physical GPU (defaults to `0`).
-
-### 2. Run a Task
+Use a Hugging Face account with dataset access. The default download is `~/.cache/robokitchen/<revision>`. For an existing copy, set `ROBOKITCHEN_ASSETS` to the directory containing `manifest.json`. The CLI checks the pinned manifest and payload hashes. Use `GPU` to select an available physical GPU, default 0.
 
 ```sh
-robokitchen tasks
+robokitchen tasks --check
+robokitchen tasks --scene kitchen_03 --category cook
+robokitchen tasks poach_scallop
 robokitchen run slice_zucchini --video
 ```
 
-This runs the assisted reference policy, evaluates the recorded episode, and writes `evaluation.json` and `cut.mp4` to `runs/slice_zucchini/`.
+The last command runs the guided cut, scores it and saves `evaluation.json` and `cut.mp4` in `runs/slice_zucchini/`. Use a fresh output directory for each repeat. The [robot walkthrough](docs/harness.md) starts with an isolated script and covers the optional Codex and Claude Code adapters. Provider calls require explicit backend selection.
 
-- Pass a fresh `--out` directory for each repeated run.
-- Pass `--policy my_policy:act` to plug in a local Python controller.
-- **Interface scope:** The current action interface exposes tool and appliance commands; arm motion planning and physical grasping remain separate work.
+## Real2Sim pipeline
 
----
+### Scene Real2Sim from a robot demonstration
 
-## Tasks
+We used the π₁ video to reconstruct the layout, props, robot motion and camera path in [Kitchen 01](https://huggingface.co/datasets/JamesCai678/RoboKitchen/tree/5d80f62bd096d217762bec21c2911609552574ef/scenes/kitchen_01). The interactive USD scene starts with empty pans and movable groceries. A separate 1,079-frame replay preserves the edited take. Robot episodes reuse the ALOHA Tracer 2 link library and simulate new contacts.
 
-| Task | Instruction | Success Criteria |
-| --- | --- | --- |
-| [slice_zucchini](src/robokitchen/tasks/slice_zucchini) | Cut a supported sample in two and release the knife. | Single material split, bounded load, clean release, and mass conservation checks. |
-| [skillet_mix](src/robokitchen/tasks/skillet_mix) | Sauté zucchini and mushrooms, season, plate, and shut off the burner. | All 28 pieces seasoned and plated, valid tool contact, burner off, and $\ge 2/3$ of each ingredient within the target doneness band. |
-| [clean_kitchen](src/robokitchen/tasks/clean_kitchen) | Turn off the stove and tap, drain the sink, and close both refrigerator doors. | Verified power, flow, water balance, and door angles over the final second, with zero spills throughout. |
+### Task Real2Sim from a recipe and cooking video
 
-See [real-time checks](docs/realtime.md) for the loaded tote benchmark, simulated policy delays, and wall-clock evaluation.
+[Skillet Zucchini and Mushrooms](https://diethood.com/skillet-zucchini-mushrooms/) supplied the cooking reference. Its 46-second edit skips long intervals. We mapped [visible events](src/robokitchen/tasks/skillet_mix/footage.yaml) to an [830-second simulated recipe](src/robokitchen/tasks/skillet_mix/recipe.yaml) and scored all 16 zucchini pieces and 12 mushrooms individually. The recipe uses assisted transfers. The [task format](https://github.com/xlang-ai/RoboWild/tree/369116eb3d5c2434f3b7bd83507a69b80be58fd7/source/robowild/robowild/tasks/robowild/01-01) follows RoboWild.
 
----
+## Omni-modal simulation and cooking behavior
 
-## Real2Sim Pipeline
+In Kitchens 02–05 a robot can pick up a raw portion, preheat a vessel, regulate a simmer or sear, switch off and transfer the food to a serving location. The physical control moves a dial. Cookware alignment determines power transfer. Food contact heats the surface, the core lags behind, and water absorbs latent heat. A browned face can hide an underheated centre. These twelve portion models are rigid with estimated thermal parameters. The guided cut, local material deformation and multi-piece skillet have dedicated implementations in Kitchen 01.
 
-### 1. Scene Real2Sim from Robot Video Demos
+### Kitchen 01 and the assisted recipe
 
-Photorealistic Real2Sim from unlabeled, uncalibrated video was previously intractable. With frontier models, agentic pipelines can now reconstruct interactive, high-fidelity scenes from scratch.
+PhysX supplies motion and contacts. Heat, moisture, oil and seasoning evolve over time and affect softening, browning and charring. The skillet film uses the resulting states to drive appearance and spatial sound. Portions have rigid collision hulls and local material deformation. The guided cut creates separate fragments.
 
-- **Example ($\pi_1$ demo -> [Kitchen 01](https://huggingface.co/datasets/JamesCai678/RoboKitchen/tree/d8887ef079334bd830a1a3343e19deecdb854737/scenes/kitchen_01)):** The $\pi_1$ video demo supplies the room layout, prop placement, robot motion, and camera reference. From it, we build **Kitchen 01**—an interactive USD scene paired with the original 1,079-frame simulation replay.
-- **Interactive inspection:** The [viewer](apps/kitchen/README.md) opens with empty pans, movable groceries, and no robot, using a session layer that leaves the recorded take intact.
+Robot observations include RGB and measured joint positions. Cooking tasks enable both thermal and audio streams automatically. Use `--thermal` for aligned temperature images of visible pans and modeled food. Use `--audio` for time-stamped stereo WAV windows from a moving listener. In `split_zucchini`, the robot, blade, board and two foods on the same skillet share a kitchen and clock. The 28-piece assisted recipe still has a dedicated runtime. Parameters are estimates pending physical calibration. See [limits and measurements](docs/validation.md) and [real-time checks](docs/realtime.md).
 
-### 2. Task Real2Sim from Recipes & Cooking Videos
+RoboKitchen uses the coding-agent runners, robot SDK and capability gateway from [RoboWild-Harness](https://github.com/xlang-ai/RoboWild-Harness/tree/aa8bb010d17b5aebbde761bf6187a09f91f977f6). The [harness guide](docs/harness.md) explains the action boundary, instruction formats and local measurements.
 
-Trustworthy RL training and evaluation require both realistic scenes and grounded tasks. We introduce `omni-sim` to support **visual, mechanical, thermal, and acoustic simulation**, enabling tasks built directly from real-world cooking videos.
+## Developing RoboKitchen
 
-- **Example ([Skillet Zucchini and Mushrooms](https://diethood.com/skillet-zucchini-mushrooms/)):** We map [observed video events](src/robokitchen/tasks/skillet_mix/footage.yaml) to a structured [recipe](src/robokitchen/tasks/skillet_mix/recipe.yaml) specifying ingredient amounts, timing, and heat targets. While the edited 46-second clip skips passive cooking time, the simulated recipe spans the full 830 seconds.
-- **Task format:** Each task pairs its instruction and initial state with a programmatic evaluator following the [RoboWild task format](https://github.com/xlang-ai/RoboWild/tree/369116eb3d5c2434f3b7bd83507a69b80be58fd7/source/robowild/robowild/tasks/robowild/01-01).
-
----
-
-## Omni-Sim & Cooking Physics
-
-### Simulation Architecture
-
-- **Mechanics & contacts:** Powered by PhysX.
-- **Cooking solvers:** Track heat transfer, moisture, oil, seasoning, softening, browning, and charring over time.
-- **Multi-modal rendering:** Contact events, evaporation, and appliance states drive both visual appearance changes and spatial audio. The skillet video combines saved simulation states, rendered frames, and synthesized sound.
+Use [the RoboKitchen development skill](.agents/skills/robokitchen-dev/SKILL.md) for agent-assisted changes. It includes [regression checks](.agents/skills/robokitchen-dev/references/iteration.md), [the asset contract](.agents/skills/robokitchen-dev/references/dataset.md) and [paired releases](.agents/skills/robokitchen-dev/references/release.md). From this checkout run `python tools/release.py code` to check the GitHub file boundary. Run `robokitchen verify --integrated --out runs/integrated` to exercise the guided knife and heated skillet in one live room.

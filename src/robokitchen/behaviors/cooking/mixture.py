@@ -271,7 +271,12 @@ class Load:
         steam += v.step(dt, q - loss + pair, humidity, air_area_m2=air)
         f.measure()
         self.vent += steam
-        source = p.flame_map(sites, (self.origin, np.eye(3)), transfer)
+        if p.spec.get("induction"):
+            from robokitchen.behaviors.appliances.induction import coupling
+
+            source = coupling(p, sites, (self.origin, np.eye(3)), transfer)
+        else:
+            source = p.flame_map(sites, (self.origin, np.eye(3)), transfer)
         p.power = watts @ source
         captured = source.sum(1) * watts
         out = (

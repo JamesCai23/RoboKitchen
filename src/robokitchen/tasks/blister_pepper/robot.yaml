@@ -1,0 +1,42 @@
+category: cook
+scene: scenes/kitchen_03/scene.usda
+instruction: Sear the pepper in the light ceramic pan. Preheat to 143–168 °C before adding the raw
+  piece. Keep the pan below 173 °C. Brown the surface without scorching with at least 15 seconds
+  of contact and a serving core of at least 52 °C. Shut off heat for half a second before removing
+  it. Lift at least 8 cm and release flat at counter coordinates (-1.45, -1.69, 0.91) m in the room
+  frame, within 38 mm. Finish with the controls off and hold for one second.
+recipe: Use the heat image to approach 156 °C. Transfer from prep to the centre of the vessel. Regulate
+  heat using the pan surface, cooking sound and appearance. Allow the centre to warm and soften.
+  Brown the surface without scorching. Turn down fully before moving to the pass.
+parking_m:
+- -0.72
+- -0.72
+- 0
+heading_rad: 3.14159
+hold_ticks: 20
+control_hz: 20
+max_steps: 21000
+max_calls: 4200
+timeout_s: 1050
+watch:
+- Dial0
+portion: pepper
+goal:
+  type: dish
+  pan: CeramicPan
+  dial: Dial0
+  method: sear
+  full_W: 1512.0
+  entry_C:
+  - 143
+  - 168
+  target_C: 156
+  ceiling_C: 173
+  serve_C: 52
+  soft: 0.15
+  brown:
+  - 0.12
+  - 0.94
+  contact_s: 15
+  tol_m: 0.038
+  lift_m: 0.08

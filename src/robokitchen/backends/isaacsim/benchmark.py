@@ -1,7 +1,7 @@
 """Compare one loaded stage before and after settling, then grab through the viewer API."""
 
-from contextlib import closing
 import json
+from contextlib import closing
 from time import perf_counter
 
 import numpy as np
@@ -10,6 +10,7 @@ from pxr import UsdGeom, UsdPhysics
 from robokitchen.core.realtime import Latest
 from robokitchen.evaluation.tote import CASES, inside
 from robokitchen.scenes.kitchen.tote import GRIPS, PARTS, topology
+
 from .live import encode_frame
 from .tote import Rig
 from .tote_idle import IdleTote
@@ -65,6 +66,7 @@ def verify(app, out):
     initial = k.capture()[1]
     idle20 = measure(k, 20, 80)
     idle15 = measure(k, 15, 60)
+    idle10 = measure(k, 10, 80)
     drift = float(np.max(abs(k.capture()[1][:, :, 3] - initial[:, :, 3])))
     enabled = all(
         UsdPhysics.RigidBodyAPI(k.stage.GetPrimAtPath("/World/" + n))
@@ -114,7 +116,7 @@ def verify(app, out):
             min(m["end"]["burners_W"]) > 1000
             and m["end"]["supplied_ml"] > m["start"]["supplied_ml"]
             and max(m["end"]["pans_C"].values()) > max(m["start"]["pans_C"].values())
-            for m in (full, idle20, idle15)
+            for m in (full, idle20, idle15, idle10)
         ),
     )
     report = dict(
@@ -123,6 +125,7 @@ def verify(app, out):
         full=full,
         idle20=idle20,
         idle15=idle15,
+        idle10=idle10,
         drift_m=drift,
         lift_m=height,
         outside_20hz=outside,

@@ -1,0 +1,30 @@
+category: cleanup
+scene: scenes/kitchen_01/scene.usda
+instruction: Clear the wet prep station. Stop the running tap before wasting another 1.5 L. Keep the
+  drain open. Put the leftover mushroom in the steel bowl. Leave no running water, no spill and at most
+  40 mL in the basin.
+recipe: Reach the lever first. Check that the stream has ended. Pick up the mushroom from the cutting
+  board and transfer it into the bowl while the basin drains.
+parking_m:
+- 0.7
+- -0.69
+- 0
+heading_rad: 1.5707963267948966
+hold_ticks: 12
+control_hz: 20
+max_steps: 3600
+max_calls: 720
+running_tap: 0.62
+goal:
+  type: faucet
+  max_flow_ml_s: 0.2
+  max_waste_ml: 1500
+  max_remaining_ml: 40
+  service: bowl
+food:
+  cap:
+    kind: mushroom
+    support: board
+    xy_m:
+    - 0.125
+    - -0.068

@@ -3,11 +3,13 @@
 import json
 import os
 import sys
+import time
 import traceback
 from pathlib import Path
 
 
 def main():
+    started = time.monotonic()
     command, dest, marker, options = sys.argv[1:]
     out = Path(dest)
     options = json.loads(options)
@@ -19,30 +21,48 @@ def main():
 
     threads = os.environ.get("R2S_THREADS", "8")
     app = SimulationApp(
-        dict(
-            headless=True,
-            active_gpu=gpu,
-            physics_gpu=0,
-            multi_gpu=False,
-            renderer="RayTracedLighting",
-            extra_args=[
+        {
+            "headless": True,
+            "active_gpu": gpu,
+            "physics_gpu": 0,
+            "multi_gpu": False,
+            "renderer": "RayTracedLighting",
+            "extra_args": [
                 "--/plugins/carb.tasking.plugin/threadCount=" + threads,
                 "--/plugins/omni.tbb.globalcontrol/maxThreadCount=" + threads,
                 "--/app/asyncRendering=false",
+                # The robot camera is sampled explicitly, like the interactive viewer.
+                *(
+                    ["--/rtx/hydra/supportMultiTickRate=false"]
+                    if command
+                    in ("agent", "integrated", "task_checks", "room", "appliances")
+                    else []
+                ),
                 "--/renderer/multiGpu/enabled=false",
             ],
-        )
+        }
     )
     try:
         import omni.usd
 
-        from robokitchen.data import asset_path
-
         from robokitchen import tasks
+        from robokitchen.data import asset_path
 
         name = options.get("task")
         spec = tasks.config(name) if name else {}
-        if command in ("tote", "realtime") or spec.get("runtime") == "interactive":
+        if (
+            command
+            in (
+                "tote",
+                "realtime",
+                "agent",
+                "integrated",
+                "task_checks",
+                "room",
+                "appliances",
+            )
+            or spec.get("runtime") == "interactive"
+        ):
             # The live scene owns its stage, including interactive GPU dynamics.
             stage = None
         else:
@@ -66,6 +86,27 @@ def main():
                 timing=options.get("timing"),
                 latency_ms=options.get("latency_ms", 0),
             )
+        elif command == "appliances":
+            from robokitchen.harness.appliances import run
+
+            run(app, out)
+        elif command == "room":
+            from robokitchen.backends.isaacsim.room import verify
+
+            if not verify(app, asset_path("scenes/" + options["room"]), out):
+                raise RuntimeError("Room acceptance failed. Inspect checks.json")
+        elif command == "task_checks":
+            from robokitchen.harness.probe import run
+
+            run(app, out, options["names"], options.get("positive", False))
+        elif command == "agent":
+            from robokitchen.harness.runtime import run
+
+            run(app, out, started=started, **options)
+        elif command == "integrated":
+            from robokitchen.backends.isaacsim.integrated import run
+
+            run(app, out)
         elif command == "realtime":
             from robokitchen.backends.isaacsim.benchmark import verify
 

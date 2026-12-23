@@ -6,6 +6,8 @@ from pathlib import Path
 
 from . import data, tasks
 from .backends.isaacsim.launch import launch
+from .harness import cli as robot_cli
+from .harness import suite
 
 
 def main():
@@ -42,14 +44,48 @@ def main():
         action="store_true",
         help="Benchmark RGB, appliances and loaded tote wake-up",
     )
+    check.add_argument(
+        "--integrated",
+        action="store_true",
+        help="Probe live knife contact and two foods in the same robot kitchen",
+    )
+    check.add_argument(
+        "--room",
+        choices=["kitchen_02", "kitchen_03", "kitchen_04", "kitchen_05"],
+        help="Exercise a standalone baseline room from a dataset containing it",
+    )
+    check.add_argument(
+        "--appliances",
+        action="store_true",
+        help="Test coupled devices and sensors in kitchens 02–05",
+    )
     check.add_argument("--repeat", type=int, help="Repeat each tote case from reset")
     check.add_argument(
-        "--out", type=Path, help="New directory for tote or realtime evidence"
+        "--out",
+        type=Path,
+        help="New directory for tote, integrated or realtime evidence",
     )
+    robot_cli.add(sub)
     ls = sub.add_parser(
         "tasks", help="List robot instructions or show a task specification"
     )
-    ls.add_argument("name", nargs="?", choices=tasks.catalog())
+    ls.add_argument("name", nargs="?", choices=[*tasks.catalog(), *robot_cli.catalog()])
+    ls.add_argument("--scene", choices=[f"kitchen_{i:02}" for i in range(1, 6)])
+    ls.add_argument("--category", choices=suite.CATEGORIES)
+    ls.add_argument(
+        "--check", action="store_true", help="Validate robot task definitions offline"
+    )
+    ls.add_argument(
+        "--fixtures",
+        action="store_true",
+        help="Also test feasibility with private physics fixtures. Requires --probe.",
+    )
+    ls.add_argument(
+        "--probe",
+        type=Path,
+        metavar="OUT",
+        help="Run robot resets and negative controls in Isaac Sim",
+    )
     run = sub.add_parser("run", help="Run one task and evaluate it")
     run.add_argument("name", choices=tasks.catalog())
     run.add_argument("--out", type=Path)
@@ -92,16 +128,37 @@ def main():
     if a.command == "fetch":
         print(data.fetch())
     elif a.command == "verify":
-        if a.realtime and a.tote is not None:
-            parser.error("Use distinct runs for --realtime and --tote")
-        if a.realtime:
-            target = a.out or Path("runs/realtime")
+        if (
+            sum(
+                [
+                    a.realtime,
+                    a.integrated,
+                    a.tote is not None,
+                    a.room is not None,
+                    a.appliances,
+                ]
+            )
+            > 1
+        ):
+            parser.error("Run each hardware check separately")
+        if a.realtime or a.integrated or a.room or a.appliances:
+            target = a.out or (
+                Path("runs") / a.room
+                if a.room
+                else Path("runs/appliances")
+                if a.appliances
+                else Path("runs/integrated" if a.integrated else "runs/realtime")
+            )
             if target.exists() and any(target.iterdir()):
                 parser.error("Select an empty --out for the benchmark")
         if a.tote is None and (
-            a.repeat is not None or a.profile or (a.out and not a.realtime)
+            a.repeat is not None
+            or a.profile
+            or (a.out and not (a.realtime or a.integrated or a.room or a.appliances))
         ):
-            parser.error("--repeat, --profile and --out require --tote")
+            parser.error(
+                "Use --repeat and --profile with --tote, --out with a hardware check"
+            )
         if a.tote is not None:
             from .evaluation.tote import CASES, evaluate
 
@@ -131,20 +188,48 @@ def main():
             )
             evaluate(target)
             print(target / "evaluation.json")
+        if a.appliances:
+            launch("appliances", target)
+            print(target / "checks.json")
+        if a.room:
+            data.asset_path(f"scenes/{a.room}/interaction.json")
+            launch("room", target, room=a.room)
+            print(target / "checks.json")
         if a.realtime:
             launch("realtime", target)
             print(target / "benchmark.json")
+        if a.integrated:
+            launch("integrated", target)
+            print(target / "integrated.json")
         if a.usd:
             print(json.dumps(data.check_stages(), indent=2))
+            count = suite.check_bindings(data.root(), robot_cli.catalog())
+            print(f"Validated {count} task definitions against the installation")
         for name in ("smoke", "fracture"):
             if getattr(a, name):
                 launch(name, Path("runs") / name)
+    elif a.command == "agent":
+        robot_cli.run(a, parser)
+    elif a.command == "eval" and (a.folder / "robot.json").is_file():
+        if a.geometry:
+            parser.error("--geometry is only for skillet episodes")
+        from .harness.evaluate import evaluate
+
+        print(json.dumps(evaluate(a.folder), indent=2))
     elif a.command == "tasks":
-        if a.name:
+        if a.fixtures and not a.probe:
+            parser.error("--fixtures requires --probe")
+        if a.scene or a.category or a.check or a.probe:
+            suite.run(a)
+        elif a.name in robot_cli.catalog():
+            print(json.dumps(robot_cli.catalog()[a.name], indent=2))
+        elif a.name:
             print(json.dumps(tasks.config(a.name), indent=2, ensure_ascii=False))
         else:
             for name, s in tasks.catalog().items():
-                print(name, s["instruction"], sep="  ")
+                print("[demo]", name, s["instruction"], sep="  ")
+            for name, s in robot_cli.catalog().items():
+                print("[robot]", name, s["instruction"], sep="  ")
     elif a.command == "video":
         from .video import publish
 

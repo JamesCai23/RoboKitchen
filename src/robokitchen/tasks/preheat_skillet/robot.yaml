@@ -1,0 +1,27 @@
+category: prep
+scene: scenes/kitchen_01/scene.usda
+instruction: Prepare the stove for two dishes. Warm the empty skillet first, then the wok. Keep the
+  skillet at least 15 °C ahead when the wok reaches 40 °C. Finish with the skillet at 93–110 °C and
+  the wok at 60–73 °C. Shut down all flames and hold both windows for 2 seconds.
+recipe: Use the flat pan first. Start the deeper pan later. Check each temperature and leave headroom
+  for residual heat. Cut both burners and recheck.
+parking_m:
+- -0.47
+- -0.82
+- 0
+heading_rad: 3.141592653589793
+hold_ticks: 40
+control_hz: 20
+max_steps: 7200
+max_calls: 1440
+goal:
+  type: preheat
+  range_C:
+  - 93
+  - 110
+  wok_C:
+  - 60
+  - 73
+  lead_C: 15
+  checkpoint_C: 40
+timeout_s: 420

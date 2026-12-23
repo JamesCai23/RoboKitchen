@@ -17,13 +17,13 @@ def spec(kind):
     return deepcopy(_DATA[kind])
 
 
-def profile(kind, r):
+def profile(kind, r, spec=None):
     """Inner floor z in metres, flat at the thickness up to the base radius.
 
     Radii outside the rim are clipped to rim height. Use the radius as a
     separate validity mask in field calculations. No radial model for a blade.
     """
-    p = _DATA[kind]
+    p = _DATA[kind] if spec is None else spec
     if kind == "spatula":
         raise ValueError("The spatula blade has no radial profile")
     inner, outer = p["base_radius_m"], p["radius_m"]
