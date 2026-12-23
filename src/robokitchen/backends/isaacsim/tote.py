@@ -4,12 +4,13 @@ import json
 
 import carb
 import numpy as np
-from pxr import Gf, Vt, PhysicsSchemaTools, PhysxSchema, UsdGeom, UsdPhysics
+from pxr import Gf, PhysicsSchemaTools, PhysxSchema, UsdGeom, UsdPhysics
 
 from robokitchen.data import REVISION
-from robokitchen.evaluation.tote import CASES, GROUPS, PARTS, AXES, HZ
+from robokitchen.evaluation.tote import CASES, GROUPS, PARTS, HZ
 from robokitchen.video.tote import Capture
 from .live import Kitchen, dt
+from robokitchen.scenes.kitchen.tote import AXES, ANGLE, GRIPS, clips
 
 
 def pads(stage, top):
@@ -26,7 +27,7 @@ def pads(stage, top):
                 )
             )
         )
-        rotation = Gf.Quatf(Gf.Rotation(Gf.Vec3d(0, 0, 1), 32.42).GetQuat())
+        rotation = Gf.Quatf(Gf.Rotation(Gf.Vec3d(0, 0, 1), ANGLE).GetQuat())
         body = UsdGeom.Cube.Define(stage, "/World/pad_" + name)
         body.CreateSizeAttr(1.0)
         body.AddTranslateOp().Set(xyz)
@@ -53,35 +54,6 @@ def pads(stage, top):
         joint.CreateUpperLimitAttr(0.145 if side < 0 else 0.0)
 
 
-def clips(stage, rest, tags, names):
-    """Attach free, force-driven test masses to the tagged ends of the straps."""
-    origin = stage.GetPrimAtPath("/World/tote").GetAttribute("xformOp:translate").Get()
-    for tag, name in zip((-2, 2), names):
-        ids = np.flatnonzero(tags == tag)
-        if not len(ids):
-            raise ValueError("Handle patch missing")
-        center = rest[ids].mean(0)
-        clip = UsdGeom.Sphere.Define(stage, "/World/" + name)
-        clip.AddTranslateOp().Set(origin + Gf.Vec3d(*map(float, center)))
-        clip.CreateRadiusAttr(0.014)
-        clip.CreateDisplayColorAttr([(0.98, 0.32, 0.065)])
-        prim = clip.GetPrim()
-        UsdPhysics.RigidBodyAPI.Apply(prim)
-        mass = UsdPhysics.MassAPI.Apply(prim)
-        mass.CreateMassAttr(0.055)
-        mass.CreateDiagonalInertiaAttr(Gf.Vec3f(0.000012))
-        rig = PhysxSchema.PhysxRigidBodyAPI.Apply(prim)
-        rig.CreateMaxLinearVelocityAttr(0.60)
-        rig.CreateAngularDampingAttr(4.0)
-        link = stage.DefinePrim("/World/pinch_" + name, "OmniPhysicsVtxXformAttachment")
-        link.GetRelationship("omniphysics:src0").SetTargets(["/World/tote/sim_mesh"])
-        link.GetRelationship("omniphysics:src1").SetTargets([prim.GetPath()])
-        link.GetAttribute("omniphysics:vtxIndicesSrc0").Set(ids.tolist())
-        link.GetAttribute("omniphysics:localPositionsSrc1").Set(
-            Vt.Vec3fArray.FromNumpy((rest[ids] - center).astype("f"))
-        )
-
-
 class Rig(Kitchen):
     def __init__(self, app, case, profile):
         self.tote_profile = profile
@@ -89,6 +61,10 @@ class Rig(Kitchen):
         super().__init__(app)
 
     def prepare(self, stage):
+        self.external = []
+        self.goal = None
+        self.hand_trace = []
+        self.halfloads = []
         self.mesh = UsdGeom.Mesh(self.tote)
         self.rest = np.array(self.mesh.GetPointsAttr().Get())
         self.faces = np.array(self.mesh.GetFaceVertexIndicesAttr().Get()).reshape(-1, 3)
@@ -107,20 +83,48 @@ class Rig(Kitchen):
             )
             self.masses.append(p.GetAttribute("physics:mass").Get())
         self.offsets = np.array(self.offsets)
-        self.grips = ["grip_front", "grip_back"][
-            : {"single": 1, "pair": 2}.get(self.case.kind, 0)
+        self.grips = GRIPS[
+            : {"single": 1, "pair": 2, "transport": 2, "grasp": 2}.get(
+                self.case.kind, 0
+            )
         ]
         if self.grips:
-            clips(stage, self.rest, self.tags, self.grips)
+            if self.tote_profile == "webbing":
+                for name in self.grips:
+                    UsdGeom.Sphere(stage.GetPrimAtPath("/World/" + name)).MakeVisible()
+            else:
+                clips(stage, self.rest, self.tags, self.grips)
         if self.case.kind in ("squeeze", "press"):
             pads(stage, self.case.kind == "press")
         if self.case.kind == "unstitched":
             stage.GetPrimAtPath("/World/insert_stitches").SetActive(False)
+            if self.tote_profile == "webbing":
+                for name in GRIPS:
+                    for i in (0, 1):
+                        stage.GetPrimAtPath(f"/World/tension_{name}_{i}").SetActive(
+                            False
+                        )
         if self.case.empty:
             for name in PARTS:
                 stage.GetPrimAtPath("/World/" + name).SetActive(False)
 
     def force_at(self, name, F):
+        self.external.append((name, F))
+
+    def apply_loads(self):
+        for name, F in self.external:
+            self.exert(name, F)
+        if self.goal is not None:
+            efforts = self.move_grips(self.goal, self.case.newtons)
+            self.halfloads.append(efforts)
+            self.hand_trace.append(efforts)
+        elif self.case.kind == "grasp" and self.grab:
+            self.halfloads.append(self.handle_forces)
+            self.hand_trace.append(self.handle_forces)
+        elif self.case.kind in ("transport", "grasp"):
+            self.hand_trace.append(np.zeros((2, 3)))
+
+    def exert(self, name, F):
         self.sim.apply_force_at_pos(
             self.sid,
             PhysicsSchemaTools.sdfPathToInt("/World/" + name),
@@ -131,9 +135,47 @@ class Rig(Kitchen):
 
     def drive(self, i):
         """Apply one 60 Hz sample. Signed pad effort is per side."""
+        self.external.clear()
+        self.goal = None
+        self.halfloads.clear()
         case = self.case
         elapsed = i - case.start
-        if case.kind == "drag":
+        if case.kind == "grasp" and elapsed == 0:
+            self.command(["power", case.newtons])
+            # Use the same camera, ray test, input messages and load cap as the viewer.
+            right, up, forward = self.basis()
+            scale = np.tan(np.deg2rad(self.fov / 2))
+            x, _ = self.capture()
+            for v in x[self.tags == -2] - self.eye:
+                u0 = 0.5 + 0.5 * (v @ right) / (scale * (v @ forward))
+                v0 = 0.5 - 0.5 * (v @ up) / (scale * (v @ forward)) * (16 / 9)
+                self.command(["pick", u0, v0])
+                if self.grab and self.holding_straps:
+                    self.start_xy = (u0, v0)
+                    break
+            else:
+                raise RuntimeError("Could not pick a visible handle")
+        if case.kind == "grasp" and 0 <= elapsed < case.duration:
+            phase = min(1.0, (elapsed + 1) / 90, (case.duration - elapsed) / 90)
+            self.command(["drag", self.start_xy[0], self.start_xy[1] - 0.32 * phase])
+        elif case.kind == "grasp" and elapsed == case.duration:
+            self.command(["release"])
+        if case.kind == "transport" and 0 <= elapsed < case.duration:
+            if not elapsed:
+                self.hand_last = self.hand_points()
+                self.starting = self.hand_last[:2].copy()
+            t = (elapsed + 1) / HZ
+
+            def smooth(x):
+                return 0.5 - 0.5 * np.cos(np.pi * np.clip(x, 0, 1))
+
+            dz = 0.70 * (smooth(t / 2) - smooth((t - 3) / 2))
+            self.goal = (
+                self.starting
+                + np.array([0.0, 0.0, dz])
+                + AXES[:, 0] * (0.105 * smooth(t - 2))
+            )
+        elif case.kind == "drag":
             if elapsed == 0:
                 self.command(["power", case.newtons])
                 self.command(["pick", 0.45, 0.55])
@@ -144,7 +186,7 @@ class Rig(Kitchen):
                 self.command(["drag", 0.45 + case.dx * f, 0.55 + case.dy * f])
             elif elapsed == case.duration:
                 self.command(["release"])
-        elif 0 <= elapsed < case.duration:
+        elif case.kind != "grasp" and 0 <= elapsed < case.duration:
             if case.kind == "press":
                 load = case.newtons if elapsed < case.duration - 36 else -5.0
                 force = np.array([0.0, 0.0, -load])
@@ -181,7 +223,12 @@ class Rig(Kitchen):
 
 def trial(k, out):
     case = k.case
+    k.hand_trace.clear()  # Exclude the twelve unforced startup ticks.
     k.camera("table")
+    if case.kind in ("transport", "single", "pair"):
+        k.pitch += 0.145
+        k.fov = 81.0
+
     out.mkdir(parents=True, exist_ok=True)
     video = Capture(k, out)
     cloth, poses, loads = [], [], []
@@ -196,13 +243,19 @@ def trial(k, out):
             break
         load = k.drive(i)
         k.step(1)
-        if case.kind == "drag" and case.start <= i < case.start + case.duration:
+        if (
+            case.kind in ("drag", "grasp")
+            and case.start <= i < case.start + case.duration
+        ):
             if not k.grab:
                 raise RuntimeError("Drag lost the grab")
             load = k.drag_force.copy()
+        if k.halfloads:
+            load = np.mean(k.halfloads, axis=0).sum(axis=0)
         loads.append(load)
     np.savez_compressed(
         out / "motion.npz",
+        hand_trace=np.asarray(k.hand_trace),
         cloth=cloth,
         poses=poses,
         forces=loads,
@@ -215,7 +268,7 @@ def trial(k, out):
     print("TOTE_CAPTURE", out.name, len(poses), flush=True)
 
 
-def run(app, out, names, repeats, profile="live"):
+def run(app, out, names, repeats, profile="webbing"):
     if dt != 1 / HZ:
         raise RuntimeError("Tote benchmark clock differs from viewer")
     from dataclasses import asdict

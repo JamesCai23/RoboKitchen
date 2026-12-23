@@ -198,3 +198,84 @@ def test_moving_wall_vs_open_mouth():
         assert (
             crossing(np.stack([x, x + p - end]), np.stack([p, p]), rim, cap, x) == zone
         )
+
+
+def test_pull_is_local_and_bounded():
+    from robokitchen.scenes.kitchen.tote import pull
+
+    p = np.array([[-0.08, 0.12, 0.3], [0.03, -0.1, 0.4], [0, 0, 0.0]])
+    h = 1 / 120
+    np.testing.assert_allclose(pull(p, p, p[:2], 70, h), 0)
+    targets = p[:2] + [[0.4, 0, 0.7], [0, 0, 0.01]]
+    f = pull(p, p, targets, 70, h)
+    np.testing.assert_allclose(np.linalg.norm(f, axis=1), [35, 2.9])
+    np.testing.assert_allclose(pull(p + 3, p + 3, targets + 3, 70, h), f)
+    prev = p.copy()
+    prev[2, 2] -= h * 0.1
+    assert np.all(pull(p, prev, targets, 70, h)[:, 2] < f[:, 2])
+
+
+def test_individual_grip_efforts_cannot_cancel_or_hide_an_overload():
+    from robokitchen.evaluation.tote import check_grips
+
+    case = CASES["transfer"]
+    trace = np.zeros((2 * case.steps, 2, 3))
+    i = 2 * case.start
+    trace[i, :, 2] = 20
+    forces = trace.reshape(case.steps, 2, 2, 3).mean(1).sum(1)
+    check_grips(case, forces, trace)
+    trace[i, :, 2] = [36, 4]
+    with pytest.raises(ValueError, match="Per-handle"):
+        check_grips(case, forces, trace)
+    trace[i, :, 2] = 20
+    trace[0, :, 0] = [1, -1]
+    with pytest.raises(ValueError, match="Per-handle"):
+        check_grips(case, forces, trace)
+
+
+def test_placement_requires_carry_retention_and_stable_rest():
+    from robokitchen.evaluation.tote import placed
+
+    case = CASES["transfer"]
+    n = 1 + case.steps // 2
+    path = np.zeros((n, 3))
+    path[105:] = 0.105 * AXES[:, 0]
+    lift, outside, tilt = np.zeros((3, n))
+    lift[100:112] = 65
+
+    def ok():
+        return placed(case, path, lift, outside, tilt)[0]
+
+    assert ok()
+    for values, idx, value in (
+        (lift, 100, 55),
+        (lift, 110, 301),
+        (outside, 81, 1),
+        (tilt, 150, 35),
+    ):
+        old = values[idx]
+        values[idx] = value
+        assert not ok()
+        values[idx] = old
+    path[-1, 0] += 0.008
+    assert not ok()
+    path[-15:] = 0
+    assert not ok()
+    assert placed(CASES["handle"], path, lift, outside, tilt)[0]
+
+
+@pytest.mark.parametrize("profile", [None, "live", "original"])
+def test_protocol_selects_live_controller(monkeypatch, tmp_path, profile):
+    import robokitchen.evaluation.tote as audit
+
+    launched = {}
+    monkeypatch.setattr(cli.data, "verify", lambda: {})
+    monkeypatch.setattr(cli, "launch", lambda *a, **kw: launched.update(kw))
+    monkeypatch.setattr(audit, "evaluate", lambda path: None)
+    argv = ["robokitchen", "verify", "--tote", "--out", str(tmp_path)]
+    if profile:
+        argv.extend(["--profile", profile])
+    monkeypatch.setattr(sys, "argv", argv)
+    cli.main()
+    assert ("handle" in launched["names"]) == (profile != "original")
+    assert launched["profile"] == ("original" if profile == "original" else "webbing")

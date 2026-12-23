@@ -102,7 +102,7 @@ def run():
                 yaw=round(env.yaw, 4),
                 pitch=round(env.pitch, 4),
                 fps=round(fps, 1),
-                name=env.selected,
+                name="tote_handles" if env.holding_straps else env.selected,
                 fixed=env.fixed,
                 force=round(env.force, 3),
                 travel=round(env.travel, 4),

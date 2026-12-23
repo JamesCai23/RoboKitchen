@@ -30,7 +30,7 @@ dt = 1 / 60
 
 
 class Kitchen:
-    tote_profile = "live"
+    tote_profile = "webbing"
 
     def __init__(self, app):
         self.app = app
@@ -133,6 +133,11 @@ class Kitchen:
         tote.GetAttribute("physxDeformableBody:collisionPairUpdateFrequency").Set(1)
         from robokitchen.scenes.kitchen.tote import reinforce
 
+        self.substeps = 2 if self.tote_profile == "webbing" else 1
+        # Resolve external effort throughout TGS iterations, including the
+        # interval where a slack strap becomes taut against a loaded tote.
+        if self.tote_profile == "webbing":
+            ps.CreateEnableExternalForcesEveryIterationAttr(True)
         self.tote = reinforce(stage, self.tote_profile)
         self.prepare(stage)
         self.live = LiveKitchen(stage)
@@ -175,6 +180,7 @@ class Kitchen:
         self.turned = False
         self.control = None
         self.grab = None
+        self.holding_straps = False
         self.selected = None
         self.force = 0.0
         self.travel = 0.0
@@ -197,10 +203,16 @@ class Kitchen:
         from robokitchen.scenes.kitchen.tote import intersect
 
         direction = self.ray(xy)
-        depth = intersect(
-            self.tote, self.eye, direction, hit["distance"] if hit.get("hit") else 8.0
+        fabric = intersect(
+            self.tote,
+            self.eye,
+            direction,
+            hit["distance"] if hit.get("hit") else 8.0,
+            region=True,
         )
-        if depth is not None:
+        region = 0
+        if fabric is not None:
+            depth, region = fabric
             hit = dict(
                 hit=True,
                 rigidBody="/World/tote_insert",
@@ -249,6 +261,21 @@ class Kitchen:
             R.inv().apply(point - center),
             mass,
         )
+        if self.selected == "tote_insert" and self.tote_profile == "webbing":
+            if region:
+                self.holding_straps = True
+                self.hand_last = self.hand_points()
+                self.hand_goal = self.hand_last[:2].copy()
+                self.hand_offset = self.hand_goal - point
+                # Take up the slack without teleporting either loop.
+                self.hand_offset[:, 2] += np.maximum(
+                    0.0, 0.53 + center[2] - self.hand_goal[:, 2]
+                )
+            # Use the same point for feedback and force, centred over both shoulder seams.
+            virtual = center + R.apply([0.0, 0.0, 0.34])
+            self.grab = (self.grab[0], self.grab[1], np.array([0.0, 0.0, 0.34]), mass)
+            self.drag_offset = virtual - point
+            point = virtual
         self.previous = point
         self.initial = point
         self.fixed = False
@@ -334,10 +361,28 @@ class Kitchen:
         p, R = pose
         anchor = p + R.apply(local)
         target = self.eye + self.ray(self.pointer) * self.depth
-        v = (anchor - self.previous) / dt
+        if self.holding_straps:
+            diff = target + self.hand_offset - self.hand_goal
+            self.hand_goal += diff * np.minimum(
+                1.0,
+                (0.55 * dt / self.substeps)
+                / np.maximum(1.0e-8, np.linalg.norm(diff, axis=1, keepdims=True)),
+            )
+            self.handle_forces = self.move_grips(self.hand_goal, self.power)
+            self.drag_force = self.handle_forces.sum(axis=0)
+            self.force = float(np.linalg.norm(self.drag_force))
+            self.travel = float(np.linalg.norm(anchor - self.initial))
+            self.hit = self.hand_last[:2].mean(0).tolist()
+            return
+        bridled = path == "/World/tote_insert" and self.tote_profile == "webbing"
+        if bridled:
+            target += self.drag_offset
+        v = (anchor - self.previous) * (self.substeps / dt)
         self.previous = anchor
         spring = 620.0 * mass
         force = spring * (target - anchor) - 30.0 * mass * v
+        if bridled:
+            force = 940.0 * (target - anchor) - 85.0 * v
         size = np.linalg.norm(force)
         force *= min(1.0, min(self.power, mass * 55) / max(size, 1.0e-8))
         self.drag_force = force
@@ -348,9 +393,12 @@ class Kitchen:
             self.sid,
             key,
             carb.Float3(*force.tolist()),
-            # Distribute a cloth drag through the reinforcement without a long
-            # lever arm on the thin sole. Ordinary rigid picks keep their torque.
-            carb.Float3(*(p if path == "/World/tote_insert" else anchor).tolist()),
+            # Original recordings used the sole even when the pick was high.
+            carb.Float3(
+                *(
+                    p if path == "/World/tote_insert" and not bridled else anchor
+                ).tolist()
+            ),
             "Force",
         )
 
@@ -358,15 +406,43 @@ class Kitchen:
         p, r = self.pose("/World/" + key)
         return p, r.as_matrix()
 
-    def step(self, n):
+    def hand_points(self):
+        from robokitchen.scenes.kitchen.tote import GRIPS
+
+        return np.stack([self.read(name)[0] for name in (*GRIPS, "tote_insert")])
+
+    def move_grips(self, targets, limit):
+        from robokitchen.scenes.kitchen.tote import GRIPS, pull
+
+        pts = self.hand_points()
+        forces = pull(pts, self.hand_last, targets, limit, dt / self.substeps)
+        self.hand_last = pts
+        for name, f, pos in zip(GRIPS, forces, pts[:2]):
+            self.sim.apply_force_at_pos(
+                self.sid,
+                PhysicsSchemaTools.sdfPathToInt("/World/" + name),
+                carb.Float3(*f.tolist()),
+                carb.Float3(*pos.tolist()),
+                "Force",
+            )
+        return forces
+
+    def apply_loads(self):
+        """Session fixtures can refresh their external forces at every substep."""
+
+    def step(self, n, *, before_substep=None):
         if self.control and time.monotonic() - self.held > 0.65:
             self.release()
-        for _ in range(n):
+        h = dt / self.substeps
+        for _ in range(n * self.substeps):
             if self.grab:
                 self.apply()
-            self.sim.simulate(dt, self.t)
+            self.apply_loads()
+            if before_substep is not None:
+                before_substep()
+            self.sim.simulate(h, self.t)
             self.sim.fetch_results()
-            self.t += dt
+            self.t += h
         self.eng.update_transformations(False, True, True)
         self.live.update(self.read, n * dt)
 

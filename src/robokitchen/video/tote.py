@@ -48,6 +48,10 @@ def title(case):
         return "Empty bag" if case.empty else "Loaded bag at rest"
     if kind == "unstitched":
         return "Control  /  stitches removed"
+    if kind == "grasp":
+        return "Viewer handle pull  /  70 N limit"
+    if kind == "transport":
+        return "Lift, move 105 mm and set down  /  70 N limit"
     if kind == "drag":
         return (
             f"Viewer drag  /  {case.newtons:g} N limit  /  {case.ramp / HZ:.2f} s ramp"
@@ -110,7 +114,7 @@ class Panel:
         severity = np.maximum(1 - b["low_ratio"], 1 - b["opening_ratio"])
         if self.case.kind == "squeeze":
             severity = 1 - b["width_ratio"]
-        elif self.case.kind in ("single", "pair"):
+        elif self.case.kind in ("single", "pair", "transport", "grasp"):
             severity = b["front_travel_mm"]
         elif self.case.kind in ("pulse", "drag"):
             severity = (
@@ -185,7 +189,7 @@ class Panel:
             ("Base tilt", "tilt_deg", 180, "°", INK),
             ("Outside now", "outside", len(GROUPS), "", RUST),
         ]
-        if case.kind in ("pair", "single"):
+        if case.kind in ("pair", "single", "transport", "grasp"):
             readings[1:4] = [
                 ("Front clip rise", "front_travel_mm", 850, "mm", TEAL),
                 ("Base + load rise", "joint_rise_mm", 300, "mm", TEAL),

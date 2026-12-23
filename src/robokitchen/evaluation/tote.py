@@ -4,11 +4,9 @@ from dataclasses import dataclass, asdict
 import csv
 import json
 import numpy as np
-from robokitchen.scenes.kitchen.tote import topology
+from robokitchen.scenes.kitchen.tote import topology, AXES
 
 HZ = 60
-a = np.deg2rad(32.42)
-AXES = np.array([[np.cos(a), -np.sin(a), 0], [np.sin(a), np.cos(a), 0], [0, 0, 1.0]])
 GROUPS = {
     "zucchini": [f"zucchini_{i:02d}" for i in range(12)] + ["squash_tip"],
     "lemon": ["lemon_00", "lemon_01"],
@@ -63,6 +61,8 @@ CASES = {
     "pair50": Case("pair", 50, 36),
     "carry50": Case("pair", 50, 90),
     "carry80": Case("pair", 80, 90),
+    "handle": Case("grasp", 70, 240),
+    "transfer": Case("transport", 70, 300),
     "side12": Case("pulse", 12, 18, axis=(1, 0, 0)),
     "side35": Case("pulse", 35, 18, axis=(1, 0, 0)),
     "drag24": Case("drag", 24, 60, dx=0.02, dy=-0.11),
@@ -310,7 +310,7 @@ def validate_load(case, forces):
     if not case.duration:
         return
     actual = forces[start:stop]
-    if case.kind == "drag":
+    if case.kind in ("drag", "transport", "grasp"):
         peak = np.linalg.norm(actual, axis=1).max()
         if not 0.05 < peak <= case.newtons + 0.01:
             raise ValueError("Missing or excessive drag load")
@@ -324,6 +324,43 @@ def validate_load(case, forces):
         raise ValueError("Incorrect force pulse")
 
 
+def check_grips(case, forces, trace):
+    """Check both actuator efforts before averaging over a control interval."""
+    if trace.shape not in ((case.steps, 2, 3), (case.steps * 2, 2, 3)):
+        raise ValueError("Incomplete grip trace")
+    split = trace.reshape(case.steps, -1, 2, 3)
+    if (
+        not np.isfinite(trace).all()
+        or np.linalg.norm(trace, axis=2).max() > case.newtons * 0.5 + 0.001
+        or np.any(split[: case.start])
+        or np.any(split[case.start + case.duration :])
+        or not np.allclose(split.mean(1).sum(1), forces)
+    ):
+        raise ValueError("Per-handle forces do not match the recording")
+
+
+def placed(case, origin, lift, outside, tilt):
+    """Require a sustained loaded lift, gentle limits, and a stable landing."""
+    start = case.start // 2
+    end = (case.start + case.duration) // 2
+    landing = origin[-15:]
+    at_rest = landing.mean(0)
+    move = at_rest - origin[start]
+    goal = 0.105 * AXES[:, 0]
+    error = np.linalg.norm(move - goal)
+    # A dragged handle has no precise XY endpoint. Only the transport
+    # controller has an explicit placement target.
+    ok = (
+        sustained(lift[start:end] >= 60, 12) is not None
+        and np.max(lift) < 300
+        and not np.any(outside)
+        and np.max(tilt) < 30
+        and abs(move[2]) < 0.010
+        and np.max(np.linalg.norm(landing - at_rest, axis=1)) < 0.005
+    )
+    return bool(ok and (case.kind != "transport" or error < 0.035)), move, error
+
+
 def evaluate_case(out, case):
     with np.load(out / "motion.npz") as file:
         data = dict(file)
@@ -331,7 +368,14 @@ def evaluate_case(out, case):
     bodies = (
         1
         + (0 if case.empty else len(PARTS))
-        + {"squeeze": 2, "press": 1, "pair": 2, "single": 1}.get(case.kind, 0)
+        + {
+            "squeeze": 2,
+            "press": 1,
+            "pair": 2,
+            "transport": 2,
+            "grasp": 2,
+            "single": 1,
+        }.get(case.kind, 0)
     )
     poses = data["poses"]
     forces = data["forces"]
@@ -344,6 +388,20 @@ def evaluate_case(out, case):
     ):
         raise ValueError(f"Incomplete or nonfinite trace {out}")
     validate_load(case, forces)
+    if case.kind in ("transport", "grasp"):
+        trace = data["hand_trace"]
+        # Initial recordings also contain the 12 unloaded viewer startup ticks.
+        if len(trace) == 2 * (case.steps + 12) and not np.any(trace[:24]):
+            trace = trace[24:]
+        check_grips(case, forces, trace)
+        save_csv(
+            out / "handles.csv",
+            dict(
+                time_s=np.arange(len(trace)) * case.steps / (HZ * len(trace)),
+                **vectors(trace[:, 0], "front_N"),
+                **vectors(trace[:, 1], "back_N"),
+            ),
+        )
     if not case.empty and (
         data["masses"].shape != (len(PARTS),) or np.any(data["masses"] <= 0)
     ):
@@ -356,7 +414,7 @@ def evaluate_case(out, case):
     local = (cloth - origin[:, None]) @ rot
     rest = data["rest"] @ AXES
     tags = data["tags"]
-    rim, faces = topology(data["faces"], tags)
+    rim, surface = topology(data["faces"], tags)
     base = rest[:, 2] < 0.005
     band = (
         (abs(rest[:, 0]) < 0.07)
@@ -389,11 +447,14 @@ def evaluate_case(out, case):
             magnitude_N=mag,
         ),
     )
-    if case.kind in ("single", "pair"):
+    if case.kind in ("single", "pair", "transport", "grasp"):
         for i, label in enumerate(
             ["front", "back"][: 1 if case.kind == "single" else 2]
         ):
             grip = poses[:, 1 + len(PARTS) + i, :, 3]
+            bag[label + "_speed_m_s"] = np.linalg.norm(
+                np.gradient(grip, 2 / HZ, axis=0), axis=1
+            )
             bag[label + "_travel_mm"] = (grip[:, 2] - grip[at, 2]) * 1000
             tag = 2 if i else -2
             faces = data["faces"]
@@ -418,7 +479,9 @@ def evaluate_case(out, case):
         if np.ptp(bag["pad_height_mm"]) < 50:
             raise ValueError("Press did not approach")
 
-    goods, lost, payload_z = items(out, case, data, local, rim, faces, rot, origin, at)
+    goods, lost, payload_z = items(
+        out, case, data, local, rim, surface, rot, origin, at
+    )
     bag["outside"] = lost
     if payload_z is not None:
         bag["payload_rise_mm"] = (payload_z - payload_z[at]) * 1000
@@ -438,6 +501,9 @@ def evaluate_case(out, case):
             "press": "top plate",
             "single": "front clip",
             "pair": "both clips",
+            "drag": "viewer pick",
+            "transport": "both clips",
+            "grasp": "both clips",
         }.get(case.kind, "insert"),
         impulse_norm_Ns=round(float(mag.sum() / HZ), 3),
         max_tilt_deg=round(float(bag["tilt_deg"].max()), 2),
@@ -482,7 +548,10 @@ def evaluate_case(out, case):
     if payload_z is not None:
         report["peak_joint_rise_mm"] = round(float(bag["joint_rise_mm"][at:].max()), 2)
     for key in bag:
-        if key.endswith(("_travel_mm", "_gap_mm", "_edge_p95")) and key != "pad_gap_mm":
+        if (
+            key.endswith(("_travel_mm", "_gap_mm", "_edge_p95", "_speed_m_s"))
+            and key != "pad_gap_mm"
+        ):
             report[key] = round(float(bag[key].max()), 3)
     if case.duration:
         report["load_start_s"] = case.start / HZ
@@ -496,7 +565,7 @@ def evaluate_case(out, case):
         retained=not report["exited"],
         floor_bound=not report["below_floor"],
     )
-    if case.kind in ("single", "pair"):
+    if case.kind in ("single", "pair", "transport", "grasp"):
         # Distinguish lifting the handles from carrying the payload.
         report["check"]["carried"] = (
             sustained(
@@ -506,6 +575,14 @@ def evaluate_case(out, case):
             )
             is not None
         )
+    if case.kind in ("grasp", "transport"):
+        passed, move, error = placed(
+            case, origin, bag["joint_rise_mm"], lost, bag["tilt_deg"]
+        )
+        report["check"]["placed"] = passed
+        report["landing_delta_mm"] = (move * 1000).round(2).tolist()
+        if case.kind == "transport":
+            report["placement_error_mm"] = round(float(error * 1000), 2)
     (out / "result.json").write_text(
         json.dumps(report, indent=2, allow_nan=False) + "\n"
     )
@@ -515,7 +592,8 @@ def evaluate_case(out, case):
 def evaluate(folder):
     info = json.loads((folder / "tote.json").read_text())
     if (
-        info["profile"] not in ("live", "wide", "seams", "balanced")
+        info["profile"]
+        not in ("live", "original", "wide", "seams", "balanced", "webbing")
         or info["schema"] != 1
         or info["hz"] != HZ
         or info["groups"] != GROUPS
@@ -553,6 +631,8 @@ def evaluate(folder):
                 "horizontal_mm",
                 "peak_joint_rise_mm",
                 "carried",
+                "placed",
+                "placement_error_mm",
                 "min_height_mm",
                 "min_p10_mm",
                 "min_opening_cm2",
@@ -582,6 +662,8 @@ def evaluate(folder):
                     r["horizontal_mm"],
                     r.get("peak_joint_rise_mm"),
                     r["check"].get("carried"),
+                    r["check"].get("placed"),
+                    r.get("placement_error_mm"),
                     *[
                         r[k]["min"]
                         for k in ("height_mm", "low_mm", "opening_cm2", "width_mm")

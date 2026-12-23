@@ -1,5 +1,21 @@
 # Validation protocol
 
+## Interactive tote · reinforced webbing
+
+Using the same pinned 8245491 assets, the [load protocol](tote.md) produced 31 Isaac Sim recordings across 23 conditions. A separate kitchen regression exercised 87 movable bodies and the appliances. The upper webbing averaged 348 mm after settling and 347 mm after that cycle.
+
+| Test | Observations |
+| --- | --- |
+| Loaded rest, 60 s | Minimum rim P10 of 316 mm after settling. Removing the stitches and shoulder constraints reduced it to 104 mm and triggered local folding and collapse. |
+| Squeeze, 25 N per side | Empty midsection width changed from 228 to 102 to 231 mm. With 3.724 kg of groceries and a longer 3 s hold it went from 235 to 149 to 243 mm. |
+| Base pulse, 64.8 N | All three trials retained all 14 groups. The insert rose 52–53 mm (rounded). |
+| Table panel drag, 24 N limit | Three trials retained the payload. Peak tilt was 0.18°. The short drag scarcely moved the base. |
+| Table loop drag, 70 N limit | Three lifts with a shared payload and sole rise of 76–88 mm. All three settled upright. |
+| Two-handle transport, 105 mm target | All three met the placement checks, including retention. Peak joint rise was 183–190 mm. Landing error ranged from 13.9 to 19.2 mm. |
+| Stress controls | 24 N did not sustain a loaded lift. Unregulated pulls of 50 and 80 N for 1.5 s over-lifted the insert by reaching heights of 1.42 and 1.62 m above its start. These tests exercise failure modes outside normal use. |
+
+These are observations from a small sample. Item-center checks do not certify full surface clearance. The live viewer uses an assisted two-handle pickup. The recorded robot does not perform this grasp.
+
 ## 0.3 · Instruction tasks and interactive kitchen
 
 [Dataset 8245491](https://huggingface.co/datasets/JamesCai678/RoboKitchen/tree/8245491bf1d0a650b47072861096f996263a75ed) adds the scene authoring sources beside the existing assets. All 168 manifest entries were checked. The 29 USD stages resolved within the package. A separate rebuild from the dataset copy used the included beef asset. The interactive entry opened with 5,553 prims.
@@ -9,7 +25,7 @@
 | [Preparation](../src/robokitchen/tasks/slice_zucchini) | The guided stroke split at tick 28 with 410.12 mm² exposed and a 7.47 N split load. Zero feed and zero force left one body and failed the contact and split checks. |
 | [Cleanup](../src/robokitchen/tasks/clean_kitchen) | Supplied 395.44 mL, drained 378.15 mL, residual basin water 17.29 mL. Four burners off, tap off, both doors closed, no spills. The 24 s and 50 s development runs failed at 65.94 mL and 30.99 mL respectively. The 125 s task allows the last film of water to drain. All runs used the same 20 mL threshold. |
 | [Cooking](../src/robokitchen/tasks/skillet_mix) | Rescored two archived 830 s recordings. The feedback run passed with 15/16 and 12/12 ready. The earlier batch transfer control failed with 12/16 and 7/12. A separate new smoke test covered 260 steps. |
-| [Tote](../src/robokitchen/scenes/kitchen/tote.py) | The upper webbing averaged 343 mm above the bottom after settling and 340 mm after the appliance cycle. The camera picked the cloth. Six 60 Hz upward pulses at 64.8 N on its mobile insert moved the insert up 80 mm. A [separate load audit](tote.md) reproduced loss of contents despite a short lift. In three 64.8 N repeats, 7, 8 and 1 items ended outside. One of three default-limit viewer drags tipped the tote. |
+| [Original tote](../src/robokitchen/scenes/kitchen/tote.py) | The upper webbing averaged 343 mm above the bottom after settling and 340 mm after the appliance cycle. The camera picked the cloth. Six 60 Hz upward pulses at 64.8 N on its mobile insert moved the insert up 80 mm. A [separate load audit](tote.md) reproduced loss of contents despite a short lift. In three 64.8 N repeats, 7, 8 and 1 items ended outside. One of three default-limit viewer drags tipped the tote. |
 | [Viewer probe](../apps/kitchen/probe.py) | 87 individual force responses including stacked items, 65 cold products retained after door cycling, four burners, pan temperatures, faucet, drain and reset passed together. |
 
 These are observations from specific runs. GPU cloth dynamics can vary. The cooking result checks archived state with the new evaluator. It is independent of the guide's smoke test.

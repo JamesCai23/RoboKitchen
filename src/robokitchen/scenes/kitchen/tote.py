@@ -1,10 +1,27 @@
-"""A thin, mobile insert with stitched webbing for the live canvas tote.
+"""Mobile base, tension-only handle reinforcement and compliant cloth panels.
 
 The sole is the only extra collider. The stitched seam samples constrain
-shape in the insert frame. Handles and free panels remain PhysX cloth.
+shape in the insert frame. The fabric remains PhysX cloth. Noncolliding grip masses share its motion.
 """
 
 import numpy as np
+
+ANGLE = 32.42
+YAW = np.deg2rad(ANGLE)
+AXES = np.array(
+    [[np.cos(YAW), -np.sin(YAW), 0], [np.sin(YAW), np.cos(YAW), 0], [0, 0, 1.0]]
+)
+GRIPS = ("grip_front", "grip_back")
+
+
+def pull(points, previous, targets, limit, h):
+    """Two independent, force-limited end effectors with loaded damping."""
+    velocity = (points - previous) / h
+    effort = 290 * (targets - points[:2]) - 5.2 * velocity[:2] - 17 * velocity[2]
+    return effort * np.minimum(
+        1.0,
+        0.5 * limit / np.maximum(1.0e-8, np.linalg.norm(effort, axis=1, keepdims=True)),
+    )
 
 
 def topology(faces, tags):
@@ -64,7 +81,7 @@ def stitches(xyz, tags, faces):
     return np.array(ids)
 
 
-def reinforce(stage, profile="live"):
+def reinforce(stage, profile="webbing"):
     import omni.physx
     from pxr import UsdGeom as G, UsdPhysics as P, Gf, Vt
 
@@ -94,9 +111,9 @@ def reinforce(stage, profile="live"):
     P.RigidBodyAPI.Apply(p)
     P.MassAPI.Apply(p).CreateMassAttr(0.18)
     base = G.Cube.Define(stage, "/World/tote_insert/sole")
-    wide = profile in ("wide", "balanced")
+    wide = profile in ("wide", "balanced", "webbing")
     base.AddTranslateOp().Set((0, 0, 0.001 if wide else 0.0005))
-    base.AddRotateZOp().Set(32.42)
+    base.AddRotateZOp().Set(ANGLE)
     base.AddScaleOp().Set((0.422, 0.264, 0.003) if wide else (0.29, 0.168, 0.002))
     base.CreateSizeAttr(1.0)
     base.MakeInvisible()
@@ -111,7 +128,7 @@ def reinforce(stage, profile="live"):
     a.Set(a.Get() + Gf.Vec3d(-0.022, 0.035, 0.033))
     ids = np.flatnonzero((tags == 3) & (xyz[:, 2] > 0.05))[::12]
     ids = np.r_[ids, np.flatnonzero(xyz[:, 2] < 0.004)[::32]]
-    if profile in ("balanced", "seams"):
+    if profile in ("balanced", "seams", "webbing"):
         ids = stitches(
             xyz,
             tags,
@@ -124,10 +141,77 @@ def reinforce(stage, profile="live"):
     att.GetAttribute("omniphysics:localPositionsSrc1").Set(
         Vt.Vec3fArray.FromNumpy(xyz[ids].astype("f"))
     )
+    if profile == "webbing":
+        # Effective mass distribution of the base and reinforced seams.
+        # Estimates in insert coordinates, not measured canvas properties.
+        from pxr import PhysxSchema as Physx
+
+        mass = P.MassAPI(p)
+        mass.CreateCenterOfMassAttr(Gf.Vec3f(0, 0, 0.11))
+        mass.CreateDiagonalInertiaAttr(Gf.Vec3f(0.008, 0.010, 0.005))
+        dynamics = Physx.PhysxRigidBodyAPI.Apply(p)
+        dynamics.CreateAngularDampingAttr(3.0)
+        dynamics.CreateSolverPositionIterationCountAttr(32)
+        dynamics.CreateSolverVelocityIterationCountAttr(4)
+        clips(stage, rest, tags, GRIPS, reinforced=True, visible=False)
     return skin
 
 
-def intersect(skin, eye, direction, limit):
+def clips(stage, rest, tags, names, reinforced=False, visible=True):
+    """Attach free, force-driven test masses to the tagged ends of the straps."""
+    from pxr import UsdGeom, UsdPhysics, PhysxSchema, Gf, Vt
+
+    origin = stage.GetPrimAtPath("/World/tote").GetAttribute("xformOp:translate").Get()
+    for tag, name in zip((-2, 2), names):
+        ids = np.flatnonzero(tags == tag)
+        if not len(ids):
+            raise ValueError("Handle patch missing")
+        center = rest[ids].mean(0)
+        clip = UsdGeom.Sphere.Define(stage, "/World/" + name)
+        clip.AddTranslateOp().Set(origin + Gf.Vec3d(*map(float, center)))
+        clip.CreateRadiusAttr(0.014)
+        clip.CreateDisplayColorAttr([(0.98, 0.32, 0.065)])
+        prim = clip.GetPrim()
+        UsdPhysics.RigidBodyAPI.Apply(prim)
+        mass = UsdPhysics.MassAPI.Apply(prim)
+        mass.CreateMassAttr(0.055)
+        mass.CreateDiagonalInertiaAttr(Gf.Vec3f(0.000012))
+        rig = PhysxSchema.PhysxRigidBodyAPI.Apply(prim)
+        if reinforced:
+            tie(stage, tag, prim)
+        if not visible:
+            clip.MakeInvisible()
+        rig.CreateMaxLinearVelocityAttr(0.6)
+        rig.CreateAngularDampingAttr(4.0)
+        link = stage.DefinePrim("/World/pinch_" + name, "OmniPhysicsVtxXformAttachment")
+        link.GetRelationship("omniphysics:src0").SetTargets(["/World/tote/sim_mesh"])
+        link.GetRelationship("omniphysics:src1").SetTargets([prim.GetPath()])
+        link.GetAttribute("omniphysics:vtxIndicesSrc0").Set(ids.tolist())
+        link.GetAttribute("omniphysics:localPositionsSrc1").Set(
+            Vt.Vec3fArray.FromNumpy((rest[ids] - center).astype("f"))
+        )
+
+
+def tie(stage, tag, prim):
+    """Two unilateral strap lengths per grip. Shoulder positions are in the
+    insert frame, near the measured mesh-to-web joins on each side.
+    """
+    from pxr import Gf, UsdPhysics as P
+
+    for i, x in enumerate((-0.042, 0.122) if tag == -2 else (-0.106, 0.06)):
+        center = Gf.Vec3f(
+            *map(float, AXES @ np.array([x, (-0.128 if tag < 0 else 0.128), 0.337]))
+        )
+        joint = P.DistanceJoint.Define(stage, f"/World/tension_{prim.GetName()}_{i}")
+        joint.CreateBody0Rel().SetTargets(["/World/tote_insert"])
+        joint.CreateBody1Rel().SetTargets([prim.GetPath()])
+        joint.CreateLocalPos0Attr(center)
+        joint.CreateLocalPos1Attr(Gf.Vec3f(0))
+        joint.CreateMaxDistanceAttr(0.215)
+        joint.CreateMinDistanceAttr(-1.0)
+
+
+def intersect(skin, eye, direction, limit, *, region=False):
     """Test the visible cloth triangles on mouse-down, including soft handles.
 
     Scene queries can skip deformable meshes. A closer shelf or product
@@ -153,4 +237,9 @@ def intersect(skin, eye, direction, limit):
     t = inv * dot(ac, q)
     mask = (u >= 0) & (v >= 0) & (u + v <= 1) & (t > 0) & (t < limit)
     if mask.any():
-        return float(t[mask].min())
+        idx = int(np.argmin(np.where(mask, t, np.inf)))
+        if region:
+            tags = np.asarray(skin.GetCustomDataByKey("toteRegions"))
+            tag = int(np.median(tags[faces[idx]]))
+            return float(t[idx]), tag if abs(tag) in (1, 2) else 0
+        return float(t[idx])

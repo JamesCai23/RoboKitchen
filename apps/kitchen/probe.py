@@ -176,6 +176,9 @@ def exercise(folder):
 
     # Push each rigid body at its own origin and sample the measured PhysX pose.
     def lift(names, acceleration, cap=24.0):
+        k.step(1, before_substep=lambda: push(names, acceleration, cap))
+
+    def push(names, acceleration, cap):
         for n in names:
             obj = bodies[n]
             key = PhysicsSchemaTools.sdfPathToInt(str(obj.GetPath()))
@@ -187,7 +190,6 @@ def exercise(folder):
                 carb.Float3(*xyz(n).tolist()),
                 "Force",
             )
-        k.step(1)
 
     k.camera("table")
     snapshot("standing")

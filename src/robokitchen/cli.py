@@ -34,7 +34,7 @@ def main():
     )
     check.add_argument(
         "--profile",
-        choices=["live", "wide", "seams", "balanced"],
+        choices=["live", "original", "wide", "seams", "balanced", "webbing"],
         help="Tote construction for the isolated test",
     )
     check.add_argument("--repeat", type=int, help="Repeat each tote case from reset")
@@ -81,7 +81,12 @@ def main():
         if a.tote is not None:
             from .evaluation.tote import CASES, evaluate
 
-            names = a.tote or list(CASES)
+            profile = "webbing" if a.profile in (None, "live") else a.profile
+            names = a.tote or [
+                key for key in CASES if profile == "webbing" or key != "handle"
+            ]
+            if "handle" in names and profile != "webbing":
+                parser.error("The viewer handle test requires the webbing profile")
             if len(set(names)) != len(names) or set(names) - CASES.keys():
                 parser.error("Select distinct tote cases from " + ", ".join(CASES))
             if a.repeat is not None and a.repeat < 1:
@@ -98,7 +103,7 @@ def main():
                 target,
                 names=names,
                 repeats=a.repeat or 1,
-                profile=a.profile or "live",
+                profile=profile,
             )
             evaluate(target)
             print(target / "evaluation.json")
