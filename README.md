@@ -15,10 +15,8 @@
 ## Why Kitchen?
 
 - **Real-time & time-sensitive:** Cooking imposes strict temporal constraints. Agents must act under wall-clock deadlines and respond to emergent events as they unfold.
-- **Hard-to-simulate multi-physics:** Thermal, mechanical, and chemical state transitions continuously reshape the scene. Existing robotics benchmarks rarely model fine-grained ingredients, utensils, or non-mechanical dynamics—leaving realistic kitchen environments largely unexplored.
+- **Omni-modal & multi-physics:** Cooking cannot be solved by vision alone—agents must perceive coupled **visual, mechanical, thermal, and acoustic** cues (e.g., browning, cutting resistance, heat, and sizzle). Existing robotics benchmarks rarely model fine-grained ingredients, utensils, or these non-mechanical dynamics.
 - **Core household milestone:** Reliable manipulation and multi-step cooking are foundational capabilities for general-purpose household robots.
-
-> **Repository layout:** This GitHub repo hosts the simulator, policies, evaluators, and video utilities. The [Hugging Face dataset](https://huggingface.co/datasets/JamesCai678/RoboKitchen) hosts the ready-to-load USD scenes, 3D assets, materials, robot models, and $\pi_1$ replay.
 
 ---
 
