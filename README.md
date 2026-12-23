@@ -38,6 +38,10 @@ robokitchen render 0 539 1078 --out runs/pi1
 
 Film captures one still per shot with `--preview`. The full command encodes `cook.mp4` with a stereo track and a shot table. It needs FFmpeg, DejaVu Sans Mono and WenQuanYi Zen Hei on Linux. Measurements are recorded during cooking. Film reads them offline. For a fixed-schedule control use `robokitchen cook --baseline --out runs/control`. Use different output folders for each trial. `review` checks the episode ledgers, prints recipe readiness separately and runs FCL on selected saved PhysX poses. MuJoCo is a reduced comparison backend without native contact patches.
 
+## Interactive kitchen
+
+The [live viewer](apps/kitchen/README.md) launches a robot-free Isaac Sim camera with spring forces, mobile controls and six views. It uses the same versioned data. The runtime and viewer stay in this repository. Meshes, textures, USD layers and archival footage stay on Hugging Face.
+
 ## Scene and policy API
 
 * Open `scenes/kitchen_01/scene.usda` in Isaac Sim for the layered interactive kitchen. Python owns room and food evolution. A skillet rollout mounts a session-only local physics scene containing the source skillet, turner, portions and serving vessel. Room state stays bound to the kitchen.

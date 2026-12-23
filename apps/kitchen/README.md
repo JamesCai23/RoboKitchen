@@ -1,0 +1,30 @@
+# Live kitchen
+
+The viewer streams 1152 × 648 RTX frames from a shared Isaac Sim session. It opens the versioned kitchen in an anonymous USD session layer, hides the recorded robot and actuators, releases position drives and keeps the joint limits. It uses GPU dynamics and a cloth preset tuned for an interactive frame budget. It leaves the dataset and π₁ replay unchanged.
+
+## Run locally
+
+Use the repository checkout and the Isaac Sim Python environment described in the [main guide](../../README.md). Install the extra dependencies with `python -m pip install -e '.[live,data]'`, accept the applicable Isaac Sim license and fetch the dataset first. Set GPU to an available host device index. The launch guard shares a lock with the offline tasks. The second command runs in another terminal with the same environment.
+
+```sh
+GPU=0 python apps/kitchen/supervisor.py sim
+python apps/kitchen/supervisor.py web
+```
+
+The default viewer listens on a mode-restricted Unix socket inside `/dev/shm/rk-$UID`. To view it over a private SSH connection, replace USER, HOST and REMOTE_UID with the simulation account details. Run on your own workstation and visit http://127.0.0.1:8989.
+
+```sh
+ssh -N -L 127.0.0.1:8989:/dev/shm/rk-REMOTE_UID/live.sock USER@HOST
+```
+
+Keep this trusted socket private. Do not publish it to the Internet. An operator can install a separate authenticated access adapter via RK_ACCESS_DIR. Its `access.listeners(root,local)` must return distinct private and authenticated Unix socket paths and an aiohttp middleware that checks the bound socket, identity, issuer, audience, expiry, host and origin. The web session closes when the authenticated expires timestamp is reached. Credentials and deployment adapters stay on the host. The optional RK_FONT_DIR serves outfit.woff2 and dmmono.woff2. System fonts are the fallback.
+
+## Operate
+
+* Choose a preset to jump to the stove, fridge, table, sink, drawers or room. WASD flies relative to the camera, Q and E lower and raise it. Hold Shift to move faster.
+* Right drag rotates the camera. Left drag applies a damped spring at a raycast hit on a dynamic rigid body. Look mode swaps the buttons. Scroll to fly. While holding a handle, scroll up to pull and down to push. On touch screens use pinch for depth.
+* The slider caps force at 1–80 N. A second mass-dependent cap protects light objects. The overlay shows applied force and distance traveled by the grab point. Space pauses, F enters fullscreen. Reset reloads the scene for everyone.
+* A single viewer controls the shared view at a time. Control becomes available after four seconds of inactivity or on disconnect. Missing drag and key updates expire after about 0.65 seconds.
+* The worker integrates at 60 Hz in simulation time with at most five steps per rendered frame. Slow frames can slow the clock. A few seconds without viewers pauses updates. After another 300 seconds the worker exits and releases its memory and the shared lock. The next viewer starts a fresh session. RK_IDLE_SECONDS configures this delay.
+
+The camera flies freely within a bounded volume and can pass through scene geometry. Static surfaces remain fixed. The bag deforms passively under gravity and contact. Direct cloth vertex dragging, appliance heat, food fracture, recipe control and sound are outside this viewer. Use the separate task commands for those experiments.

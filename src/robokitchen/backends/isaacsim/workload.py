@@ -95,7 +95,7 @@ def problems(s, starting):
     return trouble
 
 
-def run(args):
+def run(args, *, worker=None):
     gpu = int(os.environ.get("GPU", "0"))
     home = Path.home() / ".cache" / "real2sim"
     home.mkdir(parents=True, exist_ok=True)
@@ -131,8 +131,13 @@ def run(args):
                 PXR_WORK_THREAD_LIMIT=str(count),
             )
             env["R2S_THREADS"] = str(count)
+            entry = (
+                [str(worker)]
+                if worker is not None
+                else ["-m", "robokitchen.backends.isaacsim.worker"]
+            )
             child = subprocess.Popen(
-                [sys.executable, "-m", "robokitchen.backends.isaacsim.worker", *args],
+                [sys.executable, *entry, *args],
                 env=env,
             )
 
@@ -148,6 +153,9 @@ def run(args):
                         why = problems(s, False)
                     except (OSError, subprocess.SubprocessError, ValueError) as exc:
                         why = ["monitor: " + str(exc)]
+                    if log.tell() > 8 * MiB:
+                        log.seek(0)
+                        log.truncate()
                     log.write(json.dumps(dict(**s, warnings=why)) + "\n")
                     log.flush()
                     strikes = strikes + 1 if why else 0

@@ -25,3 +25,23 @@ Use the same seed 43 and 830 s schedule for comparisons. PhysX uses 300 Hz with 
 The recipe requires every piece delivered and seasoned, no escape, and at least two thirds of **each ingredient** in the interval [1.5, 2.5). Scores are continuous estimates derived from the food state. The policy never reads the final score. The dosages are scaled estimates. Portions can leave before the final broth and garnish. The recipe criterion checks salt, aroma and particulate uptake, without requiring every piece to receive every late addition.
 
 The native fixed schedule yielded 8/16 zucchini and 8/12 mushrooms in band. Adding batch transfers alone yielded 12/16 and 7/12. That candidate is a failed control. Its 702 saved film frames had sampled visible depths up to 0.74 mm for food and 0.76 mm for the turner. A separate full episode witness reached 9.50 mm of PhysX proxy overlap at 743.54 s, outside the edit. This is why the runtime ledger, independent hull check and visible mesh audit are reported separately.
+
+## Full feedback run
+
+With the same seed and scoring interval the feedback controller served all 28 portions. The zucchini finished with 15 of 16 in band and one under. All 12 mushrooms were in band. Both groups met the seasoning test. Twenty-five pieces registered tool contact and none escaped. The controller withdrew 143 times and accounted for 4.65 kJ of shallow-gap heat transfer. Service moves batches to the plate by command. Nineteen pieces left before the final liquid addition. This acceptance test covers the simulated recipe. A physical robot would need its own serving controller.
+
+The 830 s run took 815.6 s of wall time for 16,600 coupled ticks, 1.018× average. Median tick latency was 38.0 ms and p95 was 73.7 ms. Of these ticks 6,452 exceeded 50 ms. This throughput excludes the separate RGB rendering and stereo soundtrack. The 35.1 s edit samples 702 frames. It compresses time and skips intervals.
+
+| Check | Observation | Scope |
+| --- | --- | --- |
+| PhysX contact ledger | Maximum reported overlap 2.01 mm | Full run, solver-reported contacts |
+| Independent FCL witness | 9.61 mm against the pan at 767.21 s | Saved peak state, rebuilt collision proxies |
+| Independent FCL food pairs | 37 frames over 1 mm, peak 21.59 mm | Rigid proxy hulls at the 702 sampled times |
+| Deformed food mesh test | 27 frames over 1 mm, peak 5.00 mm | Sampled vertices at the same 702 times |
+| Deformed food vs turner | No detected crossings | Same sampling, excludes pan and serving bowl |
+
+The largest food-pair witness was pieces 3 and 8 at 640.15 s, frame 422 of the edit. The hull result and visible depths use different representations. The independent checks remain open geometry issues. Unsampled motion can contain other crossings.
+
+For each of zucchini, mushroom and eggplant the cold turner control left the piece intact. The warm turner and cold knife strokes each produced a split in the separate fracture test. Material properties and heat transfer remain estimates.
+
+The original full-run dynamics used the initial exported scene. The final archive adds the live clearance layer. The final wheel and downloaded assets were checked with the native smoke case, stage traversal and movie replay. The full episode has not been rerun after that placement adjustment.
