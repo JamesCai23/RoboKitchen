@@ -36,9 +36,9 @@ This runs the assisted reference policy, evaluates the recorded episode and writ
 
 ## Scene Real2Sim from a robot video demo
 
-The π₁ demo supplies the room layout, prop placement, robot motion and camera reference. [Kitchen 01](https://huggingface.co/datasets/JamesCai678/RoboKitchen/tree/8245491bf1d0a650b47072861096f996263a75ed/scenes/kitchen_01) includes an interactive USD scene and the original 1,079-frame simulation replay. The [viewer](apps/kitchen/README.md) starts with empty pans, movable groceries and no robot. Its session layer leaves the recorded take intact.
+The π₁ demo supplies the room layout, prop placement, robot motion and camera reference. [Kitchen 01](https://huggingface.co/datasets/JamesCai678/RoboKitchen/tree/d8887ef079334bd830a1a3343e19deecdb854737/scenes/kitchen_01) includes an interactive USD scene and the original 1,079-frame simulation replay. The [viewer](apps/kitchen/README.md) starts with empty pans, movable groceries and no robot. Its session layer leaves the recorded take intact.
 
-GitHub holds the simulator, policies, evaluators and video tools. Hugging Face holds the scene, assets, textures, replay and [scene authoring scripts](https://huggingface.co/datasets/JamesCai678/RoboKitchen/tree/8245491bf1d0a650b47072861096f996263a75ed/authoring/kitchen_01). You can load the published scene directly.
+GitHub hosts the simulator, policies, evaluators and video tools. The Hugging Face dataset contains the ready-to-load scene, assets, materials, robot model and π₁ replay.
 
 ## Task Real2Sim from a recipe or cooking video
 
