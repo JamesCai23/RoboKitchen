@@ -42,7 +42,7 @@ def main():
 
         name = options.get("task")
         spec = tasks.config(name) if name else {}
-        if command == "tote" or spec.get("runtime") == "interactive":
+        if command in ("tote", "realtime") or spec.get("runtime") == "interactive":
             # The live scene owns its stage, including interactive GPU dynamics.
             stage = None
         else:
@@ -57,7 +57,19 @@ def main():
             stage = ctx.get_stage()
             stage.SetEditTarget(stage.GetSessionLayer())
         if command == "run":
-            tasks.run(name, app, stage, out, options["policy"])
+            tasks.run(
+                name,
+                app,
+                stage,
+                out,
+                options["policy"],
+                timing=options.get("timing"),
+                latency_ms=options.get("latency_ms", 0),
+            )
+        elif command == "realtime":
+            from robokitchen.backends.isaacsim.benchmark import verify
+
+            verify(app, out)
         elif command == "tote":
             from robokitchen.backends.isaacsim.tote import run
 

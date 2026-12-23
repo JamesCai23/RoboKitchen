@@ -4,31 +4,9 @@ from dataclasses import dataclass, asdict
 import csv
 import json
 import numpy as np
-from robokitchen.scenes.kitchen.tote import topology, AXES
+from robokitchen.scenes.kitchen.tote import topology, AXES, GROUPS, PARTS
 
 HZ = 60
-GROUPS = {
-    "zucchini": [f"zucchini_{i:02d}" for i in range(12)] + ["squash_tip"],
-    "lemon": ["lemon_00", "lemon_01"],
-    **{
-        n: [n]
-        for n in (
-            "apple_1",
-            "banana",
-            "hot_sauce",
-            "cleaner",
-            "red_cleaner",
-            "juice",
-            "pasta",
-            "tissue",
-            "can_0",
-            "can_1",
-            "can_2",
-            "can_3",
-        )
-    },
-}
-PARTS = sum(GROUPS.values(), [])
 
 
 @dataclass(frozen=True)

@@ -3,8 +3,13 @@
 import json
 from contextlib import contextmanager
 from . import DT, CFG
-from .task import Action, Task
+from .task import Action, Task, expert
 from .service import Service
+
+
+def recipe(instruction, observation):
+    """Example policy using only the detached pan temperatures and recipe clock."""
+    return expert(round(observation["t"], 4), float(observation["pan_C"].mean()))
 
 
 @contextmanager
@@ -18,7 +23,7 @@ def environment(stage):
         yield task
 
 
-def run(app, stage, out, spec, controller):
+def run(app, stage, out, spec, controller, *, clock=None):
     from robokitchen.video.recording import record
 
     if (
@@ -42,6 +47,7 @@ def run(app, stage, out, spec, controller):
             out,
             service=None if controller else Service(),
             policy=policy if controller else None,
+            clock=clock,
         )
 
 

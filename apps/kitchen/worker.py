@@ -1,5 +1,7 @@
 """Single-owner Kit runtime. Commands arrive via a user-private Unix datagram socket."""
 
+from copy import deepcopy
+from contextlib import closing
 import json, os, socket, struct, time, traceback
 from pathlib import Path
 
@@ -22,12 +24,23 @@ app = SimulationApp(
     )
 )
 import carb
-from robokitchen.backends.isaacsim.live import Kitchen, dt
+from robokitchen.backends.isaacsim.live import Kitchen, encode_frame
+from robokitchen.core.realtime import Cadence, Latest
 
 CACHE = Path(os.environ["RK_STATE"])
 
 
-def run():
+def publish(image, info, requested):
+    frame = encode_frame(image)
+    info["request_to_jpeg_ms"] = round(1000 * (time.monotonic() - requested), 2)
+    info["at"] = time.time()
+    header = json.dumps(info, allow_nan=False, separators=(",", ":")).encode()
+    path = CACHE / "frame.tmp"
+    path.write_bytes(struct.pack("!I", len(header)) + header + frame)
+    path.replace(CACHE / "frame")
+
+
+def run(output):
     sock = socket.socket(socket.AF_UNIX, socket.SOCK_DGRAM)
     target = CACHE / "input.sock"
     target.unlink(missing_ok=True)
@@ -41,14 +54,18 @@ def run():
         ("ambientOcclusion/enabled", True),
     ]:
         st.set("/rtx/" + k, v)
-    env = Kitchen(app)
+    env = Kitchen(app, adaptive_tote=os.environ.get("RK_IDLE_TOTE", "1") == "1")
+    display_hz = int(os.environ.get("RK_DISPLAY_HZ", "15"))
+    env.settle_tote()
     lastwall = last = time.monotonic()
     active = last + 8.0
     lastreset = last
     fps = 0.0
-    accum = 0.0
+    cadence = Cadence(last, display_hz=display_hz, batch=5)
+    sleeping = False
     idle_seconds = max(20.0, float(os.environ.get("RK_IDLE_SECONDS", "300")))
     while app.is_running():
+        output.check()
         start = time.monotonic()
         for _ in range(96):
             try:
@@ -63,6 +80,12 @@ def run():
                 lastreset = start
             try:
                 env.command(cmd)
+                if cmd[0] == "reset":
+                    env.settle_tote()
+                if cmd[0] in ("reset", "pause"):
+                    last = start = time.monotonic()
+                    cadence.restart(start)
+                    active = start + 3.0
             except Exception:
                 if cmd[0] == "reset":
                     raise
@@ -74,21 +97,26 @@ def run():
         if start > active:
             env.release()
             env.keys.clear()
+            sleeping = True
             time.sleep(0.08)
             last = time.monotonic()
             continue
-        elapsed = min(0.11, start - last)
+        if sleeping:
+            cadence.restart(start)
+            sleeping = False
+        env.move(min(0.11, start - last))
         last = start
-        env.move(elapsed)
-        if not env.paused:
-            accum += elapsed
-            steps = min(5, int(accum / dt))
-            accum %= dt
+        steps, draw = cadence.due(start)
+        if steps and not env.paused:
             env.step(steps)
-        frame = env.frame()
-        if frame:
+        if not draw:
+            time.sleep(cadence.delay(time.monotonic()))
+            continue
+        requested = time.monotonic()
+        frame = env.rgb_frame()
+        if frame is not None:
             fps = (
-                0.88 * fps + 0.12 / max(1 / 18, start - lastwall)
+                0.88 * fps + 0.12 / max(1 / display_hz, start - lastwall)
                 if start - lastwall < 1.0
                 else 0.0
             )
@@ -107,21 +135,24 @@ def run():
                 force=round(env.force, 3),
                 travel=round(env.travel, 4),
                 power=env.power,
-                appliances=env.live.stats,
+                appliances=deepcopy(env.live.stats),
                 dial_pick=env.dial_pick,
-                at=time.time(),
+                lag_ms=0
+                if env.paused
+                else round(cadence.lag(time.monotonic()) * 1000, 2),
+                tote_sleeping=bool(env.idle_tote and env.idle_tote.sleeping),
+                display_skips=cadence.skipped,
+                jpeg_skips=output.dropped,
             )
-            header = json.dumps(info, allow_nan=False, separators=(",", ":")).encode()
-            path = CACHE / "frame.tmp"
-            path.write_bytes(struct.pack("!I", len(header)) + header + frame)
-            path.replace(CACHE / "frame")
+            output.submit(frame, info, requested)
         lastwall = start
-        time.sleep(max(0.001, 1 / 18 - time.monotonic() + start))
+        time.sleep(cadence.delay(time.monotonic()))
 
 
 if __name__ == "__main__":
     try:
-        run()
+        with closing(Latest(publish)) as output:
+            run(output)
     except BaseException:
         traceback.print_exc()
         app.close(exit_code=1)

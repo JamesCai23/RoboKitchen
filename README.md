@@ -41,6 +41,8 @@ This runs the assisted reference policy, evaluates the recorded episode and writ
 | [skillet_mix](src/robokitchen/tasks/skillet_mix) | Sauté zucchini and mushrooms, season, plate and shut off the burner. | All 28 pieces seasoned and served, tool contact, heat off and at least two thirds of each ingredient in the target band. |
 | [clean_kitchen](src/robokitchen/tasks/clean_kitchen) | Turn off the stove and tap, drain the sink and close both refrigerator doors. | Verify measured power, flow, water balance and door angles over the final second. No spills at any time. |
 
+See [real-time checks](docs/realtime.md) for the loaded tote benchmark, simulated policy delays and wall-clock evaluation.
+
 GitHub hosts the simulator, policies, evaluators and video tools. The Hugging Face dataset contains the ready-to-load scene, assets, materials, robot model and π₁ replay.
 
 ## Scene Real2Sim from a robot video demo

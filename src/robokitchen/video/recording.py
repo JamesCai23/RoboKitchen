@@ -63,7 +63,7 @@ def row(e, r):
     return x
 
 
-def record(e, out, *, service=None, policy=None):
+def record(e, out, *, service=None, policy=None, clock=None):
     out.mkdir(parents=True, exist_ok=True)
     frames = []
     pcm = []
@@ -78,13 +78,22 @@ def record(e, out, *, service=None, policy=None):
     start = time.perf_counter()
     for k in range(int(CFG["duration_s"] / DT)):
         tick = time.perf_counter()
-        r = e.step(
-            policy(e.observe())
-            if policy
-            else service.command(e)
-            if service is not None
-            else e.expert()
-        )
+        if clock:
+            from robokitchen.tasks.skillet_mix.task import Action
+
+            # Hold only continuous commands. Never repeat a dose or transfer.
+            previous = e.previous if k else Action()
+            hold = Action(heat=previous.heat, tip=previous.tip, hood=previous.hood)
+            action = clock.action(e.observe(), hold)
+            r = e.step(action if isinstance(action, Action) else Action(**action))
+        else:
+            r = e.step(
+                policy(e.observe())
+                if policy
+                else service.command(e)
+                if service is not None
+                else e.expert()
+            )
         cost.append((time.perf_counter() - tick) * 1e3)
         touch_ids.update(
             event.entity
@@ -118,6 +127,8 @@ def record(e, out, *, service=None, policy=None):
         if k in selected:
             frames.append(snapshot(e))
             pcm.append((e.world.audio * 32760).astype("<i2"))
+        if clock:
+            clock.advance()
         if k == 260:
             np.savez(
                 out / "first.npz",

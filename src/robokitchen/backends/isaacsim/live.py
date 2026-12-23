@@ -32,7 +32,8 @@ dt = 1 / 60
 class Kitchen:
     tote_profile = "webbing"
 
-    def __init__(self, app):
+    def __init__(self, app, *, adaptive_tote=False):
+        self.adaptive_tote = adaptive_tote
         self.app = app
         self.ctx = omni.usd.get_context()
         self.sim = omni.physx.get_physx_simulation_interface()
@@ -75,6 +76,7 @@ class Kitchen:
         """Optional session-only fixtures, before physics attachment."""
 
     def reset(self):
+        self.idle_tote = None
         if self.generation:
             self.release()
             self.rgb.detach(self.rp)
@@ -160,12 +162,27 @@ class Kitchen:
             self.sim.fetch_results()
             self.t += 1 / 360.0
         self.step(12)
+        if self.adaptive_tote and self.tote_profile == "webbing":
+            from .tote_idle import IdleTote
+
+            self.idle_tote = IdleTote(self)
         self.rp = rep.create.render_product("/World/FreeCamera", (W, H))
         self.rgb = rep.AnnotatorRegistry.get_annotator("rgb")
         self.rgb.attach(self.rp)
         for _ in range(3):
             rep.orchestrator.step(rt_subframes=4, delta_time=0.0, pause_timeline=True)
         print("KITCHEN READY", self.generation, self.sid, flush=True)
+
+    def settle_tote(self, seconds=8):
+        """Optional viewer warmup. Every kitchen subsystem advances together."""
+        if not self.idle_tote:
+            return
+        for _ in range(int(seconds * 10)):
+            self.step(6)
+            if self.idle_tote.sleeping:
+                self.step(1)
+                if self.idle_tote.sleeping:
+                    break
 
     def cam_pose(self):
         r, u, f = self.basis()
@@ -226,6 +243,11 @@ class Kitchen:
             return
         if path == "/World/tote" or path.startswith("/World/tote/"):
             path = "/World/tote_insert"
+        if self.idle_tote:
+            from .tote_idle import LOCAL
+
+            if path in LOCAL:
+                self.idle_tote.wake("pick")
         self.selected = path.split("/")[-1]
         self.fixed = True
         obj = self.stage.GetPrimAtPath(path)
@@ -434,7 +456,9 @@ class Kitchen:
         if self.control and time.monotonic() - self.held > 0.65:
             self.release()
         h = dt / self.substeps
-        for _ in range(n * self.substeps):
+        for i in range(n * self.substeps):
+            if self.idle_tote and i % self.substeps == 0:
+                self.idle_tote.update(external=before_substep is not None)
             if self.grab:
                 self.apply()
             self.apply_loads()
@@ -446,7 +470,7 @@ class Kitchen:
         self.eng.update_transformations(False, True, True)
         self.live.update(self.read, n * dt)
 
-    def frame(self):
+    def rgb_frame(self):
         self.cam_pose()
         rep.orchestrator.step(
             rt_subframes=1, delta_time=0.0, pause_timeline=True, wait_for_render=False
@@ -454,12 +478,19 @@ class Kitchen:
         image = self.rgb.get_data()
         if image.ndim != 3 or not image.size:
             return None
-        ok, encoded = cv2.imencode(
-            ".jpg",
-            cv2.cvtColor(image, cv2.COLOR_RGBA2BGR),
-            [cv2.IMWRITE_JPEG_QUALITY, 83],
-        )
-        if not ok:
-            return None
         self.frames += 1
-        return encoded.tobytes()
+        # Replicator owns the original buffer and may reuse it on the next tick.
+        return image.copy()
+
+    def frame(self):
+        image = self.rgb_frame()
+        return None if image is None else encode_frame(image)
+
+
+def encode_frame(image):
+    ok, encoded = cv2.imencode(
+        ".jpg", cv2.cvtColor(image, cv2.COLOR_RGBA2BGR), [cv2.IMWRITE_JPEG_QUALITY, 83]
+    )
+    if not ok:
+        raise RuntimeError("Could not encode kitchen frame")
+    return encoded.tobytes()

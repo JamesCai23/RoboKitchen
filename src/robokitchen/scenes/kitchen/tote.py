@@ -14,6 +14,30 @@ AXES = np.array(
 GRIPS = ("grip_front", "grip_back")
 
 
+GROUPS = {
+    "zucchini": [f"zucchini_{i:02d}" for i in range(12)] + ["squash_tip"],
+    "lemon": ["lemon_00", "lemon_01"],
+    **{
+        n: [n]
+        for n in (
+            "apple_1",
+            "banana",
+            "hot_sauce",
+            "cleaner",
+            "red_cleaner",
+            "juice",
+            "pasta",
+            "tissue",
+            "can_0",
+            "can_1",
+            "can_2",
+            "can_3",
+        )
+    },
+}
+PARTS = sum(GROUPS.values(), [])
+
+
 def pull(points, previous, targets, limit, h):
     """Two independent, force-limited end effectors with loaded damping."""
     velocity = (points - previous) / h
