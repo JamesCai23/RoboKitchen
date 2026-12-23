@@ -41,17 +41,19 @@ This runs the assisted reference policy, evaluates the recorded episode and writ
 | [skillet_mix](src/robokitchen/tasks/skillet_mix) | Sauté zucchini and mushrooms, season, plate and shut off the burner. | All 28 pieces seasoned and served, tool contact, heat off and at least two thirds of each ingredient in the target band. |
 | [clean_kitchen](src/robokitchen/tasks/clean_kitchen) | Turn off the stove and tap, drain the sink and close both refrigerator doors. | Verify measured power, flow, water balance and door angles over the final second. No spills at any time. |
 
-## Scene Real2Sim from a robot video demo
-
-The π₁ demo supplies the room layout, prop placement, robot motion and camera reference. [Kitchen 01](https://huggingface.co/datasets/JamesCai678/RoboKitchen/tree/d8887ef079334bd830a1a3343e19deecdb854737/scenes/kitchen_01) includes an interactive USD scene and the original 1,079-frame simulation replay. The [viewer](apps/kitchen/README.md) starts with empty pans, movable groceries and no robot. Its session layer leaves the recorded take intact.
-
 GitHub hosts the simulator, policies, evaluators and video tools. The Hugging Face dataset contains the ready-to-load scene, assets, materials, robot model and π₁ replay.
 
-## Task Real2Sim from a recipe or cooking video
+## Scene Real2Sim from a robot video demo
+- Photorealistic Real2Sim from unlabeled and no-camera video was impossible. Now with frontier models, agentic system could build a wonderful scene from scratch.
+**Example: The π₁ demo supplies the room layout, prop placement, robot motion and camera reference.**
+We build [Kitchen 01](https://huggingface.co/datasets/JamesCai678/RoboKitchen/tree/d8887ef079334bd830a1a3343e19deecdb854737/scenes/kitchen_01) from the π₁ demo, which includes an interactive USD scene and the original 1,079-frame simulation replay. The [viewer](apps/kitchen/README.md) starts with empty pans, movable groceries and no robot. Its session layer leaves the recorded take intact.
 
+## Task Real2Sim from a recipe or cooking video
+- RL environments or trustworthy evaluation for robotics needs scene + tasks.
+- We introduce `omni-sim` to support **visual + mechanical + thermal + audistic simulation** and build tasks from real-life cooking videos.
 [Skillet Zucchini and Mushrooms](https://diethood.com/skillet-zucchini-mushrooms/) supplies a separate cooking demonstration. We map [observed events](src/robokitchen/tasks/skillet_mix/footage.yaml) to a [recipe](src/robokitchen/tasks/skillet_mix/recipe.yaml) with ingredient amounts, timing and heat targets. The 46-second edit skips cooking time. The simulated recipe spans 830 seconds. Each task pairs its instruction and initial state with an evaluator, following the [RoboWild task format](https://github.com/xlang-ai/RoboWild/tree/369116eb3d5c2434f3b7bd83507a69b80be58fd7/source/robowild/robowild/tasks/robowild/01-01).
 
-## Omni-modal simulation and cooking behavior
+## Omni-sim and cooking behavior
 
 PhysX supplies motion and contacts. The cooking solvers update heat, moisture, oil, seasoning, softening, browning and charring over time. Contact, evaporation and appliance state drive visual changes and spatial audio. The skillet video combines saved states, rendered frames and synthesized sound.
 
