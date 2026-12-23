@@ -19,6 +19,7 @@
 - **Hard-to-simulate multi-physics:** Thermal, mechanical, and chemical state transitions continuously reshape the scene. Existing benchmarks rarely model fine-grained ingredients, utensils, or non-mechanical dynamics.
 - **Core household milestone:** Reliable manipulation and multi-step cooking are foundational capabilities for general-purpose household robots.
 
+> **Repository layout:** This GitHub repo hosts the simulator, policies, evaluators, and video utilities. The [Hugging Face dataset](https://huggingface.co/datasets/JamesCai678/RoboKitchen) hosts the ready-to-load USD scenes, 3D assets, materials, robot models, and $\pi_1$ replay.
 ---
 
 ## Quick Start
