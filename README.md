@@ -4,6 +4,13 @@ Reconstruct a kitchen from a robot demonstration. Give a policy a cooking, prepa
 
 [Kitchen assets](https://huggingface.co/datasets/JamesCai678/RoboKitchen) · [Interactive viewer](apps/kitchen/README.md) · [Robot tasks](docs/tasks.md) · [Video guide](docs/video.md) · [Validation](docs/validation.md)
 
+```
+Why Kitchen ? 
+- Real-time. Cooking is a time-sensitive task. Agents must follow time constraints and handling emerging events.
+- Unique and hard to simulate. Thermal / Mechanical / Chemical changes influence the scene. Existing robotics benchmarks lack fine grained modeling of ingredients, cooking utensils and non-mechanical behaviors, making realistic and demanding kitchen environments unexplored.
+- Important for household robots. 
+```
+
 ## Quick start
 
 Use Linux, Python 3.12, an RTX GPU and a working Isaac Sim Python environment. We tested Isaac Sim 6.0.1.0. Install the [Isaac Sim Python packages](https://docs.isaacsim.omniverse.nvidia.com/latest/installation/install_python.html) first and complete NVIDIA's license setup. The native solvers use a C++17 compiler and Eigen 3. The videos use FFmpeg with libx264, DejaVu and WenQuanYi Zen Hei.
