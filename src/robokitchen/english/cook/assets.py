@@ -40,6 +40,14 @@ def model(asset_id):
                 or info['units']!=dict(length='m',mass='kg',time='s',up='Z',scale=1)
                 or info['model']!=usd.name or hashlib.sha256(usd.read_bytes()).hexdigest()!=info['sha256']):
             raise ValueError(f'Invalid asset: {asset_id}')
+        if 'geometry_asset' in info:
+            shared=info['geometry_asset']
+            if shared not in MODELS or shared == asset_id:
+                raise ValueError(f'Invalid shared model for {asset_id}')
+            geometry=_root/'assets'/shared/'model.usdc'
+            if (not geometry.resolve().is_relative_to(_root)
+                    or hashlib.sha256(geometry.read_bytes()).hexdigest()!=info['geometry_sha256']):
+                raise ValueError(f'Invalid shared geometry for {asset_id}')
         _checked[asset_id]=str(usd),info
     return _checked[asset_id]
 
@@ -69,16 +77,18 @@ def attach(stage,key,name):
         raise ValueError(f'Collision topology mismatch for {name}')
     if not owner.GetReferences().AddReference(file, '/Asset'):
         raise RuntimeError(f'Failed to load {name}')
+    # A shared mesh is authored in the referenced sublayer, below the entry point.
+    geometry_file=str(_root/'assets'/info.get('geometry_asset',asset_id)/'model.usdc')
     removed=0
     # Look at the composed stack. Only remove a duplicate local opinion when
-    # the next opinion comes from this exact file and is numerically identical.
+    # the next opinion comes from the verified geometry layer and is numerically identical.
     for prim in Usd.PrimRange(owner):
         for field in ('faceVertexCounts','faceVertexIndices','points','normals','extent','radius','size'):
             attr=prim.GetAttribute(field)
             if not attr:
                 continue
             specs=attr.GetPropertyStack()
-            if (len(specs)<2 or specs[0].layer!=layer or specs[1].layer.realPath!=file
+            if (len(specs)<2 or specs[0].layer!=layer or specs[1].layer.realPath!=geometry_file
                     or not specs[0].HasDefaultValue() or not specs[1].HasDefaultValue()):
                 continue
             if np.array_equal(specs[0].default,specs[1].default):

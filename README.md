@@ -20,7 +20,7 @@ This branch is under physical and visual review. A task definition or a negative
 
 **Can a robot get dinner ready while the kitchen keeps running?**
 
-A robot sears zucchini while a mushroom softens in a second pan. It has twenty seconds to get both into the bowl. While the policy thinks, the burners keep heating. [Try this task](src/robokitchen/tasks/01/08/robot.yaml) or [watch the π₁ reconstruction](https://huggingface.co/datasets/JamesCai678/RoboKitchen/blob/7c51f78ca128eb1bb882c5941cd3b8eb748f7f02/scenes/kitchen_01/pi1/simulation.mp4).
+A robot sears zucchini while a mushroom softens in a second pan. It has twenty seconds to get both into the bowl. While the policy thinks, the burners keep heating. [Try this task](src/robokitchen/tasks/01/08/robot.yaml) or [watch the π₁ reconstruction](https://huggingface.co/datasets/JamesCai678/RoboKitchen/blob/6e01beb6c121cb3f59d7818a1535ca451759d428/scenes/kitchen_01/pi1/simulation.mp4).
 
 ## Why Kitchen?
 
@@ -80,7 +80,7 @@ The last command runs the guided cut, scores it and saves `evaluation.json` and 
 
 ### Scene Real2Sim from a robot demonstration
 
-We used the π₁ video to reconstruct the layout, props, robot motion and camera path in [Kitchen 01](https://huggingface.co/datasets/JamesCai678/RoboKitchen/tree/7c51f78ca128eb1bb882c5941cd3b8eb748f7f02/scenes/kitchen_01). The interactive USD scene starts with empty pans and movable groceries. A separate 1,079-frame replay preserves the edited take. Robot episodes reuse the ALOHA Tracer 2 link library and simulate new contacts.
+We used the π₁ video to reconstruct the layout, props, robot motion and camera path in [Kitchen 01](https://huggingface.co/datasets/JamesCai678/RoboKitchen/tree/6e01beb6c121cb3f59d7818a1535ca451759d428/scenes/kitchen_01). The interactive USD scene starts with empty pans and movable groceries. A separate 1,079-frame replay preserves the edited take. Robot episodes reuse the ALOHA Tracer 2 link library and simulate new contacts.
 
 ### Task Real2Sim from a recipe and cooking video
 

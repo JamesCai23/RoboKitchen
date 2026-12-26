@@ -18,7 +18,7 @@ robokitchen-en show 03C4 --recipe
 python -m robokitchen.english.cook.worker --keys 01C1 03C4 07C1 --check-only
 ```
 
-The release uses [the pinned dataset](https://huggingface.co/datasets/JamesCai678/RoboKitchen/tree/7c51f78ca128eb1bb882c5941cd3b8eb748f7f02) and manifest SHA-256 `628c41f1e9f594713dc103212db37c45257655ca6ee49b6302edd3f1848e6792`. The payload has 1,661 inventoried files. Set `ROBOKITCHEN_ASSETS` to its root when using a separate copy. Run `robokitchen-en check --assets "$ROBOKITCHEN_ASSETS"` to check every file and the task references.
+The [pinned dataset](https://huggingface.co/datasets/JamesCai678/RoboKitchen/tree/6e01beb6c121cb3f59d7818a1535ca451759d428) checks manifest SHA-256 `808867fd2aff04d4cfb5aeb8dd619cb9ac23c41c51700044db541119afb9887d`. The payload has 1,661 inventoried files. Set `ROBOKITCHEN_ASSETS` to its root when using a separate copy. Run `robokitchen-en check --assets "$ROBOKITCHEN_ASSETS"` to check every file and the task references.
 
 English IDs have a stable numeric alias. In each kitchen, `16` through `20` map to `C1` through `C5`, and `21`, `22`, `23` map to `P`, `M`, `E`. The earlier robot IDs and the optional meal suite retain their original meanings. In particular, the previous CPU service fixtures and the English operations use separate registries. Keep the edition with each result. The original robot action schema is unchanged.
 
@@ -46,7 +46,7 @@ The cooking switch `raw` selects each recipe's primary intervention. It can shor
 
 ## Representation and limits
 
-- Cooking uses 586 bound prototypes. The 100 operation assets describe reusable objects, while task-specific articulated assemblies and moving parts can require session geometry. Thirteen additional models provide movable cookware, utensils, dishes, jars and mills. Each reusable USD asset has a metric model and an adjacent metadata file. The background assemblies move as a unit.
+- Cooking uses 586 prototype IDs and 571 distinct models. Fifteen lightweight USD layers reference identical geometry by relative path. Keep the dataset together when copying it. Each ID retains its model path and metadata. The loader checks both the entry point and any shared geometry. The 100 operation assets describe reusable objects, while task-specific articulated assemblies and moving parts can require session geometry. Thirteen additional models provide movable cookware, utensils, dishes, jars and mills. Each reusable USD asset has a metric model and an adjacent metadata file. The background assemblies move as a unit.
 - Cooking and handling rely on approximations such as coarse liquid parcels, fixed fracture seams and reduced heat models. Some controllers start with prepared ingredients or omit steps. Track missing ingredients and steps explicitly against the reference.
 - The physics control clock runs at 20 Hz. Camera images are sparse. Thermal samples use simulated temperatures and a visibility mask. Stereo audio at 48 kHz is synthesized from simulated motion, contact and thermal activity. A completed recording still needs manual image, sound and synchronization review.
 - Episode budgets are provisional envelopes for scripted trials. Recalibrate them from complete runs before ranking policies. No blanket certification of visual realism, contacts, recipe fidelity or negative coverage is implied.
