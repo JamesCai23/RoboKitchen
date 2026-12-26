@@ -20,7 +20,7 @@ def validate_backend(row):
 
 def check_full(r, *, require_recipe=True):
     """Numerical integrity, independent of recipe outcome."""
-    from robokitchen.tasks.skillet_mix import CFG, DT, N
+    from robokitchen.demos.skillet_mix import CFG, DT, N
 
     require(
         r["ticks"] == round(CFG["duration_s"] / DT)
@@ -57,8 +57,8 @@ def verify_portions(folder, stats):
 
     import numpy as np
 
-    from robokitchen.tasks.skillet_mix import NZ, N
-    from robokitchen.tasks.skillet_mix.evaluator import assess
+    from robokitchen.demos.skillet_mix import NZ, N
+    from robokitchen.demos.skillet_mix.evaluator import assess
 
     with (folder / "pieces.csv").open(newline="") as stream:
         rows = list(csv.DictReader(stream))

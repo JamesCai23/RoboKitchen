@@ -4,11 +4,11 @@ import json
 from importlib import import_module
 import pytest
 
-from robokitchen import tasks, video
+from robokitchen import demos, video
 
 
 def header(out, name):
-    spec = tasks.config(name)
+    spec = demos.config(name)
     (out / "episode.json").write_text(
         json.dumps(
             dict(
@@ -25,20 +25,20 @@ def header(out, name):
 
 
 def test_catalog():
-    entries = tasks.catalog()
+    entries = demos.catalog()
     assert {"preparation", "cooking", "cleanup"} <= {
         e["category"] for e in entries.values()
     }
     for name, spec in entries.items():
         assert spec["instruction"] and spec["initial_state"] and spec["evaluation"]
         assert spec["robot_api_call_limit"] > 0 and spec["control_hz"] > 0
-        assert (tasks.ROOT / name / "runtime.py").is_file()
-        cls = import_module(f"robokitchen.tasks.{name}.evaluator").Evaluator
+        assert (demos.ROOT / name / "runtime.py").is_file()
+        cls = import_module(f"robokitchen.demos.{name}.evaluator").Evaluator
         assert callable(cls(spec).evaluate)
 
 
 def test_policy_contract(tmp_path, monkeypatch):
-    from robokitchen.tasks.clean_kitchen import runtime
+    from robokitchen.demos.clean_kitchen import runtime
 
     def runner(app, stage, folder, spec, controller):
         assert controller(dict(step=3)) == spec["instruction"] + "3"
@@ -47,12 +47,12 @@ def test_policy_contract(tmp_path, monkeypatch):
     monkeypatch.setattr(
         runtime, "act", lambda text, obs: text + str(obs["step"]), raising=False
     )
-    tasks.run("clean_kitchen", None, None, tmp_path, runtime.__name__ + ":act")
-    assert tasks.identify(tmp_path) == "clean_kitchen"
+    demos.run("clean_kitchen", None, None, tmp_path, runtime.__name__ + ":act")
+    assert demos.identify(tmp_path) == "clean_kitchen"
     f = tmp_path / "episode.json"
     f.write_text(json.dumps(dict(json.loads(f.read_text()), task="slice_zucchini")))
     with pytest.raises(ValueError, match="disagree"):
-        tasks.identify(tmp_path)
+        demos.identify(tmp_path)
 
 
 def cleanup(out):
@@ -88,18 +88,18 @@ def test_cleanup_checks_hold_and_start(tmp_path):
     rows = cleanup(tmp_path)
     f = tmp_path / "states.json"
     f.write_text(json.dumps(rows))
-    assert tasks.evaluate(tmp_path)["success"]
+    assert demos.evaluate(tmp_path)["success"]
     rows[-4]["flow_ml_s"] = 12
     rows[-3]["degrees"] = dict(fridge=0, freezer=12)
     rows[-2]["burners_W"] = [0, 0, 0, 33]
     rows[-2]["drain"] = 0
     f.write_text(json.dumps(rows))
-    result = tasks.evaluate(tmp_path)
+    result = demos.evaluate(tmp_path)
     assert not result["success"] and sum(result["checks"].values()) == 1
     rows[0]["burners_W"] = [0] * 4
     f.write_text(json.dumps(rows))
     with pytest.raises(ValueError, match="initialized"):
-        tasks.evaluate(tmp_path)
+        demos.evaluate(tmp_path)
 
 
 def test_cleanup_rejects_missing_water_and_ticks(tmp_path):
@@ -108,11 +108,11 @@ def test_cleanup_rejects_missing_water_and_ticks(tmp_path):
     rows[-1]["volume_ml"] = 0
     f.write_text(json.dumps(rows))
     with pytest.raises(ValueError, match="Unbalanced"):
-        tasks.evaluate(tmp_path)
+        demos.evaluate(tmp_path)
     rows.pop(1)
     f.write_text(json.dumps(rows))
     with pytest.raises(ValueError, match="Missing"):
-        tasks.evaluate(tmp_path)
+        demos.evaluate(tmp_path)
 
 
 def test_cut_requires_supported_split_and_release(tmp_path):
@@ -139,7 +139,7 @@ def test_cut_requires_supported_split_and_release(tmp_path):
         (tmp_path / "summary.json").write_text(
             json.dumps(dict(result=result, samples=rows))
         )
-        return tasks.evaluate(tmp_path)
+        return demos.evaluate(tmp_path)
 
     assert evaluate()["success"]
     rows[-1]["limit_N"] = 4
@@ -175,6 +175,6 @@ def test_video_routes_legacy_and_pi1(tmp_path, monkeypatch):
 def test_material_controls_are_not_tasks(tmp_path):
     for f in ("clock.csv", "summary.json", "zucchini-cold-knife.npz"):
         (tmp_path / f).touch()
-    assert tasks.identify(tmp_path) == "fracture"
+    assert demos.identify(tmp_path) == "fracture"
     with pytest.raises(ValueError, match="Material controls"):
-        tasks.evaluate(tmp_path)
+        demos.evaluate(tmp_path)

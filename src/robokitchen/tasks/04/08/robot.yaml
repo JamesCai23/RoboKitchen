@@ -1,0 +1,45 @@
+name: simmer_carrot
+category: cook
+scene: scenes/kitchen_04/scene.usda
+instruction: Simmer the carrot in the casserole. Preheat to 87–112 °C before adding the raw piece.
+  Keep the pan below 117 °C. Keep it pale and tender with at least 35 seconds of contact and a serving
+  core of at least 59 °C. Leave some of the initial 68 mL in the vessel without spilling. Reach a
+  bubbling simmer. Shut off heat for half a second before removing it. Lift at least 8 cm and release
+  flat at counter coordinates (1.77, -0.219, 0.927) m in the room frame, within 38 mm. Finish with
+  the controls off and hold for one second.
+recipe: Use the heat image to approach 100 °C. Transfer from prep to the centre of the vessel. Regulate
+  heat using the pan surface, cooking sound and appearance. Allow the centre to warm and soften.
+  Keep it pale and tender. Turn down fully before moving to the pass.
+parking_m:
+- 0.965
+- -1.105
+- 0
+heading_rad: 0
+hold_ticks: 20
+control_hz: 20
+max_steps: 21000
+max_calls: 4200
+timeout_s: 1050
+watch:
+- Knob4
+portion: carrot
+liquid_ml: 68
+goal:
+  type: dish
+  pan: Casserole
+  dial: Knob4
+  method: simmer
+  full_W: 964.8
+  entry_C:
+  - 87
+  - 112
+  target_C: 100
+  ceiling_C: 117
+  serve_C: 59
+  soft: 0.26
+  brown:
+  - 0
+  - 0.07
+  contact_s: 35
+  tol_m: 0.038
+  lift_m: 0.08

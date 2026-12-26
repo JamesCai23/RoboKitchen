@@ -45,11 +45,11 @@ def main():
     try:
         import omni.usd
 
-        from robokitchen import tasks
+        from robokitchen import demos
         from robokitchen.data import asset_path
 
         name = options.get("task")
-        spec = tasks.config(name) if name else {}
+        spec = demos.config(name) if name else {}
         if (
             command
             in (
@@ -77,7 +77,7 @@ def main():
             stage = ctx.get_stage()
             stage.SetEditTarget(stage.GetSessionLayer())
         if command == "run":
-            tasks.run(
+            demos.run(
                 name,
                 app,
                 stage,
@@ -89,7 +89,7 @@ def main():
         elif command == "appliances":
             from robokitchen.harness.appliances import run
 
-            run(app, out)
+            run(app, out, selected=options.get("selected"))
         elif command == "room":
             from robokitchen.backends.isaacsim.room import verify
 
@@ -116,7 +116,7 @@ def main():
 
             run(app, out, **options)
         elif command == "smoke":
-            from robokitchen.tasks.skillet_mix.runtime import smoke
+            from robokitchen.demos.skillet_mix.runtime import smoke
 
             smoke(stage, out)
         elif command == "fracture":

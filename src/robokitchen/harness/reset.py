@@ -41,6 +41,8 @@ def setup(app, spec, env=None):
         env.origin = Rotation.from_rotvec([0, 0, heading]).as_matrix()
         env.parking = spec["parking_m"]
         env.reset()
+    # Batch judges read the active definition in both engine paths.
+    env.spec = spec
     if "opening_deg" in spec:
         env.live.set("freezer", spec["freezer_deg"] / 101)
         env.open_fixture(spec["opening_deg"])

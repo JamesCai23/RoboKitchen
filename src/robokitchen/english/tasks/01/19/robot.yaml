@@ -1,0 +1,79 @@
+name: en_01c4_strawberry_jam
+id: 01C4
+title: Strawberry jam
+category: cooking
+scene: scenes/kitchen_01/scene.usda
+instruction: Macerate the strawberries with sugar. Dissolve the crystals before a hard boil, check the set,
+  skim and rest the jam, then fill and label the jars.
+procedure: Wipe and hull the fruit. Macerate uncovered at room temperature. Dissolve sugar before vigorous
+  boiling. Boil vigorously. Reach the thermometer endpoint. Remove the foam. Rest off heat before filling.
+  Fill, cover and label the warm jars.
+servings: 3 to 4 jars
+ingredients:
+- id: 01C4.L01
+  kind: hulled_strawberry
+  quantity: 1000.0
+  unit: g
+  source_line: 1
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 01C4.L02
+  kind: jam_sugar
+  quantity: 750.0
+  unit: g
+  source_line: 2
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 01C4.L03
+  kind: lemon
+  quantity: 1.0
+  unit: count
+  source_line: 3
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 01C4.L04
+  kind: butter
+  quantity: 6.0
+  unit: g
+  source_line: 4
+  optional: true
+  derived: false
+  quantity_basis: benchmark_choice
+reference:
+  publisher: Good Food
+  url: https://www.bbcgoodfood.com/recipes/strawberry-jam
+  video_sha256: 3f705ad3c43c0b7202e0a161eebad19ef5ab325cc7388d6a115c3c45ac3c336d
+  tutorial_s: 56.24
+  availability: private reference
+parking_m:
+- -0.095
+- -1.05
+- 0.0
+heading_rad: 1.4660765716752369
+control_hz: 20
+hold_ticks: 20
+max_steps: 138000
+max_calls: 27600
+timeout_s: 6900
+budget_scope: Provisional scripted episode envelope. Uncalibrated for model ranking.
+goal:
+  type: recipe
+  key: 01C4
+  ordered_stages: 8
+negative_cases:
+- mode: raw
+  action: Set burner target to 42 C. Preserve doses, stirring, lid handling and decant. Limit stirring to
+    4 s and passive dwell to 5 s per addition.
+  expected: Boil vigorously
+  trigger: At preheat, before first dose
+asset_ids:
+- add_5407d3ac78b4ceb5
+- add_e4b603afa85d87c5
+- hulled_strawberries_f6cffdeb8f3285b1
+- jam_sugar_dcbebe9f6a09e108
+- lemon_juice_80c68db97d4d78b6
+- mix_e3192ef9ef6adf1f
+- paddle_2d1e47e17cbb17a9

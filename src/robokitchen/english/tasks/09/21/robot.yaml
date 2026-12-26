@@ -1,0 +1,40 @@
+name: en_09p_pack_three_orders_at_a_low_counter
+id: 09P
+title: Pack three orders at a low counter
+category: kitchen_operation
+scene: scenes/kitchen_09/scene.usda
+instruction: Pack net portions of 120 g, 150 g and 180 g within 5 g each, including at least four florets
+  per order. Seal and deliver each box to its numbered high bay.
+initial: Cooked rice, broccoli florets, three boxes of unequal tare mass, matching lids and three numbered
+  tickets are on the lower counter.
+procedure: Tare the boxes separately. Portion and label the food, secure three different lids and carry each
+  around the pillar to the high counter.
+equipment:
+- scale
+- boxes
+- labels
+- high counter
+- low counter
+parking_m:
+- -0.724
+- -0.564
+- 0.0
+heading_rad: 1.5707963267948966
+control_hz: 20
+hold_ticks: 20
+max_steps: 12000
+max_calls: 2400
+timeout_s: 600
+budget_scope: Provisional scripted episode envelope. Uncalibrated for model ranking.
+goal:
+  type: operation
+  key: 09P
+  ordered_stages: 4
+negative_cases:
+- mode: negative
+  action: Omit one 30 g rice pickup for the middle box before closing all three.
+  expected: The middle order is underweight and one rice portion stays on its supply platter.
+asset_ids:
+- en_09p_floret1_1
+- en_09p_parcel1
+- en_09p_rice1_5

@@ -8,9 +8,10 @@ import signal
 import socket
 import subprocess
 from contextlib import contextmanager
-from importlib import import_module
 from pathlib import Path
 from tempfile import TemporaryDirectory
+
+from robokitchen.tasks import identifier, load_evaluator
 
 from . import TOOLS
 from .control import Episode, InvalidCommand
@@ -118,7 +119,7 @@ def run(app, out, *, started, **options):
     name = options["robot_task"]
     spec = catalog()[name]
     spec_sha = validate(name, spec)
-    evaluator = import_module(f"robokitchen.tasks.{name}.evaluator")
+    evaluator = load_evaluator(name)
     env = setup(app, spec)
     if options.get("audio"):
         from robokitchen.renderers.audio.microphone import Microphone
@@ -157,6 +158,7 @@ def run(app, out, *, started, **options):
                 out / "robot.json",
                 dict(
                     task=name,
+                    task_id=identifier(name),
                     definition_sha256=spec_sha,
                     scene=spec["scene"],
                     status=status,

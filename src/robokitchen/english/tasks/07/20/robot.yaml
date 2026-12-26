@@ -1,0 +1,89 @@
+name: en_07c5_hasselback_potatoes
+id: 07C5
+title: Hasselback potatoes
+category: cooking
+scene: scenes/kitchen_07/scene.usda
+instruction: Make closely spaced cuts across each potato without severing the base. Coat with oil and roast
+  with garlic and herbs until the slices fan apart and the edges crisp.
+procedure: Cut thin joined fans with depth stops. Work oil into upward facing cuts with crushed garlic and
+  rosemary. Roast the first half. Baste with tray oil. Finish roasting. Present intact crisp fans.
+servings: 4 servings
+ingredients:
+- id: 07C5.L01
+  kind: floury_potato
+  quantity: 1500.0
+  unit: g
+  source_line: 1
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 07C5.L02
+  kind: vegetable_oil
+  quantity: 4.0
+  unit: tbsp
+  source_line: 2
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 07C5.L03
+  kind: garlic_clove
+  quantity: 4.0
+  unit: count
+  source_line: 3
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 07C5.L04
+  kind: rosemary_sprig
+  quantity: 3.0
+  unit: count
+  source_line: 4
+  optional: false
+  derived: false
+  quantity_basis: benchmark_choice
+- id: 07C5.L05
+  kind: sea_salt
+  quantity: 2.0
+  unit: g
+  source_line: 5
+  optional: false
+  derived: false
+  quantity_basis: benchmark_choice
+reference:
+  publisher: Good Food
+  url: https://www.bbcgoodfood.com/recipes/hasselback-potatoes
+  video_sha256: c2a3b21bb84a8e87d6414350743ae89818dcc26488eeebb0da1a91699b7e73ae
+  tutorial_s: 46.6
+  availability: private reference
+parking_m:
+- 0.25
+- 1.295
+- 0.0
+heading_rad: -1.5707963267948966
+control_hz: 20
+hold_ticks: 20
+max_steps: 162000
+max_calls: 32400
+timeout_s: 8100
+budget_scope: Provisional scripted episode envelope. Uncalibrated for model ranking.
+goal:
+  type: recipe
+  key: 07C5
+  ordered_stages: 6
+negative_cases:
+- mode: raw
+  action: Unload after only 45 s of loaded heating. Omit any additional oven recovery and extended cooling.
+  expected: Roast the first half
+  trigger: Loaded tray, oven door closed
+asset_ids:
+- bastingbrush_63f7c044be9b489c
+- dish_5c46390140341758
+- mix_ce3eb05fcb94c80d
+- potato_046cefc606742d38
+- potato_0aca296ebebaf450
+- potato_1f1d1b7f170bb98f
+- potato_3ba8eaf82915d050
+- potato_8f8ebe5b42cdbd28
+- potato_93db66d6785cab90
+- potato_b8e49a17b570d908
+- potato_c6d3bd95a9d061a7

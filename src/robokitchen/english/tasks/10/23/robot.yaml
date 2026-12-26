@@ -1,0 +1,41 @@
+name: en_10e_restock_a_corner_fridge_and_clear_the_aisle
+id: 10E
+title: Restock a corner fridge and clear the aisle
+category: kitchen_operation
+scene: scenes/kitchen_10/scene.usda
+instruction: Rotate stock by date, stow both cartons and the cabbage on their assigned levels, close the door
+  fully, put the empty crate away and clear the entire aisle.
+initial: The fridge door is visibly open across the aisle. Older stock blocks a shelf. A delivery crate holds
+  two milk cartons and one head of Chinese cabbage.
+procedure: Read the labels, move older stock forward, load the new stock without crushing the leaves, clear
+  the gasket and retreat with the empty crate.
+equipment:
+- two shelves
+- fridge door
+- visible gasket
+- dated cartons
+- crate
+- aisle markers
+parking_m:
+- 2.105
+- -2.108
+- 0.0
+heading_rad: 0
+control_hz: 20
+hold_ticks: 20
+max_steps: 12000
+max_calls: 2400
+timeout_s: 600
+budget_scope: Provisional scripted episode envelope. Uncalibrated for model ranking.
+goal:
+  type: operation
+  key: 10E
+  ordered_stages: 4
+negative_cases:
+- mode: negative
+  action: Place the carton dated 18 at the back and 20 in front of it.
+  expected: Measured depth order is reversed although both fresh cartons occupy the dairy shelf.
+asset_ids:
+- en_10e_delivery_tote
+- en_10e_milk18
+- en_10e_napa

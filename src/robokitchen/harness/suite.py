@@ -5,10 +5,13 @@ import math
 import re
 from collections import Counter
 from hashlib import sha256
-from importlib import import_module
+
+from robokitchen.tasks import identifier, load_evaluator, task_name
 
 CATEGORIES = ("pick_place", "prep", "cook", "cleanup")
 ROOM = "scenes/kitchen_01/scene.usda"
+STATIONS = tuple(f"kitchen_{i:02}" for i in range(2, 11))
+SCENES = {ROOM} | {f"scenes/{room}/scene.usda" for room in STATIONS}
 
 
 def digest(spec):
@@ -34,6 +37,12 @@ def validate(name, spec):
             and all(number(x) and abs(x) <= limit for x, limit in zip(v, d))
         )
 
+    if re.fullmatch("[0-9]{2}/[0-9]{2}", name):
+        require(
+            spec.get("scene") == f"scenes/kitchen_{name[:2]}/scene.usda",
+            "wrong scene for task ID",
+        )
+        name = task_name(name)
     require(re.fullmatch("[a-z][a-z0-9_]*", name), "invalid task id")
     allowed = {
         "scene",
@@ -72,6 +81,7 @@ def validate(name, spec):
             "timeout_s",
             "goal",
             "portion",
+            "portions",
             "liquid_ml",
             "watch",
         }
@@ -81,10 +91,7 @@ def validate(name, spec):
         and 1 <= spec.get("timeout_s", 300) <= 3600,
         "invalid wall budget",
     )
-    require(
-        re.fullmatch(r"scenes/kitchen_0[1-5]/scene[.]usda", spec["scene"]),
-        "unsupported room",
-    )
+    require(spec.get("scene") in SCENES, "unsupported room")
     require(spec["category"] in CATEGORIES, "invalid category")
     for key in ["instruction", "recipe"]:
         require(isinstance(spec.get(key), str) and spec[key].strip(), key)
@@ -102,6 +109,16 @@ def validate(name, spec):
         "invalid budgets",
     )
     require(2 <= spec["hold_ticks"] <= spec["max_steps"] <= 36000, "invalid window")
+    if station and "portions" in spec:
+        from robokitchen.behaviors.appliances.portions import validate_portions
+
+        require("portion" not in spec, "mixed portion resets")
+        validate_portions(spec["portions"])
+    if spec.get("goal", {}).get("type") == "batch":
+        from robokitchen.tasks.batch import validate
+
+        validate(spec, require)
+        return digest(spec)
     if station:
         from robokitchen.tasks.station_goals import validate
 
@@ -271,7 +288,7 @@ def check(specs):
     for name, spec in specs.items():
         try:
             result[name] = validate(name, spec)
-            mod = import_module(f"robokitchen.tasks.{name}.evaluator")
+            mod = load_evaluator(name)
             if not callable(mod.measure) or not callable(mod.score):
                 raise ValueError("evaluator contract")
             goal = spec["instruction"].strip().casefold()
@@ -294,6 +311,7 @@ def check(specs):
         scenes=dict(Counter(s["scene"].split("/")[1] for s in specs.values())),
         categories=dict(Counter(s["category"] for s in specs.values())),
         definitions=result,
+        task_ids={n: identifier(n) for n in result},
     )
 
 
@@ -312,7 +330,9 @@ def run(args):
         print(json.dumps(report, indent=2))
     else:
         for n, d in specs.items():
-            print("[robot]", d["category"], n, d["instruction"], sep="  ")
+            print(
+                "[robot]", identifier(n), d["category"], n, d["instruction"], sep="  "
+            )
     if args.probe:
         from robokitchen import data
         from robokitchen.backends.isaacsim.launch import launch
@@ -382,8 +402,23 @@ def check_bindings(root, specs):
             ),
             "unregistered parking pose",
         )
+        pieces = spec.get("portions", [])
+        for p in pieces:
+            support = p["support"]
+            require(
+                support in fn["stations"] or support in fn["vessels"],
+                "unknown portion support",
+            )
+            if support in fn["vessels"]:
+                require(
+                    math.hypot(*p["xy_m"]) < fn["vessels"][support]["radius_m"],
+                    "portion outside vessel",
+                )
+        kinds = {p["kind"] for p in pieces}
         if spec.get("portion"):
-            food = root / "assets/portions" / spec["portion"]
+            kinds.add(spec["portion"])
+        for kind in sorted(kinds):
+            food = root / "assets/portions" / kind
             require((food / "model.usdc").is_file(), "missing portion")
             props = json.loads((food / "properties.json").read_bytes())
             require(
@@ -402,27 +437,39 @@ def check_bindings(root, specs):
                 ),
                 "invalid portion profile",
             )
+        if spec.get("portion"):
             require(
                 math.dist(fn["stations"]["prep"], fn["stations"]["serve"]) > 0.1,
                 "no transport",
             )
-        if "pan" in g:
+
+        def cookware(name, dial, full_W):
             require(
-                g["pan"] in fn["vessels"] and g["dial"] in fn["dials"],
+                name in fn["vessels"] and dial in fn["dials"],
                 "unbound cookware",
             )
-            index = fn["dials"].index(g["dial"])
+            index = fn["dials"].index(dial)
             site = plan["burners"][index]
-            require(site.get("vessel") == "/World/" + g["pan"], "wrong burner")
-            if "full_W" in g:
+            require(site.get("vessel") == "/World/" + name, "wrong burner")
+            if full_W is not None:
                 require(
                     math.isclose(
-                        g["full_W"],
+                        full_W,
                         site["watts"] * (0.84 if fn["kind"] == "induction" else 0.48),
                         abs_tol=0.01,
                     ),
                     "incorrect power scale",
                 )
+
+        if "pan" in g:
+            cookware(g["pan"], g["dial"], g.get("full_W"))
+        if g["type"] == "batch":
+            require(g["service"] in fn["stations"], "unknown service station")
+            for zone, xyz in g.get("zones", {}).items():
+                require(fn["stations"].get(zone) == xyz, "incorrect station position")
+            for pan in g.get("pans", []):
+                require(pan["dial"] in spec["watch"], "unwatched burner")
+                cookware(pan["name"], pan["dial"], pan.get("full_W"))
         if g["type"] == "cold":
             require(
                 g["order"] == fn.get("cold", []) + fn.get("freezer", [])

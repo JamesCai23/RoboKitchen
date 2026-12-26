@@ -1,0 +1,210 @@
+name: en_03c1_cottage_pie
+id: 03C1
+title: Cottage pie
+category: cooking
+scene: scenes/kitchen_03/scene.usda
+instruction: Brown the mince in batches. Reduce the vegetable and meat filling while preparing a cheese mash.
+  Cool the filling, spread the mash edge to edge and bake until the ridges colour.
+procedure: Brown and remove mince. Soften the vegetable base. Return beef and reduce the gravy without a lid.
+  Layer meat and seasoned mash in two dishes. Bake the remaining cheese on top. Present two golden pies.
+servings: 10 servings in 2 dishes
+ingredients:
+- id: 03C1.L01
+  kind: olive_oil
+  quantity: 3.0
+  unit: tbsp
+  source_line: 1
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 03C1.L02
+  kind: beef_mince
+  quantity: 1250.0
+  unit: g
+  source_line: 2
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 03C1.L03
+  kind: onion
+  quantity: 2.0
+  unit: count
+  source_line: 3
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 03C1.L04
+  kind: carrot
+  quantity: 3.0
+  unit: count
+  source_line: 4
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 03C1.L05
+  kind: celery_stick
+  quantity: 3.0
+  unit: count
+  source_line: 5
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 03C1.L06
+  kind: garlic_clove
+  quantity: 2.0
+  unit: count
+  source_line: 6
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 03C1.L07
+  kind: plain_flour
+  quantity: 3.0
+  unit: tbsp
+  source_line: 7
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 03C1.L08
+  kind: tomato_puree
+  quantity: 1.0
+  unit: tbsp
+  source_line: 8
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 03C1.L09
+  kind: red_wine
+  quantity: 200.0
+  unit: ml
+  source_line: 9
+  optional: true
+  derived: false
+  quantity_basis: benchmark_choice
+- id: 03C1.L10
+  kind: beef_stock
+  quantity: 850.0
+  unit: ml
+  source_line: 10
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 03C1.L11
+  kind: worcestershire_sauce
+  quantity: 4.0
+  unit: tbsp
+  source_line: 11
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 03C1.L12
+  kind: thyme_sprig
+  quantity: 3.0
+  unit: count
+  source_line: 12
+  optional: false
+  derived: false
+  quantity_basis: benchmark_choice
+- id: 03C1.L13
+  kind: bay_leaf
+  quantity: 2.0
+  unit: count
+  source_line: 13
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 03C1.L14
+  kind: potato
+  quantity: 1800.0
+  unit: g
+  source_line: 14
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 03C1.L15
+  kind: milk
+  quantity: 225.0
+  unit: ml
+  source_line: 15
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 03C1.L16
+  kind: butter
+  quantity: 25.0
+  unit: g
+  source_line: 16
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 03C1.L17
+  kind: cheddar
+  quantity: 200.0
+  unit: g
+  source_line: 17
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 03C1.L18
+  kind: nutmeg
+  quantity: 0.4
+  unit: g
+  source_line: 18
+  optional: false
+  derived: false
+  quantity_basis: benchmark_choice
+- id: 03C1.L19
+  kind: potato_water
+  quantity: 2300.0
+  unit: ml
+  source_line: null
+  optional: false
+  derived: false
+  quantity_basis: benchmark_choice
+- id: 03C1.L20
+  kind: salt
+  quantity: 4.0
+  unit: g
+  source_line: null
+  optional: false
+  derived: false
+  quantity_basis: benchmark_choice
+- id: 03C1.L21
+  kind: black_pepper
+  quantity: 0.5
+  unit: g
+  source_line: null
+  optional: false
+  derived: false
+  quantity_basis: benchmark_choice
+reference:
+  publisher: Good Food
+  url: https://www.bbcgoodfood.com/recipes/cottage-pie
+  video_sha256: e2a6b59ee4f29a4a3d1b7a190cd81ce6afcad8cf2fbf46a8cf081ae5098075be
+  tutorial_s: 276.885
+  availability: private reference
+parking_m:
+- -0.31
+- -0.73
+- 0.0
+heading_rad: 3.141592653589793
+control_hz: 20
+hold_ticks: 20
+max_steps: 300000
+max_calls: 60000
+timeout_s: 15000
+budget_scope: Provisional scripted episode envelope. Uncalibrated for model ranking.
+goal:
+  type: recipe
+  key: 03C1
+  ordered_stages: 6
+negative_cases:
+- mode: raw
+  action: Unload after only 45 s of loaded heating. Omit any additional oven recovery and extended cooling.
+  expected: Bake the remaining cheese on top
+  trigger: Loaded tray, oven door closed
+asset_ids:
+- dish_f7dea5307cbfb2dc
+- mix_2d5e6755d29fb4b9
+- ridged_mash_2524452574b77138
+- ridged_mash_86b51046170afd61

@@ -1,0 +1,185 @@
+name: en_05c1_arrabbiata_chicken_stew_with_parmesan_dumplings
+id: 05C1
+title: Arrabbiata chicken stew with Parmesan dumplings
+category: cooking
+scene: scenes/kitchen_05/scene.usda
+instruction: Build a spicy tomato and chicken stew. Rub cold butter into the flour, mix in cheese and milk,
+  shape the dumplings and cook them on the stew until risen and cooked through.
+procedure: Soften sliced onion then brown halved thighs. Stew under cover with thyme. Remove thyme and divide
+  soft dough. Top with cheese and bake without a lid. Garnish eight risen dumplings over cooked chicken.
+servings: 6 servings with 8 dumplings
+ingredients:
+- id: 05C1.L01
+  kind: olive_oil
+  quantity: 2.0
+  unit: tbsp
+  source_line: 1
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 05C1.L02
+  kind: onion
+  quantity: 1.0
+  unit: count
+  source_line: 2
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 05C1.L03
+  kind: chicken_thigh
+  quantity: 8.0
+  unit: count
+  source_line: 3
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 05C1.L04
+  kind: garlic_clove
+  quantity: 2.0
+  unit: count
+  source_line: 4
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 05C1.L05
+  kind: chilli_flakes
+  quantity: 1.25
+  unit: tsp
+  source_line: 5
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 05C1.L06
+  kind: tomato_pesto
+  quantity: 4.0
+  unit: tbsp
+  source_line: 6
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 05C1.L07
+  kind: chicken_stock
+  quantity: 250.0
+  unit: ml
+  source_line: 7
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 05C1.L08
+  kind: chopped_tomatoes
+  quantity: 800.0
+  unit: g
+  source_line: 8
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 05C1.L09
+  kind: thyme_sprig
+  quantity: 5.0
+  unit: count
+  source_line: 9
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 05C1.L10
+  kind: sugar
+  quantity: 2.0
+  unit: tsp
+  source_line: 10
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 05C1.L11
+  kind: parsley
+  quantity: 10.0
+  unit: g
+  source_line: 11
+  optional: false
+  derived: false
+  quantity_basis: benchmark_choice
+- id: 05C1.L12
+  kind: butter
+  quantity: 80.0
+  unit: g
+  source_line: 12
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 05C1.L13
+  kind: self_raising_flour
+  quantity: 150.0
+  unit: g
+  source_line: 13
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 05C1.L14
+  kind: parmesan
+  quantity: 80.0
+  unit: g
+  source_line: 14
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 05C1.L15
+  kind: milk
+  quantity: 50.0
+  unit: ml
+  source_line: 15
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 05C1.L16
+  kind: salt
+  quantity: 0.5
+  unit: tsp
+  source_line: null
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 05C1.L17
+  kind: black_pepper
+  quantity: 0.2
+  unit: g
+  source_line: null
+  optional: false
+  derived: false
+  quantity_basis: benchmark_choice
+reference:
+  publisher: Good Food
+  url: https://www.bbcgoodfood.com/recipes/chicken-arrabbiata-stew-parmesan-dumplings
+  video_sha256: 967e30a46802d89eed8909533f59e8bd6747720ba978a3b299f891fe8dfd61e6
+  tutorial_s: 86.016
+  availability: private reference
+parking_m:
+- 0.786
+- -0.828
+- 0.0
+heading_rad: 3.141592653589793
+control_hz: 20
+hold_ticks: 20
+max_steps: 192000
+max_calls: 38400
+timeout_s: 9600
+budget_scope: Provisional scripted episode envelope. Uncalibrated for model ranking.
+goal:
+  type: recipe
+  key: 05C1
+  ordered_stages: 5
+negative_cases:
+- mode: raw
+  action: Unload after only 45 s of loaded heating. Omit any additional oven recovery and extended cooling.
+  expected: Top with cheese and bake without a lid
+  trigger: Loaded tray, oven door closed
+asset_ids:
+- chicken_stew_c8692ac87ab0ba4e
+- dish_948708196789d820
+- dumpling_1e19f3795e51e3fb
+- dumpling_41e616a1bf9c6df8
+- dumpling_5b6e46e3c50de802
+- dumpling_9cd68b13cee9c6cc
+- dumpling_a664fe0a5774ca30
+- dumpling_eec77079300f588f
+- dumpling_f4d7dc5a5ffc05e6
+- dumpling_f5b626911d713ae0
+- mix_b1cbe237d7e4f4c2

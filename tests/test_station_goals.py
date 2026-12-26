@@ -2,7 +2,6 @@
 
 import runpy
 from collections import Counter
-from importlib import import_module
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -10,6 +9,7 @@ import numpy as np
 import pytest
 
 from robokitchen.harness.workspace import catalog
+from robokitchen.tasks import load_evaluator
 
 QUALIFY = runpy.run_path(str(Path(__file__).parents[1] / "tools/qualify_tasks.py"))
 
@@ -151,7 +151,7 @@ def changed(rows, i, **changes):
 def episode(request):
     name = request.param
     spec = STATIONS[name]
-    score = import_module(f"robokitchen.tasks.{name}.evaluator").score
+    score = load_evaluator(name).score
     rows = solved(spec)
     return name, spec, score, rows
 

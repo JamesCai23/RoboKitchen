@@ -1,0 +1,242 @@
+{
+  "01E": {
+    "failure": "The loaf still loads the cart and the bread keeper is empty.",
+    "key": "01E",
+    "mode": "physical-action",
+    "revision": "n1",
+    "tag": "00-01E-negative-*",
+    "trigger": "Set the loaf on the bare cart next to the bag instead of in the keeper."
+  },
+  "01M": {
+    "failure": "One button mushroom remains in the basin.",
+    "key": "01M",
+    "mode": "physical-action",
+    "revision": "n1",
+    "tag": "00-01M-negative-*",
+    "trigger": "Rescue seven of the eight mushrooms before clearing and rechecking drainage."
+  },
+  "01P": {
+    "failure": "Both knife rinse totals stay zero. Residue exceeds the terminal limit.",
+    "key": "01P",
+    "mode": "physical-action",
+    "revision": "n1",
+    "tag": "00-01P-negative-*",
+    "trigger": "Stow both cutters after cutting without rinsing them."
+  },
+  "02E": {
+    "failure": "Lower load has 11 rounds. The twelfth is still on the cutting board.",
+    "key": "02E",
+    "mode": "physical-action",
+    "revision": "n1",
+    "tag": "00-02E-negative-*",
+    "trigger": "Leave the last carrot coin on the board when loading the lower tray."
+  },
+  "02M": {
+    "failure": "Residual pulp on the filter exceeds 0.02 g.",
+    "key": "02M",
+    "mode": "physical-action",
+    "revision": "n1",
+    "tag": "00-02M-negative-*",
+    "trigger": "Use one short brush pass on the filter, then complete the rinse and flow test."
+  },
+  "02P": {
+    "failure": "Steamer A is below 290 mL and B above 435 mL despite total mass closure.",
+    "key": "02P",
+    "mode": "physical-action",
+    "revision": "n1",
+    "tag": "00-02P-negative-*",
+    "trigger": "Use the wrong jug graduation, retaining 510 mL at the end of the first dose."
+  },
+  "03E": {
+    "failure": "Five wedges against six. The lighter net weight is short by 45 g.",
+    "key": "03E",
+    "mode": "physical-action",
+    "revision": "n1",
+    "tag": "00-03E-negative-*",
+    "trigger": "Keep one edible squash wedge on the board when moving the portions."
+  },
+  "03M": {
+    "failure": "The filter never receives the required 80 mL rinse.",
+    "key": "03M",
+    "mode": "physical-action",
+    "revision": "n1",
+    "tag": "00-03M-negative-*",
+    "trigger": "Invert the filter and reseat it after a dry pass under the tap."
+  },
+  "03P": {
+    "failure": "The second basket never sustains 150 rpm. The first spin and the intervening drain are unchanged.",
+    "key": "03P",
+    "mode": "physical-action",
+    "revision": "n1",
+    "tag": "00-03P-negative-*",
+    "trigger": "Run the second batch with the speed control at 8.4 rad/s."
+  },
+  "04E": {
+    "failure": "Seven yellow strips are split unevenly across the two platters.",
+    "key": "04E",
+    "mode": "physical-action",
+    "revision": "n1",
+    "tag": "00-04E-negative-*",
+    "trigger": "Leave one yellow lobe on the board and deliver all of the red strips."
+  },
+  "04M": {
+    "failure": "Residue on the third plate exceeds the final 0.2 g limit.",
+    "key": "04M",
+    "mode": "physical-action",
+    "revision": "n1",
+    "tag": "00-04M-negative-*",
+    "trigger": "Scrape only the first two side plates before loading all four vessels."
+  },
+  "04P": {
+    "failure": "No cleaning stroke. Soil on the preparation mat remains above the terminal limit.",
+    "key": "04P",
+    "mode": "physical-action",
+    "revision": "n1",
+    "tag": "00-04P-negative-*",
+    "trigger": "After returning the sealed source packs, omit the mat wipe."
+  },
+  "05E": {
+    "failure": "No sheet pressure or uptake is measured during drying.",
+    "key": "05E",
+    "mode": "physical-action",
+    "revision": "n1",
+    "tag": "00-05E-negative-*",
+    "trigger": "After salting and draining, go directly to plating without the absorbent pad."
+  },
+  "05M": {
+    "failure": "The less-rinsed glass retains soil and lacks 75 mL rinse.",
+    "key": "05M",
+    "mode": "physical-action",
+    "revision": "n1",
+    "tag": "00-05M-negative-*",
+    "trigger": "Run the second glass through the sink and drain gestures with the tap shut."
+  },
+  "05P": {
+    "failure": "Box B has no seated lid or clip contacts.",
+    "key": "05P",
+    "mode": "physical-action",
+    "revision": "n1",
+    "tag": "00-05P-negative-*",
+    "trigger": "Seal box A only. Leave the second cap in its rack."
+  },
+  "06E": {
+    "failure": "Sixth tortilla left on the griddle. Second plate has fewer than three.",
+    "key": "06E",
+    "mode": "physical-action",
+    "revision": "n1",
+    "tag": "00-06E-negative-*",
+    "trigger": "Serve the first five tortillas only, then scrape, wipe and park normally."
+  },
+  "06M": {
+    "failure": "Heavy water misses the 77 to 83 C simultaneous hold.",
+    "key": "06M",
+    "mode": "physical-action",
+    "revision": "n1",
+    "tag": "00-06M-negative-*",
+    "trigger": "Shut the heavy burner down at 73.8 C. Move both pans onto their trivets."
+  },
+  "06P": {
+    "failure": "The rear pass receives neither of the two loaded bowls.",
+    "key": "06P",
+    "mode": "physical-action",
+    "revision": "n1",
+    "tag": "00-06P-negative-*",
+    "trigger": "Lift the complete tray and set it back on its loading shelf."
+  },
+  "07E": {
+    "failure": "Water on the reinstalled shelf exceeds 1 mL.",
+    "key": "07E",
+    "mode": "physical-action",
+    "revision": "n1",
+    "tag": "00-07E-negative-*",
+    "trigger": "Release the towel after 0.25 s at contact depth and reinstall immediately."
+  },
+  "07M": {
+    "failure": "The far coil fails to couple and both zones never transfer together.",
+    "key": "07M",
+    "mode": "physical-action",
+    "revision": "n1",
+    "tag": "00-07M-negative-*",
+    "trigger": "Replace the incompatible pan but leave the far pot on its displaced footprint."
+  },
+  "07P": {
+    "failure": "One basket has three spears instead of four.",
+    "key": "07P",
+    "mode": "physical-action",
+    "revision": "n1",
+    "tag": "00-07P-negative-*",
+    "trigger": "Leave one trimmed spear on the board during kit allocation."
+  },
+  "08E": {
+    "failure": "The other board remains oily and cannot enter the clean rack.",
+    "key": "08E",
+    "mode": "physical-action",
+    "revision": "n1",
+    "tag": "00-08E-negative-*",
+    "trigger": "Scrub only the first of two oily boards. Return the brush."
+  },
+  "08M": {
+    "failure": "Second receiver lacks the 205 mL addition and the cup still holds liquid.",
+    "key": "08M",
+    "mode": "physical-action",
+    "revision": "n1",
+    "tag": "00-08M-negative-*",
+    "trigger": "Carry and pour the jug only, leaving the second filled graduate in its slot."
+  },
+  "08P": {
+    "failure": "Clean rinse volume is zero and measured cutter contacts occur before the second wash.",
+    "key": "08P",
+    "mode": "physical-action",
+    "revision": "n1",
+    "tag": "00-08P-negative-*",
+    "trigger": "Return the prewashed produce directly to the board without the clean rinse."
+  },
+  "09E": {
+    "failure": "Third bowl lacks liquid, four potato pieces and four carrot pieces.",
+    "key": "09E",
+    "mode": "physical-action",
+    "revision": "n1",
+    "tag": "00-09E-negative-*",
+    "trigger": "Take only two ladlefuls. Wash and return the ladle and wipe the counter."
+  },
+  "09M": {
+    "failure": "The real oven and rails remain cold, so the thermal interlock aborts loading.",
+    "key": "09M",
+    "mode": "physical-action",
+    "revision": "n1",
+    "tag": "00-09M-negative-*",
+    "trigger": "Switch the oven off after eight seconds of preheating."
+  },
+  "09P": {
+    "failure": "The middle order is underweight and one rice portion stays on its supply platter.",
+    "key": "09P",
+    "mode": "physical-action",
+    "revision": "n1",
+    "tag": "00-09P-negative-*",
+    "trigger": "Omit one 30 g rice pickup for the middle box before closing all three."
+  },
+  "10E": {
+    "failure": "Measured depth order is reversed although both fresh cartons occupy the dairy shelf.",
+    "key": "10E",
+    "mode": "physical-action",
+    "revision": "n1",
+    "tag": "00-10E-negative-*",
+    "trigger": "Place the carton dated 18 at the back and 20 in front of it."
+  },
+  "10M": {
+    "failure": "The empty serving tray remains below 40 C.",
+    "key": "10M",
+    "mode": "physical-action",
+    "revision": "n1",
+    "tag": "00-10M-negative-*",
+    "trigger": "End the residual heat soak after 0.20 s following door closure."
+  },
+  "10P": {
+    "failure": "The second box stays on its scale, outside the marked cold shelf.",
+    "key": "10P",
+    "mode": "physical-action",
+    "revision": "n1",
+    "tag": "00-10P-negative-*",
+    "trigger": "Return only box A to the refrigerator and shut the door."
+  }
+}

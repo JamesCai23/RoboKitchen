@@ -1,0 +1,176 @@
+name: en_04c5_salmon_leek_and_potato_traybake
+id: 04C5
+title: Salmon, leek and potato traybake
+category: cooking
+scene: scenes/kitchen_04/scene.usda
+instruction: Give the potatoes a head start in the oven. Soften the sliced leek separately, build the cream
+  sauce and add salmon for the final bake. Serve two complete portions.
+procedure: Parboil the thick slices. Drain and roast, tossing midway. Boil the leek cream with hot water.
+  Grill two fillets above the sauce. Serve garnished fish with potatoes.
+servings: 2 servings
+ingredients:
+- id: 04C5.L01
+  kind: baby_potato
+  quantity: 250.0
+  unit: g
+  source_line: 1
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 04C5.L02
+  kind: olive_oil
+  quantity: 2.0
+  unit: tbsp
+  source_line: 2
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 04C5.L03
+  kind: leek
+  quantity: 1.0
+  unit: count
+  source_line: 3
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 04C5.L04
+  kind: garlic_clove
+  quantity: 1.0
+  unit: count
+  source_line: 4
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 04C5.L05
+  kind: double_cream
+  quantity: 70.0
+  unit: ml
+  source_line: 5
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 04C5.L06
+  kind: capers
+  quantity: 1.0
+  unit: tbsp
+  source_line: 6
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 04C5.L07
+  kind: chives
+  quantity: 1.0
+  unit: tbsp
+  source_line: 7
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 04C5.L08
+  kind: salmon_fillet
+  quantity: 2.0
+  unit: count
+  source_line: 8
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 04C5.L09
+  kind: rocket
+  quantity: 40.0
+  unit: g
+  source_line: 9
+  optional: true
+  derived: false
+  quantity_basis: benchmark_choice
+- id: 04C5.L10
+  kind: potato_water
+  quantity: 750.0
+  unit: ml
+  source_line: null
+  optional: false
+  derived: false
+  quantity_basis: benchmark_choice
+- id: 04C5.L11
+  kind: sauce_water
+  quantity: 75.0
+  unit: ml
+  source_line: null
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 04C5.L12
+  kind: salt
+  quantity: 1.0
+  unit: g
+  source_line: null
+  optional: false
+  derived: false
+  quantity_basis: benchmark_choice
+- id: 04C5.L13
+  kind: black_pepper
+  quantity: 0.2
+  unit: g
+  source_line: null
+  optional: false
+  derived: false
+  quantity_basis: benchmark_choice
+- id: 04C5.L14
+  kind: extra_capers
+  quantity: 1.0
+  unit: tsp
+  source_line: null
+  optional: false
+  derived: false
+  quantity_basis: benchmark_choice
+- id: 04C5.L15
+  kind: extra_chives
+  quantity: 1.0
+  unit: tsp
+  source_line: null
+  optional: false
+  derived: false
+  quantity_basis: benchmark_choice
+reference:
+  publisher: Good Food
+  url: https://www.bbcgoodfood.com/recipes/creamy-salmon-leek-potato-traybake
+  video_sha256: 3a376ea1322eea0602e67c3f44402a2f9c5249ee43b61d28312d2c3ab9378e4c
+  tutorial_s: 81.52
+  availability: private reference
+parking_m:
+- 0.636
+- -1.105
+- 0.0
+heading_rad: 0.0
+control_hz: 20
+hold_ticks: 20
+max_steps: 96000
+max_calls: 19200
+timeout_s: 4800
+budget_scope: Provisional scripted episode envelope. Uncalibrated for model ranking.
+goal:
+  type: recipe
+  key: 04C5
+  ordered_stages: 5
+negative_cases:
+- mode: raw
+  action: End the initial solo roast at 45 s, assemble both cream and fish portions, keep 435 s of top heating,
+    release normally.
+  expected: Drain and roast, tossing midway
+  trigger: Loaded solo potato tray in 185–215 C band
+asset_ids:
+- creamed_leek_56e58be91278d516
+- creamed_leek_b537fc0360feaa21
+- dish_2bbe15888b5c9eaf
+- grill_salmon_44fd1aa15a6de793
+- grill_salmon_98ddf3b6f611a627
+- leeksaucer_2455f8af342bff03
+- mix_abb9bdf2bbb00af6
+- pastrypad_054ea6699f26adc6
+- potato_round_2c87d788561277a0
+- potato_round_3bd206f88de89aca
+- potato_round_41a8309a2fb46e45
+- potato_round_9559abdd1bde5882
+- potato_round_97e15db554ec9620
+- potato_round_a0a2b839999f5545
+- potato_round_ac1ea5d26882aec5
+- potato_round_f346bf33ec6ddf8a
+- rawfishboard_2455f8af342bff03

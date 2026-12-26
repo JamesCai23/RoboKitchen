@@ -1,0 +1,31 @@
+name: alcove_rack
+category: prep
+scene: scenes/kitchen_02/scene.usda
+instruction: Inspect the cold oven with the door over 60% open for half a second. Close it before
+  preheating to 39–53 °C air with the rack at least 24 °C. Switch off while warm. Finish with the
+  controls off and hold for one second.
+recipe: Pull the oven door down and return it to its seal. Raise the oven control, allow time for
+  the rack to follow the cavity temperature, then cut power.
+parking_m:
+- 0
+- -1.45
+- 0
+heading_rad: 1.5707963267948966
+hold_ticks: 20
+control_hz: 20
+max_steps: 13200
+max_calls: 2640
+timeout_s: 660
+watch:
+- OvenDoor
+- OvenControl
+goal:
+  type: oven
+  order:
+  - OvenDoor
+  door: OvenDoor
+  switch: OvenControl
+  air_C:
+  - 39
+  - 53
+  rack_C: 24

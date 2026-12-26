@@ -1,0 +1,149 @@
+name: squash_off_flame
+scene: scenes/kitchen_06/scene.usda
+category: cook
+instruction: Brown the squash and hold it briefly in the pan after shutdown. Deliver all 12 squash
+  pieces to the serving station and leave the heat off.
+recipe: Preheat. Distribute pieces. Turn for even color. Cut the flame early. Let residual heat finish
+  the squash. Serve before it chars.
+parking_m:
+- 0.286
+- -0.577
+- 0
+heading_rad: -1.5707963267948966
+control_hz: 20
+hold_ticks: 20
+max_steps: 14400
+max_calls: 2880
+timeout_s: 720
+portions:
+- id: squash_01
+  kind: squash
+  support: prep
+  xy_m:
+  - -0.0765
+  - -0.051
+  yaw_rad: -0.072
+  temperature_C: 22
+- id: squash_02
+  kind: squash
+  support: prep
+  xy_m:
+  - -0.0255
+  - -0.051
+  yaw_rad: 0.0
+  temperature_C: 22
+- id: squash_03
+  kind: squash
+  support: prep
+  xy_m:
+  - 0.0255
+  - -0.051
+  yaw_rad: 0.072
+  temperature_C: 22
+- id: squash_04
+  kind: squash
+  support: prep
+  xy_m:
+  - 0.0765
+  - -0.051
+  yaw_rad: -0.036
+  temperature_C: 22
+- id: squash_05
+  kind: squash
+  support: prep
+  xy_m:
+  - -0.0765
+  - 0.0
+  yaw_rad: 0.036
+  temperature_C: 22
+- id: squash_06
+  kind: squash
+  support: prep
+  xy_m:
+  - -0.0255
+  - 0.0
+  yaw_rad: -0.072
+  temperature_C: 22
+- id: squash_07
+  kind: squash
+  support: prep
+  xy_m:
+  - 0.0255
+  - 0.0
+  yaw_rad: 0.0
+  temperature_C: 22
+- id: squash_08
+  kind: squash
+  support: prep
+  xy_m:
+  - 0.0765
+  - 0.0
+  yaw_rad: 0.072
+  temperature_C: 22
+- id: squash_09
+  kind: squash
+  support: prep
+  xy_m:
+  - -0.0765
+  - 0.051
+  yaw_rad: -0.036
+  temperature_C: 22
+- id: squash_10
+  kind: squash
+  support: prep
+  xy_m:
+  - -0.0255
+  - 0.051
+  yaw_rad: 0.036
+  temperature_C: 22
+- id: squash_11
+  kind: squash
+  support: prep
+  xy_m:
+  - 0.0255
+  - 0.051
+  yaw_rad: -0.072
+  temperature_C: 22
+- id: squash_12
+  kind: squash
+  support: prep
+  xy_m:
+  - 0.0765
+  - 0.051
+  yaw_rad: 0.0
+  temperature_C: 22
+watch:
+- Jet0
+goal:
+  type: batch
+  key: 06C5
+  pan: Saute
+  dial: Jet0
+  service: serve
+  method: hold
+  split: 6
+  pans:
+  - name: Saute
+    dial: Jet0
+    capacity_J_K: 428.23
+    link_W_K: 0.137
+    radius_m: 0.11599999999999999
+    full_W: 1180.8
+  zones:
+    prep:
+    - -0.42
+    - -1.295
+    - 0.932
+    serve:
+    - 0.99
+    - -1.295
+    - 0.932
+    rear_pass:
+    - 0.986
+    - 0.106
+    - 0.92
+  min_contact_s: 20
+  max_contact_s: 140
+  max_service_s: 50
+  deadline_s: 720
+  sequence: Hold the loaded pan off heat for at least 5 s.

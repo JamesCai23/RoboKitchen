@@ -3,9 +3,18 @@
 import json
 import time
 
-from robokitchen.data import asset_path
+from robokitchen import data
 
 from .reset import setup
+from .suite import STATIONS
+
+
+def rooms(dataset):
+    """Probe the station rooms present in either the legacy or expanded dataset."""
+    installed = [room for room in STATIONS if (dataset / "scenes" / room).is_dir()]
+    if not installed:
+        raise ValueError("No station kitchens in the installed dataset")
+    return installed
 
 
 def assess(fn, plan, records):
@@ -82,6 +91,8 @@ def assess(fn, plan, records):
         )
     if fn.get("cold"):
         for i, key in enumerate(("cold", "freezer")):
+            if not fn.get(key):
+                continue
             checks[key + "_recovery"] = (
                 first["cold"][i] + 0.4 < opened["cold"][i]
                 and end["cold"][i] < opened["cold"][i] - 0.02
@@ -99,7 +110,7 @@ def instrument(app, out, room, k):
     scene = f"scenes/{room}/scene.usda"
     dst = out / room
     (dst / "frames").mkdir(parents=True)
-    root = asset_path(scene).parent
+    root = data.asset_path(scene).parent
     fn = json.loads((root / "function.json").read_bytes())
     pose = fn["parking"]["hob"]
     pan = next(iter(fn["vessels"]))
@@ -178,11 +189,15 @@ def instrument(app, out, room, k):
     return k, assess(fn, live.plan, results)
 
 
-def run(app, out):
+def run(app, out, selected=None):
     k = None
     all_checks = {}
-    for i in range(2, 6):
-        room = f"kitchen_{i:02}"
+    installed = rooms(data.root())
+    if selected is None:
+        selected = installed
+    if not selected or not set(selected) <= set(installed):
+        raise ValueError("Uninstalled appliance test room")
+    for room in selected:
         k, all_checks[room] = instrument(app, out, room, k)
         print(
             "APPLIANCES",
@@ -190,7 +205,9 @@ def run(app, out):
             [key for key, ok in all_checks[room].items() if not ok],
             flush=True,
         )
-        (out / "checks.json").write_text(json.dumps(all_checks, indent=2))
+        (out / room / "checks.json").write_text(json.dumps(all_checks[room], indent=2))
+        if selected == installed:
+            (out / "checks.json").write_text(json.dumps(all_checks, indent=2))
     k.subscription = None
     if not all(all(q.values()) for q in all_checks.values()):
         raise RuntimeError("Appliance regression. Inspect checks.json")

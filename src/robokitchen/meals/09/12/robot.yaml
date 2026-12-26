@@ -1,0 +1,137 @@
+name: low_pass_toasted_lotus
+scene: scenes/kitchen_09/scene.usda
+category: cook
+instruction: Toast lotus slices, stage them low and deliver them warm to the high pass. Deliver all
+  10 lotus pieces to the serving station and leave the heat off.
+recipe: Heat the skillet. Toast one face. Flip to brown the other. Turn off. Move to the low station.
+  Serve high while warm.
+parking_m:
+- 0
+- -0.585
+- 0
+heading_rad: 1.5707963267948966
+control_hz: 20
+hold_ticks: 20
+max_steps: 15600
+max_calls: 3120
+timeout_s: 780
+portions:
+- id: lotus_01
+  kind: lotus
+  support: prep
+  xy_m:
+  - -0.102
+  - -0.0255
+  yaw_rad: -0.072
+  temperature_C: 22
+- id: lotus_02
+  kind: lotus
+  support: prep
+  xy_m:
+  - -0.051
+  - -0.0255
+  yaw_rad: 0.0
+  temperature_C: 22
+- id: lotus_03
+  kind: lotus
+  support: prep
+  xy_m:
+  - 0.0
+  - -0.0255
+  yaw_rad: 0.072
+  temperature_C: 22
+- id: lotus_04
+  kind: lotus
+  support: prep
+  xy_m:
+  - 0.051
+  - -0.0255
+  yaw_rad: -0.036
+  temperature_C: 22
+- id: lotus_05
+  kind: lotus
+  support: prep
+  xy_m:
+  - 0.102
+  - -0.0255
+  yaw_rad: 0.036
+  temperature_C: 22
+- id: lotus_06
+  kind: lotus
+  support: prep
+  xy_m:
+  - -0.102
+  - 0.0255
+  yaw_rad: -0.072
+  temperature_C: 22
+- id: lotus_07
+  kind: lotus
+  support: prep
+  xy_m:
+  - -0.051
+  - 0.0255
+  yaw_rad: 0.0
+  temperature_C: 22
+- id: lotus_08
+  kind: lotus
+  support: prep
+  xy_m:
+  - 0.0
+  - 0.0255
+  yaw_rad: 0.072
+  temperature_C: 22
+- id: lotus_09
+  kind: lotus
+  support: prep
+  xy_m:
+  - 0.051
+  - 0.0255
+  yaw_rad: -0.036
+  temperature_C: 22
+- id: lotus_10
+  kind: lotus
+  support: prep
+  xy_m:
+  - 0.102
+  - 0.0255
+  yaw_rad: 0.036
+  temperature_C: 22
+watch:
+- FrontLeft
+goal:
+  type: batch
+  key: 09C2
+  pan: BlueSkillet
+  dial: FrontLeft
+  service: serve
+  method: low_hot
+  split: 5
+  pans:
+  - name: BlueSkillet
+    dial: FrontLeft
+    capacity_J_K: 745.2
+    link_W_K: 0.42500000000000004
+    radius_m: 0.105
+    full_W: 1176.0
+  zones:
+    prep:
+    - -0.726
+    - 0.157
+    - 0.915
+    serve:
+    - 0.805
+    - -1.627
+    - 0.933
+    low:
+    - -1.57
+    - -1.655
+    - 0.756
+    casserolelid:
+    - 0.628
+    - 0.154
+    - 0.916
+  min_contact_s: 25
+  max_contact_s: 115
+  max_service_s: 70
+  deadline_s: 780
+  sequence: Turn, stage low for at least 5 s, then deliver while warm.

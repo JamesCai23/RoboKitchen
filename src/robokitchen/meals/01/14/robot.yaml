@@ -1,0 +1,135 @@
+name: dry_mushrooms
+scene: scenes/kitchen_01/scene.usda
+category: cook
+instruction: Sweat the mushrooms slowly before finishing them over higher heat. Deliver all 16 mushroom
+  pieces to the steel bowl and leave the heat off.
+recipe: Start with warm dry metal. Spread the mushrooms. Let them shed moisture. Increase heat. Toss
+  to brown lightly. Shut off and serve.
+parking_m:
+- -0.47
+- -0.82
+- 0
+heading_rad: 3.141592653589793
+control_hz: 20
+hold_ticks: 20
+max_steps: 21600
+max_calls: 4320
+timeout_s: 1080
+food:
+  portion_mushroom_01:
+    kind: mushroom
+    support: board
+    xy_m:
+    - -0.0975
+    - -0.0975
+  portion_mushroom_02:
+    kind: mushroom
+    support: board
+    xy_m:
+    - -0.0325
+    - -0.0975
+  portion_mushroom_03:
+    kind: mushroom
+    support: board
+    xy_m:
+    - 0.0325
+    - -0.0975
+  portion_mushroom_04:
+    kind: mushroom
+    support: board
+    xy_m:
+    - 0.0975
+    - -0.0975
+  portion_mushroom_05:
+    kind: mushroom
+    support: board
+    xy_m:
+    - -0.0975
+    - -0.0325
+  portion_mushroom_06:
+    kind: mushroom
+    support: board
+    xy_m:
+    - -0.0325
+    - -0.0325
+  portion_mushroom_07:
+    kind: mushroom
+    support: board
+    xy_m:
+    - 0.0325
+    - -0.0325
+  portion_mushroom_08:
+    kind: mushroom
+    support: board
+    xy_m:
+    - 0.0975
+    - -0.0325
+  portion_mushroom_09:
+    kind: mushroom
+    support: board
+    xy_m:
+    - -0.0975
+    - 0.0325
+  portion_mushroom_10:
+    kind: mushroom
+    support: board
+    xy_m:
+    - -0.0325
+    - 0.0325
+  portion_mushroom_11:
+    kind: mushroom
+    support: board
+    xy_m:
+    - 0.0325
+    - 0.0325
+  portion_mushroom_12:
+    kind: mushroom
+    support: board
+    xy_m:
+    - 0.0975
+    - 0.0325
+  portion_mushroom_13:
+    kind: mushroom
+    support: board
+    xy_m:
+    - -0.0975
+    - 0.0975
+  portion_mushroom_14:
+    kind: mushroom
+    support: board
+    xy_m:
+    - -0.0325
+    - 0.0975
+  portion_mushroom_15:
+    kind: mushroom
+    support: board
+    xy_m:
+    - 0.0325
+    - 0.0975
+  portion_mushroom_16:
+    kind: mushroom
+    support: board
+    xy_m:
+    - 0.0975
+    - 0.0975
+goal:
+  type: batch
+  key: 01C4
+  pan: skillet
+  dial: skillet
+  service: bowl
+  method: sweat
+  split: 8
+  pans:
+  - name: skillet
+    dial: skillet
+    capacity_J_K: 620
+    link_W_K: 0.2
+    radius_m: 0.114
+    full_W: 1620
+  zones: {}
+  min_contact_s: 40
+  max_contact_s: 180
+  max_service_s: 60
+  deadline_s: 1080
+  sequence: Start each piece below 125 °C and finish above 135 °C pan temperature.

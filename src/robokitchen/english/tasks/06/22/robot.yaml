@@ -1,0 +1,38 @@
+name: en_06m_synchronise_two_warm_vessels
+id: 06M
+title: Synchronise two warm vessels
+category: kitchen_operation
+scene: scenes/kitchen_06/scene.usda
+instruction: Bring the heavy vessel to 80 °C and the light one to 52 °C. Keep both within 3 °C of target together
+  for five seconds off the heat, on their own trivets.
+initial: A heavy pot starts cool. A lighter pan retains heat. Each contains a measured amount of water. Two
+  marked trivets are available.
+procedure: Read residual heat, choose start times and power separately, switch both zones off and transfer
+  each vessel to its trivet while accounting for carryover.
+equipment:
+- two burners
+- liquid thermometers
+- pots
+- insulated trivets
+parking_m:
+- 0.286
+- -0.577
+- 0.0
+heading_rad: -1.5707963267948966
+control_hz: 20
+hold_ticks: 100
+max_steps: 12000
+max_calls: 2400
+timeout_s: 600
+budget_scope: Provisional scripted episode envelope. Uncalibrated for model ranking.
+goal:
+  type: operation
+  key: 06M
+  ordered_stages: 2
+negative_cases:
+- mode: negative
+  action: Shut the heavy burner down at 73.8 C. Move both pans onto their trivets.
+  expected: Heavy water misses the 77 to 83 C simultaneous hold.
+asset_ids:
+- en_06m_jade52
+- en_06m_rust80

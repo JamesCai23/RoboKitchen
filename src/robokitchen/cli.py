@@ -4,7 +4,7 @@ import argparse
 import json
 from pathlib import Path
 
-from . import data, tasks
+from . import data, demos, tasks
 from .backends.isaacsim.launch import launch
 from .harness import cli as robot_cli
 from .harness import suite
@@ -51,7 +51,7 @@ def main():
     )
     check.add_argument(
         "--room",
-        choices=["kitchen_02", "kitchen_03", "kitchen_04", "kitchen_05"],
+        choices=[f"kitchen_{i:02}" for i in range(2, 11)],
         help="Exercise a standalone baseline room from a dataset containing it",
     )
     check.add_argument(
@@ -69,8 +69,21 @@ def main():
     ls = sub.add_parser(
         "tasks", help="List robot instructions or show a task specification"
     )
-    ls.add_argument("name", nargs="?", choices=[*tasks.catalog(), *robot_cli.catalog()])
-    ls.add_argument("--scene", choices=[f"kitchen_{i:02}" for i in range(1, 6)])
+    demo_names = demos.catalog()
+
+    def select(value):
+        return value if value in demo_names else tasks.task_name(value)
+
+    ls.add_argument(
+        "name", nargs="?", type=select, metavar="SS/TT", help="Task ID, name or demo"
+    )
+    ls.add_argument(
+        "--scene",
+        metavar="SS",
+        help="Scene number (01–10) or kitchen name",
+        type=lambda v: f"kitchen_{v}" if v.isdigit() else v,
+        choices=[f"kitchen_{i:02}" for i in range(1, 11)],
+    )
     ls.add_argument("--category", choices=suite.CATEGORIES)
     ls.add_argument(
         "--check", action="store_true", help="Validate robot task definitions offline"
@@ -87,7 +100,7 @@ def main():
         help="Run robot resets and negative controls in Isaac Sim",
     )
     run = sub.add_parser("run", help="Run one task and evaluate it")
-    run.add_argument("name", choices=tasks.catalog())
+    run.add_argument("name", choices=demos.catalog())
     run.add_argument("--out", type=Path)
     run.add_argument(
         "--policy",
@@ -224,12 +237,14 @@ def main():
         elif a.name in robot_cli.catalog():
             print(json.dumps(robot_cli.catalog()[a.name], indent=2))
         elif a.name:
-            print(json.dumps(tasks.config(a.name), indent=2, ensure_ascii=False))
+            print(json.dumps(demos.config(a.name), indent=2, ensure_ascii=False))
         else:
-            for name, s in tasks.catalog().items():
+            for name, s in demos.catalog().items():
                 print("[demo]", name, s["instruction"], sep="  ")
             for name, s in robot_cli.catalog().items():
-                print("[robot]", name, s["instruction"], sep="  ")
+                print(
+                    "[robot]", tasks.identifier(name), name, s["instruction"], sep="  "
+                )
     elif a.command == "video":
         from .video import publish
 
@@ -267,7 +282,7 @@ def main():
             evaluate(folder)
             print(folder / "evaluation.json")
             return
-        result = tasks.evaluate(folder)
+        result = demos.evaluate(folder)
         print(json.dumps(result, indent=2))
         if a.command == "eval" and a.geometry:
             if result["task"] != "skillet_mix":

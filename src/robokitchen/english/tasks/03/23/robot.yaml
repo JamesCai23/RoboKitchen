@@ -1,0 +1,37 @@
+name: en_03e_portion_a_seeded_squash_for_two_trays
+id: 03E
+title: Portion a seeded squash for two trays
+category: kitchen_operation
+scene: scenes/kitchen_03/scene.usda
+instruction: Remove the seed mass and hard stem. Supply two trays of six skin-on wedges each. Keep their total
+  edible weights within ten percent of each other.
+initial: A 600 g squash half with seeds and rind, a scoop, a knife and a pair of trays.
+procedure: Scoop out the cavity, trim the stem and cut 12 curved wedges. Use the scale to balance the trays
+  and collect the waste separately.
+equipment:
+- scoop
+- knife
+- scale
+- two shallow trays
+parking_m:
+- -0.72
+- -1.5
+- 0.0
+heading_rad: 3.14159
+control_hz: 20
+hold_ticks: 20
+max_steps: 12000
+max_calls: 2400
+timeout_s: 600
+budget_scope: Provisional scripted episode envelope. Uncalibrated for model ranking.
+goal:
+  type: operation
+  key: 03E
+  ordered_stages: 4
+negative_cases:
+- mode: negative
+  action: Keep one edible squash wedge on the board when moving the portions.
+  expected: Five wedges against six. The lighter net weight is short by 45 g.
+asset_ids:
+- en_03e_scoop0
+- en_03e_wedge_knife0

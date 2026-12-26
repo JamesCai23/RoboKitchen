@@ -1,0 +1,26 @@
+name: galley_rinse
+category: cleanup
+scene: scenes/kitchen_04/scene.usda
+instruction: Check the drain in the galley without overflowing the basin. Meter 450–510 mL through
+  the main tap in two draws. After at least 220 mL, shut it for half a second or longer. Deliver
+  at least 50 mL more and let the sink drain. Finish with the controls off and hold for one second.
+recipe: Find the main water control, gauge the flow by its sound and integrate the running time.
+  Stop between pulses and wait for drainage.
+parking_m:
+- 0.48
+- -0.48
+- 0
+heading_rad: 1.571
+hold_ticks: 20
+control_hz: 20
+max_steps: 13200
+max_calls: 2640
+timeout_s: 660
+watch:
+- TapLever
+goal:
+  type: water
+  first_ml: 220
+  volume_ml:
+  - 450
+  - 510

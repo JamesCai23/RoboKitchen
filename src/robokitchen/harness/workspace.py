@@ -1,22 +1,19 @@
 """Build a public, data-only task workspace independently from the judge."""
 
 import json
+import math
 from hashlib import sha256
 from pathlib import Path
 
-import yaml
+from robokitchen.tasks import named_catalog as catalog
 
-from robokitchen.tasks import ROOT
-
-
-def catalog():
-    return {
-        p.parent.name: yaml.safe_load(p.read_text())
-        for p in sorted(ROOT.glob("*/robot.yaml"))
-    }
+__all__ = ["catalog", "prepare", "reference"]
 
 
-def reference(root, kind, path):
+def reference(root, kind, path, times_s=None):
+    """Only pass sampled RGB frames to the tool workspace, without event labels."""
+    if times_s is not None and kind != "video":
+        raise ValueError("Frame timestamps require video")
     if kind == "goal":
         if path is not None:
             raise ValueError("Goal-only episodes do not take references")
@@ -48,7 +45,22 @@ def reference(root, kind, path):
             fps = clip.get(cv2.CAP_PROP_FPS)
             if not 0 < fps < 1000 or n < 1:
                 raise ValueError("Expected a seekable local video")
-            for i in sorted({round(i * (n - 1) / 7) for i in range(8)}):
+            if times_s is None:
+                indices = sorted({round(i * (n - 1) / 7) for i in range(8)})
+            else:
+                if not (
+                    1 <= len(times_s) <= 8
+                    and all(math.isfinite(t) and t >= 0 for t in times_s)
+                ):
+                    raise ValueError(
+                        "Expected one to eight nonnegative media times in seconds"
+                    )
+                indices = [round(t * fps) for t in times_s]
+                if indices != sorted(set(indices)) or indices[-1] >= n:
+                    raise ValueError(
+                        "Video frame indices must be increasing, unique and in bounds"
+                    )
+            for i in indices:
                 clip.set(cv2.CAP_PROP_POS_FRAMES, i)
                 ok, image = clip.read()
                 if not ok:
@@ -85,7 +97,11 @@ def prepare(root, spec, joints, options):
         "frames",
     ):
         (root / part).mkdir()
-    if options["instruction"] == "recipe" and options["reference"] is None:
+    mode = options["instruction"]
+    times = options.get("reference_times_s")
+    if times is not None and mode not in ("video", "video_recipe"):
+        raise ValueError("Timestamps require a video instruction")
+    if mode == "recipe" and options["reference"] is None:
         recipe = spec["recipe"].strip().encode("utf-8")
         rel = "reference/recipe.txt"
         (root / "reference").mkdir()
@@ -95,10 +111,21 @@ def prepare(root, spec, joints, options):
             {rel: sha256(recipe).hexdigest()},
         )
     else:
-        note, digests = reference(root, options["instruction"], options["reference"])
+        note, digests = reference(
+            root,
+            "video" if mode == "video_recipe" else mode,
+            options["reference"],
+            times_s=times,
+        )
+        if mode == "video_recipe":
+            recipe = spec["recipe"].strip().encode("utf-8")
+            rel = "reference/recipe.txt"
+            (root / rel).write_bytes(recipe)
+            note += "\n" + rel
+            digests[rel] = sha256(recipe).hexdigest()
     # A room-frame target needs an origin in the robot's odometry frame.
     # This is fixed calibration, independent of measured contacts or task progress.
-    if spec.get("portion"):
+    if spec.get("portion") or spec.get("portions"):
         x, y, z = spec["parking_m"]
         yaw = spec["heading_rad"]
         note += (

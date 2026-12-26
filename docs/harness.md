@@ -4,6 +4,8 @@
 
 In `split_zucchini`, use a loose knife to bisect the board section and preserve two samples in a skillet. In Kitchen 01 the four cooking tasks start with empty pans and portions on the board. The goal, recipe and video variants use the same physical reset and evaluator.
 
+Both `robokitchen tasks` and `robokitchen agent` accept a two-part ID or its name. For example, `01/09` and `close_fridge` select the same definition. New private recordings retain both under `task_id` and `task`.
+
 ## Local walkthrough
 
 Complete the [Isaac Sim setup](../README.md#quick-start) first. Keep that environment active. Install [RoboWild-Harness](https://github.com/xlang-ai/RoboWild-Harness/tree/aa8bb010d17b5aebbde761bf6187a09f91f977f6) in a second environment to keep provider dependencies out of Kit. The local script uses Bubblewrap with user namespaces, a read-only workspace root and no network. Use Linux with system Python 3.10+.
@@ -13,7 +15,7 @@ sudo apt-get install bubblewrap socat
 python -m venv ../rk-agents
 export ROBOWILD_PYTHON="$(cd ../rk-agents && pwd)/bin/python"
 "$ROBOWILD_PYTHON" -m pip install 'robowild-harness[codex,claude] @ git+https://github.com/xlang-ai/RoboWild-Harness.git@aa8bb010d17b5aebbde761bf6187a09f91f977f6'
-robokitchen tasks close_fridge
+robokitchen tasks 01/09
 robokitchen agent close_fridge --backend script --script examples/mobility.py \
   --runner-python "$ROBOWILD_PYTHON" --thermal --audio --out runs/mobility
 robokitchen agent close_fridge --backend script --script examples/close_fridge.py \
@@ -29,7 +31,7 @@ For an authorized model run, replace `--backend script --script examples/close_f
 
 ## Embodiment and tool boundary
 
-The [USD link library](https://huggingface.co/datasets/JamesCai678/RoboKitchen/tree/5d80f62bd096d217762bec21c2911609552574ef/robots/aloha_tracer2) supplies the mobile dual-arm model. The planar base uses a force-limited PhysX drive with fixed roll, pitch and height. Wheel slip is unmodeled. Both arms and the lift use the asset drives. The mast camera and listener follow the base. The asset filters robot self-collision. Treat the drive gains, embodiment geometry and sensor mount as simulation assumptions.
+The [USD link library](https://huggingface.co/datasets/JamesCai678/RoboKitchen/tree/7c51f78ca128eb1bb882c5941cd3b8eb748f7f02/robots/aloha_tracer2) supplies the mobile dual-arm model. The planar base uses a force-limited PhysX drive with fixed roll, pitch and height. Wheel slip is unmodeled. Both arms and the lift use the asset drives. The mast camera and listener follow the base. The asset filters robot self-collision. Treat the drive gains, embodiment geometry and sensor mount as simulation assumptions.
 
 The public workspace contains the instruction, optional reference, robot kinematics, a Python client, sensor files and scratch space. The [RoboWild full_rgb profile](https://github.com/xlang-ai/RoboWild-Harness/blob/aa8bb010d17b5aebbde761bf6187a09f91f977f6/docs/TOOL_PROFILES.md) supplies the method vocabulary. The action layout, sensor fields and supported planning goals are specific to this kitchen. No appliance setters, scene graph, free cameras, object IDs or task scores are available.
 
@@ -95,7 +97,7 @@ In an additional five-second unpaced sweep with stationary arms, state alone ran
 * `offline` advances during action batches and the final window. Waiting for a new request consumes wall time only.
 * `latency --latency-ms 100` advances two simulated ticks before each batch. The delay is rounded up to a whole tick. This mode measures sensitivity to injected delays independently of actual inference cost.
 
-The [goal evaluator](../src/robokitchen/tasks/close_fridge/evaluator.py) checks the last second after completion. Both doors must stay within 3° of closed and the finger centers must remain at least 5 cm from the door plane after accounting for panel thickness. Contact links, including a wrist camera touch in the scripted push, are diagnostic. A failed goal can have a valid clock. Inspect `robot.json` for submitted targets, measured poses, calls and timestamps, `frames/` for public observations and `evaluation.json` for the rescored outcome.
+The [goal evaluator](../src/robokitchen/tasks/01/09/evaluator.py) checks the last second after completion. Both doors must stay within 3° of closed and the finger centers must remain at least 5 cm from the door plane after accounting for panel thickness. Contact links, including a wrist camera touch in the scripted push, are diagnostic. A failed goal can have a valid clock. Inspect `robot.json` for submitted targets, measured poses, calls and timestamps, `frames/` for public observations and `evaluation.json` for the rescored outcome.
 
 ## Comparing rooms
 
@@ -104,3 +106,14 @@ Freeze the embodiment and action space before comparing rooms. Count unique goal
 For counter transfer goals in Kitchens 02–05 the instruction supplies the initial odometry frame in room coordinates. Subtract its origin and rotate about +Z by the negative initial yaw to express a room point in initial odometry. A moving base requires another inverse transform to the current base before commanding an arm. This calibration is constant across instruction modes. The policy receives no live food coordinates, heat settings or success checks.
 
 Use [room-specific verification](rooms.md#coupled-appliance-check) before pairing a policy with an installation. The public timing example accepts any cooking task with a visible pan at reset. It deliberately leaves the dish incomplete. It measures the cost of a fixed client workload, including the sensor readbacks.
+
+## Local ten-kitchen candidate
+
+Set `ROBOKITCHEN_MEALS=1` and point `ROBOKITCHEN_ASSETS` at the private ten-room snapshot to include the batch definitions. The policy still sees only the six methods above. A single task definition and reset are shared by the following instruction variants.
+
+* `--instruction goal` provides the outcome.
+* `--instruction recipe` also provides the built-in public method.
+* `--instruction video --reference demo.mp4` also provides up to eight RGB stills.
+* `--instruction video_recipe --reference demo.mp4` provides the same stills and built-in method together.
+
+For the two video variants, leave sampling uniform or append `--reference-times-s 5.52 8 16 23.6 30.48 33 35.84 41.68` for the local vegetable sauté excerpt. These are reviewed source timestamps, rounded to distinct video frames. Do not interpret the gaps across edits as cooking times. Record any use of human-selected frames separately from uniform sampling. No labels, solver state, scores or external URLs are added. A partial action reference only qualifies for interface testing until the procedure has been reviewed.

@@ -1,0 +1,220 @@
+name: en_04c3_charred_aubergine_and_lentil_chilli
+id: 04C3
+title: Charred aubergine and lentil chilli
+category: cooking
+scene: scenes/kitchen_04/scene.usda
+instruction: Char the aubergine, recover its flesh and combine with softened vegetables, pulses and tomatoes.
+  Simmer to thicken, then balance the seasoning with chocolate and lime.
+procedure: Rotate and char the entire skin. Remove skin and soften diced carrots. Cover and cook both lentils
+  with the bean liquid. Reduce without a lid before adding lime. Serve thick chilli over rice.
+servings: 4 servings
+ingredients:
+- id: 04C3.L01
+  kind: aubergine
+  quantity: 1.0
+  unit: count
+  source_line: 1
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 04C3.L02
+  kind: olive_oil
+  quantity: 1.0
+  unit: tbsp
+  source_line: 2
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 04C3.L03
+  kind: red_onion
+  quantity: 1.0
+  unit: count
+  source_line: 3
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 04C3.L04
+  kind: carrot
+  quantity: 2.0
+  unit: count
+  source_line: 4
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 04C3.L05
+  kind: puy_lentils
+  quantity: 70.0
+  unit: g
+  source_line: 5
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 04C3.L06
+  kind: red_lentils
+  quantity: 30.0
+  unit: g
+  source_line: 6
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 04C3.L07
+  kind: canned_kidney_beans
+  quantity: 400.0
+  unit: g
+  source_line: 7
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 04C3.L08
+  kind: dark_soy_sauce
+  quantity: 3.0
+  unit: tbsp
+  source_line: 8
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 04C3.L09
+  kind: chopped_tomatoes
+  quantity: 400.0
+  unit: g
+  source_line: 9
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 04C3.L10
+  kind: dark_chocolate
+  quantity: 20.0
+  unit: g
+  source_line: 10
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 04C3.L11
+  kind: chilli_powder
+  quantity: 0.25
+  unit: tsp
+  source_line: 11
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 04C3.L12
+  kind: oregano
+  quantity: 2.0
+  unit: tsp
+  source_line: 12
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 04C3.L13
+  kind: cumin
+  quantity: 2.0
+  unit: tsp
+  source_line: 13
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 04C3.L14
+  kind: smoked_paprika
+  quantity: 2.0
+  unit: tsp
+  source_line: 14
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 04C3.L15
+  kind: coriander
+  quantity: 1.0
+  unit: tsp
+  source_line: 15
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 04C3.L16
+  kind: cinnamon
+  quantity: 1.0
+  unit: tsp
+  source_line: 16
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 04C3.L17
+  kind: vegetable_stock
+  quantity: 800.0
+  unit: ml
+  source_line: 17
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 04C3.L18
+  kind: lime
+  quantity: 0.5
+  unit: count
+  source_line: 18
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 04C3.L19
+  kind: cooked_brown_rice
+  quantity: 450.0
+  unit: g
+  source_line: 19
+  optional: false
+  derived: false
+  quantity_basis: benchmark_choice
+- id: 04C3.L20
+  kind: tortilla_chips
+  quantity: 35.0
+  unit: g
+  source_line: 20
+  optional: true
+  derived: false
+  quantity_basis: benchmark_choice
+- id: 04C3.L21
+  kind: salt
+  quantity: 0.4
+  unit: g
+  source_line: null
+  optional: false
+  derived: false
+  quantity_basis: benchmark_choice
+reference:
+  publisher: Good Food
+  url: https://www.bbcgoodfood.com/recipes/burnt-aubergine-veggie-chilli
+  video_sha256: fa704e8cd9ffa99e3e34af53400681334857654edfd8f48bc32b371a87dc46a6
+  tutorial_s: 84.928
+  availability: private reference
+parking_m:
+- 0.89
+- -1.105
+- 0.0
+heading_rad: 0.15707963267948966
+control_hz: 20
+hold_ticks: 20
+max_steps: 300000
+max_calls: 60000
+timeout_s: 15000
+budget_scope: Provisional scripted episode envelope. Uncalibrated for model ranking.
+goal:
+  type: recipe
+  key: 04C3
+  ordered_stages: 5
+negative_cases:
+- mode: raw
+  action: Set burner target to 42 C. Preserve doses, stirring, lid handling and decant. Limit stirring to
+    4 s and passive dwell to 5 s per addition.
+  expected: Cover and cook both lentils with the bean liquid
+  trigger: At preheat, before first dose
+asset_ids:
+- add_5407d3ac78b4ceb5
+- add_e4b603afa85d87c5
+- bean_liquor_429df81a86cda498
+- charred_aubergine_flesh_e136855a1cd70323
+- dark_chocolate_98d407a94e82e700
+- dish_e2ef99c8f852c0c9
+- lentils_and_kidney_beans_ef76d357c55252ec
+- lime_juice_e997b57139ed134e
+- mix_e4b603afa85d87c5
+- onion_and_carrots_c8147df162fae715
+- paddle_2d1e47e17cbb17a9
+- tomatoes_soy_and_spices_1047394247e38b4c
+- vegetable_stock_55a6597305380ae2

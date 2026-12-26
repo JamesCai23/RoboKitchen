@@ -1,0 +1,149 @@
+name: island_skillet_shrimp
+scene: scenes/kitchen_06/scene.usda
+category: cook
+instruction: Sear the shrimp and carry the loaded pan across the aisle to the rear pass. Deliver all
+  12 shrimp pieces to the rear pass and leave the heat off.
+recipe: Heat the sauté pan. Spread the shrimp. Turn them as they color. Switch off. Cross the aisle
+  with shrimp in the pan. Tip them out at the rear pass.
+parking_m:
+- 0.286
+- -0.577
+- 0
+heading_rad: -1.5707963267948966
+control_hz: 20
+hold_ticks: 20
+max_steps: 15600
+max_calls: 3120
+timeout_s: 780
+portions:
+- id: shrimp_01
+  kind: shrimp
+  support: prep
+  xy_m:
+  - -0.0765
+  - -0.051
+  yaw_rad: -0.072
+  temperature_C: 22
+- id: shrimp_02
+  kind: shrimp
+  support: prep
+  xy_m:
+  - -0.0255
+  - -0.051
+  yaw_rad: 0.0
+  temperature_C: 22
+- id: shrimp_03
+  kind: shrimp
+  support: prep
+  xy_m:
+  - 0.0255
+  - -0.051
+  yaw_rad: 0.072
+  temperature_C: 22
+- id: shrimp_04
+  kind: shrimp
+  support: prep
+  xy_m:
+  - 0.0765
+  - -0.051
+  yaw_rad: -0.036
+  temperature_C: 22
+- id: shrimp_05
+  kind: shrimp
+  support: prep
+  xy_m:
+  - -0.0765
+  - 0.0
+  yaw_rad: 0.036
+  temperature_C: 22
+- id: shrimp_06
+  kind: shrimp
+  support: prep
+  xy_m:
+  - -0.0255
+  - 0.0
+  yaw_rad: -0.072
+  temperature_C: 22
+- id: shrimp_07
+  kind: shrimp
+  support: prep
+  xy_m:
+  - 0.0255
+  - 0.0
+  yaw_rad: 0.0
+  temperature_C: 22
+- id: shrimp_08
+  kind: shrimp
+  support: prep
+  xy_m:
+  - 0.0765
+  - 0.0
+  yaw_rad: 0.072
+  temperature_C: 22
+- id: shrimp_09
+  kind: shrimp
+  support: prep
+  xy_m:
+  - -0.0765
+  - 0.051
+  yaw_rad: -0.036
+  temperature_C: 22
+- id: shrimp_10
+  kind: shrimp
+  support: prep
+  xy_m:
+  - -0.0255
+  - 0.051
+  yaw_rad: 0.036
+  temperature_C: 22
+- id: shrimp_11
+  kind: shrimp
+  support: prep
+  xy_m:
+  - 0.0255
+  - 0.051
+  yaw_rad: -0.072
+  temperature_C: 22
+- id: shrimp_12
+  kind: shrimp
+  support: prep
+  xy_m:
+  - 0.0765
+  - 0.051
+  yaw_rad: 0.0
+  temperature_C: 22
+watch:
+- Jet0
+goal:
+  type: batch
+  key: 06C1
+  pan: Saute
+  dial: Jet0
+  service: rear_pass
+  method: carry_pan
+  split: 6
+  pans:
+  - name: Saute
+    dial: Jet0
+    capacity_J_K: 428.23
+    link_W_K: 0.137
+    radius_m: 0.11599999999999999
+    full_W: 1180.8
+  zones:
+    prep:
+    - -0.42
+    - -1.295
+    - 0.932
+    serve:
+    - 0.99
+    - -1.295
+    - 0.932
+    rear_pass:
+    - 0.986
+    - 0.106
+    - 0.92
+  min_contact_s: 20
+  max_contact_s: 115
+  max_service_s: 55
+  deadline_s: 780
+  sequence: Reach the pass with the pan loaded and heat off for at least 0.5 s. Tip there.

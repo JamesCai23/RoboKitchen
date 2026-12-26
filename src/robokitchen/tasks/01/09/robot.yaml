@@ -1,0 +1,19 @@
+name: close_fridge
+scene: scenes/kitchen_01/scene.usda
+instruction: Secure the cold storage. Close both the partly open refrigerator and upper freezer, then
+  withdraw both hands. Leave both doors shut for a full second.
+parking_m:
+- -0.35
+- -2.102
+- 0
+opening_deg: 17
+closed_deg: 3
+withdraw_m: 0.05
+hold_ticks: 20
+control_hz: 20
+max_steps: 3600
+max_calls: 720
+category: cleanup
+recipe: Check the upper and lower seals separately. Use the lift to reach the upper door and close it
+  gently. Close the lower door, back away and check both seals.
+freezer_deg: 22

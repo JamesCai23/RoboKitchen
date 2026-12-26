@@ -1,0 +1,145 @@
+name: pepper_mushroom_fill
+scene: scenes/kitchen_10/scene.usda
+category: cook
+instruction: Cook the mushrooms first, then return them to heat with the peppers and serve in pairs.
+  Deliver all 6 mushroom pieces and 6 pepper pieces to the serving station and leave the heat off.
+recipe: Sauté the mushrooms. Set them aside. Warm the pepper pieces. Return the filling to heat with
+  the peppers. Shut off and arrange one portion of filling beside each pepper.
+parking_m:
+- 1.44
+- -0.535
+- 0
+heading_rad: 1.5707963267948966
+control_hz: 20
+hold_ticks: 20
+max_steps: 15600
+max_calls: 3120
+timeout_s: 780
+portions:
+- id: mushroom_01
+  kind: mushroom
+  support: prep
+  xy_m:
+  - -0.0765
+  - -0.051
+  yaw_rad: -0.072
+  temperature_C: 22
+- id: mushroom_02
+  kind: mushroom
+  support: prep
+  xy_m:
+  - -0.0255
+  - -0.051
+  yaw_rad: 0.0
+  temperature_C: 22
+- id: mushroom_03
+  kind: mushroom
+  support: prep
+  xy_m:
+  - 0.0255
+  - -0.051
+  yaw_rad: 0.072
+  temperature_C: 22
+- id: mushroom_04
+  kind: mushroom
+  support: prep
+  xy_m:
+  - 0.0765
+  - -0.051
+  yaw_rad: -0.036
+  temperature_C: 22
+- id: mushroom_05
+  kind: mushroom
+  support: prep
+  xy_m:
+  - -0.0765
+  - 0.0
+  yaw_rad: 0.036
+  temperature_C: 22
+- id: mushroom_06
+  kind: mushroom
+  support: prep
+  xy_m:
+  - -0.0255
+  - 0.0
+  yaw_rad: -0.072
+  temperature_C: 22
+- id: pepper_01
+  kind: pepper
+  support: prep
+  xy_m:
+  - 0.0255
+  - 0.0
+  yaw_rad: 0.0
+  temperature_C: 22
+- id: pepper_02
+  kind: pepper
+  support: prep
+  xy_m:
+  - 0.0765
+  - 0.0
+  yaw_rad: 0.072
+  temperature_C: 22
+- id: pepper_03
+  kind: pepper
+  support: prep
+  xy_m:
+  - -0.0765
+  - 0.051
+  yaw_rad: -0.036
+  temperature_C: 22
+- id: pepper_04
+  kind: pepper
+  support: prep
+  xy_m:
+  - -0.0255
+  - 0.051
+  yaw_rad: 0.036
+  temperature_C: 22
+- id: pepper_05
+  kind: pepper
+  support: prep
+  xy_m:
+  - 0.0255
+  - 0.051
+  yaw_rad: -0.072
+  temperature_C: 22
+- id: pepper_06
+  kind: pepper
+  support: prep
+  xy_m:
+  - 0.0765
+  - 0.051
+  yaw_rad: 0.0
+  temperature_C: 22
+watch:
+- BurnerCtrl0
+goal:
+  type: batch
+  key: 10C3
+  pan: CrescentPan
+  dial: BurnerCtrl0
+  service: serve
+  method: nest
+  split: 6
+  pans:
+  - name: CrescentPan
+    dial: BurnerCtrl0
+    capacity_J_K: 449.45
+    link_W_K: 0.131
+    radius_m: 0.104
+    full_W: 1449.6
+  zones:
+    prep:
+    - 0.875
+    - 0.146
+    - 0.915
+    serve:
+    - 1.47
+    - -2.845
+    - 0.915
+  min_contact_s: 20
+  max_contact_s: 160
+  max_service_s: 65
+  deadline_s: 780
+  sequence: Cook separately for at least 2 s, return the first batch, heat together and pair the pieces.

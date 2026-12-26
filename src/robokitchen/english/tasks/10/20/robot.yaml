@@ -1,0 +1,131 @@
+name: en_10c5_rosemary_focaccia
+id: 10C5
+title: Rosemary focaccia
+category: cooking
+scene: scenes/kitchen_10/scene.usda
+instruction: Mix and knead the yeast dough, let it rise, then stretch it across an oiled tray for a second
+  proof. Dimple, dress with rosemary and salt, bake and cool before cutting.
+procedure: Start yeast and salt on opposite sides, then hydrate gradually. Knead and double under a towel.
+  Stretch to fit and proof again. Dimple and drizzle brine then insert rosemary. Bake until golden. Drizzle
+  while hot and cut squares.
+servings: 12 squares
+ingredients:
+- id: 10C5.L01
+  kind: strong_bread_flour
+  quantity: 500.0
+  unit: g
+  source_line: 1
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 10C5.L02
+  kind: dry_yeast
+  quantity: 7.0
+  unit: g
+  source_line: 2
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 10C5.L03
+  kind: fine_sea_salt
+  quantity: 2.0
+  unit: tsp
+  source_line: 3
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 10C5.L04
+  kind: olive_oil
+  quantity: 5.0
+  unit: tbsp
+  source_line: 4
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 10C5.L05
+  kind: flaky_sea_salt
+  quantity: 1.0
+  unit: tsp
+  source_line: 5
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 10C5.L06
+  kind: rosemary
+  quantity: 5.0
+  unit: g
+  source_line: 6
+  optional: false
+  derived: false
+  quantity_basis: benchmark_choice
+- id: 10C5.L07
+  kind: dough_water
+  quantity: 375.0
+  unit: ml
+  source_line: null
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 10C5.L08
+  kind: topping_water
+  quantity: 1.0
+  unit: tbsp
+  source_line: null
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 10C5.L09
+  kind: dusting_flour
+  quantity: 5.0
+  unit: g
+  source_line: null
+  optional: false
+  derived: false
+  quantity_basis: benchmark_choice
+- id: 10C5.L10
+  kind: tin_oil
+  quantity: 5.0
+  unit: ml
+  source_line: null
+  optional: false
+  derived: false
+  quantity_basis: benchmark_choice
+reference:
+  publisher: Good Food
+  url: https://www.bbcgoodfood.com/recipes/focaccia
+  video_sha256: b560d43ab5b516ebaabb3558399b9bf47a028e36b5c6184822315318b0c9e23b
+  tutorial_s: 199.36
+  availability: private reference
+parking_m:
+- 1.75
+- -0.988
+- 0.0
+heading_rad: 2.722713633111154
+control_hz: 20
+hold_ticks: 20
+max_steps: 108000
+max_calls: 21600
+timeout_s: 5400
+budget_scope: Provisional scripted episode envelope. Uncalibrated for model ranking.
+goal:
+  type: recipe
+  key: 10C5
+  ordered_stages: 6
+negative_cases:
+- mode: raw
+  action: Unload after only 45 s of loaded heating. Omit any additional oven recovery and extended cooling.
+  expected: Bake until golden
+  trigger: Loaded tray, oven door closed
+asset_ids:
+- bastingbrush_63f7c044be9b489c
+- dimpled_bread_46f9d627e24ae226
+- dish_cbcbf4cf44b1d919
+- doughtip_b7d0cae4af986a48
+- mix_f02631016e82f66a
+- rosemary_10dfa1475bcd7c7c
+- rosemary_38ab85ddef2558dd
+- rosemary_42a77c71a751c9c9
+- rosemary_4c25cfdbfc013580
+- rosemary_4d20f7e22738a98e
+- rosemary_e23d94140a76e3a3
+- rosemaryplate_e00c92894aacfc75

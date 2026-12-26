@@ -1,0 +1,146 @@
+name: corner_shrimp_bath
+scene: scenes/kitchen_10/scene.usda
+category: cook
+instruction: Poach the shrimp gently and drain them before carrying around the corner. Deliver all
+  12 shrimp pieces to the serving station and leave the heat off.
+recipe: Heat the bath. Add shrimp. Regulate the temperature below boiling. Stop heating. Drain and
+  take the shrimp to the pass.
+parking_m:
+- 1.44
+- -0.535
+- 0
+heading_rad: 1.5707963267948966
+control_hz: 20
+hold_ticks: 20
+max_steps: 14400
+max_calls: 2880
+timeout_s: 720
+portions:
+- id: shrimp_01
+  kind: shrimp
+  support: prep
+  xy_m:
+  - -0.0765
+  - -0.051
+  yaw_rad: -0.072
+  temperature_C: 22
+- id: shrimp_02
+  kind: shrimp
+  support: prep
+  xy_m:
+  - -0.0255
+  - -0.051
+  yaw_rad: 0.0
+  temperature_C: 22
+- id: shrimp_03
+  kind: shrimp
+  support: prep
+  xy_m:
+  - 0.0255
+  - -0.051
+  yaw_rad: 0.072
+  temperature_C: 22
+- id: shrimp_04
+  kind: shrimp
+  support: prep
+  xy_m:
+  - 0.0765
+  - -0.051
+  yaw_rad: -0.036
+  temperature_C: 22
+- id: shrimp_05
+  kind: shrimp
+  support: prep
+  xy_m:
+  - -0.0765
+  - 0.0
+  yaw_rad: 0.036
+  temperature_C: 22
+- id: shrimp_06
+  kind: shrimp
+  support: prep
+  xy_m:
+  - -0.0255
+  - 0.0
+  yaw_rad: -0.072
+  temperature_C: 22
+- id: shrimp_07
+  kind: shrimp
+  support: prep
+  xy_m:
+  - 0.0255
+  - 0.0
+  yaw_rad: 0.0
+  temperature_C: 22
+- id: shrimp_08
+  kind: shrimp
+  support: prep
+  xy_m:
+  - 0.0765
+  - 0.0
+  yaw_rad: 0.072
+  temperature_C: 22
+- id: shrimp_09
+  kind: shrimp
+  support: prep
+  xy_m:
+  - -0.0765
+  - 0.051
+  yaw_rad: -0.036
+  temperature_C: 22
+- id: shrimp_10
+  kind: shrimp
+  support: prep
+  xy_m:
+  - -0.0255
+  - 0.051
+  yaw_rad: 0.036
+  temperature_C: 22
+- id: shrimp_11
+  kind: shrimp
+  support: prep
+  xy_m:
+  - 0.0255
+  - 0.051
+  yaw_rad: -0.072
+  temperature_C: 22
+- id: shrimp_12
+  kind: shrimp
+  support: prep
+  xy_m:
+  - 0.0765
+  - 0.051
+  yaw_rad: 0.0
+  temperature_C: 22
+watch:
+- BurnerCtrl1
+liquid_ml: 220
+goal:
+  type: batch
+  key: 10C2
+  pan: Rondeau
+  dial: BurnerCtrl1
+  service: serve
+  method: poach
+  split: 6
+  pans:
+  - name: Rondeau
+    dial: BurnerCtrl1
+    capacity_J_K: 627.21
+    link_W_K: 0.131
+    radius_m: 0.089
+    full_W: 1200.0
+  zones:
+    prep:
+    - 0.875
+    - 0.146
+    - 0.915
+    serve:
+    - 1.47
+    - -2.845
+    - 0.915
+  min_contact_s: 40
+  max_contact_s: 185
+  max_service_s: 60
+  deadline_s: 720
+  sequence: Maintain a quiet bath below 99 °C throughout contact.

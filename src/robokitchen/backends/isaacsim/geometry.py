@@ -10,8 +10,8 @@ from scipy.spatial.transform import Rotation
 
 from robokitchen.backends.isaacsim.mesh import _surface
 from robokitchen.data import asset_path
-from robokitchen.tasks.skillet_mix import NZ
-from robokitchen.tasks.skillet_mix.turner import rings
+from robokitchen.demos.skillet_mix import NZ
+from robokitchen.demos.skillet_mix.turner import rings
 
 ASSETS = asset_path("assets")
 

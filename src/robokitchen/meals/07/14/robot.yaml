@@ -1,0 +1,129 @@
+name: zucchini_flash
+scene: scenes/kitchen_07/scene.usda
+category: cook
+instruction: Flash-fry the zucchini after a hot empty-pan start and serve promptly. Deliver all 10
+  zucchini pieces to the serving station and leave the heat off.
+recipe: Preheat thoroughly. Add the zucchini. Turn it quickly. Let surface moisture escape. Remove
+  before overbrowning. Shut off and serve.
+parking_m:
+- -0.36
+- 1.34
+- 0
+heading_rad: -1.5707963267948966
+control_hz: 20
+hold_ticks: 20
+max_steps: 12000
+max_calls: 2400
+timeout_s: 600
+portions:
+- id: zucchini_01
+  kind: zucchini
+  support: prep
+  xy_m:
+  - -0.102
+  - -0.0255
+  yaw_rad: -0.072
+  temperature_C: 22
+- id: zucchini_02
+  kind: zucchini
+  support: prep
+  xy_m:
+  - -0.051
+  - -0.0255
+  yaw_rad: 0.0
+  temperature_C: 22
+- id: zucchini_03
+  kind: zucchini
+  support: prep
+  xy_m:
+  - 0.0
+  - -0.0255
+  yaw_rad: 0.072
+  temperature_C: 22
+- id: zucchini_04
+  kind: zucchini
+  support: prep
+  xy_m:
+  - 0.051
+  - -0.0255
+  yaw_rad: -0.036
+  temperature_C: 22
+- id: zucchini_05
+  kind: zucchini
+  support: prep
+  xy_m:
+  - 0.102
+  - -0.0255
+  yaw_rad: 0.036
+  temperature_C: 22
+- id: zucchini_06
+  kind: zucchini
+  support: prep
+  xy_m:
+  - -0.102
+  - 0.0255
+  yaw_rad: -0.072
+  temperature_C: 22
+- id: zucchini_07
+  kind: zucchini
+  support: prep
+  xy_m:
+  - -0.051
+  - 0.0255
+  yaw_rad: 0.0
+  temperature_C: 22
+- id: zucchini_08
+  kind: zucchini
+  support: prep
+  xy_m:
+  - 0.0
+  - 0.0255
+  yaw_rad: 0.072
+  temperature_C: 22
+- id: zucchini_09
+  kind: zucchini
+  support: prep
+  xy_m:
+  - 0.051
+  - 0.0255
+  yaw_rad: -0.036
+  temperature_C: 22
+- id: zucchini_10
+  kind: zucchini
+  support: prep
+  xy_m:
+  - 0.102
+  - 0.0255
+  yaw_rad: 0.036
+  temperature_C: 22
+watch:
+- FieldNear
+goal:
+  type: batch
+  key: 07C4
+  pan: Crepe
+  dial: FieldNear
+  service: serve
+  method: flash
+  split: 5
+  pans:
+  - name: Crepe
+    dial: FieldNear
+    capacity_J_K: 433.743
+    link_W_K: 0.14300000000000002
+    radius_m: 0.09
+    full_W: 1764.0
+  zones:
+    prep:
+    - -1.36
+    - 0.415
+    - 0.927
+    serve:
+    - 1.59
+    - 0.43
+    - 0.927
+  min_contact_s: 15
+  max_contact_s: 75
+  max_service_s: 35
+  deadline_s: 600
+  sequence: Load the hot pan at 150 °C or above and finish contact within 75 s.

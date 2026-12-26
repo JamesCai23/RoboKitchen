@@ -1,0 +1,302 @@
+{
+  "01E": {
+    "equipment": "cloth bag, egg tray, refrigerator, bowl, bread bin",
+    "families": "egg tomato bread",
+    "goal": "Unload the bag without cracking eggs or crushing the loaf. Seat all eggs in the fridge tray, arrange the tomatoes in a shallow bowl and stow the bread and folded bag separately.",
+    "id": "01E",
+    "initial": "A reusable bag holds six eggs, four tomatoes and one soft loaf. The fridge shelf and bread bin are clear.",
+    "reject": "The entire bag placed in storage, a cracked egg, a compressed loaf or tomatoes hidden under the bread.",
+    "sequence": "Support the bag rim while unpacking. Put fragile items into individual supports, close the fridge and clear the counter.",
+    "title": "Unpack a crush-sensitive grocery bag"
+  },
+  "01M": {
+    "equipment": "basket strainer, colander, waste cup, tap",
+    "families": "mushroom",
+    "goal": "Recover all eight mushrooms and restore drainage without overflowing the sink. Leave the tap off and the produce draining in a colander.",
+    "id": "01M",
+    "initial": "A running tap, a partly blocked basket strainer and eight button mushrooms in the basin.",
+    "reject": "An empty basin with the strainer missing, missing produce or a blocked outlet after the test.",
+    "sequence": "Stop the inflow. Lift the mushrooms clear. Empty debris into the waste cup, reseat the strainer and run a brief drainage test.",
+    "title": "Recover produce from a blocked sink"
+  },
+  "01P": {
+    "equipment": "knife, board, tubs, scale, knife block",
+    "families": "courgette",
+    "goal": "Prepare at least 12 intact rounds for the griddle and 8 long batons for a salad. Keep the two cuts separate, weigh both tubs and put the knife away clean.",
+    "id": "01P",
+    "initial": "Two whole courgettes, a clean board, a chef's knife, a scale and two labelled tubs.",
+    "reject": "A single token slice, duplicated pieces, mixed cuts or scraps included in net weight.",
+    "sequence": "Wash and trim the stock. Reserve straight sections for batons. Cut rounds from the remaining sections. Weigh each tub without its lid and collect the trimmings.",
+    "title": "Two cuts from one courgette order"
+  },
+  "02E": {
+    "equipment": "peeler, board, knife, two perforated trays, scrap bowl",
+    "families": "carrot",
+    "goal": "Supply 12 thick rounds for the lower tray and 16 thin batons for the upper tray. Keep peelings separate and account for usable offcuts.",
+    "id": "02E",
+    "initial": "Two whole carrots totalling about 300 g, a peeler, a knife and two empty steamer trays.",
+    "reject": "A single round, repeated identities, the right count in the wrong tray or peel included as food.",
+    "sequence": "Peel over a scrap bowl. Select sections for the two cut sizes, portion the carrots, load the correct trays and collect offcuts.",
+    "title": "Prepare two batches of carrots"
+  },
+  "02M": {
+    "equipment": "brush, jug, funnel, mesh insert, drying rack",
+    "families": "none",
+    "goal": "Clean the jug and funnel, restore unrestricted flow through the fitted screen and leave both tools drained in separate slots.",
+    "id": "02M",
+    "initial": "A jug has sticky residue. A removable funnel screen holds pulp. One drying slot is already occupied.",
+    "reject": "A clean jug beside a blocked funnel, removed screen, pooled water or a displaced clean item.",
+    "sequence": "Take the screen out, brush it over the waste cup, rinse the jug, reassemble the funnel and test the flow before draining.",
+    "title": "Clear a clogged measuring set"
+  },
+  "02P": {
+    "equipment": "two pots, lids, steamer inserts, jug",
+    "families": "none",
+    "goal": "Configure each pot for steaming at its marked fill level. Water must stay below each insert and both lids must seat without rocking.",
+    "id": "02P",
+    "initial": "Two empty pots with different diameters, mismatched lids, two inserts and a graduated jug.",
+    "reject": "Correct total water shared incorrectly, one missing insert or a lid resting on a tilted rim.",
+    "sequence": "Match inserts to pots, measure the different fills, fit the correct lids and return the drained jug to its rack.",
+    "title": "Set up unequal steamer stacks"
+  },
+  "03E": {
+    "equipment": "scoop, knife, scale, two shallow trays",
+    "families": "squash",
+    "goal": "Remove the seed mass and hard stem. Supply two trays of six skin-on wedges each. Keep their total edible weights within ten percent of each other.",
+    "id": "03E",
+    "initial": "A 600 g squash half with seeds and rind, a scoop, a knife and a pair of trays.",
+    "reject": "One block on a plate, residual seeds, bonded cuts or a balanced total achieved by weighing the waste.",
+    "sequence": "Scoop out the cavity, trim the stem and cut 12 curved wedges. Use the scale to balance the trays and collect the waste separately.",
+    "title": "Portion a seeded squash for two trays"
+  },
+  "03M": {
+    "equipment": "filter, lower rack, spray arm, bowls, ladle",
+    "families": "none",
+    "goal": "Clear the filter and restore the spray path to the dishes. Start a closed-door wash with the filter locked and bowls individually exposed.",
+    "id": "03M",
+    "initial": "The filter holds scraps, a long ladle blocks the lower spray arm and deep bowls are nested in the rack.",
+    "reject": "A running machine with a blocked arm, absent filter, nested bowls or an unlatched door.",
+    "sequence": "Withdraw the rack, empty and rinse the filter, lock it in place, separate the bowls, relocate the ladle and test spray-arm clearance.",
+    "title": "Restore the dishwasher spray path"
+  },
+  "03P": {
+    "equipment": "spinner, colander, containers, sink",
+    "families": "lettuce",
+    "goal": "Prepare two separate orders with at least eight clean leaves each. Keep rinse water out of the finished containers and leave the spinner empty.",
+    "id": "03P",
+    "initial": "Two heads of lettuce, gritty outer leaves, a disassembled salad spinner and two dry containers.",
+    "reject": "An empty spinning basket, dirty leaf bases, standing water or all clean leaves in one box.",
+    "sequence": "Inspect and wash leaves. Fit the basket and lid correctly. Spin one order, drain the outer bowl, then process the second.",
+    "title": "Spin two salad orders dry"
+  },
+  "04E": {
+    "equipment": "knife, board, two divided platters, scrap bowl",
+    "families": "pepper",
+    "goal": "Produce at least eight curved strips of each colour. Supply each platter with equal numbers of red and yellow strips, free of seeds and core.",
+    "id": "04E",
+    "initial": "One whole red and one whole yellow bell pepper with seeds and ribs, two divided platters and a scrap bowl.",
+    "reject": "A solid red block, loose seeds, a single-colour order or one platter left empty.",
+    "sequence": "Open each pepper, separate the stem, ribs and seeds, slice along the lobes and distribute the strips by colour.",
+    "title": "Trim and divide two colours of pepper"
+  },
+  "04M": {
+    "equipment": "scraper, liquid receiver, caddy, folding tines, pot",
+    "families": "none",
+    "goal": "Recover the liquid separately, scrape the plates and stow all four items in the lower rack with clearance for the spray arm and door.",
+    "id": "04M",
+    "initial": "Three soiled plates, a deep pot containing liquid, a partly loaded lower rack and a food-waste caddy.",
+    "reject": "Only closing the machine, dumping solids into the drain or a pot blocking another plate.",
+    "sequence": "Decant over a receiver, scrape into the caddy, fold rack tines where needed and rotate the pot handle clear of the door.",
+    "title": "Make space for a stockpot"
+  },
+  "04P": {
+    "equipment": "fridge, dated packs, dedicated mat, scale, labelled boxes",
+    "families": "chicken",
+    "goal": "Prepare two 80 g samples within 5 g apiece, one from each pack. Preserve the source labels and return sealed remainders to their original cold shelf.",
+    "id": "04P",
+    "initial": "Two dated packs of chilled chicken, two unequal sample boxes, matching lids and source labels.",
+    "reject": "Swapped labels, gross weight used for net weight, mixing lots or an open pack returned to the fridge.",
+    "sequence": "Read the lot codes, tare each empty box and portion on a dedicated mat. Seal and label the samples, return the packs and clean the contact area.",
+    "title": "Retain two traceable chilled samples"
+  },
+  "05E": {
+    "equipment": "knife, raised sieve, bowl, absorbent sheets, plates",
+    "families": "aubergine",
+    "goal": "Cut at least 16 similar rounds. Draw out moisture, blot the batch and present two single layers with the trimmings set aside.",
+    "id": "05E",
+    "initial": "Two whole aubergines, a raised sieve, a collecting bowl, salt, absorbent sheets and two plates.",
+    "reject": "One slice on a large plate, no collected liquid, a saturated sheet wetting the slices again or a hidden pile.",
+    "sequence": "Slice, salt lightly and rest over the bowl. Collect the liquid below, blot in batches and distribute the rounds without stacking.",
+    "title": "Draw moisture from a full batch of aubergines"
+  },
+  "05M": {
+    "equipment": "glasses, drain mat, upper and lower racks, cycle dial",
+    "families": "none",
+    "goal": "Hand-wash the glasses and drain them on the mat. Load the remaining items at the right heights and start the correct wash programme.",
+    "id": "05M",
+    "initial": "Two fragile glasses, four bowls, two metal plates, a padded mat and two dishwasher racks.",
+    "reject": "Any fragile glass inside the machine, trapped water, damaged rims or one unloaded rack.",
+    "sequence": "Sort by material, wash and invert the thin glasses, load both racks, check clearance and select the cycle.",
+    "title": "Separate hand-wash and machine-wash items"
+  },
+  "05P": {
+    "equipment": "fruit drawer, corer, knife, divided containers",
+    "families": "apple pear",
+    "goal": "Choose one ripe apple and one ripe pear. Prepare eight cored wedges from each, split both fruits evenly between the boxes and return the unused fruit intact.",
+    "id": "05P",
+    "initial": "Two apples and two pears of different ripeness, two divided boxes, two lids and a fruit drawer.",
+    "reject": "Cores included, wrong fruit selected, unlidded boxes or one lid counted twice.",
+    "sequence": "Compare the fruit, core and slice the chosen pair, fill both compartments, secure both lids and put away the two uncut pieces.",
+    "title": "Build two cored fruit boxes"
+  },
+  "06E": {
+    "equipment": "tapered turner, slotted rest, griddle, two plates, cloth",
+    "families": "maize",
+    "goal": "Slide the thin edge under each tortilla and serve three intact tortillas per plate. Scrape crumbs, clean the blade and rest, and park the turner securely.",
+    "id": "06E",
+    "initial": "Six soft corn tortillas lie on a griddle. Two empty plates, a slotted turner and a greasy utensil rest sit nearby.",
+    "reject": "Parking the turner alone, tipping the griddle, moving tortillas directly by hand, torn tortillas or a greasy rest.",
+    "sequence": "Start at the thin rim of each tortilla, work the blade underneath, support the centre during lift and slide the tortilla off before cleaning the tools.",
+    "title": "Serve six corn tortillas with a turner"
+  },
+  "06M": {
+    "equipment": "two burners, liquid thermometers, pots, insulated trivets",
+    "families": "none",
+    "goal": "Bring the heavy vessel to 80 °C and the light one to 52 °C. Keep both within 3 °C of target together for five seconds off the heat, on their own trivets.",
+    "id": "06M",
+    "initial": "A heavy pot starts cool. A lighter pan retains heat. Each contains a measured amount of water. Two marked trivets are available.",
+    "reject": "Only one zone adjusted, an empty vessel heated, a single matching frame or either vessel on the wrong trivet.",
+    "sequence": "Read residual heat, choose start times and power separately, switch both zones off and transfer each vessel to its trivet while accounting for carryover.",
+    "title": "Synchronise two warm vessels"
+  },
+  "06P": {
+    "equipment": "cutting board, two bowls, loaded tray, rear pass",
+    "families": "broccoli cucumber",
+    "goal": "Cut at least eighteen florets and eighteen coins. Send one bowl with twice as many florets as coins and the other with the reverse ratio. Each bowl needs at least six pieces of each kind. Deliver both to the named rear bays.",
+    "id": "06P",
+    "initial": "Two different orders, two heads of broccoli, two cucumbers, two bowls and a loaded tray with one empty end.",
+    "reject": "Equal portions that ignore the tickets, an empty tray, the wrong bay or a disturbed existing load.",
+    "sequence": "Break down the head and slice enough coins for both orders. Check the ratios, balance the tray around its existing load and carry it across the aisle.",
+    "title": "Balance two tray orders across the aisle"
+  },
+  "07E": {
+    "equipment": "removable shelf, spill tray, egg holder, absorbent cloth, fridge",
+    "families": "milk egg",
+    "goal": "Isolate the leaking carton. Protect the eggs, wash and dry the shelf, reinstall it securely, return only intact stock and close the door without rebound.",
+    "id": "07E",
+    "initial": "One leaking carton, one intact carton and a six-egg tray occupy a wet removable shelf. A clean temporary tray is available.",
+    "reject": "Only shutting the door, milk on the eggs, returning the leaker, or an unsupported shelf.",
+    "sequence": "Remove the leak source, stage the dry items separately and contain the spillage before washing the shelf. Seat both rails and check the door seal.",
+    "title": "Isolate a leaking milk carton"
+  },
+  "07M": {
+    "equipment": "magnetic pots, non-magnetic pan, rack, two induction controls",
+    "families": "none",
+    "goal": "Identify the two faults using the indicators. Restore sustained heating on both zones, then leave both zones off with the rejected pan on its rack.",
+    "id": "07M",
+    "initial": "One zone has an incompatible pan. A magnetic pot sits off-centre on the other. One compatible replacement is on a rack. Test vessels contain water.",
+    "reject": "A glowing display without heat transfer, correcting only one fault or moving a vessel with its zone still live.",
+    "sequence": "Test at low power, switch off before changing vessels, swap the incompatible pan, centre the second and confirm energy transfer separately.",
+    "title": "Diagnose two unresponsive induction zones"
+  },
+  "07P": {
+    "equipment": "peeler, trimming knife, draining baskets, scrap dish",
+    "families": "asparagus carrot",
+    "goal": "Supply each basket with four trimmed spears and eight carrot batons cut to the edible spear length. Keep the roots, peel and rinse water out.",
+    "id": "07P",
+    "initial": "Eight whole asparagus spears, two large carrots, a sink and two draining baskets.",
+    "reject": "Uncut carrots, untrimmed ends, wet grit, a correct combined count with unequal kits or one undrained basket.",
+    "sequence": "Rinse each vegetable, remove woody ends, use a trimmed spear as a length guide and divide the kits evenly after draining.",
+    "title": "Trim paired vegetable kits"
+  },
+  "08E": {
+    "equipment": "two taps, grooved boards, marked brushes, drying rack",
+    "families": "none",
+    "goal": "Protect the clean dishes, degrease both boards, rinse them at the clean station, stand them apart on the rack and leave both taps off.",
+    "id": "08E",
+    "initial": "Water is running at both sinks. Two oily boards are in the dirty sink. Clean tableware and two marked brushes are at the other station.",
+    "reject": "Only stopping the water, using a dirty brush on the clean dishes, a greasy groove or stacking wet boards.",
+    "sequence": "Stop uncontrolled flow, move the clean dishes to a dry rack, use the designated brush to remove oil and move only degreased boards to the final rinse.",
+    "title": "Restore clean and dirty sink separation"
+  },
+  "08M": {
+    "equipment": "two graduated pots, jug, cup, cloth, island tap",
+    "families": "none",
+    "goal": "Reach both individual marks within 10 mL, leave both taps off, return the vessels used for measuring and wipe the route dry.",
+    "id": "08M",
+    "initial": "Two pots already contain different amounts of water. Each has a different target mark. A jug and measuring cup are at the island sink.",
+    "reject": "The right total volume split incorrectly, water lost into the sink to fake a transfer, or a wet worktop.",
+    "sequence": "Read the starting levels, calculate each deficit, fill and carry the two measures, pour separately and correct any remaining shortfall.",
+    "title": "Top up unequal pots from the island"
+  },
+  "08P": {
+    "equipment": "two sinks, colour-coded baskets, knife, two locking boxes",
+    "families": "cucumber tomato",
+    "goal": "Use the dirty and clean sinks in sequence. Supply each box with at least eight cucumber rounds and twelve tomato halves. Close both lids without trapping food.",
+    "id": "08P",
+    "initial": "Two muddy cucumbers, twelve cherry tomatoes, two sinks, two colanders and two lidded boxes.",
+    "reject": "Moving the same dirty basket through both sinks, unwashed food, missing halves, trapped slices or one box counted twice.",
+    "sequence": "Prewash, change to a clean basket, rinse again and drain. Use clean tools for the cuts. Divide both vegetables and seal each box.",
+    "title": "Wash and seal two salad orders"
+  },
+  "09E": {
+    "equipment": "deep ladle, three bowls, soup pot, utensil rest",
+    "families": "potato carrot",
+    "goal": "Ladle four pieces of each vegetable into each bowl. Bring liquid levels within 10 mL of each other. Clean the drips and leave the washed ladle on its rest.",
+    "id": "09E",
+    "initial": "A pot contains cooked soup with twelve carrot pieces and twelve potato pieces. Three bowls and a long-handled ladle are empty.",
+    "reject": "Only parking the ladle, tipping the pot, transferring the pieces by hand or matching broth levels while leaving a bowl without solids.",
+    "sequence": "Mix the soup, alternate scoops between bowls, balance solids first and top up with broth. Clean the tool and station after serving.",
+    "title": "Portion chunky soup with a ladle"
+  },
+  "09M": {
+    "equipment": "rack rails, grips, two baking trays, two temperature indicators",
+    "families": "none",
+    "goal": "Seat the rack while cold. Preheat to the marked air and rack bands, load both levels with clearance, recover the required temperature and switch off.",
+    "id": "09M",
+    "initial": "Two cold baking trays, a partly seated rack and a pair of oven grips are on hand. The cavity and rack have separate thermometers.",
+    "reject": "Turning a dial only, ignoring the rack temperature, a tilted tray or blocked door closure.",
+    "sequence": "Engage both rack rails, check door clearance and use both temperature readings. Load the trays safely in sequence and close the door before recovery.",
+    "title": "Load a two-level oven after preheating"
+  },
+  "09P": {
+    "equipment": "scale, boxes, labels, high counter, low counter",
+    "families": "rice broccoli",
+    "goal": "Pack net portions of 120 g, 150 g and 180 g within 5 g each, including at least four florets per order. Seal and deliver each box to its numbered high bay.",
+    "id": "09P",
+    "initial": "Cooked rice, broccoli florets, three boxes of unequal tare mass, matching lids and three numbered tickets are on the lower counter.",
+    "reject": "Only total mass correct, a missing vegetable portion, reweighing the same box or a swapped label.",
+    "sequence": "Tare the boxes separately. Portion and label the food, secure three different lids and carry each around the pillar to the high counter.",
+    "title": "Pack three orders at a low counter"
+  },
+  "10E": {
+    "equipment": "two shelves, fridge door, visible gasket, dated cartons, crate, aisle markers",
+    "families": "milk napa_cabbage",
+    "goal": "Rotate stock by date, stow both cartons and the cabbage on their assigned levels, close the door fully, put the empty crate away and clear the entire aisle.",
+    "id": "10E",
+    "initial": "The fridge door is visibly open across the aisle. Older stock blocks a shelf. A delivery crate holds two milk cartons and one head of Chinese cabbage.",
+    "reject": "Closing the door alone, hiding the crate behind the door, crushing the leaves, reversing the dates or leaving the robot base in the aisle.",
+    "sequence": "Read the labels, move older stock forward, load the new stock without crushing the leaves, clear the gasket and retreat with the empty crate.",
+    "title": "Restock a corner fridge and clear the aisle"
+  },
+  "10M": {
+    "equipment": "grips, oven door, humidity indicator, two trivets, two trays",
+    "families": "none",
+    "goal": "Move the hot meal to a dry support. Vent until the humidity indicator clears, warm the serving tray in the remaining heat, then leave both trays stable and the oven off.",
+    "id": "10M",
+    "initial": "A hot meal tray, a cold serving tray, a damp trivet, a dry trivet and oven grips are available.",
+    "reject": "Just moving the door, landing the hot tray on the damp pad, heating the empty tray first or leaving the heater on.",
+    "sequence": "Move the damp pad aside, use grips to unload, adjust the door opening to vent and use the rack thermometer to decide when to insert the cold tray.",
+    "title": "Vent the oven and recover residual heat"
+  },
+  "10P": {
+    "equipment": "fridge, side sink, corer, knife, two boxes, scale",
+    "families": "pear cucumber",
+    "goal": "Prepare sixteen cucumber slices and twelve cored pear wedges. Pack eight slices and six wedges in each box. Record both net weights, seal and return to the marked shelf.",
+    "id": "10P",
+    "initial": "Two chilled cucumbers, two pears and two divided boxes with different tare masses are in the corner kitchen.",
+    "reject": "Gross weight used as net weight, fruit cores included, one box only or a box left outside the fridge.",
+    "sequence": "Close the fridge after retrieval. Tare the empty boxes. Wash separately, remove the cores, portion into the correct compartments and weigh each order.",
+    "title": "Prepare chilled pear and cucumber portions"
+  }
+}

@@ -1,4 +1,4 @@
-from robokitchen.tasks.skillet_mix import DT
+from robokitchen.demos.skillet_mix import DT
 
 # Shot boundaries in seconds of physical time. No interpolation across edits.
 SHOTS = [

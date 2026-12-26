@@ -99,6 +99,7 @@ class Galley:
             for name, s in fn["vessels"].items()
         }
         self.food = Batch(ingredient) if ingredient else None
+        self.portions = {}
         self.air = []
         self.now = self.supplied = self.drained = self.volume = self.spill = 0.0
         self.smoke = self.captured = self.humidity_g = 0.0
@@ -123,6 +124,7 @@ class Galley:
         drain=True,
         caught=None,
         stock_inside=None,
+        supports=None,
     ):
         fn = self.fn
         self.now += dt
@@ -174,6 +176,19 @@ class Galley:
             joules = self.food.advance(
                 dt, pan.base if pan else None, bool(pan and pan.water_g)
             )
+        loads = dict.fromkeys(self.pots, 0.0)
+        if self.food and dish in loads:
+            loads[dish] += joules
+        for key, food in self.portions.items():
+            name, normal = (supports or {}).get(key, (None, 1.0))
+            if name is None:
+                food.advance(dt)
+            else:
+                pot = self.pots[name]
+                area = math.pi * (0.94 * fn["vessels"][name]["radius_m"]) ** 2
+                wet = min(1.0, pot.water_g * 1e-6 / (area * food.p["height_m"]))
+                loads[name] += food.advance(dt, pot.base, normal, wet)
+            self.humidity_g += food.vapor_g_s * dt
         smoke = 0.0
         for name, pot in self.pots.items():
             self.humidity_g += pot.advance(
@@ -181,7 +196,7 @@ class Galley:
                 transfer[name],
                 name in lids,
                 upright[name],
-                joules if name == dish else 0.0,
+                loads[name],
             )
             smoke += max(0, pot.base - 145) * 0.002
         extraction = setting("hood") * 0.64

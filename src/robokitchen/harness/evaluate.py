@@ -1,9 +1,10 @@
 """Rescore private goal measurements and report timing as a separate dimension."""
 
 import json
-from importlib import import_module
 
 import numpy as np
+
+from robokitchen.tasks import identifier, load_evaluator
 
 from .suite import digest
 from .workspace import catalog
@@ -13,6 +14,8 @@ def evaluate(folder):
     record = json.loads((folder / "robot.json").read_text())
     name = record["task"]
     spec = catalog()[name]
+    if "task_id" in record and record["task_id"] != identifier(name):
+        raise ValueError("Recorded task ID and name disagree")
     if "definition_sha256" in record and record["definition_sha256"] != digest(spec):
         raise ValueError("The task definition changed after recording")
     rows = record["rows"]
@@ -42,9 +45,10 @@ def evaluate(folder):
     real = record["timing"] == "realtime"
     calls = record["calls"]
     camera = [r for r in calls if "camera" in r]
-    result = import_module(f"robokitchen.tasks.{name}.evaluator").score(spec, rows)
+    result = load_evaluator(name).score(spec, rows)
     result.update(
         task=name,
+        task_id=identifier(name),
         backend=record["backend"],
         status=record["status"],
         startup_s=record.get("startup_s"),

@@ -1,0 +1,18 @@
+{
+  "manifest_sha256": "628c41f1e9f594713dc103212db37c45257655ca6ee49b6302edd3f1848e6792",
+  "room": {
+    "DutchOven0": "en_room_dutch_oven_1",
+    "DutchOven1": "en_room_dutch_oven_2",
+    "DutchOven2": "en_room_dutch_oven_3",
+    "SidePlates0": "en_room_side_plates_1",
+    "SidePlates1": "en_room_side_plates_2",
+    "Utensils0": "en_room_utensils_1",
+    "Utensils1": "en_room_utensils_2",
+    "Utensils2": "en_room_utensils_3",
+    "Mill0": "en_room_mill_1",
+    "Mill1": "en_room_mill_2",
+    "Jar0": "en_room_jar_1",
+    "Jar1": "en_room_jar_2",
+    "Jar2": "en_room_jar_3"
+  }
+}

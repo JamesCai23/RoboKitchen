@@ -3,12 +3,16 @@
 import json
 from pathlib import Path
 
+from robokitchen.tasks import task_name
+
 from .workspace import catalog
 
 
 def add(sub):
     agent = sub.add_parser("agent", help="Run a robot task via RoboWild-Harness")
-    agent.add_argument("robot_task", choices=catalog())
+    agent.add_argument(
+        "robot_task", type=task_name, metavar="SS/TT", help="Task ID or name"
+    )
     agent.add_argument(
         "--runner-python",
         type=Path,
@@ -23,12 +27,21 @@ def add(sub):
         "--script", type=Path, help="Local script using only the public robot SDK"
     )
     agent.add_argument(
-        "--instruction", choices=("goal", "recipe", "video"), default="goal"
+        "--instruction",
+        choices=("goal", "recipe", "video", "video_recipe"),
+        default="goal",
     )
     agent.add_argument(
         "--reference",
         type=Path,
         help="Public procedure text or local demonstration video",
+    )
+    agent.add_argument(
+        "--reference-times-s",
+        type=float,
+        nargs="+",
+        metavar="S",
+        help="One to eight reviewed times in the source clip. Omit for uniform sampling.",
     )
     agent.add_argument(
         "--audio",
@@ -67,9 +80,18 @@ def run(a, parser):
     ):
         parser.error("Use --script only with --backend script and no model")
     if (a.instruction == "goal" and a.reference is not None) or (
-        a.instruction == "video" and a.reference is None
+        a.instruction in ("video", "video_recipe") and a.reference is None
     ):
         parser.error("Video requires --reference. Goal accepts no reference.")
+    if a.reference_times_s is not None:
+        times = a.reference_times_s
+        if (
+            a.instruction not in ("video", "video_recipe")
+            or len(times) > 8
+            or times != sorted(set(times))
+            or not all(0 <= v < float("inf") for v in times)
+        ):
+            parser.error("Use increasing source times with video or video_recipe.")
     if (
         a.latency_ms < 0
         or (a.latency_ms and a.timing != "latency")

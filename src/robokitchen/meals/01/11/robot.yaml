@@ -1,0 +1,112 @@
+name: garden_skillet
+scene: scenes/kitchen_01/scene.usda
+category: cook
+instruction: Sauté the zucchini and mushrooms together, keeping the zucchini in the skillet throughout.
+  Deliver all 6 zucchini pieces and 6 mushroom pieces to the steel bowl and leave the heat off.
+recipe: Preheat the skillet. Spread the zucchini. Turn it as it warms. Add the mushrooms without emptying
+  the pan. Finish together, turn off the heat and serve the full batch.
+parking_m:
+- -0.47
+- -0.82
+- 0
+heading_rad: 3.141592653589793
+control_hz: 20
+hold_ticks: 20
+max_steps: 12000
+max_calls: 2400
+timeout_s: 600
+food:
+  portion_zucchini_01:
+    kind: zucchini
+    support: board
+    xy_m:
+    - -0.0975
+    - -0.065
+  portion_zucchini_02:
+    kind: zucchini
+    support: board
+    xy_m:
+    - -0.0325
+    - -0.065
+  portion_zucchini_03:
+    kind: zucchini
+    support: board
+    xy_m:
+    - 0.0325
+    - -0.065
+  portion_zucchini_04:
+    kind: zucchini
+    support: board
+    xy_m:
+    - 0.0975
+    - -0.065
+  portion_zucchini_05:
+    kind: zucchini
+    support: board
+    xy_m:
+    - -0.0975
+    - 0.0
+  portion_zucchini_06:
+    kind: zucchini
+    support: board
+    xy_m:
+    - -0.0325
+    - 0.0
+  portion_mushroom_01:
+    kind: mushroom
+    support: board
+    xy_m:
+    - 0.0325
+    - 0.0
+  portion_mushroom_02:
+    kind: mushroom
+    support: board
+    xy_m:
+    - 0.0975
+    - 0.0
+  portion_mushroom_03:
+    kind: mushroom
+    support: board
+    xy_m:
+    - -0.0975
+    - 0.065
+  portion_mushroom_04:
+    kind: mushroom
+    support: board
+    xy_m:
+    - -0.0325
+    - 0.065
+  portion_mushroom_05:
+    kind: mushroom
+    support: board
+    xy_m:
+    - 0.0325
+    - 0.065
+  portion_mushroom_06:
+    kind: mushroom
+    support: board
+    xy_m:
+    - 0.0975
+    - 0.065
+goal:
+  type: batch
+  key: 01C1
+  pan: skillet
+  dial: skillet
+  service: bowl
+  method: stagger
+  split: 6
+  pans:
+  - name: skillet
+    dial: skillet
+    capacity_J_K: 620
+    link_W_K: 0.2
+    radius_m: 0.114
+    full_W: 1620
+  zones: {}
+  min_contact_s: 24
+  max_contact_s: 170
+  max_service_s: 45
+  deadline_s: 600
+  sequence: First batch stays in the skillet until the second enters at least 3 s later. Cook together
+    for at least 2 s.

@@ -78,7 +78,7 @@ def test_solver_dependencies():
 
 
 def test_world_factories(monkeypatch):
-    from robokitchen.tasks.skillet_mix.task import Action, Task
+    from robokitchen.demos.skillet_mix.task import Action, Task
 
     called = []
 
@@ -95,7 +95,7 @@ def test_world_factories(monkeypatch):
     from pxr import Usd
     from robokitchen.scenes.kitchen.surfaces import ASSET
     from robokitchen.solvers.contact.batch import Batch
-    from robokitchen.tasks.skillet_mix.dynamics import batch_spec
+    from robokitchen.demos.skillet_mix.dynamics import batch_spec
 
     class EmptyPan(Batch):
         # Only exercises the empty first tick before the first transfer.
@@ -109,7 +109,7 @@ def test_world_factories(monkeypatch):
             pass
 
     monkeypatch.setattr(
-        "robokitchen.tasks.skillet_mix.task.Dynamics",
+        "robokitchen.demos.skillet_mix.task.Dynamics",
         lambda seed, **_: EmptyPan(batch_spec(seed)),
     )
     with Task(stage=Usd.Stage.Open(str(ASSET)), solvers=solvers, audio=False) as env:

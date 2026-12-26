@@ -4,8 +4,8 @@ from types import SimpleNamespace
 
 import numpy as np
 from robokitchen.solvers.contact.batch import PAN, PLATE, RESERVE
-from robokitchen.tasks.skillet_mix.service import Service
-from robokitchen.tasks.skillet_mix.task import Action
+from robokitchen.demos.skillet_mix.service import Service
+from robokitchen.demos.skillet_mix.task import Action
 
 
 def fixture(t):

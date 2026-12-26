@@ -1,0 +1,153 @@
+name: squash_on_rack
+scene: scenes/kitchen_09/scene.usda
+category: cook
+instruction: Keep the first batch of squash on the low counter while browning the second. Deliver
+  all 12 squash pieces to the serving station and leave the heat off.
+recipe: Heat the skillet. Turn the first batch. Rest it low. Reheat and sear the second batch. Combine
+  at the high pass after shutdown.
+parking_m:
+- 0
+- -0.585
+- 0
+heading_rad: 1.5707963267948966
+control_hz: 20
+hold_ticks: 20
+max_steps: 16800
+max_calls: 3360
+timeout_s: 840
+portions:
+- id: squash_01
+  kind: squash
+  support: prep
+  xy_m:
+  - -0.0765
+  - -0.051
+  yaw_rad: -0.072
+  temperature_C: 22
+- id: squash_02
+  kind: squash
+  support: prep
+  xy_m:
+  - -0.0255
+  - -0.051
+  yaw_rad: 0.0
+  temperature_C: 22
+- id: squash_03
+  kind: squash
+  support: prep
+  xy_m:
+  - 0.0255
+  - -0.051
+  yaw_rad: 0.072
+  temperature_C: 22
+- id: squash_04
+  kind: squash
+  support: prep
+  xy_m:
+  - 0.0765
+  - -0.051
+  yaw_rad: -0.036
+  temperature_C: 22
+- id: squash_05
+  kind: squash
+  support: prep
+  xy_m:
+  - -0.0765
+  - 0.0
+  yaw_rad: 0.036
+  temperature_C: 22
+- id: squash_06
+  kind: squash
+  support: prep
+  xy_m:
+  - -0.0255
+  - 0.0
+  yaw_rad: -0.072
+  temperature_C: 22
+- id: squash_07
+  kind: squash
+  support: prep
+  xy_m:
+  - 0.0255
+  - 0.0
+  yaw_rad: 0.0
+  temperature_C: 22
+- id: squash_08
+  kind: squash
+  support: prep
+  xy_m:
+  - 0.0765
+  - 0.0
+  yaw_rad: 0.072
+  temperature_C: 22
+- id: squash_09
+  kind: squash
+  support: prep
+  xy_m:
+  - -0.0765
+  - 0.051
+  yaw_rad: -0.036
+  temperature_C: 22
+- id: squash_10
+  kind: squash
+  support: prep
+  xy_m:
+  - -0.0255
+  - 0.051
+  yaw_rad: 0.036
+  temperature_C: 22
+- id: squash_11
+  kind: squash
+  support: prep
+  xy_m:
+  - 0.0255
+  - 0.051
+  yaw_rad: -0.072
+  temperature_C: 22
+- id: squash_12
+  kind: squash
+  support: prep
+  xy_m:
+  - 0.0765
+  - 0.051
+  yaw_rad: 0.0
+  temperature_C: 22
+watch:
+- FrontLeft
+goal:
+  type: batch
+  key: 09C4
+  pan: BlueSkillet
+  dial: FrontLeft
+  service: serve
+  method: rack
+  split: 6
+  pans:
+  - name: BlueSkillet
+    dial: FrontLeft
+    capacity_J_K: 745.2
+    link_W_K: 0.42500000000000004
+    radius_m: 0.105
+    full_W: 1176.0
+  zones:
+    prep:
+    - -0.726
+    - 0.157
+    - 0.915
+    serve:
+    - 0.805
+    - -1.627
+    - 0.933
+    low:
+    - -1.57
+    - -1.655
+    - 0.756
+    casserolelid:
+    - 0.628
+    - 0.154
+    - 0.916
+  min_contact_s: 25
+  max_contact_s: 120
+  max_service_s: 65
+  deadline_s: 840
+  sequence: Hold the first wave on the low station during the second sear for at least 2 s.

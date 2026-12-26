@@ -9,8 +9,8 @@ import numpy as np
 
 from robokitchen.video.snapshot import snapshot
 
-from robokitchen.tasks.skillet_mix import CFG, DT, NZ, N
-from robokitchen.tasks.skillet_mix.dynamics import PAN, PLATE
+from robokitchen.demos.skillet_mix import CFG, DT, NZ, N
+from robokitchen.demos.skillet_mix.dynamics import PAN, PLATE
 from .shots import edit
 
 
@@ -79,7 +79,7 @@ def record(e, out, *, service=None, policy=None, clock=None):
     for k in range(int(CFG["duration_s"] / DT)):
         tick = time.perf_counter()
         if clock:
-            from robokitchen.tasks.skillet_mix.task import Action
+            from robokitchen.demos.skillet_mix.task import Action
 
             # Hold only continuous commands. Never repeat a dose or transfer.
             previous = e.previous if k else Action()

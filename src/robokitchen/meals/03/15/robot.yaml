@@ -1,0 +1,113 @@
+name: zucchini_drydown
+scene: scenes/kitchen_03/scene.usda
+category: cook
+instruction: Sweat the zucchini in small batches before a dry finish. Deliver all 8 zucchini pieces
+  to the serving station and leave the heat off.
+recipe: Warm the pan. Load a small batch. Sweat until moisture escapes. Raise the heat briefly. Set
+  aside. Repeat, shut down and serve.
+parking_m:
+- -0.72
+- -0.72
+- 0
+heading_rad: 3.14159
+control_hz: 20
+hold_ticks: 20
+max_steps: 21600
+max_calls: 4320
+timeout_s: 1080
+portions:
+- id: zucchini_01
+  kind: zucchini
+  support: prep
+  xy_m:
+  - -0.0255
+  - -0.0765
+  yaw_rad: -0.072
+  temperature_C: 22
+- id: zucchini_02
+  kind: zucchini
+  support: prep
+  xy_m:
+  - -0.0255
+  - -0.0255
+  yaw_rad: 0.0
+  temperature_C: 22
+- id: zucchini_03
+  kind: zucchini
+  support: prep
+  xy_m:
+  - -0.0255
+  - 0.0255
+  yaw_rad: 0.072
+  temperature_C: 22
+- id: zucchini_04
+  kind: zucchini
+  support: prep
+  xy_m:
+  - -0.0255
+  - 0.0765
+  yaw_rad: -0.036
+  temperature_C: 22
+- id: zucchini_05
+  kind: zucchini
+  support: prep
+  xy_m:
+  - 0.0255
+  - -0.0765
+  yaw_rad: 0.036
+  temperature_C: 22
+- id: zucchini_06
+  kind: zucchini
+  support: prep
+  xy_m:
+  - 0.0255
+  - -0.0255
+  yaw_rad: -0.072
+  temperature_C: 22
+- id: zucchini_07
+  kind: zucchini
+  support: prep
+  xy_m:
+  - 0.0255
+  - 0.0255
+  yaw_rad: 0.0
+  temperature_C: 22
+- id: zucchini_08
+  kind: zucchini
+  support: prep
+  xy_m:
+  - 0.0255
+  - 0.0765
+  yaw_rad: 0.072
+  temperature_C: 22
+watch:
+- Dial4
+goal:
+  type: batch
+  key: 03C5
+  pan: FryPan
+  dial: Dial4
+  service: serve
+  method: sweat
+  split: 4
+  pans:
+  - name: FryPan
+    dial: Dial4
+    capacity_J_K: 271.32
+    link_W_K: 0.22400000000000003
+    radius_m: 0.053
+    full_W: 1512.0
+  zones:
+    prep:
+    - -1.45
+    - -1.395
+    - 0.91
+    serve:
+    - -1.45
+    - -1.69
+    - 0.91
+  min_contact_s: 40
+  max_contact_s: 180
+  max_service_s: 60
+  deadline_s: 1080
+  sequence: Start each piece below 125 °C and finish above 135 °C pan temperature.

@@ -4,14 +4,14 @@ Use a fresh output under runs/ or outside the checkout. Set GPU only after check
 
 ## Robot task or observation
 
-1. Inspect src/robokitchen/tasks/close_fridge/ for the goal contract and split_zucchini/ for a task with live food. Create a distinct package with __init__.py, robot.yaml and evaluator.py. Use a stable ID, an instruction that describes a result, a valid scene entry, parking pose, control rate dividing 60, dwell ticks, call and row budgets. Use support for the supporting body. Avoid ambiguous YAML keys such as unquoted on or off.
+1. Inspect src/robokitchen/tasks/01/09/ for the goal contract and src/robokitchen/tasks/01/03/ for a task with live food. Create a distinct package with __init__.py, robot.yaml and evaluator.py. Use a stable ID, an instruction that describes a result, a valid scene entry, parking pose, control rate dividing 60, dwell ticks, call and row budgets. Use support for the supporting body. Avoid ambiguous YAML keys such as unquoted on or off.
 2. Implement measure(env) and score(spec, rows). Keep measurements serializable, tolerate freshly registered bodies and make the saved trace sufficient to rescore. Require the goal over the final window. Report timing and intermediate contacts separately. Test a no-op, a near miss and a positive trace. Count a distinct instruction modality as a variant of the same goal.
 3. Compare the public workspace and the gateway allowlist. The only methods are get_scene_state, get_robot_state, solve_ik, plan_motion, step and done. Plan without side effects. Validate the full action batch before executing. Update docs/harness.md, the workspace API text, examples and tests together for any action or observation schema change. Keep scoring and physical actuator shortcuts out of the public process.
 4. Use the scripts below to check the interface. The movement diagnostic deliberately leaves the fridge open. Compare a real goal with an inactive control using examples/close_fridge.py and examples/observe_only.py. Run 'robokitchen eval' on the saved folder and check that the result matches. Treat an inaccessible goal as an open issue, even if a fixture passes.
 
 ```sh
 python -m pytest -q tests/test_robot.py tests/test_motion_api.py
-robokitchen tasks split_zucchini
+robokitchen tasks 01/03
 robokitchen agent close_fridge --backend script --script examples/mobility.py \
   --runner-python "$ROBOWILD_PYTHON" --audio --thermal --out runs/mobility
 robokitchen eval runs/mobility

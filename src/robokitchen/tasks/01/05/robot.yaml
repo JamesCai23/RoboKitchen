@@ -1,0 +1,46 @@
+name: sear_zucchini
+category: cook
+scene: scenes/kitchen_01/scene.usda
+instruction: Sear and serve the zucchini. Preheat the empty skillet to 110–175 °C. Transfer the slice
+  from the board. Develop a golden underside without scorching. Switch off the heat and serve it hot
+  in the steel bowl.
+recipe: Start with the empty flat pan. Check surface heat and listen for the sizzle after transfer.
+  Reduce the flame as patches brown. Rest briefly off heat and lift the tender slice into the steel
+  bowl.
+parking_m:
+- -0.47
+- -0.82
+- 0
+heading_rad: 3.141592653589793
+hold_ticks: 20
+control_hz: 20
+max_steps: 18000
+max_calls: 3600
+food:
+  green:
+    kind: zucchini
+    support: board
+    xy_m:
+    - -0.125
+    - -0.068
+goal:
+  type: cook
+  targets:
+    green:
+      support: skillet
+      mean_C: 60
+      soft: 0.16
+      brown: 0.008
+      max_brown: 0.35
+      max_char: 0.08
+      serve_C: 52
+  min_input_J: 12000
+  entry_C:
+    skillet:
+    - 110
+    - 175
+  service: bowl
+  min_contact_s: 26
+  deadline_s: 600
+  rest_s: 1.5
+timeout_s: 900

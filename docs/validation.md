@@ -26,9 +26,9 @@ The [runtime dataset](https://huggingface.co/datasets/JamesCai678/RoboKitchen/tr
 
 | Check | Recorded evidence |
 | --- | --- |
-| [Preparation](../src/robokitchen/tasks/slice_zucchini) | The guided stroke split at tick 28 with 410.12 mm² exposed and a 7.47 N split load. Zero feed and zero force left one body and failed the contact and split checks. |
-| [Cleanup](../src/robokitchen/tasks/clean_kitchen) | Supplied 395.44 mL, drained 378.15 mL, residual basin water 17.29 mL. Four burners off, tap off, both doors closed, no spills. The 24 s and 50 s development runs failed at 65.94 mL and 30.99 mL respectively. The 125 s task allows the last film of water to drain. All runs used the same 20 mL threshold. |
-| [Cooking](../src/robokitchen/tasks/skillet_mix) | Rescored two archived 830 s recordings. The feedback run passed with 15/16 and 12/12 ready. The earlier batch transfer control failed with 12/16 and 7/12. A separate new smoke test covered 260 steps. |
+| [Preparation](../src/robokitchen/demos/slice_zucchini) | The guided stroke split at tick 28 with 410.12 mm² exposed and a 7.47 N split load. Zero feed and zero force left one body and failed the contact and split checks. |
+| [Cleanup](../src/robokitchen/demos/clean_kitchen) | Supplied 395.44 mL, drained 378.15 mL, residual basin water 17.29 mL. Four burners off, tap off, both doors closed, no spills. The 24 s and 50 s development runs failed at 65.94 mL and 30.99 mL respectively. The 125 s task allows the last film of water to drain. All runs used the same 20 mL threshold. |
+| [Cooking](../src/robokitchen/demos/skillet_mix) | Rescored two archived 830 s recordings. The feedback run passed with 15/16 and 12/12 ready. The earlier batch transfer control failed with 12/16 and 7/12. A separate new smoke test covered 260 steps. |
 | [Original tote](../src/robokitchen/scenes/kitchen/tote.py) | The upper webbing averaged 343 mm above the bottom after settling and 340 mm after the appliance cycle. The camera picked the cloth. Six 60 Hz upward pulses at 64.8 N on its mobile insert moved the insert up 80 mm. A [separate load audit](tote.md) reproduced loss of contents despite a short lift. In three 64.8 N repeats, 7, 8 and 1 items ended outside. One of three default-limit viewer drags tipped the tote. |
 | [Viewer probe](../apps/kitchen/probe.py) | 87 individual force responses including stacked items, 65 cold products retained after door cycling, four burners, pan temperatures, faucet, drain and reset passed together. |
 

@@ -1,0 +1,128 @@
+name: lotus_dress
+scene: scenes/kitchen_05/scene.usda
+category: cook
+instruction: Sear lotus slices and let them rest off heat before a warm finish. Deliver all 10 lotus
+  pieces to the serving station and leave the heat off.
+recipe: Preheat. Arrange the slices. Flip to toast. Turn off. Rest on the prep surface. Plate warm.
+parking_m:
+- 0.46
+- -0.82
+- 0
+heading_rad: 3.141593
+control_hz: 20
+hold_ticks: 20
+max_steps: 15600
+max_calls: 3120
+timeout_s: 780
+portions:
+- id: lotus_01
+  kind: lotus
+  support: prep
+  xy_m:
+  - -0.0255
+  - -0.102
+  yaw_rad: -0.072
+  temperature_C: 22
+- id: lotus_02
+  kind: lotus
+  support: prep
+  xy_m:
+  - -0.0255
+  - -0.051
+  yaw_rad: 0.0
+  temperature_C: 22
+- id: lotus_03
+  kind: lotus
+  support: prep
+  xy_m:
+  - -0.0255
+  - 0.0
+  yaw_rad: 0.072
+  temperature_C: 22
+- id: lotus_04
+  kind: lotus
+  support: prep
+  xy_m:
+  - -0.0255
+  - 0.051
+  yaw_rad: -0.036
+  temperature_C: 22
+- id: lotus_05
+  kind: lotus
+  support: prep
+  xy_m:
+  - -0.0255
+  - 0.102
+  yaw_rad: 0.036
+  temperature_C: 22
+- id: lotus_06
+  kind: lotus
+  support: prep
+  xy_m:
+  - 0.0255
+  - -0.102
+  yaw_rad: -0.072
+  temperature_C: 22
+- id: lotus_07
+  kind: lotus
+  support: prep
+  xy_m:
+  - 0.0255
+  - -0.051
+  yaw_rad: 0.0
+  temperature_C: 22
+- id: lotus_08
+  kind: lotus
+  support: prep
+  xy_m:
+  - 0.0255
+  - 0.0
+  yaw_rad: 0.072
+  temperature_C: 22
+- id: lotus_09
+  kind: lotus
+  support: prep
+  xy_m:
+  - 0.0255
+  - 0.051
+  yaw_rad: -0.036
+  temperature_C: 22
+- id: lotus_10
+  kind: lotus
+  support: prep
+  xy_m:
+  - 0.0255
+  - 0.102
+  yaw_rad: 0.036
+  temperature_C: 22
+watch:
+- gas0
+goal:
+  type: batch
+  key: 05C4
+  pan: frypan
+  dial: gas0
+  service: serve
+  method: dress
+  split: 5
+  pans:
+  - name: frypan
+    dial: gas0
+    capacity_J_K: 561.0
+    link_W_K: 0.22400000000000003
+    radius_m: 0.111
+    full_W: 1056.0
+  zones:
+    prep:
+    - -0.235
+    - -1.43
+    - 0.91
+    serve:
+    - -0.232
+    - -1.68
+    - 0.91
+  min_contact_s: 25
+  max_contact_s: 110
+  max_service_s: 70
+  deadline_s: 780
+  sequence: Toast both sides and rest at least 5 s before delivery.

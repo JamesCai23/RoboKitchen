@@ -8,8 +8,8 @@ from scipy.spatial.transform import Rotation as Rot
 
 from robokitchen.backends.isaacsim.mesh import _hull, _mesh, _quat
 from robokitchen.behaviors.appliances.stove import prim
-from robokitchen.tasks.skillet_mix import NZ, N
-from robokitchen.tasks.skillet_mix.turner import hulls
+from robokitchen.demos.skillet_mix import NZ, N
+from robokitchen.demos.skillet_mix.turner import hulls
 
 from .geometry import fungus_mesh, spatula, squash_mesh, tool_pose
 

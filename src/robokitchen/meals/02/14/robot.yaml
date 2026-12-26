@@ -1,0 +1,154 @@
+name: steam_then_brown
+scene: scenes/kitchen_02/scene.usda
+category: cook
+instruction: Start the mushrooms in steam, then drive off the liquid and finish dry. Deliver all 12
+  mushroom pieces to the serving station and leave the heat off.
+recipe: Warm the pot with a splash of water. Load mushrooms. Let steam soften them. Boil away the
+  water. Brown lightly, turn off and serve.
+parking_m:
+- 0
+- -1.09
+- 0
+heading_rad: 1.5707963267948966
+control_hz: 20
+hold_ticks: 20
+max_steps: 14400
+max_calls: 2880
+timeout_s: 720
+portions:
+- id: mushroom_01
+  kind: mushroom
+  support: prep
+  xy_m:
+  - -0.0765
+  - -0.051
+  yaw_rad: -0.072
+  temperature_C: 22
+- id: mushroom_02
+  kind: mushroom
+  support: prep
+  xy_m:
+  - -0.0255
+  - -0.051
+  yaw_rad: 0.0
+  temperature_C: 22
+- id: mushroom_03
+  kind: mushroom
+  support: prep
+  xy_m:
+  - 0.0255
+  - -0.051
+  yaw_rad: 0.072
+  temperature_C: 22
+- id: mushroom_04
+  kind: mushroom
+  support: prep
+  xy_m:
+  - 0.0765
+  - -0.051
+  yaw_rad: -0.036
+  temperature_C: 22
+- id: mushroom_05
+  kind: mushroom
+  support: prep
+  xy_m:
+  - -0.0765
+  - 0.0
+  yaw_rad: 0.036
+  temperature_C: 22
+- id: mushroom_06
+  kind: mushroom
+  support: prep
+  xy_m:
+  - -0.0255
+  - 0.0
+  yaw_rad: -0.072
+  temperature_C: 22
+- id: mushroom_07
+  kind: mushroom
+  support: prep
+  xy_m:
+  - 0.0255
+  - 0.0
+  yaw_rad: 0.0
+  temperature_C: 22
+- id: mushroom_08
+  kind: mushroom
+  support: prep
+  xy_m:
+  - 0.0765
+  - 0.0
+  yaw_rad: 0.072
+  temperature_C: 22
+- id: mushroom_09
+  kind: mushroom
+  support: prep
+  xy_m:
+  - -0.0765
+  - 0.051
+  yaw_rad: -0.036
+  temperature_C: 22
+- id: mushroom_10
+  kind: mushroom
+  support: prep
+  xy_m:
+  - -0.0255
+  - 0.051
+  yaw_rad: 0.036
+  temperature_C: 22
+- id: mushroom_11
+  kind: mushroom
+  support: prep
+  xy_m:
+  - 0.0255
+  - 0.051
+  yaw_rad: -0.072
+  temperature_C: 22
+- id: mushroom_12
+  kind: mushroom
+  support: prep
+  xy_m:
+  - 0.0765
+  - 0.051
+  yaw_rad: 0.0
+  temperature_C: 22
+watch:
+- valve0
+liquid_ml: 12
+goal:
+  type: batch
+  key: 02C4
+  pan: Steamer0
+  dial: valve0
+  service: serve
+  method: vent
+  split: 6
+  pans:
+  - name: Steamer0
+    dial: valve0
+    capacity_J_K: 455.0
+    link_W_K: 0.128
+    radius_m: 0.087
+    full_W: 1728.0
+  zones:
+    prep:
+    - 0.604
+    - -0.48
+    - 0.89
+    serve:
+    - -0.56
+    - -0.48
+    - 0.89
+    lid0:
+    - -0.846
+    - -1.095
+    - 0.8905
+    lid1:
+    - 0.609
+    - -0.188
+    - 0.89
+  min_contact_s: 35
+  max_contact_s: 180
+  max_service_s: 50
+  deadline_s: 720
+  sequence: Drive off at least 10 g of initial water before dry browning.

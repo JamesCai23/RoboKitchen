@@ -1,0 +1,149 @@
+name: steak_mushroom_pass
+scene: scenes/kitchen_06/scene.usda
+category: cook
+instruction: Cook mushrooms in the same pan while the beef rests, then serve both at the rear pass.
+  Deliver all 5 beef pieces and 7 mushroom pieces to the rear pass and leave the heat off.
+recipe: Preheat. Sear and turn the beef. Set aside. Cook the mushrooms while the beef rests. Switch
+  off. Carry both to the rear.
+parking_m:
+- 0.286
+- -0.577
+- 0
+heading_rad: -1.5707963267948966
+control_hz: 20
+hold_ticks: 20
+max_steps: 15600
+max_calls: 3120
+timeout_s: 780
+portions:
+- id: beef_01
+  kind: beef
+  support: prep
+  xy_m:
+  - -0.0765
+  - -0.051
+  yaw_rad: -0.072
+  temperature_C: 22
+- id: beef_02
+  kind: beef
+  support: prep
+  xy_m:
+  - -0.0255
+  - -0.051
+  yaw_rad: 0.0
+  temperature_C: 22
+- id: beef_03
+  kind: beef
+  support: prep
+  xy_m:
+  - 0.0255
+  - -0.051
+  yaw_rad: 0.072
+  temperature_C: 22
+- id: beef_04
+  kind: beef
+  support: prep
+  xy_m:
+  - 0.0765
+  - -0.051
+  yaw_rad: -0.036
+  temperature_C: 22
+- id: beef_05
+  kind: beef
+  support: prep
+  xy_m:
+  - -0.0765
+  - 0.0
+  yaw_rad: 0.036
+  temperature_C: 22
+- id: mushroom_01
+  kind: mushroom
+  support: prep
+  xy_m:
+  - -0.0255
+  - 0.0
+  yaw_rad: -0.072
+  temperature_C: 22
+- id: mushroom_02
+  kind: mushroom
+  support: prep
+  xy_m:
+  - 0.0255
+  - 0.0
+  yaw_rad: 0.0
+  temperature_C: 22
+- id: mushroom_03
+  kind: mushroom
+  support: prep
+  xy_m:
+  - 0.0765
+  - 0.0
+  yaw_rad: 0.072
+  temperature_C: 22
+- id: mushroom_04
+  kind: mushroom
+  support: prep
+  xy_m:
+  - -0.0765
+  - 0.051
+  yaw_rad: -0.036
+  temperature_C: 22
+- id: mushroom_05
+  kind: mushroom
+  support: prep
+  xy_m:
+  - -0.0255
+  - 0.051
+  yaw_rad: 0.036
+  temperature_C: 22
+- id: mushroom_06
+  kind: mushroom
+  support: prep
+  xy_m:
+  - 0.0255
+  - 0.051
+  yaw_rad: -0.072
+  temperature_C: 22
+- id: mushroom_07
+  kind: mushroom
+  support: prep
+  xy_m:
+  - 0.0765
+  - 0.051
+  yaw_rad: 0.0
+  temperature_C: 22
+watch:
+- Jet0
+goal:
+  type: batch
+  key: 06C4
+  pan: Saute
+  dial: Jet0
+  service: rear_pass
+  method: alternate
+  split: 5
+  pans:
+  - name: Saute
+    dial: Jet0
+    capacity_J_K: 428.23
+    link_W_K: 0.137
+    radius_m: 0.11599999999999999
+    full_W: 1180.8
+  zones:
+    prep:
+    - -0.42
+    - -1.295
+    - 0.932
+    serve:
+    - 0.99
+    - -1.295
+    - 0.932
+    rear_pass:
+    - 0.986
+    - 0.106
+    - 0.92
+  min_contact_s: 20
+  max_contact_s: 115
+  max_service_s: 60
+  deadline_s: 780
+  sequence: Rest the first ingredient for at least 2 s during the second sear.

@@ -1,0 +1,37 @@
+name: split_zucchini
+scene: scenes/kitchen_01/scene.usda
+instruction: Bisect the board zucchini near its center. Make exactly two halves, each 42–58% of the
+  original mass. Leave them flat on the cutting board, clear the blade and preserve both untouched pan
+  portions.
+parking_m:
+- 0.3
+- -0.62
+- 0
+heading_rad: 1.5707963267948966
+food:
+  prep_slice:
+    kind: zucchini
+    support: board
+    xy_m:
+    - 0
+    - -0.07
+  pan_zucchini:
+    kind: zucchini
+    support: skillet
+    xy_m:
+    - 0.035
+    - 0
+  pan_mushroom:
+    kind: mushroom
+    support: skillet
+    xy_m:
+    - -0.035
+    - 0
+hold_ticks: 10
+control_hz: 20
+max_steps: 3600
+max_calls: 720
+category: prep
+recipe: Locate the zucchini on the board. Grip the knife, press the edge through the slice against the
+  board and lift it clear. Leave the two pieces on the work surface.
+min_fraction: 0.42

@@ -82,12 +82,15 @@ class RobotCamera:
                         xyz=b.xyz + b.patch.u - obj.center, T=b.v.T, h=2 * b.v.pitch
                     )
                     fields.append(("/World/" + name, *k.read(name), grid))
+            # Private coverage diagnostic. Never include object identities in obs.
+            self.visible_samples = {}
             heat = surface_map(
                 depth,
                 seg["data"],
                 seg["info"]["idToLabels"],
                 (k.eye, k.basis(), self.focal),
                 fields,
+                sample_counts=self.visible_samples,
             )
             raw = prefix + "-thermal.png"
             preview = prefix + "-preview.png"

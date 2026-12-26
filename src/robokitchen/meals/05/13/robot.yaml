@@ -1,0 +1,146 @@
+name: residual_shrimp
+scene: scenes/kitchen_05/scene.usda
+category: cook
+instruction: Poach shrimp with residual heat after cutting the flame. Deliver all 12 shrimp pieces
+  to the serving station and leave the heat off.
+recipe: Bring water just to a boil. Add shrimp. Shut off immediately. Let them warm in the quiet bath.
+  Lift, drain and plate.
+parking_m:
+- 0.46
+- -0.82
+- 0
+heading_rad: 3.141593
+control_hz: 20
+hold_ticks: 20
+max_steps: 15600
+max_calls: 3120
+timeout_s: 780
+portions:
+- id: shrimp_01
+  kind: shrimp
+  support: prep
+  xy_m:
+  - -0.051
+  - -0.0765
+  yaw_rad: -0.072
+  temperature_C: 22
+- id: shrimp_02
+  kind: shrimp
+  support: prep
+  xy_m:
+  - -0.051
+  - -0.0255
+  yaw_rad: 0.0
+  temperature_C: 22
+- id: shrimp_03
+  kind: shrimp
+  support: prep
+  xy_m:
+  - -0.051
+  - 0.0255
+  yaw_rad: 0.072
+  temperature_C: 22
+- id: shrimp_04
+  kind: shrimp
+  support: prep
+  xy_m:
+  - -0.051
+  - 0.0765
+  yaw_rad: -0.036
+  temperature_C: 22
+- id: shrimp_05
+  kind: shrimp
+  support: prep
+  xy_m:
+  - 0.0
+  - -0.0765
+  yaw_rad: 0.036
+  temperature_C: 22
+- id: shrimp_06
+  kind: shrimp
+  support: prep
+  xy_m:
+  - 0.0
+  - -0.0255
+  yaw_rad: -0.072
+  temperature_C: 22
+- id: shrimp_07
+  kind: shrimp
+  support: prep
+  xy_m:
+  - 0.0
+  - 0.0255
+  yaw_rad: 0.0
+  temperature_C: 22
+- id: shrimp_08
+  kind: shrimp
+  support: prep
+  xy_m:
+  - 0.0
+  - 0.0765
+  yaw_rad: 0.072
+  temperature_C: 22
+- id: shrimp_09
+  kind: shrimp
+  support: prep
+  xy_m:
+  - 0.051
+  - -0.0765
+  yaw_rad: -0.036
+  temperature_C: 22
+- id: shrimp_10
+  kind: shrimp
+  support: prep
+  xy_m:
+  - 0.051
+  - -0.0255
+  yaw_rad: 0.036
+  temperature_C: 22
+- id: shrimp_11
+  kind: shrimp
+  support: prep
+  xy_m:
+  - 0.051
+  - 0.0255
+  yaw_rad: -0.072
+  temperature_C: 22
+- id: shrimp_12
+  kind: shrimp
+  support: prep
+  xy_m:
+  - 0.051
+  - 0.0765
+  yaw_rad: 0.0
+  temperature_C: 22
+watch:
+- gas0
+liquid_ml: 360
+goal:
+  type: batch
+  key: 05C3
+  pan: frypan
+  dial: gas0
+  service: serve
+  method: coast
+  split: 6
+  pans:
+  - name: frypan
+    dial: gas0
+    capacity_J_K: 561.0
+    link_W_K: 0.22400000000000003
+    radius_m: 0.111
+    full_W: 1056.0
+  zones:
+    prep:
+    - -0.235
+    - -1.43
+    - 0.91
+    serve:
+    - -0.232
+    - -1.68
+    - 0.91
+  min_contact_s: 45
+  max_contact_s: 190
+  max_service_s: 60
+  deadline_s: 780
+  sequence: Switch off within 2 s of loading. Continue soaking for at least 10 s.

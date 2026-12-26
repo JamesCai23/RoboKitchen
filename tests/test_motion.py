@@ -55,7 +55,7 @@ def test_release_with_non_recipe_counts():
 
 def test_holding_clearance():
     from robokitchen.materials.metal import spec
-    from robokitchen.tasks.skillet_mix.dynamics import batch_spec
+    from robokitchen.demos.skillet_mix.dynamics import batch_spec
 
     native = batch_spec(43)
     assert np.all(native.mass > 0)

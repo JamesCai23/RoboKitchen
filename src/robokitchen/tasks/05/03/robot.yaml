@@ -1,0 +1,27 @@
+name: apartment_inventory
+category: prep
+scene: scenes/kitchen_05/scene.usda
+instruction: Audit the three drawers from bottom to top. Open each beyond 60% for half a second,
+  then close it before the next. Finish with the controls off and hold for one second.
+recipe: Start at the handle, pull straight, pause and return it into the frame. Finish one drawer
+  before reaching for the next.
+parking_m:
+- 0.43
+- -1.43
+- 0
+heading_rad: 3.141593
+hold_ticks: 20
+control_hz: 20
+max_steps: 13200
+max_calls: 2640
+timeout_s: 660
+watch:
+- drawer2
+- drawer1
+- drawer0
+goal:
+  type: access
+  order:
+  - drawer2
+  - drawer1
+  - drawer0

@@ -1,0 +1,41 @@
+name: en_02m_clear_a_clogged_measuring_set
+id: 02M
+title: Clear a clogged measuring set
+category: kitchen_operation
+scene: scenes/kitchen_02/scene.usda
+instruction: Clean the jug and funnel, restore unrestricted flow through the fitted screen and leave both
+  tools drained in separate slots.
+initial: A jug has sticky residue. A removable funnel screen holds pulp. One drying slot is already occupied.
+procedure: Take the screen out, brush it over the waste cup, rinse the jug, reassemble the funnel and test
+  the flow before draining.
+equipment:
+- brush
+- jug
+- funnel
+- mesh insert
+- drying rack
+parking_m:
+- 0.436
+- -1.094
+- 0.0
+heading_rad: 1.5707963267948966
+control_hz: 20
+hold_ticks: 20
+max_steps: 12000
+max_calls: 2400
+timeout_s: 600
+budget_scope: Provisional scripted episode envelope. Uncalibrated for model ranking.
+goal:
+  type: operation
+  key: 02M
+  ordered_stages: 4
+negative_cases:
+- mode: negative
+  action: Use one short brush pass on the filter, then complete the rinse and flow test.
+  expected: Residual pulp on the filter exceeds 0.02 g.
+asset_ids:
+- en_02m_bristle_brush
+- en_02m_filter_disk
+- en_02m_funnel
+- en_02m_rinse_jug
+- en_02m_waste_pot

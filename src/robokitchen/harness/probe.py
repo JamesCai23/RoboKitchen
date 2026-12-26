@@ -2,9 +2,10 @@
 
 import json
 import time
-from importlib import import_module
 
 import numpy as np
+
+from robokitchen.tasks import load_evaluator
 
 from .reset import setup
 from .suite import digest
@@ -24,12 +25,13 @@ def run(app, out, names, positive=False):
     for name in names:
         spec = specs[name]
         print("RESET_START", name, flush=True)
-        evaluator = import_module(f"robokitchen.tasks.{name}.evaluator")
+        evaluator = load_evaluator(name)
         env = setup(app, spec, env)
         root = out / name
         root.mkdir()
         (root / "frames").mkdir()
         cook = spec["category"] == "cook"
+        batch = spec.get("goal", {}).get("type") == "batch"
         if cook:
             from robokitchen.renderers.audio.microphone import Microphone
 
@@ -64,6 +66,10 @@ def run(app, out, names, positive=False):
             ok = (
                 ok and not env.food.events and set(env.food.pieces) == set(spec["food"])
             )
+        if batch:
+            # A missing piece or failed cold reset also makes a no-op fail.
+            checks = verdict.get("checks", {})
+            ok = ok and checks.get("identity", False) and checks.get("cold", False)
         if name == "split_zucchini":
             ok = ok and rows[0]["food"]["pieces"]["prep_slice"]["support_N"] > 0
         ok = bool(
@@ -81,6 +87,15 @@ def run(app, out, names, positive=False):
         results[name] = details
         write(root / "stationary.json", dict(rows=rows, **details))
         print("RESET_RESULT", name, ok, verdict.get("invalid", ""), flush=True)
+        if positive and ok and batch:
+            # A single-serving load spring cannot establish a batch rollout.
+            details.update(
+                ok=False,
+                fixture=dict(success=False, mode="batch fixture unavailable"),
+            )
+            cam.close()
+            write(out / "resets.json", results)
+            continue
         if not (cook and positive and ok):
             cam.close()
         write(out / "resets.json", results)

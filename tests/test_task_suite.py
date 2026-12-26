@@ -2,14 +2,13 @@
 
 import runpy
 from copy import deepcopy
-from importlib import import_module
 from pathlib import Path
 
 import pytest
 
 from robokitchen.harness.suite import check, digest, validate
 from robokitchen.harness.workspace import catalog, prepare
-from robokitchen.tasks import robot_goals
+from robokitchen.tasks import load_evaluator, robot_goals
 
 ROOT = Path(__file__).parents[1]
 NEW = runpy.run_path(str(ROOT / "tools/new_task.py"))["create"]
@@ -114,7 +113,7 @@ def test_station_factory_selects_the_bound_evaluator(tmp_path):
     expected = digest(base)
     del base["scene"]
     assert NEW("higher", base, tmp_path, scene="kitchen_04") == expected
-    module = runpy.run_path(str(tmp_path / "higher/evaluator.py"))
+    module = runpy.run_path(str(tmp_path / "04/01/evaluator.py"))
     assert module["measure"] is station_goals.measure
     assert module["score"] is station_goals.score
 
@@ -228,7 +227,7 @@ def solved(name, s):
 @pytest.mark.parametrize("name", KITCHEN_01)
 def test_positive_negative_near_miss(name):
     spec = TASKS[name]
-    score = import_module("robokitchen.tasks." + name + ".evaluator").score
+    score = load_evaluator(name).score
     rows = solved(name, spec)
     assert score(spec, rows)["success"]
     assert not score(spec, [rows[0]] * (spec["hold_ticks"] + 1))["success"]

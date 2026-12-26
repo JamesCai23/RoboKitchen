@@ -1,0 +1,24 @@
+name: stage_squash
+category: pick_place
+scene: scenes/kitchen_03/scene.usda
+instruction: Transfer the raw squash from the prep counter to the pass without warming it. Lift at
+  least 8 cm and release flat at counter coordinates (-1.45, -1.69, 0.91) m in the room frame, within
+  30 mm. Finish with the controls off and hold for one second.
+recipe: Approach the short sides, pinch above the countertop and clear the rim before translating.
+  Move the base as needed. Lower, release and withdraw.
+parking_m:
+- -0.72
+- -1.5
+- 0
+heading_rad: 3.14159
+hold_ticks: 20
+control_hz: 20
+max_steps: 13200
+max_calls: 2640
+timeout_s: 660
+watch: []
+portion: squash
+goal:
+  type: plate
+  tol_m: 0.03
+  lift_m: 0.08

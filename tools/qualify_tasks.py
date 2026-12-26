@@ -7,7 +7,6 @@ import re
 import wave
 from copy import deepcopy
 from hashlib import sha256
-from importlib import import_module
 from pathlib import Path
 
 import numpy as np
@@ -15,6 +14,7 @@ from PIL import Image
 
 from robokitchen.harness.suite import check
 from robokitchen.harness.workspace import catalog
+from robokitchen.tasks import load_evaluator
 
 
 def load(path):
@@ -145,7 +145,7 @@ def qualify(name, src, spec, digest):
     record = load(src / "resets.json")[name]
     directory = src / record.get("folder", name)
     history = load(directory / "stationary.json")
-    mod = import_module(f"robokitchen.tasks.{name}.evaluator")
+    mod = load_evaluator(name)
     negative = mod.score(spec, history["rows"])
     cutting = name == "split_zucchini"
     path = directory / ("guide/integrated.json" if cutting else "fixture.json")
@@ -293,6 +293,7 @@ def report(folders, base=None, scene=None):
         "ready": len(passed) == len(specs) and len(pins) == 1,
         "scene": scene,
         "scenes": summary.get("scenes", {}),
+        "task_ids": summary.get("task_ids", {}),
         "expected": len(specs),
         "source_count": len(pins),
         "count": len(passed),

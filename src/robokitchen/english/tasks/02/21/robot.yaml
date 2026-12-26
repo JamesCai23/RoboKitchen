@@ -1,0 +1,38 @@
+name: en_02p_set_up_unequal_steamer_stacks
+id: 02P
+title: Set up unequal steamer stacks
+category: kitchen_operation
+scene: scenes/kitchen_02/scene.usda
+instruction: Configure each pot for steaming at its marked fill level. Water must stay below each insert and
+  both lids must seat without rocking.
+initial: Two empty pots with different diameters, mismatched lids, two inserts and a graduated jug.
+procedure: Match inserts to pots, measure the different fills, fit the correct lids and return the drained
+  jug to its rack.
+equipment:
+- two pots
+- lids
+- steamer inserts
+- jug
+parking_m:
+- 0.436
+- -1.094
+- 0.0
+heading_rad: 1.5707963267948966
+control_hz: 20
+hold_ticks: 20
+max_steps: 12000
+max_calls: 2400
+timeout_s: 600
+budget_scope: Provisional scripted episode envelope. Uncalibrated for model ranking.
+goal:
+  type: operation
+  key: 02P
+  ordered_stages: 3
+negative_cases:
+- mode: negative
+  action: Use the wrong jug graduation, retaining 510 mL at the end of the first dose.
+  expected: Steamer A is below 290 mL and B above 435 mL despite total mass closure.
+asset_ids:
+- en_02p_glass_jug
+- en_02p_steam_insert0
+- en_02p_steam_insert1

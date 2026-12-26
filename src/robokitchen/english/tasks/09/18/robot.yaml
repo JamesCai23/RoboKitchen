@@ -1,0 +1,176 @@
+name: en_09c3_crispy_chilli_beef
+id: 09C3
+title: Crispy chilli beef
+category: cooking
+scene: scenes/kitchen_09/scene.usda
+instruction: Coat thin beef strips, fry until crisp and drain. Stir-fry the pepper and aromatics, reduce the
+  sauce and return the beef briefly so the coating stays crisp.
+procedure: Coat thin strips and fry until crisp. Drain on paper and retain one spoon of oil. Fry vegetables
+  and onion whites. Bubble diluted sauce before returning beef. Coat crisp strips and finish with raw chilli
+  and greens.
+servings: 3 servings
+ingredients:
+- id: 09C3.L01
+  kind: minute_steak
+  quantity: 350.0
+  unit: g
+  source_line: 1
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 09C3.L02
+  kind: cornflour
+  quantity: 3.0
+  unit: tbsp
+  source_line: 2
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 09C3.L03
+  kind: five_spice
+  quantity: 2.0
+  unit: tsp
+  source_line: 3
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 09C3.L04
+  kind: vegetable_oil
+  quantity: 100.0
+  unit: ml
+  source_line: 4
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 09C3.L05
+  kind: red_pepper
+  quantity: 1.0
+  unit: count
+  source_line: 5
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 09C3.L06
+  kind: red_chilli
+  quantity: 1.0
+  unit: count
+  source_line: 6
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 09C3.L07
+  kind: spring_onion
+  quantity: 4.0
+  unit: count
+  source_line: 7
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 09C3.L08
+  kind: garlic_clove
+  quantity: 2.0
+  unit: count
+  source_line: 8
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 09C3.L09
+  kind: ginger
+  quantity: 15.0
+  unit: g
+  source_line: 9
+  optional: false
+  derived: false
+  quantity_basis: benchmark_choice
+- id: 09C3.L10
+  kind: rice_wine_vinegar
+  quantity: 4.0
+  unit: tbsp
+  source_line: 10
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 09C3.L11
+  kind: soy_sauce
+  quantity: 1.0
+  unit: tbsp
+  source_line: 11
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 09C3.L12
+  kind: sweet_chilli_sauce
+  quantity: 2.0
+  unit: tbsp
+  source_line: 12
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 09C3.L13
+  kind: ketchup
+  quantity: 2.0
+  unit: tbsp
+  source_line: 13
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 09C3.L14
+  kind: cooked_noodles
+  quantity: 300.0
+  unit: g
+  source_line: 14
+  optional: true
+  derived: false
+  quantity_basis: benchmark_choice
+- id: 09C3.L15
+  kind: prawn_crackers
+  quantity: 30.0
+  unit: g
+  source_line: 15
+  optional: true
+  derived: false
+  quantity_basis: benchmark_choice
+- id: 09C3.L16
+  kind: sauce_water
+  quantity: 2.0
+  unit: tbsp
+  source_line: null
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+reference:
+  publisher: Good Food
+  url: https://www.bbcgoodfood.com/recipes/crispy-chilli-beef
+  video_sha256: 66175b3a26a14571959dbe06f433bd207d8c5e58f11da462c80f2a09b67c9cd3
+  tutorial_s: 119.04
+  availability: private reference
+parking_m:
+- -0.225
+- -0.885
+- 0.0
+heading_rad: 1.7278759594743862
+control_hz: 20
+hold_ticks: 20
+max_steps: 96000
+max_calls: 19200
+timeout_s: 4800
+budget_scope: Provisional scripted episode envelope. Uncalibrated for model ranking.
+goal:
+  type: recipe
+  key: 09C3
+  ordered_stages: 5
+negative_cases:
+- mode: raw
+  action: Set burner target to 42 C. Preserve doses, stirring, lid handling and decant. Limit stirring to
+    4 s and passive dwell to 5 s per addition.
+  expected: Bubble diluted sauce before returning beef
+  trigger: At preheat, before first dose
+asset_ids:
+- add_e4b603afa85d87c5
+- cornflour_and_five_spice_02a9c29b1ebec557
+- dish_e2ef99c8f852c0c9
+- mix_e4b603afa85d87c5
+- paddle_2d1e47e17cbb17a9
+- pepper_chilli_spring_onion_whites_and_arom_41d2542dfe0bab7a
+- thin_steak_strips_a184ce9b9c0d129e
+- vinegar_soy_chilli_and_ketchup_sauce_41b1ab61f2582434

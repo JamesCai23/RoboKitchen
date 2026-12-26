@@ -13,7 +13,9 @@ from robokitchen.harness.evaluate import evaluate
 from robokitchen.harness.runtime import bridge, interact
 from robokitchen.harness.sensors import microphone, surface_map, thermal_preview
 from robokitchen.harness.workspace import catalog, prepare, reference
-from robokitchen.tasks.close_fridge.evaluator import score
+from robokitchen.tasks import load_evaluator
+
+score = load_evaluator("close_fridge").score
 
 SPEC = catalog()["close_fridge"]
 

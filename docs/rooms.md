@@ -4,11 +4,11 @@ An empty gas burner can fire. An induction zone waits for compatible cookware. A
 
 | Room | Work area | What changes for the robot | Example task |
 | --- | --- | --- | --- |
-| `kitchen_01` | π₁ grocery and prep kitchen | Mobile manipulation, a loaded tote, supported cutting and [two-pan cooking](robot-tasks.md). The archived π₁ replay is separate from robot episodes. | [`two_pan_finish`](../src/robokitchen/tasks/two_pan_finish/robot.yaml) |
-| `kitchen_02` | Compact Chinese cooking alcove | Two 3.6 kW gas burners, two steamers with removable lids, a hood, oven and return sink. Prep and service are on opposite sides of the hob. The hanging tools must clear their hooks. | [`simmer_tofu`](../src/robokitchen/tasks/simmer_tofu/robot.yaml) |
-| `kitchen_03` | Maple teaching kitchen | Five induction zones, two small pans, an oven and dishwasher. Two taps face different work areas. The primary tap is at the island across the aisle from the hob. | [`lab_washer`](../src/robokitchen/tasks/lab_washer/robot.yaml) |
-| `kitchen_04` | Dark corner kitchen | Six gas burners, a skillet, a casserole with a loose lid, a hood, oven and dishwasher. Check door and drawer clearance at the refrigerator. | [`galley_cold_chain`](../src/robokitchen/tasks/galley_cold_chain/robot.yaml) |
-| `kitchen_05` | Apartment with a breakfast bar | Four gas burners, a frying pan, three bowls, a sliding hood control, oven and dishwasher. Two fridge leaves share a lower freezer drawer. Stools and a bin narrow the approach. The knife, turner and board can move independently. | [`apartment_rinse`](../src/robokitchen/tasks/apartment_rinse/robot.yaml) |
+| `kitchen_01` | π₁ grocery and prep kitchen | Mobile manipulation, a loaded tote, supported cutting and [two-pan cooking](robot-tasks.md). The archived π₁ replay is separate from robot episodes. | [`two_pan_finish`](../src/robokitchen/tasks/01/08/robot.yaml) |
+| `kitchen_02` | Compact Chinese cooking alcove | Two 3.6 kW gas burners, two steamers with removable lids, a hood, oven and return sink. Prep and service are on opposite sides of the hob. The hanging tools must clear their hooks. | [`simmer_tofu`](../src/robokitchen/tasks/02/06/robot.yaml) |
+| `kitchen_03` | Maple teaching kitchen | Five induction zones, two small pans, an oven and dishwasher. Two taps face different work areas. The primary tap is at the island across the aisle from the hob. | [`lab_washer`](../src/robokitchen/tasks/03/10/robot.yaml) |
+| `kitchen_04` | Dark corner kitchen | Six gas burners, a skillet, a casserole with a loose lid, a hood, oven and dishwasher. Check door and drawer clearance at the refrigerator. | [`galley_cold_chain`](../src/robokitchen/tasks/04/02/robot.yaml) |
+| `kitchen_05` | Apartment with a breakfast bar | Four gas burners, a frying pan, three bowls, a sliding hood control, oven and dishwasher. Two fridge leaves share a lower freezer drawer. Stools and a bin narrow the approach. The knife, turner and board can move independently. | [`apartment_rinse`](../src/robokitchen/tasks/05/09/robot.yaml) |
 
 ## Inspect a room
 

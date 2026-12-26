@@ -1,0 +1,127 @@
+name: en_07c1_thin_lemon_pancakes
+id: 07C1
+title: Thin lemon pancakes
+category: cooking
+scene: scenes/kitchen_07/scene.usda
+instruction: Whisk a smooth batter and rest it if time allows. Swirl a thin layer across the hot pan, turn
+  once set and stack twelve pancakes. Serve with lemon and sugar.
+procedure: Whisk smooth pourable batter. Wipe the hot pan with oiled paper. Cook the first face of the first
+  pancake. Flip and cook its reverse face. Repeat across distinct batter portions and hold the stack warm.
+  Serve all twelve with two browned faces.
+servings: 12 pancakes
+ingredients:
+- id: 07C1.L01
+  kind: plain_flour
+  quantity: 100.0
+  unit: g
+  source_line: 1
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 07C1.L02
+  kind: egg
+  quantity: 2.0
+  unit: count
+  source_line: 2
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 07C1.L03
+  kind: milk
+  quantity: 300.0
+  unit: ml
+  source_line: 3
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 07C1.L04
+  kind: sunflower_oil
+  quantity: 1.0
+  unit: tbsp
+  source_line: 4
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 07C1.L05
+  kind: lemon_wedge
+  quantity: 4.0
+  unit: count
+  source_line: 5
+  optional: false
+  derived: false
+  quantity_basis: benchmark_choice
+- id: 07C1.L06
+  kind: caster_sugar
+  quantity: 12.0
+  unit: g
+  source_line: 6
+  optional: false
+  derived: false
+  quantity_basis: benchmark_choice
+- id: 07C1.L07
+  kind: salt
+  quantity: 0.4
+  unit: g
+  source_line: null
+  optional: false
+  derived: false
+  quantity_basis: benchmark_choice
+- id: 07C1.L08
+  kind: frying_oil
+  quantity: 6.0
+  unit: ml
+  source_line: null
+  optional: false
+  derived: false
+  quantity_basis: benchmark_choice
+reference:
+  publisher: Good Food
+  url: https://www.bbcgoodfood.com/recipes/easy-pancakes
+  video_sha256: f80758aaa4ebb9783aa26df2cac7c645d8d1cf5f76857e20600aea00f558ef5a
+  tutorial_s: 84.72
+  availability: private reference
+parking_m:
+- 0.0
+- 1.245
+- 0.0
+heading_rad: -2.3387411976724017
+control_hz: 20
+hold_ticks: 20
+max_steps: 78000
+max_calls: 15600
+timeout_s: 3900
+budget_scope: Provisional scripted episode envelope. Uncalibrated for model ranking.
+goal:
+  type: recipe
+  key: 07C1
+  ordered_stages: 6
+negative_cases:
+- mode: raw
+  action: omit only the sugar pickup during the final garnish pass
+  expected: Serve all twelve with two browned faces
+  trigger: At final service, after the complete twelve-pancake batch leaves the oven
+asset_ids:
+- dish_b9bd5a9958857bb6
+- lemon_4bec7edafbfeb455
+- lemon_594a01aa4fe444d9
+- lemon_6552ba91e9b973b2
+- lemon_72d6843a6c52a82b
+- pancake_1fa631a403792ef4
+- pancake_50955a74bcb7def9
+- pancake_55816b6f752f6874
+- pancake_6f1676adc1c3515f
+- pancake_79bf2a3b11b0e138
+- pancake_7e0e91870aa835d9
+- pancake_9d2c46c0af884e5d
+- pancake_a0396710b7d92859
+- pancake_c766f7e832f2c644
+- pancake_c979c46ad005a18d
+- pancake_dc77f4a9f45f68bd
+- pancake_e02113f9860fcdc6
+- sugar_eb63a489512f240d
+- tool_14b7a53657039c92
+- tool_68080c6576c45b27
+- tool_6da6b3400f9aa470
+- tool_e9f59011215fa3c1
+- vessel_8c62a4dec1fd58c6
+- warmer_d1890f0f73fb4636

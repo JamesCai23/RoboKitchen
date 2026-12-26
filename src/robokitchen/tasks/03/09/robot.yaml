@@ -1,0 +1,26 @@
+name: lab_rinse
+category: cleanup
+scene: scenes/kitchen_03/scene.usda
+instruction: Check the drain in the lab without overflowing the basin. Meter 385–445 mL through the
+  main tap in two draws. After at least 165 mL, shut it for half a second or longer. Deliver at least
+  50 mL more and let the sink drain. Finish with the controls off and hold for one second.
+recipe: Find the main water control, gauge the flow by its sound and integrate the running time.
+  Stop between pulses and wait for drainage.
+parking_m:
+- -0.015
+- -1.23
+- 0
+heading_rad: 0
+hold_ticks: 20
+control_hz: 20
+max_steps: 13200
+max_calls: 2640
+timeout_s: 660
+watch:
+- Lever0
+goal:
+  type: water
+  first_ml: 165
+  volume_ml:
+  - 385
+  - 445

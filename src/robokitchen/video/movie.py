@@ -9,7 +9,7 @@ import cv2
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-from robokitchen.tasks.skillet_mix import CFG, DT, NZ, N
+from robokitchen.demos.skillet_mix import CFG, DT, NZ, N
 from robokitchen.video.shots import SHOTS, edit
 
 from .skillet import view

@@ -1,0 +1,24 @@
+name: stage_carrot
+category: pick_place
+scene: scenes/kitchen_02/scene.usda
+instruction: Transfer the raw carrot from the prep counter to the pass without warming it. Lift at
+  least 7 cm and release flat at counter coordinates (-0.56, -0.48, 0.89) m in the room frame, within
+  32 mm. Finish with the controls off and hold for one second.
+recipe: Approach the short sides, pinch above the countertop and clear the rim before translating.
+  Move the base as needed. Lower, release and withdraw.
+parking_m:
+- 0.436
+- -1.094
+- 0
+heading_rad: 1.5707963267948966
+hold_ticks: 20
+control_hz: 20
+max_steps: 13200
+max_calls: 2640
+timeout_s: 660
+watch: []
+portion: carrot
+goal:
+  type: plate
+  tol_m: 0.032
+  lift_m: 0.07

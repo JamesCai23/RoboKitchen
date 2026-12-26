@@ -1,0 +1,145 @@
+name: cold_potato_reheat
+scene: scenes/kitchen_10/scene.usda
+category: cook
+instruction: Reheat two batches of chilled potato portions until hot through without scorching. Deliver
+  all 12 potato pieces to the serving station and leave the heat off.
+recipe: Start with chilled portions. Preheat. Brown one face of the first batch. Turn to warm through.
+  Repeat with the second batch. Combine off heat.
+parking_m:
+- 1.44
+- -0.535
+- 0
+heading_rad: 1.5707963267948966
+control_hz: 20
+hold_ticks: 20
+max_steps: 19200
+max_calls: 3840
+timeout_s: 960
+portions:
+- id: potato_01
+  kind: potato
+  support: prep
+  xy_m:
+  - -0.0765
+  - -0.051
+  yaw_rad: -0.072
+  temperature_C: 6
+- id: potato_02
+  kind: potato
+  support: prep
+  xy_m:
+  - -0.0255
+  - -0.051
+  yaw_rad: 0.0
+  temperature_C: 6
+- id: potato_03
+  kind: potato
+  support: prep
+  xy_m:
+  - 0.0255
+  - -0.051
+  yaw_rad: 0.072
+  temperature_C: 6
+- id: potato_04
+  kind: potato
+  support: prep
+  xy_m:
+  - 0.0765
+  - -0.051
+  yaw_rad: -0.036
+  temperature_C: 6
+- id: potato_05
+  kind: potato
+  support: prep
+  xy_m:
+  - -0.0765
+  - 0.0
+  yaw_rad: 0.036
+  temperature_C: 6
+- id: potato_06
+  kind: potato
+  support: prep
+  xy_m:
+  - -0.0255
+  - 0.0
+  yaw_rad: -0.072
+  temperature_C: 6
+- id: potato_07
+  kind: potato
+  support: prep
+  xy_m:
+  - 0.0255
+  - 0.0
+  yaw_rad: 0.0
+  temperature_C: 6
+- id: potato_08
+  kind: potato
+  support: prep
+  xy_m:
+  - 0.0765
+  - 0.0
+  yaw_rad: 0.072
+  temperature_C: 6
+- id: potato_09
+  kind: potato
+  support: prep
+  xy_m:
+  - -0.0765
+  - 0.051
+  yaw_rad: -0.036
+  temperature_C: 6
+- id: potato_10
+  kind: potato
+  support: prep
+  xy_m:
+  - -0.0255
+  - 0.051
+  yaw_rad: 0.036
+  temperature_C: 6
+- id: potato_11
+  kind: potato
+  support: prep
+  xy_m:
+  - 0.0255
+  - 0.051
+  yaw_rad: -0.072
+  temperature_C: 6
+- id: potato_12
+  kind: potato
+  support: prep
+  xy_m:
+  - 0.0765
+  - 0.051
+  yaw_rad: 0.0
+  temperature_C: 6
+watch:
+- BurnerCtrl0
+goal:
+  type: batch
+  key: 10C5
+  pan: CrescentPan
+  dial: BurnerCtrl0
+  service: serve
+  method: reheat
+  split: 6
+  pans:
+  - name: CrescentPan
+    dial: BurnerCtrl0
+    capacity_J_K: 449.45
+    link_W_K: 0.131
+    radius_m: 0.104
+    full_W: 1449.6
+  zones:
+    prep:
+    - 0.875
+    - 0.146
+    - 0.915
+    serve:
+    - 1.47
+    - -2.845
+    - 0.915
+  min_contact_s: 35
+  max_contact_s: 155
+  max_service_s: 65
+  deadline_s: 960
+  sequence: Start cold below 12 °C. Reheat in separate batches and brown both faces.

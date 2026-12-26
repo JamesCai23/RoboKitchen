@@ -1,0 +1,145 @@
+name: corner_shrimp_sear
+scene: scenes/kitchen_10/scene.usda
+category: cook
+instruction: Carry a pan of seared shrimp around the corner and tip them out at the pass. Deliver
+  all 12 shrimp pieces to the serving station and leave the heat off.
+recipe: Warm the pan. Add the shrimp. Turn to brown. Shut off. Transport the level pan around the
+  corner. Tip at the service area.
+parking_m:
+- 1.44
+- -0.535
+- 0
+heading_rad: 1.5707963267948966
+control_hz: 20
+hold_ticks: 20
+max_steps: 15600
+max_calls: 3120
+timeout_s: 780
+portions:
+- id: shrimp_01
+  kind: shrimp
+  support: prep
+  xy_m:
+  - -0.0765
+  - -0.051
+  yaw_rad: -0.072
+  temperature_C: 22
+- id: shrimp_02
+  kind: shrimp
+  support: prep
+  xy_m:
+  - -0.0255
+  - -0.051
+  yaw_rad: 0.0
+  temperature_C: 22
+- id: shrimp_03
+  kind: shrimp
+  support: prep
+  xy_m:
+  - 0.0255
+  - -0.051
+  yaw_rad: 0.072
+  temperature_C: 22
+- id: shrimp_04
+  kind: shrimp
+  support: prep
+  xy_m:
+  - 0.0765
+  - -0.051
+  yaw_rad: -0.036
+  temperature_C: 22
+- id: shrimp_05
+  kind: shrimp
+  support: prep
+  xy_m:
+  - -0.0765
+  - 0.0
+  yaw_rad: 0.036
+  temperature_C: 22
+- id: shrimp_06
+  kind: shrimp
+  support: prep
+  xy_m:
+  - -0.0255
+  - 0.0
+  yaw_rad: -0.072
+  temperature_C: 22
+- id: shrimp_07
+  kind: shrimp
+  support: prep
+  xy_m:
+  - 0.0255
+  - 0.0
+  yaw_rad: 0.0
+  temperature_C: 22
+- id: shrimp_08
+  kind: shrimp
+  support: prep
+  xy_m:
+  - 0.0765
+  - 0.0
+  yaw_rad: 0.072
+  temperature_C: 22
+- id: shrimp_09
+  kind: shrimp
+  support: prep
+  xy_m:
+  - -0.0765
+  - 0.051
+  yaw_rad: -0.036
+  temperature_C: 22
+- id: shrimp_10
+  kind: shrimp
+  support: prep
+  xy_m:
+  - -0.0255
+  - 0.051
+  yaw_rad: 0.036
+  temperature_C: 22
+- id: shrimp_11
+  kind: shrimp
+  support: prep
+  xy_m:
+  - 0.0255
+  - 0.051
+  yaw_rad: -0.072
+  temperature_C: 22
+- id: shrimp_12
+  kind: shrimp
+  support: prep
+  xy_m:
+  - 0.0765
+  - 0.051
+  yaw_rad: 0.0
+  temperature_C: 22
+watch:
+- BurnerCtrl0
+goal:
+  type: batch
+  key: 10C1
+  pan: CrescentPan
+  dial: BurnerCtrl0
+  service: serve
+  method: carry_pan
+  split: 6
+  pans:
+  - name: CrescentPan
+    dial: BurnerCtrl0
+    capacity_J_K: 449.45
+    link_W_K: 0.131
+    radius_m: 0.104
+    full_W: 1449.6
+  zones:
+    prep:
+    - 0.875
+    - 0.146
+    - 0.915
+    serve:
+    - 1.47
+    - -2.845
+    - 0.915
+  min_contact_s: 20
+  max_contact_s: 115
+  max_service_s: 55
+  deadline_s: 780
+  sequence: Reach the pass with the pan loaded and heat off for at least 0.5 s. Tip there.

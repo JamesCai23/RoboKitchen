@@ -1,0 +1,41 @@
+name: en_01e_unpack_a_crush_sensitive_grocery_bag
+id: 01E
+title: Unpack a crush-sensitive grocery bag
+category: kitchen_operation
+scene: scenes/kitchen_01/scene.usda
+instruction: Unload the bag without cracking eggs or crushing the loaf. Seat all eggs in the fridge tray,
+  arrange the tomatoes in a shallow bowl and stow the bread and folded bag separately.
+initial: A reusable bag holds six eggs, four tomatoes and one soft loaf. The fridge shelf and bread bin are
+  clear.
+procedure: Support the bag rim while unpacking. Put fragile items into individual supports, close the fridge
+  and clear the counter.
+equipment:
+- cloth bag
+- egg tray
+- refrigerator
+- bowl
+- bread bin
+parking_m:
+- 0.3
+- -0.62
+- 0.0
+heading_rad: 1.5707963267948966
+control_hz: 20
+hold_ticks: 20
+max_steps: 12000
+max_calls: 2400
+timeout_s: 600
+budget_scope: Provisional scripted episode envelope. Uncalibrated for model ranking.
+goal:
+  type: operation
+  key: 01E
+  ordered_stages: 4
+negative_cases:
+- mode: negative
+  action: Set the loaf on the bare cart next to the bag instead of in the keeper.
+  expected: The loaf still loads the cart and the bread keeper is empty.
+asset_ids:
+- en_01e_market_egg0
+- en_01e_produce_bowl
+- en_01e_seed_loaf
+- en_01e_vine_tomato0

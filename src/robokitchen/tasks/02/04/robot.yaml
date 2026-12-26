@@ -1,0 +1,28 @@
+name: alcove_temper
+category: prep
+scene: scenes/kitchen_02/scene.usda
+instruction: Condition the left uncovered stainless pot. Boost above 65% for at least a second. As
+  it warms past 39 °C, reduce to roughly a quarter power for a second or longer. Switch off at 47–62
+  °C. Finish with the controls off and hold for one second.
+recipe: Use the burner under the specified pan. Monitor the pan in thermal view and taper before
+  it reaches the top of the band. Confirm it stays on the hob.
+parking_m:
+- 0
+- -1.09
+- 0
+heading_rad: 1.5707963267948966
+hold_ticks: 20
+control_hz: 20
+max_steps: 13200
+max_calls: 2640
+timeout_s: 660
+watch:
+- valve0
+goal:
+  type: temper
+  pan: Steamer0
+  dial: valve0
+  boost_W: 1071.36
+  pan_C:
+  - 47
+  - 62

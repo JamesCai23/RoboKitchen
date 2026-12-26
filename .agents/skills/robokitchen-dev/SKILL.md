@@ -17,7 +17,7 @@ Read [iteration checks](references/iteration.md) for a task, harness, sensor, so
 
 ## Robot tasks and observations
 
-For new goals, follow [the task scaling procedure](references/tasks.md). Read the checkout's `docs/harness.md` and the affected task before editing. Keep executable reference demos separate from the public workspace. Robot tasks pair `tasks/<id>/robot.yaml` with a private evaluator. Declare a reset, physical goal, dwell window and budgets. Check a feasible rollout and a no-op or near miss. Score the final goal separately from timing and contact diagnostics.
+For new goals, follow [the task scaling procedure](references/tasks.md). Read the checkout's `docs/harness.md` and the affected task before editing. Keep executable reference demos separate from the public workspace. Robot tasks pair `tasks/<scene_id>/<task_id>/robot.yaml` with a private evaluator. Keep both ID components zero-padded, e.g. `01/08`. Put assisted runs under `demos/`. Declare a reset, physical goal, dwell window and budgets. Check a feasible rollout and a no-op or near miss. Score the final goal separately from timing and contact diagnostics.
 
 Use the six methods in `harness/__init__.py`. Only step may submit motion. Recheck plans on execution. Keep appliance setters, arbitrary USD access, IDs and evaluator state private. Reference frames and recipes are observation data. Sensor streams need units, simulated timestamps and missing-data semantics. Compare sensor variants on matched starts. Use local scripts for checks. Preserve restrictions on hosted models and what may be sent to them.
 

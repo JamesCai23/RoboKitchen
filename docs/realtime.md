@@ -41,7 +41,7 @@ The default run without timing flags retains the synchronous task API. Use the s
 Timed skillet runs require a detached policy. The usual assisted batch service directly relocates portions in the live simulator. This example uses the recipe clock and observed mean pan temperature and has no assisted batch service. It can produce different cooking outcomes.
 
 ```sh
-robokitchen run skillet_mix --timing realtime --policy robokitchen.tasks.skillet_mix.runtime:recipe --out runs/pan-clock
+robokitchen run skillet_mix --timing realtime --policy robokitchen.demos.skillet_mix.runtime:recipe --out runs/pan-clock
 ```
 
 ## Interpret the report

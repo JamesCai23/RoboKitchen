@@ -12,7 +12,7 @@ from pxr import UsdPhysics as P
 
 from robokitchen.harness.workspace import catalog
 from robokitchen.renderers.audio.microphone import Microphone
-from robokitchen.tasks.split_zucchini.evaluator import measure, score
+from robokitchen.tasks import load_evaluator
 
 from .arm import ArmKitchen
 from .native import set_pose
@@ -77,6 +77,7 @@ class InspectionCamera(RobotCamera):
 
 def run(app, out):
     spec = catalog()["split_zucchini"]
+    evaluator = load_evaluator("split_zucchini")
     k = Probe(
         app, parking=spec["parking_m"], heading=spec["heading_rad"], layout=spec["food"]
     )
@@ -92,7 +93,7 @@ def run(app, out):
             k.live.set(name, 0.82)
         for pan in k.live.pans.values():
             pan.T[:] = 125.0
-        rows = [measure(k)]
+        rows = [evaluator.measure(k)]
         start = perf_counter()
         for i in range(88):
             before = perf_counter()
@@ -103,7 +104,7 @@ def run(app, out):
                     tick=i + 1,
                     load_N=k.load_N,
                     substeps=k.substeps,
-                    **measure(k),
+                    **evaluator.measure(k),
                     step_ms=(perf_counter() - before) * 1000,
                     tote_asleep=k.idle_tote.sleeping,
                 )
@@ -114,7 +115,7 @@ def run(app, out):
             camera.view = name
             views[name] = camera.capture(out, j, 4.4)
         final = rows[-1]["food"]
-        result = score(spec, rows)
+        result = evaluator.score(spec, rows)
         tests = {
             "unloaded": not any(r["food"]["splits"] for r in rows[:16]),
             "loaded": len(final["splits"]) == 1

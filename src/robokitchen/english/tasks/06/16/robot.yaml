@@ -1,0 +1,179 @@
+name: en_06c1_chicken_curry_with_yoghurt
+id: 06C1
+title: Chicken curry with yoghurt
+category: cooking
+scene: scenes/kitchen_06/scene.usda
+instruction: Cook sliced onion to a golden sticky texture. Add the aromatics and chicken, coat with curry
+  paste and simmer in tomatoes. Finish gently with yoghurt, almonds and coriander.
+procedure: Soften and brown salted onion. Fry ginger and garlic. Fry 3 cm chicken pieces before paste. Reduce
+  uncovered with tomato and water. Fold in yogurt, coriander and almonds and serve with warm naan.
+servings: 4 servings
+ingredients:
+- id: 06C1.L01
+  kind: sunflower_oil
+  quantity: 2.0
+  unit: tbsp
+  source_line: 1
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 06C1.L02
+  kind: onion
+  quantity: 1.0
+  unit: count
+  source_line: 2
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 06C1.L03
+  kind: garlic_clove
+  quantity: 2.0
+  unit: count
+  source_line: 3
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 06C1.L04
+  kind: ginger
+  quantity: 15.0
+  unit: g
+  source_line: 4
+  optional: false
+  derived: false
+  quantity_basis: benchmark_choice
+- id: 06C1.L05
+  kind: chicken_thigh
+  quantity: 6.0
+  unit: count
+  source_line: 5
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 06C1.L06
+  kind: tikka_paste
+  quantity: 3.0
+  unit: tbsp
+  source_line: 6
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 06C1.L07
+  kind: chopped_tomatoes
+  quantity: 400.0
+  unit: g
+  source_line: 7
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 06C1.L08
+  kind: greek_yogurt
+  quantity: 100.0
+  unit: g
+  source_line: 8
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 06C1.L09
+  kind: coriander
+  quantity: 10.0
+  unit: g
+  source_line: 9
+  optional: false
+  derived: false
+  quantity_basis: benchmark_choice
+- id: 06C1.L10
+  kind: ground_almond
+  quantity: 50.0
+  unit: g
+  source_line: 10
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 06C1.L11
+  kind: naan
+  quantity: 4.0
+  unit: count
+  source_line: 11
+  optional: false
+  derived: false
+  quantity_basis: benchmark_choice
+- id: 06C1.L12
+  kind: water
+  quantity: 250.0
+  unit: ml
+  source_line: null
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 06C1.L13
+  kind: salt
+  quantity: 0.8
+  unit: g
+  source_line: null
+  optional: false
+  derived: false
+  quantity_basis: benchmark_choice
+reference:
+  publisher: Good Food
+  url: https://www.bbcgoodfood.com/recipes/easy-chicken-curry
+  video_sha256: 51e5efc55438b1dda96cca76d75afe313baa83aba44098067c8582c947c1d364
+  tutorial_s: 57.18
+  availability: private reference
+parking_m:
+- 0.136
+- -0.502
+- 0.0
+heading_rad: -1.6231562043547265
+control_hz: 20
+hold_ticks: 20
+max_steps: 114000
+max_calls: 22800
+timeout_s: 5700
+budget_scope: Provisional scripted episode envelope. Uncalibrated for model ranking.
+goal:
+  type: recipe
+  key: 06C1
+  ordered_stages: 5
+negative_cases:
+- mode: raw
+  action: Set burner target to 42 C. Preserve doses, stirring, lid handling and decant. Limit stirring to
+    4 s and passive dwell to 5 s per addition.
+  expected: Reduce uncovered with tomato and water
+  trigger: At preheat, before first dose
+asset_ids:
+- add_3650a87e4fa0641f
+- add_e4b603afa85d87c5
+- chicken_chunks_10bece5e1f29da1f
+- chicken_chunks_1a5e03636a025ba0
+- chicken_chunks_353fda50864841d6
+- chicken_chunks_3bb3b17283028bef
+- chicken_chunks_3fac2cf87cc73aa1
+- chicken_chunks_5cb6bb289d716e05
+- chicken_chunks_6d063dde66287350
+- chicken_chunks_78b2fb7958551fcf
+- chicken_chunks_8b685084f4351d26
+- chicken_chunks_9f652a69fb1cbc44
+- chicken_chunks_a6bfa036b808d18d
+- chicken_chunks_abecf2ff537bbdfe
+- chicken_chunks_af7d7c1bf3f125e4
+- chicken_chunks_b5c96109b4e99ced
+- chicken_chunks_c0c45ff056b5314d
+- chicken_chunks_c26c4b7de680dede
+- chicken_chunks_cb77d61c0fb5e909
+- chicken_chunks_dda1e3faa49cb4d8
+- chicken_chunks_e2622d60b390a625
+- chicken_chunks_e35899b18927756d
+- chicken_chunks_eb8cd36bcb5972da
+- chicken_chunks_ecc6d5e2a85ff958
+- chicken_chunks_ee7da284fc48bc86
+- chicken_chunks_f752b01cbfe94bc0
+- chopped_tomatoes_and_250_ml_water_1496ceaba32704ec
+- chopper_cffbe11f94888454
+- curry_paste_cb402975409c9ce9
+- dish_e2ef99c8f852c0c9
+- garlic_and_ginger_ce2cf4e413354f83
+- kniferest_534e18e26a066429
+- mix_e4b603afa85d87c5
+- onion_and_oil_0f5a0e12d682f7a3
+- paddle_2d1e47e17cbb17a9
+- yoghurt_coriander_and_ground_almonds_b0bffb30a7312e38

@@ -1,0 +1,113 @@
+name: pepper_blister
+scene: scenes/kitchen_03/scene.usda
+category: cook
+instruction: Blister both sides of the peppers in small batches. Deliver all 8 pepper pieces to the
+  serving station and leave the heat off.
+recipe: Preheat. Lay peppers in a single layer. Watch the skin. Turn to expose the opposite face.
+  Remove before charring. Repeat and combine off heat.
+parking_m:
+- -0.72
+- -0.72
+- 0
+heading_rad: 3.14159
+control_hz: 20
+hold_ticks: 20
+max_steps: 19200
+max_calls: 3840
+timeout_s: 960
+portions:
+- id: pepper_01
+  kind: pepper
+  support: prep
+  xy_m:
+  - -0.0255
+  - -0.0765
+  yaw_rad: -0.072
+  temperature_C: 22
+- id: pepper_02
+  kind: pepper
+  support: prep
+  xy_m:
+  - -0.0255
+  - -0.0255
+  yaw_rad: 0.0
+  temperature_C: 22
+- id: pepper_03
+  kind: pepper
+  support: prep
+  xy_m:
+  - -0.0255
+  - 0.0255
+  yaw_rad: 0.072
+  temperature_C: 22
+- id: pepper_04
+  kind: pepper
+  support: prep
+  xy_m:
+  - -0.0255
+  - 0.0765
+  yaw_rad: -0.036
+  temperature_C: 22
+- id: pepper_05
+  kind: pepper
+  support: prep
+  xy_m:
+  - 0.0255
+  - -0.0765
+  yaw_rad: 0.036
+  temperature_C: 22
+- id: pepper_06
+  kind: pepper
+  support: prep
+  xy_m:
+  - 0.0255
+  - -0.0255
+  yaw_rad: -0.072
+  temperature_C: 22
+- id: pepper_07
+  kind: pepper
+  support: prep
+  xy_m:
+  - 0.0255
+  - 0.0255
+  yaw_rad: 0.0
+  temperature_C: 22
+- id: pepper_08
+  kind: pepper
+  support: prep
+  xy_m:
+  - 0.0255
+  - 0.0765
+  yaw_rad: 0.072
+  temperature_C: 22
+watch:
+- Dial0
+goal:
+  type: batch
+  key: 03C3
+  pan: CeramicPan
+  dial: Dial0
+  service: serve
+  method: flip
+  split: 4
+  pans:
+  - name: CeramicPan
+    dial: Dial0
+    capacity_J_K: 336.75
+    link_W_K: 0.14
+    radius_m: 0.05
+    full_W: 1512.0
+  zones:
+    prep:
+    - -1.45
+    - -1.395
+    - 0.91
+    serve:
+    - -1.45
+    - -1.69
+    - 0.91
+  min_contact_s: 20
+  max_contact_s: 100
+  max_service_s: 55
+  deadline_s: 960
+  sequence: Flip each piece and brown both faces before lifting it.

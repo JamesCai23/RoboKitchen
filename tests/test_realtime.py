@@ -108,8 +108,8 @@ def test_busy_policy_does_not_block_or_hide_clock_stall():
 
 def test_timed_recipe_uses_observation_and_delivers_transfer_once():
     import numpy as np
-    from robokitchen.tasks.skillet_mix.runtime import recipe
-    from robokitchen.tasks.skillet_mix.task import Action
+    from robokitchen.demos.skillet_mix.runtime import recipe
+    from robokitchen.demos.skillet_mix.task import Action
 
     clock = Clock()
     with closing(

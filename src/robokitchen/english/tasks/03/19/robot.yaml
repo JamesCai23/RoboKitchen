@@ -1,0 +1,107 @@
+name: en_03c4_oven_baked_salmon_fillets
+id: 03C4
+title: Oven-baked salmon fillets
+category: cooking
+scene: scenes/kitchen_03/scene.usda
+instruction: Dress four salmon fillets, spread them on a lined tray, bake and check the thickest portions
+  for flaking. Serve four intact portions and leave the oven off.
+procedure: Brush and season four skinless fillets. Roast in an uncovered dish. Verify opacity and flaking
+  under a fork. Present separate tender portions.
+servings: 4 fillets
+ingredients:
+- id: 03C4.L01
+  kind: salmon_fillet
+  quantity: 4.0
+  unit: count
+  source_line: 1
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 03C4.L02
+  kind: olive_oil
+  quantity: 1.0
+  unit: tbsp
+  source_line: 2
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 03C4.L03
+  kind: herbs
+  quantity: 5.0
+  unit: g
+  source_line: 3
+  optional: true
+  derived: false
+  quantity_basis: benchmark_choice
+- id: 03C4.L04
+  kind: lemon_slice
+  quantity: 4.0
+  unit: count
+  source_line: null
+  optional: true
+  derived: false
+  quantity_basis: benchmark_choice
+- id: 03C4.L05
+  kind: steamed_broccoli
+  quantity: 4.0
+  unit: count
+  source_line: null
+  optional: true
+  derived: false
+  quantity_basis: benchmark_choice
+- id: 03C4.L06
+  kind: salt
+  quantity: 1.0
+  unit: g
+  source_line: null
+  optional: false
+  derived: false
+  quantity_basis: benchmark_choice
+- id: 03C4.L07
+  kind: black_pepper
+  quantity: 0.3
+  unit: g
+  source_line: null
+  optional: false
+  derived: false
+  quantity_basis: benchmark_choice
+reference:
+  publisher: Good Food
+  url: https://www.bbcgoodfood.com/recipes/baked-salmon
+  video_sha256: 59cc0da31599e88aa4a21497eb7f588b70ecb88f427402547602ee796da9635b
+  tutorial_s: 37.32
+  availability: private reference
+parking_m:
+- -0.31
+- -0.73
+- 0.0
+heading_rad: 3.141592653589793
+control_hz: 20
+hold_ticks: 20
+max_steps: 90000
+max_calls: 18000
+timeout_s: 4500
+budget_scope: Provisional scripted episode envelope. Uncalibrated for model ranking.
+goal:
+  type: recipe
+  key: 03C4
+  ordered_stages: 4
+negative_cases:
+- mode: raw
+  action: Unload after only 45 s of loaded heating. Omit any additional oven recovery and extended cooling.
+  expected: Verify opacity and flaking under a fork
+  trigger: Loaded tray, oven door closed
+- mode: burnt
+  action: Raise the oven dial to 260 C. Remove when the least browned fillet reaches 0.85, the tray loses
+    support, or after 2700 s more. Probe all four.
+  expected: Present separate tender portions
+  trigger: After the usual loaded roast and recovery
+asset_ids:
+- bastingbrush_63f7c044be9b489c
+- dish_4bcb590111021235
+- mix_ad0d528691bf6d33
+- salmon_1f095252ae1093b6
+- salmon_312ea666fa1d34ef
+- salmon_7887fd0d2ad99c66
+- salmon_ee682fc66e5453fa
+- tastingfork_f8db62bdc4d7e64f

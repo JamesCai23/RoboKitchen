@@ -1,0 +1,86 @@
+name: en_02c5_lemon_curd
+id: 02C5
+title: Lemon curd
+category: cooking
+scene: scenes/kitchen_02/scene.usda
+instruction: Melt butter with lemon and sugar over simmering water. Incorporate beaten egg while whisking,
+  thicken without scrambling, strain and transfer to a jar.
+procedure: Melt butter in the indirect bath. Whisk over the bath. Thicken without curdling. Strain zest into
+  the sieve. Transfer the smooth curd.
+servings: one 200 g jar
+ingredients:
+- id: 02C5.L01
+  kind: lemon
+  quantity: 2.0
+  unit: count
+  source_line: 1
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 02C5.L02
+  kind: caster_sugar
+  quantity: 100.0
+  unit: g
+  source_line: 2
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 02C5.L03
+  kind: butter
+  quantity: 50.0
+  unit: g
+  source_line: 3
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 02C5.L04
+  kind: egg
+  quantity: 2.0
+  unit: count
+  source_line: 4
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 02C5.L05
+  kind: bath_water
+  quantity: 500.0
+  unit: ml
+  source_line: null
+  optional: false
+  derived: false
+  quantity_basis: benchmark_choice
+reference:
+  publisher: Good Food
+  url: https://www.bbcgoodfood.com/recipes/lemon-curd
+  video_sha256: 11c8cf9e8db3cb1b79cb4b5ecfe2663fe0bf64c4e39f0def012d015df74ea860
+  tutorial_s: 40.0
+  availability: private reference
+parking_m:
+- 0
+- -1.09
+- 0
+heading_rad: 1.5707963267948966
+control_hz: 20
+hold_ticks: 20
+max_steps: 66000
+max_calls: 13200
+timeout_s: 3300
+budget_scope: Provisional scripted episode envelope. Uncalibrated for model ranking.
+goal:
+  type: recipe
+  key: 02C5
+  ordered_stages: 5
+negative_cases:
+- mode: raw
+  action: Withdraw paddle after 15 s of stirring and remove vessel from water bath.
+  expected: Thicken without curdling
+  trigger: After egg addition
+asset_ids:
+- bath_5c26be0687526368
+- butter_995a00d5b754c3da
+- egg_66f4b5e3f4703250
+- eggs_65528236d478fa72
+- lemon_9011b7e77daf400a
+- mix_469b647888a0733a
+- stir_2d1e47e17cbb17a9
+- sugar_ba70fa3e10d4b08d

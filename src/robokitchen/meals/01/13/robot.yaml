@@ -1,0 +1,111 @@
+name: golden_rounds
+scene: scenes/kitchen_01/scene.usda
+category: cook
+instruction: Brown two separate batches of zucchini rounds and serve them together. Deliver all 12
+  zucchini pieces to the steel bowl and leave the heat off.
+recipe: Warm the skillet. Space the first rounds apart. Brown them and set aside. Recover pan heat.
+  Brown the remaining rounds. Shut off and combine.
+parking_m:
+- -0.47
+- -0.82
+- 0
+heading_rad: 3.141592653589793
+control_hz: 20
+hold_ticks: 20
+max_steps: 14400
+max_calls: 2880
+timeout_s: 720
+food:
+  portion_zucchini_01:
+    kind: zucchini
+    support: board
+    xy_m:
+    - -0.0975
+    - -0.065
+  portion_zucchini_02:
+    kind: zucchini
+    support: board
+    xy_m:
+    - -0.0325
+    - -0.065
+  portion_zucchini_03:
+    kind: zucchini
+    support: board
+    xy_m:
+    - 0.0325
+    - -0.065
+  portion_zucchini_04:
+    kind: zucchini
+    support: board
+    xy_m:
+    - 0.0975
+    - -0.065
+  portion_zucchini_05:
+    kind: zucchini
+    support: board
+    xy_m:
+    - -0.0975
+    - 0.0
+  portion_zucchini_06:
+    kind: zucchini
+    support: board
+    xy_m:
+    - -0.0325
+    - 0.0
+  portion_zucchini_07:
+    kind: zucchini
+    support: board
+    xy_m:
+    - 0.0325
+    - 0.0
+  portion_zucchini_08:
+    kind: zucchini
+    support: board
+    xy_m:
+    - 0.0975
+    - 0.0
+  portion_zucchini_09:
+    kind: zucchini
+    support: board
+    xy_m:
+    - -0.0975
+    - 0.065
+  portion_zucchini_10:
+    kind: zucchini
+    support: board
+    xy_m:
+    - -0.0325
+    - 0.065
+  portion_zucchini_11:
+    kind: zucchini
+    support: board
+    xy_m:
+    - 0.0325
+    - 0.065
+  portion_zucchini_12:
+    kind: zucchini
+    support: board
+    xy_m:
+    - 0.0975
+    - 0.065
+goal:
+  type: batch
+  key: 01C3
+  pan: skillet
+  dial: skillet
+  service: bowl
+  method: waves
+  split: 6
+  pans:
+  - name: skillet
+    dial: skillet
+    capacity_J_K: 620
+    link_W_K: 0.2
+    radius_m: 0.114
+    full_W: 1620
+  zones: {}
+  min_contact_s: 25
+  max_contact_s: 105
+  max_service_s: 45
+  deadline_s: 720
+  sequence: Finish the first wave before the second enters. Leave at least 3 s between admissions.

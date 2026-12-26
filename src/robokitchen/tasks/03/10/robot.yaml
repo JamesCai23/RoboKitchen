@@ -1,0 +1,28 @@
+name: lab_washer
+category: cleanup
+scene: scenes/kitchen_03/scene.usda
+instruction: Inspect the dishwasher with the door more than 60% open for half a second. Latch it,
+  heat the wash for at least 8 seconds without reopening, then shut it down. Finish with the controls
+  off and hold for one second.
+recipe: Stay clear of the door swing. Pull down and push back. After latching, engage the wash dial
+  and listen for circulation before timing the heated wash.
+parking_m:
+- -0.3
+- 0.51
+- 0
+heading_rad: 3.14159
+hold_ticks: 20
+control_hz: 20
+max_steps: 13200
+max_calls: 2640
+timeout_s: 660
+watch:
+- WashDoor
+- WashSwitch
+goal:
+  type: wash
+  order:
+  - WashDoor
+  door: WashDoor
+  switch: WashSwitch
+  wash_s: 8

@@ -1,0 +1,108 @@
+name: en_05c5_dark_chocolate_mousse
+id: 05C5
+title: Dark chocolate mousse
+category: cooking
+scene: scenes/kitchen_05/scene.usda
+instruction: Melt the chocolate gently and whip the egg whites with sugar. Loosen the chocolate with a little
+  foam, fold in the rest, divide into four dishes and chill.
+procedure: Microwave chocolate between short stirs. Beat whites to soft peaks then stiffen with sugar. Work
+  one third of foam into chocolate. Fold remaining foam and distribute into glasses. Chill all glasses. Add
+  cream and chocolate shavings to each.
+servings: 4 glasses
+ingredients:
+- id: 05C5.L01
+  kind: dark_chocolate
+  quantity: 150.0
+  unit: g
+  source_line: 1
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 05C5.L02
+  kind: egg_white
+  quantity: 6.0
+  unit: count
+  source_line: 2
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 05C5.L03
+  kind: caster_sugar
+  quantity: 2.0
+  unit: tbsp
+  source_line: 3
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 05C5.L04
+  kind: creme_fraiche
+  quantity: 4.0
+  unit: tbsp
+  source_line: 4
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 05C5.L05
+  kind: garnish_chocolate
+  quantity: 8.0
+  unit: g
+  source_line: null
+  optional: false
+  derived: false
+  quantity_basis: benchmark_choice
+reference:
+  publisher: Good Food
+  url: https://www.bbcgoodfood.com/recipes/easy-chocolate-mousse
+  video_sha256: 29a2ecc1691fdabebef1415841f485269415308aee21399cad5fdb881f70e341
+  tutorial_s: 63.403
+  availability: private reference
+parking_m:
+- 0.46
+- -0.82
+- 0
+heading_rad: 3.141593
+control_hz: 20
+hold_ticks: 20
+max_steps: 36000
+max_calls: 7200
+timeout_s: 1800
+budget_scope: Provisional scripted episode envelope. Uncalibrated for model ranking.
+goal:
+  type: recipe
+  key: 05C5
+  ordered_stages: 6
+negative_cases:
+- mode: raw
+  action: lower generator dial only, retain load cycles, heating intervals and stirring
+  expected: Microwave chocolate between short stirs
+  trigger: At the microwave dial command
+asset_ids:
+- caster_sugar_780fbde6b66fae53
+- chocolatepaddle_5c677952822db1ac
+- creamcup_fbc247559c67640c
+- creme_fraiche_ae74617a99c83b7e
+- dark_chocolate_0949f06473df7fe9
+- dark_chocolate_2173c2581fc43211
+- dark_chocolate_21dad263760cc9f5
+- dark_chocolate_32b85f5102669927
+- dark_chocolate_5fd223a070b781ef
+- dark_chocolate_6ee31b02c880c963
+- dark_chocolate_8ad559fe457164b7
+- dark_chocolate_9d9723a7e812cf1c
+- dark_chocolate_a13fe7e1504d63ea
+- dark_chocolate_a696f6e33be972c0
+- dark_chocolate_ac02f807bf012442
+- dark_chocolate_b0d8a4546f534924
+- dark_chocolate_d9b4df8ed3012fd6
+- dark_chocolate_dab1b3494359d82d
+- dark_chocolate_ffdef711116ced56
+- dish_8e100fe3c9b4b1db
+- egg_white_675653df8d3a9cfa
+- garnish_chocolate_aba95db60eb9230f
+- glass_0556214eb66f237c
+- microdoor_79f91e67b654314a
+- micropower_75566a38059e5ee1
+- mix_de5b25907de5c7d0
+- shavingscup_917fe3cdc1e5bafb
+- sugarcup_b26bf9d1a61ed6f0
+- whites_c5ce42d364cf2576

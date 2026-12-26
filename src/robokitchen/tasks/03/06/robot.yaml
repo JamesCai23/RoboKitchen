@@ -1,0 +1,43 @@
+name: flash_shrimp
+category: cook
+scene: scenes/kitchen_03/scene.usda
+instruction: Sear the shrimp in the dark frying pan. Preheat to 138–163 °C before adding the raw
+  piece. Keep the pan below 168 °C. Brown the surface without scorching with at least 13 seconds
+  of contact and a serving core of at least 55 °C. Shut off heat for half a second before removing
+  it. Lift at least 8 cm and release flat at counter coordinates (-1.45, -1.69, 0.91) m in the room
+  frame, within 38 mm. Finish with the controls off and hold for one second.
+recipe: Use the heat image to approach 151 °C. Transfer from prep to the centre of the vessel. Regulate
+  heat using the pan surface, cooking sound and appearance. Allow the centre to warm and soften.
+  Brown the surface without scorching. Turn down fully before moving to the pass.
+parking_m:
+- -0.72
+- -0.72
+- 0
+heading_rad: 3.14159
+hold_ticks: 20
+control_hz: 20
+max_steps: 21000
+max_calls: 4200
+timeout_s: 1050
+watch:
+- Dial4
+portion: shrimp
+goal:
+  type: dish
+  pan: FryPan
+  dial: Dial4
+  method: sear
+  full_W: 1512.0
+  entry_C:
+  - 138
+  - 163
+  target_C: 151
+  ceiling_C: 168
+  serve_C: 55
+  soft: 0.16
+  brown:
+  - 0.06
+  - 0.94
+  contact_s: 13
+  tol_m: 0.038
+  lift_m: 0.08

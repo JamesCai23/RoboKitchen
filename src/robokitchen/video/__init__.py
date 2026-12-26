@@ -6,7 +6,7 @@ import subprocess
 
 
 def publish(source, *, preview=False, frames=None, out=None):
-    from robokitchen.tasks import identify, config
+    from robokitchen.demos import identify, config
     from robokitchen.backends.isaacsim.launch import launch
 
     if source == "pi1":

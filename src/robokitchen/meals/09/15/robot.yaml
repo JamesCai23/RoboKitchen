@@ -1,0 +1,153 @@
+name: shrimp_two_orders
+scene: scenes/kitchen_09/scene.usda
+category: cook
+instruction: Serve two successive orders of seared shrimp, delivering the first before starting the
+  second. Deliver all 12 shrimp pieces to the serving station and leave the heat off.
+recipe: Heat the pan. Sear and turn the first order. Shut off and deliver. Reheat. Cook the next order
+  separately. Shut off and deliver to the other side.
+parking_m:
+- 0
+- -0.585
+- 0
+heading_rad: 1.5707963267948966
+control_hz: 20
+hold_ticks: 20
+max_steps: 16800
+max_calls: 3360
+timeout_s: 840
+portions:
+- id: shrimp_01
+  kind: shrimp
+  support: prep
+  xy_m:
+  - -0.0765
+  - -0.051
+  yaw_rad: -0.072
+  temperature_C: 22
+- id: shrimp_02
+  kind: shrimp
+  support: prep
+  xy_m:
+  - -0.0255
+  - -0.051
+  yaw_rad: 0.0
+  temperature_C: 22
+- id: shrimp_03
+  kind: shrimp
+  support: prep
+  xy_m:
+  - 0.0255
+  - -0.051
+  yaw_rad: 0.072
+  temperature_C: 22
+- id: shrimp_04
+  kind: shrimp
+  support: prep
+  xy_m:
+  - 0.0765
+  - -0.051
+  yaw_rad: -0.036
+  temperature_C: 22
+- id: shrimp_05
+  kind: shrimp
+  support: prep
+  xy_m:
+  - -0.0765
+  - 0.0
+  yaw_rad: 0.036
+  temperature_C: 22
+- id: shrimp_06
+  kind: shrimp
+  support: prep
+  xy_m:
+  - -0.0255
+  - 0.0
+  yaw_rad: -0.072
+  temperature_C: 22
+- id: shrimp_07
+  kind: shrimp
+  support: prep
+  xy_m:
+  - 0.0255
+  - 0.0
+  yaw_rad: 0.0
+  temperature_C: 22
+- id: shrimp_08
+  kind: shrimp
+  support: prep
+  xy_m:
+  - 0.0765
+  - 0.0
+  yaw_rad: 0.072
+  temperature_C: 22
+- id: shrimp_09
+  kind: shrimp
+  support: prep
+  xy_m:
+  - -0.0765
+  - 0.051
+  yaw_rad: -0.036
+  temperature_C: 22
+- id: shrimp_10
+  kind: shrimp
+  support: prep
+  xy_m:
+  - -0.0255
+  - 0.051
+  yaw_rad: 0.036
+  temperature_C: 22
+- id: shrimp_11
+  kind: shrimp
+  support: prep
+  xy_m:
+  - 0.0255
+  - 0.051
+  yaw_rad: -0.072
+  temperature_C: 22
+- id: shrimp_12
+  kind: shrimp
+  support: prep
+  xy_m:
+  - 0.0765
+  - 0.051
+  yaw_rad: 0.0
+  temperature_C: 22
+watch:
+- FrontLeft
+goal:
+  type: batch
+  key: 09C5
+  pan: BlueSkillet
+  dial: FrontLeft
+  service: serve
+  method: dispatch
+  split: 6
+  pans:
+  - name: BlueSkillet
+    dial: FrontLeft
+    capacity_J_K: 745.2
+    link_W_K: 0.42500000000000004
+    radius_m: 0.105
+    full_W: 1176.0
+  zones:
+    prep:
+    - -0.726
+    - 0.157
+    - 0.915
+    serve:
+    - 0.805
+    - -1.627
+    - 0.933
+    low:
+    - -1.57
+    - -1.655
+    - 0.756
+    casserolelid:
+    - 0.628
+    - 0.154
+    - 0.916
+  min_contact_s: 20
+  max_contact_s: 115
+  max_service_s: 60
+  deadline_s: 840
+  sequence: Deliver the first wave before starting the second and keep it there during cooking.

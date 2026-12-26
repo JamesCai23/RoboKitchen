@@ -14,6 +14,7 @@ from robokitchen.data import asset_path
 
 from .arm import ArmKitchen
 from .live import Kitchen
+from .portions import PortionSet
 from .room import pose
 
 
@@ -160,6 +161,11 @@ class RoomDevices:
             {self.goal["pan"]: k.spec["liquid_ml"]} if k.spec.get("liquid_ml") else {}
         )
         self.model = Galley(fn, plan, masses, water, ingredient)
+        if self.obj and "portions" in k.spec:
+            raise ValueError("choose portion or portions")
+        self.batch = (
+            PortionSet(self, k.spec["portions"]) if "portions" in k.spec else None
+        )
         self.cooked_on = None
         self.initial_positions = {}
         self.state = {}
@@ -198,6 +204,9 @@ class RoomDevices:
 
     def prim(self, name):
         return self.stage.GetPrimAtPath("/World/" + name)
+
+    def portion_state(self):
+        return self.batch.state() if self.batch else {}
 
     def baseline(self):
         self.initial_positions = {n: self.k.read(n)[0] for n in self.stock}
@@ -246,8 +255,10 @@ class RoomDevices:
         upright = {}
         dish = caught = None
         best = {}
+        poses = {}
         for name, v in self.vessels.items():
             p, r = read(name)
+            poses[name] = p, r
             upright[name] = float(r[2, 2])
             if upright[name] < 0.9:
                 continue
@@ -287,7 +298,15 @@ class RoomDevices:
             for n, origin in self.stock.items()
         }
         m.advance(
-            dt, state, contacts, upright, lids, dish, caught=caught, stock_inside=inside
+            dt,
+            state,
+            contacts,
+            upright,
+            lids,
+            dish,
+            caught=caught,
+            stock_inside=inside,
+            supports=self.batch.measure(read, poses) if self.batch else None,
         )
         self.stats = {"flow_ml_s": m.water_flow, "burners_W": m.power}
         for name, pot in m.pots.items():
@@ -305,6 +324,13 @@ class RoomDevices:
                     self.k.read(n)[0],
                     min(0.036, max(0.0, p.base - 60) * 0.00028),
                 )
+        if self.batch:
+            for key, (pan, _) in self.batch.supports.items():
+                food = self.model.portions[key]
+                # Sizzle strength follows the evaporating damp surface.
+                gain = rates.get(pan, (None, 0.0))[1] + 1.8 * food.vapor_g_s
+                if gain > 0:
+                    rates[pan] = (self.k.read(pan)[0], min(0.048, gain))
         if self.fn.get("hood"):
             rates["hood"] = (
                 self.sites[0] + [0, 0, 0.55],
@@ -344,6 +370,8 @@ class RoomDevices:
             op.Set(Gf.Vec3d(0, 0, v["floor_m"] + h * 0.5))
             surface.GetHeightAttr().Set(max(h, 0.00001))
             show(str(surface.GetPath()), h > 0.00001)
+        if self.batch:
+            self.batch.publish()
         if self.piece:
             f = m.food
             cooked = min(1.0, max(0.0, (f.core - 35) / 38))

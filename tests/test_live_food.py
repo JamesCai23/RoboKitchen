@@ -5,7 +5,9 @@ import pytest
 
 from robokitchen.behaviors.interaction.cutting.contact import press
 from robokitchen.behaviors.interaction.cutting.specimen import sample
-from robokitchen.tasks.split_zucchini.evaluator import score
+from robokitchen.tasks import load_evaluator
+
+score = load_evaluator("split_zucchini").score
 
 
 def test_cut_requires_support_load_and_an_edge():

@@ -9,9 +9,9 @@ from scipy.spatial import ConvexHull
 from scipy.spatial.transform import Rotation
 
 from robokitchen.scenes.kitchen.surfaces import ASSET
-from robokitchen.tasks.skillet_mix import DT, NZ, N
+from robokitchen.demos.skillet_mix import DT, NZ, N
 from robokitchen.video.shots import edit
-from robokitchen.tasks.skillet_mix.turner import hulls
+from robokitchen.demos.skillet_mix.turner import hulls
 
 
 def convex(points, fcl):

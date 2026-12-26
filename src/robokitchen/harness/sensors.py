@@ -4,7 +4,9 @@ import numpy as np
 from scipy.spatial import cKDTree
 
 
-def surface_map(depth, instances, labels, camera, surfaces, stride=4):
+def surface_map(
+    depth, instances, labels, camera, surfaces, stride=4, *, sample_counts=None
+):
     """Sample only frontmost modeled pixels. Project to the metal grid in material coordinates."""
     h, w = depth.shape
     sample = np.s_[stride // 2 :: stride, stride // 2 :: stride]
@@ -26,10 +28,15 @@ def surface_map(depth, instances, labels, camera, surfaces, stride=4):
         y = (h / 2 - rows * stride - stride // 2 - 0.5) / f
         rays = np.column_stack([x, y, np.ones_like(x)]) @ np.asarray(basis)
         local = (eye - center + rays * z[rows, cols, None]) @ rotation
-        distance, index = cKDTree(pan.xyz).query(local)
+        tree = getattr(pan, "material_tree", None)
+        if tree is None:
+            tree = cKDTree(pan.xyz)
+        distance, index = tree.query(local)
         valid = distance <= pan.h
         if hasattr(pan, "spec"):
             valid &= np.linalg.norm(local[:, :2], axis=1) <= pan.spec["radius_m"]
+        if sample_counts is not None:
+            sample_counts[path] = int(np.count_nonzero(valid))
         kelvin = pan.T[index[valid]] + 273.15
         out[rows[valid], cols[valid]] = np.clip(np.rint(kelvin * 100), 1, 65535).astype(
             np.uint16

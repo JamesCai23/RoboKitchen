@@ -1,0 +1,38 @@
+name: en_04e_trim_and_divide_two_colours_of_pepper
+id: 04E
+title: Trim and divide two colours of pepper
+category: kitchen_operation
+scene: scenes/kitchen_04/scene.usda
+instruction: Produce at least eight curved strips of each colour. Supply each platter with equal numbers of
+  red and yellow strips, free of seeds and core.
+initial: One whole red and one whole yellow bell pepper with seeds and ribs, two divided platters and a scrap
+  bowl.
+procedure: Open each pepper, separate the stem, ribs and seeds, slice along the lobes and distribute the strips
+  by colour.
+equipment:
+- knife
+- board
+- two divided platters
+- scrap bowl
+parking_m:
+- 1.04
+- -0.496
+- 0.0
+heading_rad: 0
+control_hz: 20
+hold_ticks: 20
+max_steps: 12000
+max_calls: 2400
+timeout_s: 600
+budget_scope: Provisional scripted episode envelope. Uncalibrated for model ranking.
+goal:
+  type: operation
+  key: 04E
+  ordered_stages: 3
+negative_cases:
+- mode: negative
+  action: Leave one yellow lobe on the board and deliver all of the red strips.
+  expected: Seven yellow strips are split unevenly across the two platters.
+asset_ids:
+- en_04e_scoop0
+- en_04e_wedge_knife0

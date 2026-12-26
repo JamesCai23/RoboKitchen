@@ -1,113 +1,79 @@
-"""Task discovery never imports Kit or opens an asset."""
+"""Numbered robot tasks. Resolve legacy names only at the registry boundary."""
 
+import os
+import re
+from copy import deepcopy
+from functools import cache
 from importlib import import_module
 from pathlib import Path
-import json
+
 import yaml
 
 ROOT = Path(__file__).parent
 
 
+def discover(root):
+    """Keep identity separate from the scored definition and its historical digest."""
+    definitions, names = {}, {}
+    for path in sorted(root.rglob("robot.yaml")):
+        key = path.parent.relative_to(root).as_posix()
+        if not re.fullmatch(r"(?!00)[0-9]{2}/(?!00)[0-9]{2}", key):
+            raise ValueError(f"Expected tasks/SS/TT/robot.yaml at {path}")
+        spec = yaml.safe_load(path.read_text())
+        name = spec.pop("name", None)
+        if not isinstance(name, str) or not re.fullmatch("[a-z][a-z0-9_]*", name):
+            raise ValueError(f"Invalid task name at {path}")
+        if name in names:
+            raise ValueError(f"Duplicate task name {name}")
+        if spec.get("scene") != f"scenes/kitchen_{key[:2]}/scene.usda":
+            raise ValueError(f"Task {key} and scene disagree")
+        names[name] = key
+        definitions[key] = spec
+    return definitions, names
+
+
+@cache
+def _catalog_with_meals(enabled):
+    specs, names = discover(ROOT)
+    if enabled:
+        added, labels = discover(ROOT.parent / "meals")
+        if specs.keys() & added.keys() or names.keys() & labels.keys():
+            raise ValueError("Conflicting local task identifier or name")
+        specs.update(added)
+        names.update(labels)
+    return specs, names
+
+
+def _registry():
+    return _catalog_with_meals(os.getenv("ROBOKITCHEN_MEALS") == "1")
+
+
 def catalog():
-    return {
-        p.parent.name: yaml.safe_load(p.read_text())
-        for p in sorted(ROOT.glob("*/config.yaml"))
-    }
+    """Public mapping from SS/TT to independent copies of robot definitions."""
+    return deepcopy(_registry()[0])
 
 
-def config(name):
-    specs = catalog()
-    if name not in specs:
-        raise ValueError(f"Unknown task {name!r}")
-    return specs[name]
+def named_catalog():
+    """Slug-keyed view for the existing controller and old recording formats."""
+    specs, names = _registry()
+    return {name: deepcopy(specs[key]) for name, key in names.items()}
 
 
-def run(name, app, stage, out, policy=None, *, timing=None, latency_ms=0):
-    """Invoke an instruction policy or the task's assisted reference controller."""
-    spec = config(name)
-    provider = import_module(f"{__name__}.{name}.runtime")
-    if policy:
-        module, method = policy.split(":")
-        fn = getattr(import_module(module), method)
-
-        def controller(obs):
-            return fn(spec["instruction"], obs)
-    else:
-        controller = None
-    if timing:
-        from contextlib import closing
-        from robokitchen.core.control import Control
-
-        if not controller and name == "skillet_mix":
-            raise ValueError("Use a detached policy for timed skillet runs")
-        with closing(
-            Control(
-                controller or provider.reference, spec["control_hz"], timing, latency_ms
-            )
-        ) as clock:
-            provider.run(app, stage, out, spec, controller, clock=clock)
-        (out / "timing.json").write_text(
-            json.dumps(clock.trace(), allow_nan=False) + "\n"
-        )
-    else:
-        provider.run(app, stage, out, spec, controller)
-    manifest = dict(
-        schema_version=1,
-        task=name,
-        instruction=spec["instruction"],
-        controller=policy or "assisted_reference",
-        scene=spec["scene"],
-        action=spec["action"],
-    )
-    if timing:
-        manifest.update(timing=timing, latency_ms=latency_ms)
-    (out / "episode.json").write_text(json.dumps(manifest, indent=2) + "\n")
+def identifier(value):
+    specs, names = _registry()
+    key = names.get(value, value)
+    if key not in specs:
+        raise ValueError(f"Unknown robot task {value!r}")
+    return key
 
 
-def identify(folder):
-    """Support previously archived recordings without guessing from a folder name."""
-    header = folder / "episode.json"
-    if header.exists():
-        data = json.loads(header.read_text())
-        name = data["task"]
-        spec = config(name)
-        if data["schema_version"] != 1 or any(
-            data[k] != spec[k] for k in ("scene", "instruction", "action")
-        ):
-            raise ValueError("Episode and task configuration disagree")
-        return name
-    if (folder / "summary.json").is_file():
-        if (folder / "pieces.csv").exists():
-            return "skillet_mix"
-        if (folder / "clock.csv").exists() and (
-            folder / "zucchini-cold-knife.npz"
-        ).exists():
-            return "fracture"
-    raise ValueError(f"No completed task or legacy recording in {folder}")
+def task_name(value):
+    key = identifier(value)
+    return next(name for name, path in _registry()[1].items() if path == key)
 
 
-def evaluate(folder):
-    """Re-evaluate from observations. Never trust a prior success flag."""
-    name = identify(folder)
-    if name == "fracture":
-        raise ValueError(
-            "Material controls have no robot instruction. Use video for this directory."
-        )
-    spec = config(name)
-    evaluator = import_module(f"{__name__}.{name}.evaluator").Evaluator(spec)
-    report = dict(task=name, **evaluator.evaluate(folder))
-    header = folder / "episode.json"
-    if header.exists() and (episode := json.loads(header.read_text())).get("timing"):
-        from robokitchen.evaluation.timing import assess
-
-        trace = json.loads((folder / "timing.json").read_text())
-        if (
-            trace["mode"] != episode["timing"]
-            or trace["latency_ms"] != episode["latency_ms"]
-        ):
-            raise ValueError("Clock and episode disagree")
-        report["timing"] = assess(trace, spec)
-    (folder / "evaluation.json").write_text(
-        json.dumps(report, indent=2, allow_nan=False) + "\n"
-    )
-    return report
+def load_evaluator(value):
+    path = identifier(value).replace("/", ".")
+    if not (ROOT / identifier(value) / "robot.yaml").is_file():
+        return import_module(f"robokitchen.meals.{path}.evaluator")
+    return import_module(f"{__name__}.{path}.evaluator")

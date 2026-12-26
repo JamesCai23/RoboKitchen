@@ -4,15 +4,24 @@ The kitchen keeps running between requests. A policy must decide when to look ag
 
 ## Task families
 
-Each room contributes one precision transfer, four cooking tasks and five preparation or cleanup tasks. The catalogue counts distinct initial conditions and goals. It includes related combinations of a shared control problem, such as a cold start on gas and a cold start on induction. Instruction modes do not multiply the task count.
+A task ID is `SS/TT`. The first two digits select the kitchen and the last two select the task in that kitchen. For example, [`01/08`](../src/robokitchen/tasks/01/08/robot.yaml) is `two_pan_finish`. IDs stay fixed as the collection grows. The descriptive name remains valid in commands and archived recordings.
 
-| Room | Carry | Prepare and clean | Cook |
-| --- | --- | --- | --- |
-| kitchen_01 | [`pick_zucchini`](../src/robokitchen/tasks/pick_zucchini/robot.yaml) | [`close_fridge`](../src/robokitchen/tasks/close_fridge/robot.yaml), [`preheat_skillet`](../src/robokitchen/tasks/preheat_skillet/robot.yaml), [`sort_vegetables`](../src/robokitchen/tasks/sort_vegetables/robot.yaml), [`split_zucchini`](../src/robokitchen/tasks/split_zucchini/robot.yaml), [`stop_faucet`](../src/robokitchen/tasks/stop_faucet/robot.yaml) | [`mixed_skillet`](../src/robokitchen/tasks/mixed_skillet/robot.yaml), [`sear_zucchini`](../src/robokitchen/tasks/sear_zucchini/robot.yaml), [`soften_mushroom`](../src/robokitchen/tasks/soften_mushroom/robot.yaml), [`two_pan_finish`](../src/robokitchen/tasks/two_pan_finish/robot.yaml) |
-| kitchen_02 | [`stage_carrot`](../src/robokitchen/tasks/stage_carrot/robot.yaml) | [`alcove_inventory`](../src/robokitchen/tasks/alcove_inventory/robot.yaml), [`alcove_rack`](../src/robokitchen/tasks/alcove_rack/robot.yaml), [`alcove_reset`](../src/robokitchen/tasks/alcove_reset/robot.yaml), [`alcove_rinse`](../src/robokitchen/tasks/alcove_rinse/robot.yaml), [`alcove_temper`](../src/robokitchen/tasks/alcove_temper/robot.yaml) | [`blanch_lotus`](../src/robokitchen/tasks/blanch_lotus/robot.yaml), [`simmer_tofu`](../src/robokitchen/tasks/simmer_tofu/robot.yaml), [`sweat_mushroom`](../src/robokitchen/tasks/sweat_mushroom/robot.yaml), [`toast_squash`](../src/robokitchen/tasks/toast_squash/robot.yaml) |
-| kitchen_03 | [`stage_squash`](../src/robokitchen/tasks/stage_squash/robot.yaml) | [`lab_inventory`](../src/robokitchen/tasks/lab_inventory/robot.yaml), [`lab_rack`](../src/robokitchen/tasks/lab_rack/robot.yaml), [`lab_rinse`](../src/robokitchen/tasks/lab_rinse/robot.yaml), [`lab_temper`](../src/robokitchen/tasks/lab_temper/robot.yaml), [`lab_washer`](../src/robokitchen/tasks/lab_washer/robot.yaml) | [`blister_pepper`](../src/robokitchen/tasks/blister_pepper/robot.yaml), [`flash_shrimp`](../src/robokitchen/tasks/flash_shrimp/robot.yaml), [`poach_scallop`](../src/robokitchen/tasks/poach_scallop/robot.yaml), [`sweat_zucchini`](../src/robokitchen/tasks/sweat_zucchini/robot.yaml) |
-| kitchen_04 | [`stage_pepper`](../src/robokitchen/tasks/stage_pepper/robot.yaml) | [`galley_cold_chain`](../src/robokitchen/tasks/galley_cold_chain/robot.yaml), [`galley_rack`](../src/robokitchen/tasks/galley_rack/robot.yaml), [`galley_rinse`](../src/robokitchen/tasks/galley_rinse/robot.yaml), [`galley_temper`](../src/robokitchen/tasks/galley_temper/robot.yaml), [`galley_washer`](../src/robokitchen/tasks/galley_washer/robot.yaml) | [`brown_eggplant`](../src/robokitchen/tasks/brown_eggplant/robot.yaml), [`poach_potato`](../src/robokitchen/tasks/poach_potato/robot.yaml), [`sear_beef`](../src/robokitchen/tasks/sear_beef/robot.yaml), [`simmer_carrot`](../src/robokitchen/tasks/simmer_carrot/robot.yaml) |
-| kitchen_05 | [`stage_eggplant`](../src/robokitchen/tasks/stage_eggplant/robot.yaml) | [`apartment_cold_chain`](../src/robokitchen/tasks/apartment_cold_chain/robot.yaml), [`apartment_inventory`](../src/robokitchen/tasks/apartment_inventory/robot.yaml), [`apartment_rack`](../src/robokitchen/tasks/apartment_rack/robot.yaml), [`apartment_rinse`](../src/robokitchen/tasks/apartment_rinse/robot.yaml), [`apartment_washer`](../src/robokitchen/tasks/apartment_washer/robot.yaml) | [`brown_scallop`](../src/robokitchen/tasks/brown_scallop/robot.yaml), [`simmer_shrimp`](../src/robokitchen/tasks/simmer_shrimp/robot.yaml), [`toast_lotus`](../src/robokitchen/tasks/toast_lotus/robot.yaml), [`warm_tofu`](../src/robokitchen/tasks/warm_tofu/robot.yaml) |
+Each room has one transfer, three preparation tasks, four cooking tasks and two cleanup tasks. Across all rooms, 18 cooking tasks involve one portion. The two multi-ingredient tasks are `01/07` and `01/08`. The [three assisted demonstrations](../src/robokitchen/demos/) have separate controllers and scores.
+
+| Local ID | Kitchen 01 | Kitchen 02 | Kitchen 03 | Kitchen 04 | Kitchen 05 |
+| --- | --- | --- | --- | --- | --- |
+| 01 · Carry | [`pick_zucchini`](../src/robokitchen/tasks/01/01/robot.yaml) | [`stage_carrot`](../src/robokitchen/tasks/02/01/robot.yaml) | [`stage_squash`](../src/robokitchen/tasks/03/01/robot.yaml) | [`stage_pepper`](../src/robokitchen/tasks/04/01/robot.yaml) | [`stage_eggplant`](../src/robokitchen/tasks/05/01/robot.yaml) |
+| 02 · Prep | [`sort_vegetables`](../src/robokitchen/tasks/01/02/robot.yaml) | [`alcove_inventory`](../src/robokitchen/tasks/02/02/robot.yaml) | [`lab_inventory`](../src/robokitchen/tasks/03/02/robot.yaml) | [`galley_cold_chain`](../src/robokitchen/tasks/04/02/robot.yaml) | [`apartment_cold_chain`](../src/robokitchen/tasks/05/02/robot.yaml) |
+| 03 · Prep | [`split_zucchini`](../src/robokitchen/tasks/01/03/robot.yaml) | [`alcove_rack`](../src/robokitchen/tasks/02/03/robot.yaml) | [`lab_rack`](../src/robokitchen/tasks/03/03/robot.yaml) | [`galley_rack`](../src/robokitchen/tasks/04/03/robot.yaml) | [`apartment_inventory`](../src/robokitchen/tasks/05/03/robot.yaml) |
+| 04 · Prep | [`preheat_skillet`](../src/robokitchen/tasks/01/04/robot.yaml) | [`alcove_temper`](../src/robokitchen/tasks/02/04/robot.yaml) | [`lab_temper`](../src/robokitchen/tasks/03/04/robot.yaml) | [`galley_temper`](../src/robokitchen/tasks/04/04/robot.yaml) | [`apartment_rack`](../src/robokitchen/tasks/05/04/robot.yaml) |
+| 05 · Cook | [`sear_zucchini`](../src/robokitchen/tasks/01/05/robot.yaml) | [`blanch_lotus`](../src/robokitchen/tasks/02/05/robot.yaml) | [`blister_pepper`](../src/robokitchen/tasks/03/05/robot.yaml) | [`brown_eggplant`](../src/robokitchen/tasks/04/05/robot.yaml) | [`brown_scallop`](../src/robokitchen/tasks/05/05/robot.yaml) |
+| 06 · Cook | [`soften_mushroom`](../src/robokitchen/tasks/01/06/robot.yaml) | [`simmer_tofu`](../src/robokitchen/tasks/02/06/robot.yaml) | [`flash_shrimp`](../src/robokitchen/tasks/03/06/robot.yaml) | [`poach_potato`](../src/robokitchen/tasks/04/06/robot.yaml) | [`simmer_shrimp`](../src/robokitchen/tasks/05/06/robot.yaml) |
+| 07 · Cook | [`mixed_skillet`](../src/robokitchen/tasks/01/07/robot.yaml) | [`sweat_mushroom`](../src/robokitchen/tasks/02/07/robot.yaml) | [`poach_scallop`](../src/robokitchen/tasks/03/07/robot.yaml) | [`sear_beef`](../src/robokitchen/tasks/04/07/robot.yaml) | [`toast_lotus`](../src/robokitchen/tasks/05/07/robot.yaml) |
+| 08 · Cook | [`two_pan_finish`](../src/robokitchen/tasks/01/08/robot.yaml) | [`toast_squash`](../src/robokitchen/tasks/02/08/robot.yaml) | [`sweat_zucchini`](../src/robokitchen/tasks/03/08/robot.yaml) | [`simmer_carrot`](../src/robokitchen/tasks/04/08/robot.yaml) | [`warm_tofu`](../src/robokitchen/tasks/05/08/robot.yaml) |
+| 09 · Clean | [`close_fridge`](../src/robokitchen/tasks/01/09/robot.yaml) | [`alcove_reset`](../src/robokitchen/tasks/02/09/robot.yaml) | [`lab_rinse`](../src/robokitchen/tasks/03/09/robot.yaml) | [`galley_rinse`](../src/robokitchen/tasks/04/09/robot.yaml) | [`apartment_rinse`](../src/robokitchen/tasks/05/09/robot.yaml) |
+| 10 · Clean | [`stop_faucet`](../src/robokitchen/tasks/01/10/robot.yaml) | [`alcove_rinse`](../src/robokitchen/tasks/02/10/robot.yaml) | [`lab_washer`](../src/robokitchen/tasks/03/10/robot.yaml) | [`galley_washer`](../src/robokitchen/tasks/04/10/robot.yaml) | [`apartment_washer`](../src/robokitchen/tasks/05/10/robot.yaml) |
+
+Use `robokitchen.tasks.catalog()` for a Python mapping keyed by ID. `tasks.identifier("sear_beef")` returns `"04/07"`. Use `tasks.load_evaluator("04/07")` for the private judge. The registry reads `name` as lookup metadata and keeps it outside the scored definition so historical hashes remain valid. The [ingredient review](ingredients.md) links the same IDs to real video references and simulation evidence.
 
 ### Kitchens 02–05
 
@@ -46,20 +55,20 @@ Temperatures for food are simulated mass-weighted means. Pan entry temperatures 
 ```sh
 robokitchen tasks --check
 robokitchen tasks --category cook
-robokitchen tasks mixed_skillet
+robokitchen tasks 01/07
 robokitchen tasks --probe runs/resets
 robokitchen tasks --fixtures --probe runs/feasibility
 python tools/qualify_tasks.py --out runs/qualification.json runs/feasibility
 ```
 
-The first three calls work without Kit. The next two launch guarded Isaac Sim jobs. Use a new output directory per run. Full fixture qualification can take tens of minutes. The probe batches up to three Kitchen 01 cases or five cases in each additional room per process and gives the guided cutter its own process. For a single case use `robokitchen tasks two_pan_finish --fixtures --probe runs/duet`. The qualification tool accepts multiple run directories on the same data revision. It checks the full suite and reports missing cases.
+The first three calls work without Kit. The next two launch guarded Isaac Sim jobs. Use a new output directory per run. Full fixture qualification can take tens of minutes. The probe batches up to three Kitchen 01 cases or five cases in each additional room per process and gives the guided cutter its own process. For a single case use `robokitchen tasks 01/08 --fixtures --probe runs/duet`. The qualification tool accepts multiple run directories on the same data revision. It checks the full suite and reports missing cases.
 
 The private feasibility controller uses bounded external springs, hinge and dial drives, and a guided blade. It records a physical success trace, a stationary failure and a counterfactual near miss created by changing a final condition. The cooking runs sample RGB, thermal and audio every ten simulated seconds. WAV packets cover at most the preceding four seconds. Gaps are visible in the metadata. The fixture RTF measures unpaced throughput. A successful probe establishes physical feasibility for that setup. Robot reachability, autonomous success and realtime validity require their own measurements.
 
 To test a single room, use the same selector for collection and rescoring.
 
 ```sh
-robokitchen tasks --scene kitchen_03 --fixtures --probe runs/lab
+robokitchen tasks --scene 03 --fixtures --probe runs/lab
 python tools/qualify_tasks.py --scene kitchen_03 --out runs/lab.json runs/lab
 ```
 
@@ -68,7 +77,7 @@ python tools/qualify_tasks.py --scene kitchen_03 --out runs/lab.json runs/lab
 Use the second Python environment described in [the walkthrough](harness.md#local-walkthrough).
 
 ```sh
-robokitchen agent two_pan_finish --backend script --script examples/pan_clock.py \
+robokitchen agent 01/08 --backend script --script examples/pan_clock.py \
   --runner-python "$ROBOWILD_PYTHON" --instruction recipe --out runs/paced
 robokitchen eval runs/paced
 ```

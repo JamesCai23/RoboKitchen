@@ -29,9 +29,9 @@ The function receives the natural-language instruction and an observation dictio
 
 | Task | Observations | Controls |
 | --- | --- | --- |
-| [clean_kitchen](../src/robokitchen/tasks/clean_kitchen/config.yaml) · 5 Hz | `step`, measured `degrees`, `burners_W`, `flow_ml_s`, water totals, temperatures and drive targets | `dial_0`…`dial_3`, `tap`, `drain`, `fridge`, `freezer` in [0, 1]. One opens the drain or door fully. |
-| [slice_zucchini](../src/robokitchen/tasks/slice_zucchini/config.yaml) · 60 Hz | `t` in seconds, `bodies`, `support_N`, `damage`, `cut_mm`. Later steps include measured load, heat and deformation. | `feed_mm` in [0, 50] is absolute blade travel. `limit_N` in [0, 12] bounds the effort on a guided stroke. The fixture limits the contact window. |
-| [skillet_mix](../src/robokitchen/tasks/skillet_mix/config.yaml) · 20 Hz | `t`, `pan_C`, `core_C`, `pos`, `rotation`, `where`, `pressure`, `water`, `oil` and coating fields | [Action](../src/robokitchen/tasks/skillet_mix/task.py) supports `heat` in [0, 1], `hood`, a seven-element `tip` pose in pan-local metres and wxyz quaternion, dosing via `add`, `g`, `point`, and ordered `event` transfers. |
+| [clean_kitchen](../src/robokitchen/demos/clean_kitchen/config.yaml) · 5 Hz | `step`, measured `degrees`, `burners_W`, `flow_ml_s`, water totals, temperatures and drive targets | `dial_0`…`dial_3`, `tap`, `drain`, `fridge`, `freezer` in [0, 1]. One opens the drain or door fully. |
+| [slice_zucchini](../src/robokitchen/demos/slice_zucchini/config.yaml) · 60 Hz | `t` in seconds, `bodies`, `support_N`, `damage`, `cut_mm`. Later steps include measured load, heat and deformation. | `feed_mm` in [0, 50] is absolute blade travel. `limit_N` in [0, 12] bounds the effort on a guided stroke. The fixture limits the contact window. |
+| [skillet_mix](../src/robokitchen/demos/skillet_mix/config.yaml) · 20 Hz | `t`, `pan_C`, `core_C`, `pos`, `rotation`, `where`, `pressure`, `water`, `oil` and coating fields | [Action](../src/robokitchen/demos/skillet_mix/task.py) supports `heat` in [0, 1], `hood`, a seven-element `tip` pose in pan-local metres and wxyz quaternion, dosing via `add`, `g`, `point`, and ordered `event` transfers. |
 
 Use `load`, `reserve`, `mushrooms`, `return` and `plate` in that order. The skillet reference controller has access to internal softening and batch-transfer helpers. It is an assisted example, unsuitable as a fair baseline for an agent limited to the public observations.
 

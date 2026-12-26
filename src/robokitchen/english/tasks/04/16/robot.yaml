@@ -1,0 +1,89 @@
+name: en_04c1_yorkshire_puddings
+id: 04C1
+title: Yorkshire puddings
+category: cooking
+scene: scenes/kitchen_04/scene.usda
+instruction: Preheat oil in the individual tin wells. Make a smooth batter, fill the hot wells evenly and
+  bake without disturbing the rise. Release and serve the complete batch.
+procedure: Preheat oil in both tins. Beat seasoned batter smooth. Distribute batter from the jug. Bake undisturbed
+  in closed oven. Serve eight puffed puddings.
+servings: 8 large puddings
+ingredients:
+- id: 04C1.L01
+  kind: plain_flour
+  quantity: 140.0
+  unit: g
+  source_line: 1
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 04C1.L02
+  kind: egg
+  quantity: 4.0
+  unit: count
+  source_line: 2
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 04C1.L03
+  kind: milk
+  quantity: 200.0
+  unit: ml
+  source_line: 3
+  optional: false
+  derived: false
+  quantity_basis: recipe_or_selected_branch
+- id: 04C1.L04
+  kind: sunflower_oil
+  quantity: 20.0
+  unit: ml
+  source_line: 4
+  optional: false
+  derived: false
+  quantity_basis: benchmark_choice
+- id: 04C1.L05
+  kind: salt
+  quantity: 1.0
+  unit: g
+  source_line: null
+  optional: false
+  derived: false
+  quantity_basis: benchmark_choice
+- id: 04C1.L06
+  kind: black_pepper
+  quantity: 0.2
+  unit: g
+  source_line: null
+  optional: false
+  derived: false
+  quantity_basis: benchmark_choice
+reference:
+  publisher: Good Food
+  url: https://www.bbcgoodfood.com/recipes/best-yorkshire-puddings
+  video_sha256: 1867a19aa68a7fe188ba9ee1e6efc8f38fa0fbb4c6590f651a13fa3b21a9125f
+  tutorial_s: 131.243
+  availability: private reference
+parking_m:
+- 0.636
+- -1.105
+- 0.0
+heading_rad: 0.0
+control_hz: 20
+hold_ticks: 20
+max_steps: 66000
+max_calls: 13200
+timeout_s: 3300
+budget_scope: Provisional scripted episode envelope. Uncalibrated for model ranking.
+goal:
+  type: recipe
+  key: 04C1
+  ordered_stages: 5
+negative_cases:
+- mode: raw
+  action: Unload after only 45 s of loaded heating. Omit any additional oven recovery and extended cooling.
+  expected: Bake undisturbed in closed oven
+  trigger: Loaded tray, oven door closed
+asset_ids:
+- batter_well_19898535e19689b5
+- dish_d9209c214df0314c
+- mix_9e076f5bcd6b537a

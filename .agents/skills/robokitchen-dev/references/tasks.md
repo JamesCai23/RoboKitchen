@@ -20,10 +20,13 @@ Set `scene` to `scenes/kitchen_NN/scene.usda`. Use metres, radians, seconds and 
 
 ## Create and verify
 
-Replace the example ID, room and paths. The generator writes a package under `src/robokitchen/tasks/` for existing shared families. New families need validation, reset, serializable `measure(env)`, replayable `score(spec, rows)`, a private fixture, near-miss mutation and tests.
+Choose the next unused two-digit task number within the kitchen. Preserve published numbers and globally unique names, even when the category changes. The generator writes `src/robokitchen/tasks/SS/TT/{robot.yaml,evaluator.py,__init__.py}`. It reads the descriptive name from the command line. If you omit `--task-id` it appends after the last directory in the room. Use `tasks.load_evaluator("SS/TT")` for private scoring. Numeric package names require dynamic import.
+
+Add the ID to `src/robokitchen/evaluation/ingredients/videos.yaml` with a real source and an explicit gap. Only add a time window after viewing the segment. Keep the video itself outside Git. Check [ingredient evidence](../../../../docs/ingredients.md) and update the task matrix and count checks when expanding a release. New families need validation, reset, serializable `measure(env)`, replayable `score(spec, rows)`, a private fixture, near-miss mutation and tests.
 
 ```sh
-python tools/new_task.py new_id /path/to/spec.yaml --scene kitchen_02
+python tools/new_task.py new_name /path/to/spec.yaml --scene 02 --task-id 11
+python -m robokitchen.evaluation.ingredients --out runs/task-index
 robokitchen tasks --scene kitchen_02 --check
 robokitchen tasks --check
 python -m pytest -q tests/test_task_suite.py tests/test_station_goals.py tests/test_galley.py

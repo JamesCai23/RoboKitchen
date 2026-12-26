@@ -1,0 +1,46 @@
+name: en_10p_prepare_chilled_pear_and_cucumber_portions
+id: 10P
+title: Prepare chilled pear and cucumber portions
+category: kitchen_operation
+scene: scenes/kitchen_10/scene.usda
+instruction: Prepare sixteen cucumber slices and twelve cored pear wedges. Pack eight slices and six wedges
+  in each box. Record both net weights, seal and return to the marked shelf.
+initial: Two chilled cucumbers, two pears and two divided boxes with different tare masses are in the corner
+  kitchen.
+procedure: Close the fridge after retrieval. Tare the empty boxes. Wash separately, remove the cores, portion
+  into the correct compartments and weigh each order.
+equipment:
+- fridge
+- side sink
+- corer
+- knife
+- two boxes
+- scale
+parking_m:
+- 1.006
+- -1.948
+- 0.0
+heading_rad: 3.141592653589793
+control_hz: 20
+hold_ticks: 20
+max_steps: 12000
+max_calls: 2400
+timeout_s: 600
+budget_scope: Provisional scripted episode envelope. Uncalibrated for model ranking.
+goal:
+  type: operation
+  key: 10P
+  ordered_stages: 5
+negative_cases:
+- mode: negative
+  action: Return only box A to the refrigerator and shut the door.
+  expected: The second box stays on its scale, outside the marked cold shelf.
+asset_ids:
+- en_10p_core0
+- en_10p_cover0
+- en_10p_knife0
+- en_10p_order0
+- en_10p_round0_00
+- en_10p_scoop0
+- en_10p_slice0_00
+- en_10p_wedge_knife0

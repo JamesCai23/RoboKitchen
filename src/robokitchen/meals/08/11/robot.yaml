@@ -1,0 +1,150 @@
+name: courtyard_tofu_quiet
+scene: scenes/kitchen_08/scene.usda
+category: cook
+instruction: Warm tofu gently in the shallow right pan, retaining a clear broth. Deliver all 12 tofu
+  pieces to the serving station and leave the heat off.
+recipe: Use the right pan. Heat broth. Slide in the tofu. Hold a quiet bath. Stop heating. Drain to
+  serve.
+parking_m:
+- 0
+- -0.607
+- 0
+heading_rad: 1.571
+control_hz: 20
+hold_ticks: 20
+max_steps: 14400
+max_calls: 2880
+timeout_s: 720
+portions:
+- id: tofu_01
+  kind: tofu
+  support: prep
+  xy_m:
+  - -0.0765
+  - -0.051
+  yaw_rad: -0.072
+  temperature_C: 22
+- id: tofu_02
+  kind: tofu
+  support: prep
+  xy_m:
+  - -0.0255
+  - -0.051
+  yaw_rad: 0.0
+  temperature_C: 22
+- id: tofu_03
+  kind: tofu
+  support: prep
+  xy_m:
+  - 0.0255
+  - -0.051
+  yaw_rad: 0.072
+  temperature_C: 22
+- id: tofu_04
+  kind: tofu
+  support: prep
+  xy_m:
+  - 0.0765
+  - -0.051
+  yaw_rad: -0.036
+  temperature_C: 22
+- id: tofu_05
+  kind: tofu
+  support: prep
+  xy_m:
+  - -0.0765
+  - 0.0
+  yaw_rad: 0.036
+  temperature_C: 22
+- id: tofu_06
+  kind: tofu
+  support: prep
+  xy_m:
+  - -0.0255
+  - 0.0
+  yaw_rad: -0.072
+  temperature_C: 22
+- id: tofu_07
+  kind: tofu
+  support: prep
+  xy_m:
+  - 0.0255
+  - 0.0
+  yaw_rad: 0.0
+  temperature_C: 22
+- id: tofu_08
+  kind: tofu
+  support: prep
+  xy_m:
+  - 0.0765
+  - 0.0
+  yaw_rad: 0.072
+  temperature_C: 22
+- id: tofu_09
+  kind: tofu
+  support: prep
+  xy_m:
+  - -0.0765
+  - 0.051
+  yaw_rad: -0.036
+  temperature_C: 22
+- id: tofu_10
+  kind: tofu
+  support: prep
+  xy_m:
+  - -0.0255
+  - 0.051
+  yaw_rad: 0.036
+  temperature_C: 22
+- id: tofu_11
+  kind: tofu
+  support: prep
+  xy_m:
+  - 0.0255
+  - 0.051
+  yaw_rad: -0.072
+  temperature_C: 22
+- id: tofu_12
+  kind: tofu
+  support: prep
+  xy_m:
+  - 0.0765
+  - 0.051
+  yaw_rad: 0.0
+  temperature_C: 22
+watch:
+- RightGas
+liquid_ml: 210
+goal:
+  type: batch
+  key: 08C1
+  pan: Saute
+  dial: RightGas
+  service: serve
+  method: poach
+  split: 6
+  pans:
+  - name: Saute
+    dial: RightGas
+    capacity_J_K: 566.412
+    link_W_K: 0.49400000000000005
+    radius_m: 0.111
+    full_W: 1305.6
+  zones:
+    prep:
+    - -0.618
+    - 0.154
+    - 0.914
+    serve:
+    - 0.636
+    - 0.156
+    - 0.914
+    block:
+    - 0.45
+    - -2.59
+    - 0.914
+  min_contact_s: 40
+  max_contact_s: 185
+  max_service_s: 60
+  deadline_s: 720
+  sequence: Maintain a quiet bath below 99 °C throughout contact.
