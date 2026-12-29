@@ -929,7 +929,7 @@
     }
   },
   "03C2": {
-    "revision": "toast107",
+    "revision": "toast154",
     "brief": {
       "goal": "Peanut butter stuffed French toast",
       "start": "Unsliced bread, two separate spreads, uncracked eggs and a cool pan.",
@@ -2271,7 +2271,7 @@
     }
   },
   "06P": {
-    "revision": "orders102",
+    "revision": "orders141",
     "brief": {
       "goal": "Cut at least eighteen florets and eighteen coins. Send one bowl with twice as many florets as coins and the other with the reverse ratio. Each bowl needs at least six pieces of each kind. Deliver both to the named rear bays.",
       "start": "Two different orders, two heads of broccoli, two cucumbers, two bowls and a loaded tray with one empty end."
@@ -2863,7 +2863,7 @@
     }
   },
   "08C5": {
-    "revision": "thigh110",
+    "revision": "thigh157",
     "brief": {
       "goal": "Crisp chicken thigh with lemon and brown butter",
       "start": "One raw skin-on thigh, flour, seasonings, unmelted butter, lemon juice and chopped parsley. Green beans and small tomatoes are separate.",

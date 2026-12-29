@@ -6,7 +6,7 @@ import os
 from pathlib import Path
 
 DATASET = "JamesCai678/RoboKitchen"
-REVISION = "e9b755eb35ff4cffeb06d8ec42eae2df8e06c41b"
+REVISION = "b32639dbd954c6e4e4e637292fd60057e38b4207"
 MANIFEST = "53b9c788a544f2463a70ffa0cbc505ea1ddbe5b0b8779b5f8314f5da856b069b"
 
 

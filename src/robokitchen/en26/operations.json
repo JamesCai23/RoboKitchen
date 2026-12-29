@@ -154,10 +154,10 @@
   },
   "06P": {
     "task": "06P",
-    "revision": "orders102",
-    "source": "authority/previews/06P-orders102.mp4",
+    "revision": "orders141",
+    "source": "authority/previews/06P-orders141.mp4",
     "coverage": "full",
-    "tag": "orders102",
+    "tag": "orders141",
     "frames": 1756,
     "seconds": 173.35
   },
