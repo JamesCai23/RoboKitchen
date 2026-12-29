@@ -120,7 +120,13 @@ def stage_reference(preparation, directory, approval):
           "unavailable or mismatched demonstration")
     check(approval["approved"] is True and all(approval[k]==row[k] for k in
           ("task","revision","kind","source","coverage","tag")), "unverified demonstration")
-    return silent_copy(media_path(preparation.root,row),Path(directory)/"reference.mp4")
+    check(preparation.reference is None, "reference already staged")
+    check(row["coverage"] in ("reference","full","partial"), "missing demonstration coverage")
+    report = silent_copy(media_path(preparation.root,row),Path(directory)/"reference.mp4")
+    preparation.reference = dict(path="reference.mp4", seconds=report["seconds"],
+                                 frames=report["frames"], audio=False, seekable=True,
+                                 coverage=row["coverage"])
+    return report
 
 
 if __name__=="__main__":

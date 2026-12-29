@@ -1,8 +1,16 @@
 {
-  "version": "en26-pilot-1",
+  "version": "en26-pilot-2",
   "status": "pilot",
   "review_s": 300,
   "control_hz": 20,
+  "execution_rate": 1.0,
+  "reference": {
+    "access": "review_and_run",
+    "video": "all_frames_of_reviewed_silent_clip",
+    "coverage": ["reference", "full", "partial"],
+    "text_matched": true
+  },
+  "budget_rule": "stop_at_first_limit",
   "live_rtf": [
     0.9,
     1.1
@@ -20,11 +28,22 @@
     "10"
   ],
   "observations": {
+    "delivery": "on_request",
+    "default_profile": "full",
+    "audio_history_s": 4,
+    "thermal_scale_K": 0.01,
+    "thermal_invalid": 0,
+    "agent_files": ["rgb_jpeg", "thermal_u16_png", "thermal_preview_png", "stereo_pcm16_wav", "stereo_spectrogram_png", "proprioception_json"],
     "rgb_min_hz": 10,
     "thermal_min_hz": 10,
     "stereo_pcm16_hz": 48000
   },
   "scoring": {
+    "success_basis": ["written_goal", "explicit_written_operations", "released_result"],
+    "equivalent_paths": true,
+    "video_only_difference": "analysis_only",
+    "infrastructure_fault": "unscored_repeat_same_condition",
+    "timeout": "zero_reward_preserve_progress",
     "reward": [
       0,
       1
