@@ -119,7 +119,7 @@ def test_recipe_reset_and_plated_spoof(key):
 
 
 @workspace
-def test_missing_egg_and_shrimp_clock():
+def test_missing_shrimp_and_invalid_clock():
     p=Preparation("01C3","paused")
     c=p.evaluation_contract()
     row=recipe_reset(p)
@@ -153,3 +153,24 @@ def test_balance_is_relative():
     assert not inv.additional("03E",dict(net_a_g=210,net_b_g=235),{},None)
     assert inv.additional("09E",dict(a_ml=90,b_ml=94,c_ml=100,consecutive_same_bowl=0),{},None)
     assert not inv.additional("09E",dict(a_ml=90,b_ml=94,c_ml=101,consecutive_same_bowl=0),{},None)
+
+
+@workspace
+def test_untared_scale_is_not_a_weighing():
+    p=Preparation("03E","paused")
+    c=p.evaluation_contract()
+    spec=c["measurements"]
+    v=scalar_values(spec["always"])
+    for stage in spec["ordered"]:
+        v.update(scalar_values(stage["limits"]))
+    v.update(scalar_values(spec["final"]))
+    reset=dict(operation_reset(spec),tick=0)
+    def trial(ready):
+        row=dict(items=items(spec["groups"],True),support_N=2.,assist_N=0.,scale_ready=ready,
+                 values=v if ready else dict(v,scale_error_g=None,net_a_g=None,net_b_g=None))
+        return judge.assess(c,p.text,[reset]+[dict(row,tick=t) for t in range(1,34)])
+    assert trial(True)["decision"]["success"]
+    waiting=trial(False)["decision"]
+    assert not waiting["success"] and not waiting["witnesses"]["stage_weigh"]
+    del v["scale_error_g"]
+    assert trial(True)["decision"] is None

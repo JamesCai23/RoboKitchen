@@ -154,11 +154,20 @@ def evaluate(contract, text, rows):
         if not tick:
             check(not missed(v, spec["initial"]), "invalid reset")
             continue
-        for name in missed(v, spec["always"]):
+        # The two 03E scales have no net reading before a valid tare. A
+        # measured overload or a moving scale cannot witness a weighing.
+        waiting = task=="03E" and row.get("scale_ready",True) is False
+        limits = spec["always"]
+        if waiting:
+            check(all(k in v for k in ("scale_error_g","net_a_g","net_b_g")),
+                  "missing scale channel")
+            if v["scale_error_g"] is None:
+                limits = {k:b for k,b in limits.items() if k!="scale_error_g"}
+        for name in missed(v, limits):
             violations.setdefault(name, tick)
         prior = set(spans)
         for key, stage in stages.items():
-            met = not missed(v, stage["limits"])
+            met = not (waiting and key=="weigh") and not missed(v, stage["limits"])
             if key in prior or not prior.issuperset(NEEDS[task].get(key,"").split()):
                 continue
             counts[key] = counts[key]+1 if met else 0
@@ -166,7 +175,7 @@ def evaluate(contract, text, rows):
             if counts[key] > required:
                 spans[key] = [tick-required, tick]
         errors = missed(v, spec["final"]) + bad_items
-        if not additional(task,v,row,spec):
+        if waiting or not additional(task,v,row,spec):
             errors.append("relation")
         if number(row["assist_N"]) != 0 or number(row["support_N"]) <= 0:
             errors.append("unsupported_or_held")
