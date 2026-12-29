@@ -41,9 +41,14 @@ def main():
             data.update(source="catalog", briefs=len(rows), ingredient_lots=sum(
                 len(row["brief"].get("ingredients", [])) for row in rows.values()))
         else:
+            pinned = catalog(tasks)
             data.update(source="workspace", prompts=len(rows),
                         ingredient_lots=sum(row["lots"] for row in rows.values()),
-                        cooking_sources=sum("film" in row["paths"] for row in rows.values()))
+                        cooking_sources=sum("film" in row["paths"] for row in rows.values()),
+                        revision_changes={
+                            key: {"catalog": pinned[key]["revision"], "workspace": row["revision"]}
+                            for key, row in rows.items() if row["revision"] != pinned[key]["revision"]
+                        })
     elif args.task:
         record = rows[args.task]
         data = public_text(record, root) if args.text else dict(

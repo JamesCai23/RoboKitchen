@@ -29,8 +29,7 @@ def test_catalog():
 def test_briefs_match_current_selection():
     rows = resolve()
     for task, item in catalog().items():
-        if item["revision"] != rows[task]["revision"]:
-            continue
+        assert item["revision"] == rows[task]["revision"], f"{task} needs a catalog refresh"
         text = public_text(rows[task])
         assert item["brief"] == {key: text[key] for key in item["brief"]}
 
