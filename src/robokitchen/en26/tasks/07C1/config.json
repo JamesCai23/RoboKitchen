@@ -1,0 +1,20 @@
+{
+  "task_id": "07C1",
+  "title": "Thin pancake with a pan turn",
+  "kitchen": "07",
+  "budget": {
+    "status": "pilot",
+    "simulation_s": 720,
+    "inference_s": 1200,
+    "timed_path_s": {
+      "first_face": 60,
+      "second_face": 60
+    },
+    "estimated_other_work_s": 240
+  },
+  "progress_milestones": [
+    "preparation",
+    "transformation",
+    "served"
+  ]
+}

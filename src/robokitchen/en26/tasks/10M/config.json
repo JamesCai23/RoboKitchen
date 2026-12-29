@@ -1,0 +1,20 @@
+{
+  "task_id": "10M",
+  "title": "Vent the oven and recover residual heat",
+  "kitchen": "10",
+  "budget": {
+    "status": "pilot",
+    "simulation_s": 600,
+    "inference_s": 900,
+    "timed_path_s": {},
+    "estimated_other_work_s": 240
+  },
+  "progress_milestones": [
+    "stage_clear",
+    "stage_unload",
+    "stage_vent",
+    "stage_warm",
+    "released"
+  ],
+  "public_procedure": "Keep the heat off. Move the damp pad aside. With grips, place the meal on a dry pad. Vent to 50% humidity or less while keeping the rack at least 55 °C. Use the remaining heat to warm the serving tray to at least 40 °C, then take it out for service."
+}

@@ -1,0 +1,20 @@
+{
+  "task_id": "05C3",
+  "title": "Spiced carrot and lentil soup",
+  "kitchen": "05",
+  "budget": {
+    "status": "pilot",
+    "simulation_s": 2160,
+    "inference_s": 1200,
+    "timed_path_s": {
+      "toast_spices": 60,
+      "simmer": 900
+    },
+    "estimated_other_work_s": 540
+  },
+  "progress_milestones": [
+    "preparation",
+    "transformation",
+    "served"
+  ]
+}

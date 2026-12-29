@@ -1,0 +1,21 @@
+{
+  "task_id": "07C3",
+  "title": "French onion soup with cheese toasts",
+  "kitchen": "07",
+  "budget": {
+    "status": "pilot",
+    "simulation_s": 5280,
+    "inference_s": 1800,
+    "timed_path_s": {
+      "soften": 600,
+      "brown": 1200,
+      "simmer": 1200
+    },
+    "estimated_other_work_s": 1080
+  },
+  "progress_milestones": [
+    "preparation",
+    "transformation",
+    "served"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "task_id": "07C4",
+  "title": "Warm couscous salad with feta",
+  "kitchen": "07",
+  "budget": {
+    "status": "pilot",
+    "simulation_s": 1800,
+    "inference_s": 1200,
+    "timed_path_s": {
+      "soak": 600
+    },
+    "estimated_other_work_s": 540
+  },
+  "progress_milestones": [
+    "preparation",
+    "transformation",
+    "served"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "task_id": "03C5",
+  "title": "Apple crumble",
+  "kitchen": "03",
+  "budget": {
+    "status": "pilot",
+    "simulation_s": 2460,
+    "inference_s": 1200,
+    "timed_path_s": {
+      "bake": 300,
+      "rest": 600
+    },
+    "estimated_other_work_s": 720
+  },
+  "progress_milestones": [
+    "preparation",
+    "transformation",
+    "served"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "task_id": "08M",
+  "title": "Top up unequal pots from the island",
+  "kitchen": "08",
+  "budget": {
+    "status": "pilot",
+    "simulation_s": 480,
+    "inference_s": 300,
+    "timed_path_s": {},
+    "estimated_other_work_s": 180
+  },
+  "progress_milestones": [
+    "stage_measure",
+    "stage_carry",
+    "stage_transfer",
+    "stage_wipe",
+    "released"
+  ],
+  "public_procedure": "Read the existing levels and the target marks of 300 mL for pot A and 425 mL for pot B. Measure the deficits, carry the water to the pots, pour and recheck. Shut off the taps, empty and stow the measures and wipe the route dry."
+}

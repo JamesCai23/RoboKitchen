@@ -1,0 +1,18 @@
+{
+  "task_id": "06P",
+  "title": "Balance two tray orders across the aisle",
+  "kitchen": "06",
+  "budget": {
+    "status": "pilot",
+    "simulation_s": 840,
+    "inference_s": 900,
+    "timed_path_s": {},
+    "estimated_other_work_s": 360
+  },
+  "progress_milestones": [
+    "stage_portion",
+    "stage_balance",
+    "stage_carry",
+    "released"
+  ]
+}

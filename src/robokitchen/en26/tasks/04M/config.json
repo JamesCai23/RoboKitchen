@@ -1,0 +1,18 @@
+{
+  "task_id": "04M",
+  "title": "Make space for a stockpot",
+  "kitchen": "04",
+  "budget": {
+    "status": "pilot",
+    "simulation_s": 480,
+    "inference_s": 900,
+    "timed_path_s": {},
+    "estimated_other_work_s": 180
+  },
+  "progress_milestones": [
+    "stage_decant",
+    "stage_scrape",
+    "stage_load",
+    "released"
+  ]
+}

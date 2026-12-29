@@ -1,0 +1,20 @@
+{
+  "task_id": "03P",
+  "title": "Spin two salad orders dry",
+  "kitchen": "03",
+  "budget": {
+    "status": "pilot",
+    "simulation_s": 480,
+    "inference_s": 300,
+    "timed_path_s": {},
+    "estimated_other_work_s": 180
+  },
+  "progress_milestones": [
+    "stage_wash",
+    "stage_first",
+    "stage_drain",
+    "stage_second",
+    "released"
+  ],
+  "public_procedure": "Inspect and wash the leaves. Fit the basket and lid. Spin the first batch at 150 rpm or faster, stop the spinner, unload and drain the outer bowl. Repeat with the other batch."
+}

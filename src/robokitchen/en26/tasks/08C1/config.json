@@ -1,0 +1,22 @@
+{
+  "task_id": "08C1",
+  "title": "Smoked haddock kedgeree",
+  "kitchen": "08",
+  "budget": {
+    "status": "pilot",
+    "simulation_s": 4020,
+    "inference_s": 1800,
+    "timed_path_s": {
+      "onion": 300,
+      "spices": 180,
+      "covered_rice": 600,
+      "rest_with_parallel_fish_and_eggs": 900
+    },
+    "estimated_other_work_s": 960
+  },
+  "progress_milestones": [
+    "preparation",
+    "transformation",
+    "served"
+  ]
+}

@@ -31,7 +31,7 @@ For an authorized model run, replace `--backend script --script examples/close_f
 
 ## Embodiment and tool boundary
 
-The [USD link library](https://huggingface.co/datasets/JamesCai678/RoboKitchen/tree/6e01beb6c121cb3f59d7818a1535ca451759d428/robots/aloha_tracer2) supplies the mobile dual-arm model. The planar base uses a force-limited PhysX drive with fixed roll, pitch and height. Wheel slip is unmodeled. Both arms and the lift use the asset drives. The mast camera and listener follow the base. The asset filters robot self-collision. Treat the drive gains, embodiment geometry and sensor mount as simulation assumptions.
+The [USD link library](https://huggingface.co/datasets/JamesCai678/RoboKitchen/tree/e9b755eb35ff4cffeb06d8ec42eae2df8e06c41b/robots/aloha_tracer2) supplies the mobile dual-arm model. The planar base uses a force-limited PhysX drive with fixed roll, pitch and height. Wheel slip is unmodeled. Both arms and the lift use the asset drives. The mast camera and listener follow the base. The asset filters robot self-collision. Treat the drive gains, embodiment geometry and sensor mount as simulation assumptions.
 
 The public workspace contains the instruction, optional reference, robot kinematics, a Python client, sensor files and scratch space. The [RoboWild full_rgb profile](https://github.com/xlang-ai/RoboWild-Harness/blob/aa8bb010d17b5aebbde761bf6187a09f91f977f6/docs/TOOL_PROFILES.md) supplies the method vocabulary. The action layout, sensor fields and supported planning goals are specific to this kitchen. No appliance setters, scene graph, free cameras, object IDs or task scores are available.
 

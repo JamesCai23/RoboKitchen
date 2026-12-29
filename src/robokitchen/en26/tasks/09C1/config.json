@@ -1,0 +1,23 @@
+{
+  "task_id": "09C1",
+  "title": "Tomato and mascarpone risotto",
+  "kitchen": "09",
+  "budget": {
+    "status": "pilot",
+    "simulation_s": 3540,
+    "inference_s": 1800,
+    "timed_path_s": {
+      "onion": 600,
+      "garlic": 60,
+      "rice": 120,
+      "stock": 1200
+    },
+    "estimated_other_work_s": 720,
+    "calibration_note": "Use the final recipe override for the 20 g Parmesan portion."
+  },
+  "progress_milestones": [
+    "preparation",
+    "transformation",
+    "served"
+  ]
+}

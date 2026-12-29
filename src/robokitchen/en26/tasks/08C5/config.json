@@ -1,0 +1,21 @@
+{
+  "task_id": "08C5",
+  "title": "Crisp chicken thigh with lemon and brown butter",
+  "kitchen": "08",
+  "budget": {
+    "status": "pilot",
+    "simulation_s": 2460,
+    "inference_s": 1800,
+    "timed_path_s": {
+      "skin_side": 665.5,
+      "second_side": 682.8
+    },
+    "estimated_other_work_s": 480,
+    "calibration_note": "Skin and second face times are observed allowances, not per-face requirements."
+  },
+  "progress_milestones": [
+    "preparation",
+    "transformation",
+    "served"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "task_id": "08C4",
+  "title": "Pork and vegetable noodle stir-fry",
+  "kitchen": "08",
+  "budget": {
+    "status": "pilot",
+    "simulation_s": 2220,
+    "inference_s": 1200,
+    "timed_path_s": {
+      "fry_pork_with_parallel_soak": 600,
+      "vegetables": 180
+    },
+    "estimated_other_work_s": 660
+  },
+  "progress_milestones": [
+    "preparation",
+    "transformation",
+    "served"
+  ]
+}

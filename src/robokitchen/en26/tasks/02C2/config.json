@@ -1,0 +1,20 @@
+{
+  "task_id": "02C2",
+  "title": "Tofu and mushroom ramen",
+  "kitchen": "02",
+  "budget": {
+    "status": "pilot",
+    "simulation_s": 2220,
+    "inference_s": 1800,
+    "timed_path_s": {
+      "broth": 300,
+      "greens": 120
+    },
+    "estimated_other_work_s": 840
+  },
+  "progress_milestones": [
+    "preparation",
+    "transformation",
+    "served"
+  ]
+}

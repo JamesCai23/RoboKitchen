@@ -1,0 +1,20 @@
+{
+  "task_id": "10C5",
+  "title": "Glazed pork rolls with asparagus and carrot",
+  "kitchen": "10",
+  "budget": {
+    "status": "pilot",
+    "simulation_s": 1740,
+    "inference_s": 1200,
+    "timed_path_s": {
+      "microwave": 90,
+      "sear": 300
+    },
+    "estimated_other_work_s": 600
+  },
+  "progress_milestones": [
+    "preparation",
+    "transformation",
+    "served"
+  ]
+}

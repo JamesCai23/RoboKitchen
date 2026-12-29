@@ -1,0 +1,22 @@
+{
+  "task_id": "08C3",
+  "title": "Chicken Caesar salad",
+  "kitchen": "08",
+  "budget": {
+    "status": "pilot",
+    "simulation_s": 3060,
+    "inference_s": 1800,
+    "timed_path_s": {
+      "bake_croutons": 600,
+      "preheat_pan": 60,
+      "chicken_side_a": 240,
+      "chicken_side_b": 240
+    },
+    "estimated_other_work_s": 900
+  },
+  "progress_milestones": [
+    "preparation",
+    "transformation",
+    "served"
+  ]
+}

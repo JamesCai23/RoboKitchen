@@ -1,0 +1,19 @@
+{
+  "task_id": "06C4",
+  "title": "Blanched scallops and baby leaves with wasabi dressing",
+  "kitchen": "06",
+  "budget": {
+    "status": "pilot",
+    "simulation_s": 1380,
+    "inference_s": 1200,
+    "timed_path_s": {
+      "blanch": 10
+    },
+    "estimated_other_work_s": 600
+  },
+  "progress_milestones": [
+    "preparation",
+    "transformation",
+    "served"
+  ]
+}

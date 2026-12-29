@@ -1,0 +1,21 @@
+{
+  "task_id": "10C3",
+  "title": "Peanut and sweet potato curry",
+  "kitchen": "10",
+  "budget": {
+    "status": "pilot",
+    "simulation_s": 2280,
+    "inference_s": 1200,
+    "timed_path_s": {
+      "onion": 300,
+      "aromatics": 60,
+      "simmer": 600
+    },
+    "estimated_other_work_s": 600
+  },
+  "progress_milestones": [
+    "preparation",
+    "transformation",
+    "served"
+  ]
+}

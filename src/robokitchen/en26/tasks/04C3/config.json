@@ -1,0 +1,20 @@
+{
+  "task_id": "04C3",
+  "title": "Pan-seared aubergine pockets with pork and shiso",
+  "kitchen": "04",
+  "budget": {
+    "status": "pilot",
+    "simulation_s": 2040,
+    "inference_s": 1200,
+    "timed_path_s": {
+      "covered_side": 300,
+      "second_side": 180
+    },
+    "estimated_other_work_s": 720
+  },
+  "progress_milestones": [
+    "preparation",
+    "transformation",
+    "served"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "task_id": "10C1",
+  "title": "Fresh tomato soup",
+  "kitchen": "10",
+  "budget": {
+    "status": "pilot",
+    "simulation_s": 3360,
+    "inference_s": 1800,
+    "timed_path_s": {
+      "soften": 600,
+      "stew": 600,
+      "stock": 600
+    },
+    "estimated_other_work_s": 720
+  },
+  "progress_milestones": [
+    "preparation",
+    "transformation",
+    "served"
+  ]
+}

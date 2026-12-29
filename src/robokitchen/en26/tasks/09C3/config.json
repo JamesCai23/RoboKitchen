@@ -1,0 +1,20 @@
+{
+  "task_id": "09C3",
+  "title": "Crispy chilli beef",
+  "kitchen": "09",
+  "budget": {
+    "status": "pilot",
+    "simulation_s": 2100,
+    "inference_s": 1800,
+    "timed_path_s": {
+      "aromatics": 180,
+      "sauce": 120
+    },
+    "estimated_other_work_s": 840
+  },
+  "progress_milestones": [
+    "preparation",
+    "transformation",
+    "served"
+  ]
+}

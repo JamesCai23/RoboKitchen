@@ -1,0 +1,22 @@
+{
+  "task_id": "06C1",
+  "title": "Chicken curry with yoghurt",
+  "kitchen": "06",
+  "budget": {
+    "status": "pilot",
+    "simulation_s": 2820,
+    "inference_s": 1800,
+    "timed_path_s": {
+      "onion": 600,
+      "aromatics": 60,
+      "chicken": 300,
+      "open_simmer": 300
+    },
+    "estimated_other_work_s": 720
+  },
+  "progress_milestones": [
+    "preparation",
+    "transformation",
+    "served"
+  ]
+}

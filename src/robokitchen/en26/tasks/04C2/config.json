@@ -1,0 +1,20 @@
+{
+  "task_id": "04C2",
+  "title": "Flourless banana and egg pancakes",
+  "kitchen": "04",
+  "budget": {
+    "status": "pilot",
+    "simulation_s": 1560,
+    "inference_s": 1200,
+    "timed_path_s": {},
+    "estimated_other_work_s": 720
+  },
+  "progress_milestones": [
+    "preparation",
+    "transformation",
+    "served"
+  ],
+  "public_edits": {
+    "Repeat with the remaining mixture.": "Make six pancakes in three batches of two."
+  }
+}

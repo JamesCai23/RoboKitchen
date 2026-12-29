@@ -1,0 +1,19 @@
+{
+  "task_id": "10C4",
+  "title": "Spaghetti carbonara",
+  "kitchen": "10",
+  "budget": {
+    "status": "pilot",
+    "simulation_s": 2280,
+    "inference_s": 1800,
+    "timed_path_s": {
+      "boil_with_parallel_pork": 600
+    },
+    "estimated_other_work_s": 780
+  },
+  "progress_milestones": [
+    "preparation",
+    "transformation",
+    "served"
+  ]
+}

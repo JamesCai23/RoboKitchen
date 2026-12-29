@@ -1,0 +1,21 @@
+{
+  "task_id": "09C5",
+  "title": "Twice-fried candied sweet potato with black sesame",
+  "kitchen": "09",
+  "budget": {
+    "status": "pilot",
+    "simulation_s": 2520,
+    "inference_s": 1800,
+    "timed_path_s": {
+      "soak": 600,
+      "first_fry": 300,
+      "second_fry": 31
+    },
+    "estimated_other_work_s": 720
+  },
+  "progress_milestones": [
+    "preparation",
+    "transformation",
+    "served"
+  ]
+}

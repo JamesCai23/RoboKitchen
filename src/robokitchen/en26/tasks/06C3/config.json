@@ -1,0 +1,25 @@
+{
+  "task_id": "06C3",
+  "title": "Beef stew with swede and potato mash",
+  "kitchen": "06",
+  "budget": {
+    "status": "pilot",
+    "simulation_s": 3780,
+    "inference_s": 1800,
+    "timed_path_s": {
+      "turnip": 300,
+      "potato_parallel_with_beef": 1200
+    },
+    "estimated_other_work_s": 1080,
+    "calibration_note": "Root vegetables run in parallel with the 5 min beef braise. Count only the longer branch."
+  },
+  "progress_milestones": [
+    "preparation",
+    "transformation",
+    "served"
+  ],
+  "public_edits": {
+    "Heat the oil in a large non-stick pan": "Start the swede and potato mash in parallel with the beef. Heat the oil in a large non-stick pan",
+    "Start the mash early, before the shortened beef simmer.": "For the mash, use a separate pan."
+  }
+}

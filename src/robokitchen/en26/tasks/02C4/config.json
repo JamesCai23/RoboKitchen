@@ -1,0 +1,24 @@
+{
+  "task_id": "02C4",
+  "title": "One-pan spaghetti with mince, courgette and shimeji",
+  "kitchen": "02",
+  "budget": {
+    "status": "pilot",
+    "simulation_s": 2580,
+    "inference_s": 1800,
+    "timed_path_s": {
+      "covered_pasta": 540,
+      "reduce": 432
+    },
+    "estimated_other_work_s": 720,
+    "calibration_note": "9 min covered plus 432 s reduction in the selected run."
+  },
+  "progress_milestones": [
+    "preparation",
+    "transformation",
+    "served"
+  ],
+  "public_edits": {
+    "for the declared packet time": "for the 9 minutes indicated on the packet"
+  }
+}

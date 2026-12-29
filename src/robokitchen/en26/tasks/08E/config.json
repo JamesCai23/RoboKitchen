@@ -1,0 +1,19 @@
+{
+  "task_id": "08E",
+  "title": "Restore clean and dirty sink separation",
+  "kitchen": "08",
+  "budget": {
+    "status": "pilot",
+    "simulation_s": 480,
+    "inference_s": 300,
+    "timed_path_s": {},
+    "estimated_other_work_s": 180
+  },
+  "progress_milestones": [
+    "stage_stop",
+    "stage_protect",
+    "stage_scrub",
+    "stage_rinse",
+    "released"
+  ]
+}

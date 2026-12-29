@@ -1,0 +1,19 @@
+{
+  "task_id": "07P",
+  "title": "Trim paired vegetable kits",
+  "kitchen": "07",
+  "budget": {
+    "status": "pilot",
+    "simulation_s": 840,
+    "inference_s": 900,
+    "timed_path_s": {},
+    "estimated_other_work_s": 360
+  },
+  "progress_milestones": [
+    "stage_wash",
+    "stage_trim",
+    "stage_size",
+    "released"
+  ],
+  "public_procedure": "Rinse each vegetable. Trim the asparagus and peel and trim the carrots. Put the trimmings in the scrap dish. Use a trimmed spear to size 16 carrot sticks. Drain and divide the vegetables evenly between the baskets."
+}

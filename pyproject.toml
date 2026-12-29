@@ -17,6 +17,7 @@ review = ["libigl>=2.6","python-fcl==0.7.0.11","opencv-python-headless>=4.10","r
 test = ["pytest>=8", "aiohttp>=3.10", "trimesh>=4"]
 [project.scripts]
 robokitchen-en = "robokitchen.english.__main__:main"
+robokitchen-en26 = "robokitchen.en26.__main__:main"
 robokitchen = "robokitchen.cli:main"
 robokitchen-geometry = "robokitchen.evaluation.geometry.__main__:main"
 

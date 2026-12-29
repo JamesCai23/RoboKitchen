@@ -1,0 +1,19 @@
+{
+  "task_id": "04P",
+  "title": "Retain two traceable chilled samples",
+  "kitchen": "04",
+  "budget": {
+    "status": "pilot",
+    "simulation_s": 720,
+    "inference_s": 900,
+    "timed_path_s": {},
+    "estimated_other_work_s": 300
+  },
+  "progress_milestones": [
+    "stage_tare",
+    "stage_portion",
+    "stage_seal",
+    "stage_clean",
+    "released"
+  ]
+}

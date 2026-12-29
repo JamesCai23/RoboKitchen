@@ -1,0 +1,19 @@
+{
+  "task_id": "01E",
+  "title": "Unpack a crush-sensitive grocery bag",
+  "kitchen": "01",
+  "budget": {
+    "status": "pilot",
+    "simulation_s": 360,
+    "inference_s": 300,
+    "timed_path_s": {},
+    "estimated_other_work_s": 120
+  },
+  "progress_milestones": [
+    "stage_support",
+    "stage_unload",
+    "stage_close",
+    "stage_fold",
+    "released"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "task_id": "02E",
+  "title": "Prepare two batches of carrots",
+  "kitchen": "02",
+  "budget": {
+    "status": "pilot",
+    "simulation_s": 720,
+    "inference_s": 900,
+    "timed_path_s": {},
+    "estimated_other_work_s": 300
+  },
+  "progress_milestones": [
+    "stage_peel",
+    "stage_portion",
+    "stage_load",
+    "released"
+  ]
+}

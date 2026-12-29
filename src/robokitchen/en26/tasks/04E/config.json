@@ -1,0 +1,18 @@
+{
+  "task_id": "04E",
+  "title": "Trim and divide two colours of pepper",
+  "kitchen": "04",
+  "budget": {
+    "status": "pilot",
+    "simulation_s": 600,
+    "inference_s": 900,
+    "timed_path_s": {},
+    "estimated_other_work_s": 240
+  },
+  "progress_milestones": [
+    "stage_open",
+    "stage_clean",
+    "stage_slice",
+    "released"
+  ]
+}

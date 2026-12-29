@@ -1,0 +1,20 @@
+{
+  "task_id": "06E",
+  "title": "Serve six corn tortillas with a turner",
+  "kitchen": "06",
+  "budget": {
+    "status": "pilot",
+    "simulation_s": 600,
+    "inference_s": 900,
+    "timed_path_s": {},
+    "estimated_other_work_s": 240
+  },
+  "progress_milestones": [
+    "stage_edge_under",
+    "stage_loaded_lift",
+    "stage_served",
+    "stage_scrape",
+    "stage_clean",
+    "released"
+  ]
+}

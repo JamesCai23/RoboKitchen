@@ -1,0 +1,19 @@
+{
+  "task_id": "03M",
+  "title": "Restore the dishwasher spray path",
+  "kitchen": "03",
+  "budget": {
+    "status": "pilot",
+    "simulation_s": 600,
+    "inference_s": 900,
+    "timed_path_s": {},
+    "estimated_other_work_s": 240
+  },
+  "progress_milestones": [
+    "stage_withdraw",
+    "stage_clean",
+    "stage_reseat",
+    "stage_test",
+    "released"
+  ]
+}

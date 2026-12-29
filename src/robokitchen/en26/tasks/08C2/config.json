@@ -1,0 +1,22 @@
+{
+  "task_id": "08C2",
+  "title": "Rhubarb and custard blondies",
+  "kitchen": "08",
+  "budget": {
+    "status": "pilot",
+    "simulation_s": 4680,
+    "inference_s": 1800,
+    "timed_path_s": {
+      "fruit": 600,
+      "butter_cooling": 600,
+      "bake": 600,
+      "cool": 600
+    },
+    "estimated_other_work_s": 1080
+  },
+  "progress_milestones": [
+    "preparation",
+    "transformation",
+    "served"
+  ]
+}

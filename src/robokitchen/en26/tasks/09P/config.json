@@ -1,0 +1,19 @@
+{
+  "task_id": "09P",
+  "title": "Pack three orders at a low counter",
+  "kitchen": "09",
+  "budget": {
+    "status": "pilot",
+    "simulation_s": 960,
+    "inference_s": 900,
+    "timed_path_s": {},
+    "estimated_other_work_s": 420
+  },
+  "progress_milestones": [
+    "stage_tare",
+    "stage_pack",
+    "stage_seal",
+    "stage_carry",
+    "released"
+  ]
+}

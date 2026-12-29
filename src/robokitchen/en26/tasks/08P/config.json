@@ -1,0 +1,19 @@
+{
+  "task_id": "08P",
+  "title": "Wash and seal two salad orders",
+  "kitchen": "08",
+  "budget": {
+    "status": "pilot",
+    "simulation_s": 960,
+    "inference_s": 900,
+    "timed_path_s": {},
+    "estimated_other_work_s": 420
+  },
+  "progress_milestones": [
+    "stage_prewash",
+    "stage_swap",
+    "stage_rinse",
+    "stage_cut",
+    "released"
+  ]
+}

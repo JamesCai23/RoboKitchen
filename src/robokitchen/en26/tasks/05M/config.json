@@ -1,0 +1,19 @@
+{
+  "task_id": "05M",
+  "title": "Separate hand-wash and machine-wash items",
+  "kitchen": "05",
+  "budget": {
+    "status": "pilot",
+    "simulation_s": 600,
+    "inference_s": 900,
+    "timed_path_s": {},
+    "estimated_other_work_s": 240
+  },
+  "progress_milestones": [
+    "stage_wash",
+    "stage_invert",
+    "stage_load",
+    "stage_wash_cycle",
+    "released"
+  ]
+}

@@ -18,7 +18,7 @@ robokitchen-en show 03C4 --recipe
 python -m robokitchen.english.cook.worker --keys 01C1 03C4 07C1 --check-only
 ```
 
-The [pinned dataset](https://huggingface.co/datasets/JamesCai678/RoboKitchen/tree/6e01beb6c121cb3f59d7818a1535ca451759d428) checks manifest SHA-256 `808867fd2aff04d4cfb5aeb8dd619cb9ac23c41c51700044db541119afb9887d`. The payload has 1,661 inventoried files. Set `ROBOKITCHEN_ASSETS` to its root when using a separate copy. Run `robokitchen-en check --assets "$ROBOKITCHEN_ASSETS"` to check every file and the task references.
+The [pinned dataset](https://huggingface.co/datasets/JamesCai678/RoboKitchen/tree/e9b755eb35ff4cffeb06d8ec42eae2df8e06c41b) checks manifest SHA-256 `53b9c788a544f2463a70ffa0cbc505ea1ddbe5b0b8779b5f8314f5da856b069b`. The payload has 1,681 inventoried files. Set `ROBOKITCHEN_ASSETS` to its root when using a separate copy. Run `robokitchen-en check --assets "$ROBOKITCHEN_ASSETS"` to check every file and the task references.
 
 English IDs have a stable numeric alias. In each kitchen, `16` through `20` map to `C1` through `C5`, and `21`, `22`, `23` map to `P`, `M`, `E`. The earlier robot IDs and the optional meal suite retain their original meanings. In particular, the previous CPU service fixtures and the English operations use separate registries. Keep the edition with each result. The original robot action schema is unchanged.
 

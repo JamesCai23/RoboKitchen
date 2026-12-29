@@ -1,0 +1,19 @@
+{
+  "task_id": "09E",
+  "title": "Portion chunky soup with a ladle",
+  "kitchen": "09",
+  "budget": {
+    "status": "pilot",
+    "simulation_s": 600,
+    "inference_s": 900,
+    "timed_path_s": {},
+    "estimated_other_work_s": 240
+  },
+  "progress_milestones": [
+    "stage_stir",
+    "stage_dip",
+    "stage_served",
+    "stage_wash",
+    "released"
+  ]
+}

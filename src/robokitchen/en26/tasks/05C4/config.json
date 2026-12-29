@@ -1,0 +1,24 @@
+{
+  "task_id": "05C4",
+  "title": "Pan-seared steaks with two-mushroom sauce",
+  "kitchen": "05",
+  "budget": {
+    "status": "pilot",
+    "simulation_s": 2520,
+    "inference_s": 1800,
+    "timed_path_s": {
+      "first_face": 90,
+      "second_face": 90,
+      "rest": 300
+    },
+    "estimated_other_work_s": 960
+  },
+  "progress_milestones": [
+    "preparation",
+    "transformation",
+    "served"
+  ],
+  "public_edits": {
+    "for oblique slices. Transfer to plates.": "to cut each steak into seven slices. Serve one sliced steak per plate."
+  }
+}

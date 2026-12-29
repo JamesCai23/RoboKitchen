@@ -1,0 +1,20 @@
+{
+  "task_id": "10P",
+  "title": "Prepare chilled pear and cucumber portions",
+  "kitchen": "10",
+  "budget": {
+    "status": "pilot",
+    "simulation_s": 960,
+    "inference_s": 900,
+    "timed_path_s": {},
+    "estimated_other_work_s": 420
+  },
+  "progress_milestones": [
+    "stage_retrieve",
+    "stage_tare",
+    "stage_wash",
+    "stage_portion",
+    "stage_weigh",
+    "released"
+  ]
+}

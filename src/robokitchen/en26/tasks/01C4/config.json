@@ -1,0 +1,19 @@
+{
+  "task_id": "01C4",
+  "title": "Glazed carrot rounds without butter",
+  "kitchen": "01",
+  "budget": {
+    "status": "pilot",
+    "simulation_s": 1320,
+    "inference_s": 1200,
+    "timed_path_s": {
+      "simmer": 600
+    },
+    "estimated_other_work_s": 300
+  },
+  "progress_milestones": [
+    "preparation",
+    "transformation",
+    "served"
+  ]
+}

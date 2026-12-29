@@ -1,0 +1,3719 @@
+{
+  "01C1": {
+    "revision": "eggs105",
+    "brief": {
+      "goal": "Soft scrambled eggs",
+      "start": "Two uncracked eggs, dairy, butter and a clean cool pan. Toast is separate.",
+      "batch": "one two-egg batch",
+      "ingredients": [
+        {
+          "name": "egg",
+          "quantity": 2.0,
+          "unit": "count"
+        },
+        {
+          "name": "single cream",
+          "quantity": 6.0,
+          "unit": "tbsp"
+        },
+        {
+          "name": "toast",
+          "quantity": 1.0,
+          "unit": "slice",
+          "estimated": true
+        },
+        {
+          "name": "butter",
+          "quantity": 8.0,
+          "unit": "g",
+          "estimated": true
+        },
+        {
+          "name": "salt",
+          "quantity": 0.4,
+          "unit": "g",
+          "estimated": true
+        },
+        {
+          "name": "black pepper",
+          "quantity": 0.2,
+          "unit": "g",
+          "estimated": true
+        }
+      ]
+    }
+  },
+  "01C2": {
+    "revision": "curry106",
+    "brief": {
+      "goal": "Thai green chicken curry from scratch",
+      "start": "A bowl of sliced lemongrass pre-soaked in lime juice, separate remaining paste ingredients, raw chicken and vegetables. No premade curry paste.",
+      "batch": "4 bowls",
+      "ingredients": [
+        {
+          "name": "lemongrass",
+          "quantity": 1.0,
+          "unit": "count",
+          "preparation": "already combined at reset in one pre-soaked lot"
+        },
+        {
+          "name": "lime juice",
+          "quantity": 1.0,
+          "unit": "tbsp",
+          "preparation": "already combined at reset in one pre-soaked lot"
+        },
+        {
+          "name": "green chilli",
+          "quantity": 6.0,
+          "unit": "count"
+        },
+        {
+          "name": "shallot",
+          "quantity": 5.0,
+          "unit": "count"
+        },
+        {
+          "name": "galangal",
+          "quantity": 3.0,
+          "unit": "cm"
+        },
+        {
+          "name": "coriander stalk",
+          "quantity": 2.0,
+          "unit": "tbsp"
+        },
+        {
+          "name": "shrimp paste",
+          "quantity": 1.0,
+          "unit": "tsp"
+        },
+        {
+          "name": "coconut milk",
+          "quantity": 800.0,
+          "unit": "g"
+        },
+        {
+          "name": "green paste",
+          "quantity": 2.0,
+          "unit": "tbsp",
+          "preparation": "intermediate from this preparation only"
+        },
+        {
+          "name": "chicken",
+          "quantity": 500.0,
+          "unit": "g"
+        },
+        {
+          "name": "chicken stock",
+          "quantity": 100.0,
+          "unit": "ml"
+        },
+        {
+          "name": "lime leaf",
+          "quantity": 4.0,
+          "unit": "count"
+        },
+        {
+          "name": "green bean",
+          "quantity": 50.0,
+          "unit": "g"
+        },
+        {
+          "name": "aubergine",
+          "quantity": 100.0,
+          "unit": "g"
+        },
+        {
+          "name": "lime wedge",
+          "quantity": 4.0,
+          "unit": "count",
+          "estimated": true
+        },
+        {
+          "name": "cooked rice",
+          "quantity": 400.0,
+          "unit": "g",
+          "estimated": true
+        },
+        {
+          "name": "onion ice water",
+          "quantity": 120.0,
+          "unit": "ml",
+          "estimated": true
+        },
+        {
+          "name": "cumin seed",
+          "quantity": 0.5,
+          "unit": "tsp"
+        },
+        {
+          "name": "vegetable oil",
+          "quantity": 2.0,
+          "unit": "tbsp"
+        },
+        {
+          "name": "fish sauce",
+          "quantity": 1.5,
+          "unit": "tbsp"
+        },
+        {
+          "name": "palm sugar",
+          "quantity": 2.0,
+          "unit": "tsp"
+        },
+        {
+          "name": "coriander garnish",
+          "quantity": 5.0,
+          "unit": "g",
+          "estimated": true
+        },
+        {
+          "name": "red chilli",
+          "quantity": 1.0,
+          "unit": "count"
+        },
+        {
+          "name": "spring onion",
+          "quantity": 1.0,
+          "unit": "count"
+        },
+        {
+          "name": "garlic clove",
+          "quantity": 4.0,
+          "unit": "count"
+        },
+        {
+          "name": "peppercorn",
+          "quantity": 1.0,
+          "unit": "tsp"
+        },
+        {
+          "name": "coriander seed",
+          "quantity": 1.0,
+          "unit": "tsp"
+        },
+        {
+          "name": "coriander leaf",
+          "quantity": 1.0,
+          "unit": "tbsp"
+        },
+        {
+          "name": "basil",
+          "quantity": 8.0,
+          "unit": "g",
+          "estimated": true
+        }
+      ]
+    }
+  },
+  "01C3": {
+    "revision": "prawn116",
+    "brief": {
+      "goal": "Garlic butter shrimp",
+      "start": "Fourteen raw peeled shrimp with dorsal veins, tails intact. Start outside an empty pan with separate garlic, washing ingredients, seasonings and garnish.",
+      "batch": "14 tail-on shrimp with lemon",
+      "ingredients": [
+        {
+          "name": "shrimp",
+          "quantity": 14.0,
+          "unit": "count"
+        },
+        {
+          "name": "cake flour",
+          "quantity": 1.0,
+          "unit": "tbsp"
+        },
+        {
+          "name": "salted butter",
+          "quantity": 10.0,
+          "unit": "g"
+        },
+        {
+          "name": "wash potato starch",
+          "quantity": 0.5,
+          "unit": "tbsp"
+        },
+        {
+          "name": "lemon",
+          "quantity": 1.0,
+          "unit": "wedge"
+        },
+        {
+          "name": "garlic",
+          "quantity": 1.0,
+          "unit": "clove"
+        },
+        {
+          "name": "olive oil",
+          "quantity": 1.0,
+          "unit": "tbsp"
+        },
+        {
+          "name": "parsley",
+          "quantity": 1.0,
+          "unit": "tbsp"
+        },
+        {
+          "name": "wash salt",
+          "quantity": 0.5,
+          "unit": "tsp"
+        },
+        {
+          "name": "sake",
+          "quantity": 1.0,
+          "unit": "tbsp"
+        },
+        {
+          "name": "marinade salt",
+          "quantity": 0.333333,
+          "unit": "tsp"
+        },
+        {
+          "name": "black pepper",
+          "quantity": 0.25,
+          "unit": "g",
+          "estimated": true
+        }
+      ]
+    }
+  },
+  "01C4": {
+    "revision": "glaze107",
+    "brief": {
+      "goal": "Glazed carrot rounds without butter",
+      "start": "An unpeeled half carrot and separate water, sugar, salt and consommé. No glaze at reset.",
+      "batch": "One 100 g carrot portion, glazed and served",
+      "ingredients": [
+        {
+          "name": "carrot",
+          "quantity": 100.0,
+          "unit": "g"
+        },
+        {
+          "name": "water",
+          "quantity": 100.0,
+          "unit": "ml"
+        },
+        {
+          "name": "herb sprig",
+          "quantity": 1.0,
+          "unit": "sprig",
+          "estimated": true
+        },
+        {
+          "name": "sugar",
+          "quantity": 0.5,
+          "unit": "tbsp"
+        },
+        {
+          "name": "salt",
+          "quantity": 1.0,
+          "unit": "pinch"
+        },
+        {
+          "name": "consomme",
+          "quantity": 0.25,
+          "unit": "tsp"
+        }
+      ]
+    }
+  },
+  "01C5": {
+    "revision": "falafel114",
+    "brief": {
+      "goal": "Falafel burgers",
+      "start": "Drained unprocessed chickpeas, whole onion and four unfilled pittas.",
+      "batch": "4 burgers",
+      "ingredients": [
+        {
+          "name": "canned chickpeas",
+          "quantity": 400.0,
+          "unit": "g"
+        },
+        {
+          "name": "red onion",
+          "quantity": 1.0,
+          "unit": "count"
+        },
+        {
+          "name": "parsley",
+          "quantity": 8.0,
+          "unit": "g",
+          "estimated": true
+        },
+        {
+          "name": "plain flour",
+          "quantity": 2.0,
+          "unit": "tbsp"
+        },
+        {
+          "name": "pitta",
+          "quantity": 4.0,
+          "unit": "count",
+          "estimated": true
+        },
+        {
+          "name": "salad",
+          "quantity": 100.0,
+          "unit": "g",
+          "estimated": true
+        },
+        {
+          "name": "cucumber",
+          "quantity": 80.0,
+          "unit": "g",
+          "estimated": true
+        },
+        {
+          "name": "green olives",
+          "quantity": 40.0,
+          "unit": "g",
+          "estimated": true
+        },
+        {
+          "name": "hummus",
+          "quantity": 80.0,
+          "unit": "g",
+          "estimated": true
+        },
+        {
+          "name": "cumin",
+          "quantity": 1.0,
+          "unit": "tsp"
+        },
+        {
+          "name": "coriander",
+          "quantity": 1.0,
+          "unit": "tsp"
+        },
+        {
+          "name": "harissa",
+          "quantity": 0.5,
+          "unit": "tsp"
+        },
+        {
+          "name": "sunflower oil",
+          "quantity": 2.0,
+          "unit": "tbsp"
+        },
+        {
+          "name": "tomato salsa",
+          "quantity": 200.0,
+          "unit": "g"
+        },
+        {
+          "name": "salt",
+          "quantity": 0.4,
+          "unit": "g",
+          "estimated": true
+        },
+        {
+          "name": "garlic clove",
+          "quantity": 1.0,
+          "unit": "count"
+        }
+      ]
+    }
+  },
+  "01E": {
+    "revision": "parcel107",
+    "brief": {
+      "goal": "Unload the bag without cracking eggs or crushing the loaf. Seat all eggs in the fridge tray, arrange the tomatoes in a shallow bowl and stow the bread and folded bag separately.",
+      "start": "A reusable bag holds six eggs, four tomatoes and one soft loaf. The fridge shelf and bread bin are clear."
+    }
+  },
+  "01M": {
+    "revision": "sink8",
+    "brief": {
+      "goal": "Recover all eight mushrooms and restore drainage without overflowing the sink. Leave the tap off and the produce draining in a colander.",
+      "start": "A running tap, a partly blocked basket strainer and eight button mushrooms in the basin."
+    }
+  },
+  "01P": {
+    "revision": "slice107",
+    "brief": {
+      "goal": "Prepare at least 12 intact rounds for the griddle and 8 long batons for a salad. Keep the two cuts separate, weigh both tubs and put the knife away clean.",
+      "start": "Two whole courgettes, a clean board, a chef's knife, a scale and two labelled tubs."
+    }
+  },
+  "02C1": {
+    "revision": "rice114",
+    "brief": {
+      "goal": "Chicken and chorizo jambalaya",
+      "start": "Two raw chicken breasts, uncut pepper and sausage, dry rice.",
+      "batch": "4 servings",
+      "ingredients": [
+        {
+          "name": "chicken breast",
+          "quantity": 2.0,
+          "unit": "count"
+        },
+        {
+          "name": "onion",
+          "quantity": 1.0,
+          "unit": "count"
+        },
+        {
+          "name": "red pepper",
+          "quantity": 1.0,
+          "unit": "count"
+        },
+        {
+          "name": "chorizo",
+          "quantity": 75.0,
+          "unit": "g"
+        },
+        {
+          "name": "long grain rice",
+          "quantity": 250.0,
+          "unit": "g"
+        },
+        {
+          "name": "plum tomatoes",
+          "quantity": 400.0,
+          "unit": "g"
+        },
+        {
+          "name": "chicken stock",
+          "quantity": 350.0,
+          "unit": "ml"
+        },
+        {
+          "name": "olive oil",
+          "quantity": 1.0,
+          "unit": "tbsp"
+        },
+        {
+          "name": "garlic clove",
+          "quantity": 2.0,
+          "unit": "count"
+        },
+        {
+          "name": "cajun seasoning",
+          "quantity": 1.0,
+          "unit": "tbsp"
+        }
+      ]
+    }
+  },
+  "02C2": {
+    "revision": "ramen125",
+    "brief": {
+      "goal": "Tofu and mushroom ramen",
+      "start": "Dry mushrooms, broth inputs, uncooked noodles and uncoated tofu.",
+      "batch": "2 bowls",
+      "ingredients": [
+        {
+          "name": "dried shiitake",
+          "quantity": 15.0,
+          "unit": "g"
+        },
+        {
+          "name": "vegan stock",
+          "quantity": 1000.0,
+          "unit": "ml"
+        },
+        {
+          "name": "firm tofu",
+          "quantity": 200.0,
+          "unit": "g"
+        },
+        {
+          "name": "cornflour",
+          "quantity": 1.0,
+          "unit": "tbsp"
+        },
+        {
+          "name": "ramen",
+          "quantity": 100.0,
+          "unit": "g"
+        },
+        {
+          "name": "pak choi",
+          "quantity": 1.0,
+          "unit": "count"
+        },
+        {
+          "name": "spring onion",
+          "quantity": 2.0,
+          "unit": "count"
+        },
+        {
+          "name": "beansprouts",
+          "quantity": 25.0,
+          "unit": "g"
+        },
+        {
+          "name": "carrot",
+          "quantity": 1.0,
+          "unit": "count"
+        },
+        {
+          "name": "noodle water",
+          "quantity": 600.0,
+          "unit": "ml",
+          "estimated": true
+        },
+        {
+          "name": "crushed peanuts",
+          "quantity": 10.0,
+          "unit": "g",
+          "estimated": true
+        },
+        {
+          "name": "white miso",
+          "quantity": 1.5,
+          "unit": "tbsp"
+        },
+        {
+          "name": "sesame paste",
+          "quantity": 1.0,
+          "unit": "tbsp"
+        },
+        {
+          "name": "soy sauce",
+          "quantity": 2.0,
+          "unit": "tbsp"
+        },
+        {
+          "name": "sunflower oil",
+          "quantity": 1.0,
+          "unit": "tbsp"
+        },
+        {
+          "name": "sesame oil",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "estimated": true
+        },
+        {
+          "name": "chopped coriander",
+          "quantity": 4.0,
+          "unit": "g",
+          "estimated": true
+        },
+        {
+          "name": "garlic clove",
+          "quantity": 2.0,
+          "unit": "count"
+        },
+        {
+          "name": "ginger",
+          "quantity": 15.0,
+          "unit": "g",
+          "estimated": true
+        }
+      ]
+    }
+  },
+  "02C3": {
+    "revision": "cakes105",
+    "brief": {
+      "goal": "Fish cakes with tartare sauce",
+      "start": "Raw cod, potatoes, unmixed sauce and separate breading materials.",
+      "batch": "4 cakes",
+      "ingredients": [
+        {
+          "name": "mayonnaise",
+          "quantity": 125.0,
+          "unit": "ml"
+        },
+        {
+          "name": "shallot",
+          "quantity": 1.0,
+          "unit": "count"
+        },
+        {
+          "name": "cod",
+          "quantity": 450.0,
+          "unit": "g"
+        },
+        {
+          "name": "bay leaf",
+          "quantity": 2.0,
+          "unit": "count"
+        },
+        {
+          "name": "milk",
+          "quantity": 150.0,
+          "unit": "ml"
+        },
+        {
+          "name": "potato",
+          "quantity": 350.0,
+          "unit": "g"
+        },
+        {
+          "name": "mash parsley",
+          "quantity": 1.0,
+          "unit": "tbsp"
+        },
+        {
+          "name": "chives",
+          "quantity": 1.0,
+          "unit": "tbsp"
+        },
+        {
+          "name": "egg",
+          "quantity": 1.0,
+          "unit": "count"
+        },
+        {
+          "name": "flour",
+          "quantity": 15.0,
+          "unit": "g",
+          "estimated": true
+        },
+        {
+          "name": "breadcrumbs",
+          "quantity": 85.0,
+          "unit": "g"
+        },
+        {
+          "name": "lemon wedge",
+          "quantity": 4.0,
+          "unit": "count",
+          "estimated": true
+        },
+        {
+          "name": "poach water",
+          "quantity": 150.0,
+          "unit": "ml"
+        },
+        {
+          "name": "watercress",
+          "quantity": 35.0,
+          "unit": "g",
+          "estimated": true
+        },
+        {
+          "name": "potato water",
+          "quantity": 650.0,
+          "unit": "ml",
+          "estimated": true
+        },
+        {
+          "name": "capers",
+          "quantity": 1.0,
+          "unit": "tbsp"
+        },
+        {
+          "name": "horseradish",
+          "quantity": 1.0,
+          "unit": "tsp"
+        },
+        {
+          "name": "dijon mustard",
+          "quantity": 1.0,
+          "unit": "tsp"
+        },
+        {
+          "name": "sauce parsley",
+          "quantity": 1.0,
+          "unit": "tsp"
+        },
+        {
+          "name": "lemon zest",
+          "quantity": 0.5,
+          "unit": "tsp"
+        },
+        {
+          "name": "sunflower oil",
+          "quantity": 3.5,
+          "unit": "tbsp"
+        },
+        {
+          "name": "salt",
+          "quantity": 0.5,
+          "unit": "g",
+          "estimated": true
+        },
+        {
+          "name": "black pepper",
+          "quantity": 0.2,
+          "unit": "g",
+          "estimated": true
+        }
+      ]
+    }
+  },
+  "02C4": {
+    "revision": "pasta85",
+    "brief": {
+      "goal": "One-pan spaghetti with mince, courgette and shimeji",
+      "start": "Dry full-length spaghetti, raw mixed mince, half courgette, attached shimeji, whole garlic clove and separate sauce components.",
+      "batch": "Two servings from one pan",
+      "ingredients": [
+        {
+          "name": "dry spaghetti",
+          "quantity": 160.0,
+          "unit": "g"
+        },
+        {
+          "name": "beef pork mince",
+          "quantity": 150.0,
+          "unit": "g"
+        },
+        {
+          "name": "courgette",
+          "quantity": 0.5,
+          "unit": "count"
+        },
+        {
+          "name": "shimeji",
+          "quantity": 50.0,
+          "unit": "g"
+        },
+        {
+          "name": "water",
+          "quantity": 500.0,
+          "unit": "ml"
+        },
+        {
+          "name": "grated cheese",
+          "quantity": 10.0,
+          "unit": "g",
+          "estimated": true
+        },
+        {
+          "name": "garlic",
+          "quantity": 1.0,
+          "unit": "clove"
+        },
+        {
+          "name": "olive oil",
+          "quantity": 1.0,
+          "unit": "tbsp"
+        },
+        {
+          "name": "ketchup",
+          "quantity": 6.0,
+          "unit": "tbsp"
+        },
+        {
+          "name": "consomme",
+          "quantity": 1.0,
+          "unit": "tsp"
+        },
+        {
+          "name": "salt",
+          "quantity": 0.333333,
+          "unit": "tsp"
+        },
+        {
+          "name": "pepper",
+          "quantity": 0.25,
+          "unit": "g",
+          "estimated": true
+        },
+        {
+          "name": "parsley",
+          "quantity": 2.0,
+          "unit": "g",
+          "estimated": true
+        }
+      ]
+    }
+  },
+  "02C5": {
+    "revision": "lemon104",
+    "brief": {
+      "goal": "Lemon curd",
+      "start": "Whole lemons, eggs, solid butter, empty sieve and jar.",
+      "batch": "one 200 g jar",
+      "ingredients": [
+        {
+          "name": "lemon",
+          "quantity": 2.0,
+          "unit": "count"
+        },
+        {
+          "name": "egg",
+          "quantity": 2.0,
+          "unit": "count"
+        },
+        {
+          "name": "bath water",
+          "quantity": 500.0,
+          "unit": "ml",
+          "estimated": true
+        },
+        {
+          "name": "toast",
+          "quantity": 1.0,
+          "unit": "slice",
+          "estimated": true
+        },
+        {
+          "name": "caster sugar",
+          "quantity": 100.0,
+          "unit": "g"
+        },
+        {
+          "name": "butter",
+          "quantity": 50.0,
+          "unit": "g"
+        }
+      ]
+    }
+  },
+  "02E": {
+    "revision": "peel104",
+    "brief": {
+      "goal": "Supply 12 thick rounds for the lower tray and 16 thin batons for the upper tray. Keep peelings separate and account for usable offcuts.",
+      "start": "Two whole carrots totalling about 300 g, a peeler, a knife and two empty steamer trays."
+    }
+  },
+  "02M": {
+    "revision": "basin103",
+    "brief": {
+      "goal": "Clean the jug and funnel, restore unrestricted flow through the fitted screen and leave both tools drained in separate slots.",
+      "start": "A jug has sticky residue. A removable funnel screen holds pulp. One drying slot is already occupied."
+    }
+  },
+  "02P": {
+    "revision": "flow102",
+    "brief": {
+      "goal": "Configure each pot for steaming at its marked fill level. Water must stay below each insert and both lids must seat without rocking.",
+      "start": "Two empty pots with different diameters, mismatched lids, two inserts and a graduated jug."
+    }
+  },
+  "03C1": {
+    "revision": "tofu110",
+    "brief": {
+      "goal": "Beef, onion and tofu simmered in mentsuyu",
+      "start": "Raw sliced beef, one uncut block of firm tofu, half an onion and an empty pan.",
+      "batch": "Eight tofu blocks and 150 g sliced beef for two",
+      "ingredients": [
+        {
+          "name": "thin beef",
+          "quantity": 150.0,
+          "unit": "g"
+        },
+        {
+          "name": "firm tofu",
+          "quantity": 300.0,
+          "unit": "g"
+        },
+        {
+          "name": "onion",
+          "quantity": 100.0,
+          "unit": "g"
+        },
+        {
+          "name": "water",
+          "quantity": 150.0,
+          "unit": "ml"
+        },
+        {
+          "name": "oil",
+          "quantity": 0.5,
+          "unit": "tbsp"
+        },
+        {
+          "name": "sake",
+          "quantity": 1.0,
+          "unit": "tbsp"
+        },
+        {
+          "name": "sugar",
+          "quantity": 0.5,
+          "unit": "tbsp"
+        },
+        {
+          "name": "triple concentrate mentsuyu",
+          "quantity": 2.0,
+          "unit": "tbsp"
+        }
+      ]
+    }
+  },
+  "03C2": {
+    "revision": "toast107",
+    "brief": {
+      "goal": "Peanut butter stuffed French toast",
+      "start": "Unsliced bread, two separate spreads, uncracked eggs and a cool pan.",
+      "batch": "1 sandwich with four bread slices, peanut butter and red jam",
+      "ingredients": [
+        {
+          "name": "white loaf",
+          "quantity": 200.0,
+          "unit": "g"
+        },
+        {
+          "name": "egg",
+          "quantity": 2,
+          "unit": "count"
+        },
+        {
+          "name": "whole milk",
+          "quantity": 12.5,
+          "unit": "ml"
+        },
+        {
+          "name": "red jam",
+          "quantity": 20.0,
+          "unit": "g",
+          "estimated": true
+        },
+        {
+          "name": "peanut butter",
+          "quantity": 1.0,
+          "unit": "tbsp"
+        },
+        {
+          "name": "sugar",
+          "quantity": 0.25,
+          "unit": "tbsp"
+        },
+        {
+          "name": "cinnamon",
+          "quantity": 0.1,
+          "unit": "g",
+          "estimated": true
+        },
+        {
+          "name": "vanilla extract",
+          "quantity": 0.25,
+          "unit": "tsp"
+        },
+        {
+          "name": "vegetable oil",
+          "quantity": 1.0,
+          "unit": "tbsp"
+        },
+        {
+          "name": "condensed milk",
+          "quantity": 1.25,
+          "unit": "tbsp"
+        },
+        {
+          "name": "salt",
+          "quantity": 0.1,
+          "unit": "g",
+          "estimated": true
+        }
+      ]
+    }
+  },
+  "03C3": {
+    "revision": "shak108",
+    "brief": {
+      "goal": "Shakshuka",
+      "start": "Uncooked aromatics, unbroken eggs and unheated tomatoes.",
+      "batch": "2 servings",
+      "ingredients": [
+        {
+          "name": "red onion",
+          "quantity": 2.0,
+          "unit": "count"
+        },
+        {
+          "name": "cherry tomato can",
+          "quantity": 2.0,
+          "unit": "count"
+        },
+        {
+          "name": "egg",
+          "quantity": 4.0,
+          "unit": "count"
+        },
+        {
+          "name": "bread slice",
+          "quantity": 4.0,
+          "unit": "count",
+          "estimated": true
+        },
+        {
+          "name": "olive oil",
+          "quantity": 1.0,
+          "unit": "tbsp"
+        },
+        {
+          "name": "red chilli",
+          "quantity": 1.0,
+          "unit": "count"
+        },
+        {
+          "name": "coriander",
+          "quantity": 12.0,
+          "unit": "g",
+          "estimated": true
+        },
+        {
+          "name": "caster sugar",
+          "quantity": 1.0,
+          "unit": "tsp"
+        },
+        {
+          "name": "salt",
+          "quantity": 1.0,
+          "unit": "g",
+          "estimated": true
+        },
+        {
+          "name": "black pepper",
+          "quantity": 0.3,
+          "unit": "g",
+          "estimated": true
+        },
+        {
+          "name": "garlic clove",
+          "quantity": 1.0,
+          "unit": "count"
+        }
+      ]
+    }
+  },
+  "03C4": {
+    "revision": "oven107",
+    "brief": {
+      "goal": "Oven-baked salmon fillets",
+      "start": "Four separate RAW skinless salmon fillets outside an EMPTY white baking dish. No oil, seasoning, precooking or initial doneness. Prepared sides are separate.",
+      "batch": "4 fillets",
+      "ingredients": [
+        {
+          "name": "salmon fillet",
+          "quantity": 4.0,
+          "unit": "count"
+        },
+        {
+          "name": "herbs",
+          "quantity": 5.0,
+          "unit": "g",
+          "estimated": true
+        },
+        {
+          "name": "lemon slice",
+          "quantity": 4.0,
+          "unit": "count",
+          "estimated": true
+        },
+        {
+          "name": "steamed broccoli",
+          "quantity": 4.0,
+          "unit": "count",
+          "estimated": true
+        },
+        {
+          "name": "olive oil",
+          "quantity": 1.0,
+          "unit": "tbsp"
+        },
+        {
+          "name": "salt",
+          "quantity": 1.0,
+          "unit": "g",
+          "estimated": true
+        },
+        {
+          "name": "black pepper",
+          "quantity": 0.3,
+          "unit": "g",
+          "estimated": true
+        }
+      ]
+    }
+  },
+  "03C5": {
+    "revision": "apple110",
+    "brief": {
+      "goal": "Apple crumble",
+      "start": "Unpeeled apples, cold solid butter, loose flour and sugar.",
+      "batch": "4 servings",
+      "ingredients": [
+        {
+          "name": "bramley apple",
+          "quantity": 575.0,
+          "unit": "g"
+        },
+        {
+          "name": "plain flour",
+          "quantity": 175.0,
+          "unit": "g"
+        },
+        {
+          "name": "rolled oats",
+          "quantity": 1.0,
+          "unit": "tbsp"
+        },
+        {
+          "name": "double cream",
+          "quantity": 100.0,
+          "unit": "ml",
+          "estimated": true
+        },
+        {
+          "name": "apple caster sugar",
+          "quantity": 2.0,
+          "unit": "tbsp"
+        },
+        {
+          "name": "crumb caster sugar",
+          "quantity": 110.0,
+          "unit": "g"
+        },
+        {
+          "name": "butter",
+          "quantity": 110.0,
+          "unit": "g"
+        },
+        {
+          "name": "salt",
+          "quantity": 0.5,
+          "unit": "g",
+          "estimated": true
+        }
+      ]
+    }
+  },
+  "03E": {
+    "revision": "squash104",
+    "brief": {
+      "goal": "Remove the seed mass and hard stem. Supply two trays of six skin-on wedges each. Keep their total edible weights within ten percent of each other.",
+      "start": "A 600 g squash half with seeds and rind, a scoop, a knife and a pair of trays."
+    }
+  },
+  "03M": {
+    "revision": "rinse115",
+    "brief": {
+      "goal": "Clear the filter and restore the spray path to the dishes. Start a closed-door wash with the filter locked and bowls individually exposed.",
+      "start": "The filter holds scraps, a long ladle blocks the lower spray arm and deep bowls are nested in the rack."
+    }
+  },
+  "03P": {
+    "revision": "green106",
+    "brief": {
+      "goal": "Prepare two separate orders with at least eight clean leaves each. Keep rinse water out of the finished containers and leave the spinner empty.",
+      "start": "Two heads of lettuce, gritty outer leaves, a disassembled salad spinner and two dry containers."
+    }
+  },
+  "04C1": {
+    "revision": "tofu119",
+    "brief": {
+      "goal": "Cheese-filled tofu wrapped in nori",
+      "start": "One moist intact block of firm tofu, two cheese slices and one flat sheet of nori.",
+      "batch": "Four wrapped tofu steaks",
+      "ingredients": [
+        {
+          "name": "firm tofu",
+          "quantity": 300.0,
+          "unit": "g"
+        },
+        {
+          "name": "melting cheese",
+          "quantity": 2.0,
+          "unit": "slice"
+        },
+        {
+          "name": "nori",
+          "quantity": 1.0,
+          "unit": "sheet"
+        },
+        {
+          "name": "potato starch",
+          "quantity": 8.0,
+          "unit": "g",
+          "estimated": true
+        },
+        {
+          "name": "vegetable oil",
+          "quantity": 1.0,
+          "unit": "tbsp"
+        },
+        {
+          "name": "sake",
+          "quantity": 0.5,
+          "unit": "tbsp"
+        },
+        {
+          "name": "mirin",
+          "quantity": 1.0,
+          "unit": "tbsp"
+        },
+        {
+          "name": "soy sauce",
+          "quantity": 1.0,
+          "unit": "tbsp"
+        }
+      ]
+    }
+  },
+  "04C2": {
+    "revision": "cook111",
+    "brief": {
+      "goal": "Flourless banana and egg pancakes",
+      "start": "Two unpeeled bananas, two uncracked eggs, separate oil, icing sugar and mint.",
+      "batch": "One full batch from two bananas and two eggs",
+      "ingredients": [
+        {
+          "name": "banana",
+          "quantity": 2.0,
+          "unit": "count"
+        },
+        {
+          "name": "egg",
+          "quantity": 2.0,
+          "unit": "count"
+        },
+        {
+          "name": "mint",
+          "quantity": 1.0,
+          "unit": "sprig",
+          "estimated": true
+        },
+        {
+          "name": "vegetable oil",
+          "quantity": 1.0,
+          "unit": "tbsp"
+        },
+        {
+          "name": "icing sugar",
+          "quantity": 3.0,
+          "unit": "g",
+          "estimated": true
+        }
+      ]
+    }
+  },
+  "04C3": {
+    "revision": "shiso105",
+    "brief": {
+      "goal": "Pan-seared aubergine pockets with pork and shiso",
+      "start": "Three intact aubergines, loose raw pork mince, uncut leaves and leek. No pre-filled pocket.",
+      "batch": "Six filled aubergine halves",
+      "ingredients": [
+        {
+          "name": "pork mince",
+          "quantity": 100.0,
+          "unit": "g"
+        },
+        {
+          "name": "aubergine",
+          "quantity": 3.0,
+          "unit": "count"
+        },
+        {
+          "name": "shiso",
+          "quantity": 4.0,
+          "unit": "leaf"
+        },
+        {
+          "name": "long onion",
+          "quantity": 0.5,
+          "unit": "stalk"
+        },
+        {
+          "name": "potato starch",
+          "quantity": 6.0,
+          "unit": "g",
+          "estimated": true
+        },
+        {
+          "name": "vegetable oil",
+          "quantity": 1.5,
+          "unit": "tbsp"
+        },
+        {
+          "name": "sake",
+          "quantity": 2.0,
+          "unit": "tbsp"
+        },
+        {
+          "name": "sugar",
+          "quantity": 1.0,
+          "unit": "tbsp"
+        },
+        {
+          "name": "soy sauce",
+          "quantity": 2.0,
+          "unit": "tbsp"
+        },
+        {
+          "name": "grated ginger",
+          "quantity": 0.5,
+          "unit": "tsp"
+        },
+        {
+          "name": "salt",
+          "quantity": 0.6,
+          "unit": "g",
+          "estimated": true
+        },
+        {
+          "name": "black pepper",
+          "quantity": 0.2,
+          "unit": "g",
+          "estimated": true
+        }
+      ]
+    }
+  },
+  "04C4": {
+    "revision": "cream110",
+    "brief": {
+      "goal": "Creamy mushroom tagliatelle",
+      "start": "Uncooked pasta, mushrooms, wine and separate dairy.",
+      "batch": "4 bowls",
+      "ingredients": [
+        {
+          "name": "butter",
+          "quantity": 1.0,
+          "unit": "tbsp"
+        },
+        {
+          "name": "onion",
+          "quantity": 1.0,
+          "unit": "count"
+        },
+        {
+          "name": "chestnut mushroom",
+          "quantity": 250.0,
+          "unit": "g"
+        },
+        {
+          "name": "double cream",
+          "quantity": 200.0,
+          "unit": "ml"
+        },
+        {
+          "name": "tagliatelle",
+          "quantity": 300.0,
+          "unit": "g"
+        },
+        {
+          "name": "pasta water",
+          "quantity": 2000.0,
+          "unit": "ml",
+          "estimated": true
+        },
+        {
+          "name": "mixed leaf salad",
+          "quantity": 100.0,
+          "unit": "g",
+          "estimated": true
+        },
+        {
+          "name": "olive oil",
+          "quantity": 2.0,
+          "unit": "tbsp"
+        },
+        {
+          "name": "dry white wine",
+          "quantity": 100.0,
+          "unit": "ml"
+        },
+        {
+          "name": "lemon",
+          "quantity": 1.0,
+          "unit": "count"
+        },
+        {
+          "name": "parmesan",
+          "quantity": 200.0,
+          "unit": "g"
+        },
+        {
+          "name": "parsley",
+          "quantity": 10.0,
+          "unit": "g",
+          "estimated": true
+        },
+        {
+          "name": "salt",
+          "quantity": 2.0,
+          "unit": "g",
+          "estimated": true
+        },
+        {
+          "name": "black pepper",
+          "quantity": 0.5,
+          "unit": "g",
+          "estimated": true
+        },
+        {
+          "name": "garlic clove",
+          "quantity": 1.0,
+          "unit": "count"
+        }
+      ]
+    }
+  },
+  "04C5": {
+    "revision": "fish110",
+    "brief": {
+      "goal": "Salmon, leek and potato traybake",
+      "start": "Raw fish separate from halved potatoes, unheated leek and sauce ingredients.",
+      "batch": "2 servings",
+      "ingredients": [
+        {
+          "name": "baby potato",
+          "quantity": 250.0,
+          "unit": "g"
+        },
+        {
+          "name": "leek",
+          "quantity": 1.0,
+          "unit": "count"
+        },
+        {
+          "name": "double cream",
+          "quantity": 70.0,
+          "unit": "ml"
+        },
+        {
+          "name": "salmon fillet",
+          "quantity": 2.0,
+          "unit": "count"
+        },
+        {
+          "name": "rocket",
+          "quantity": 40.0,
+          "unit": "g",
+          "estimated": true
+        },
+        {
+          "name": "potato water",
+          "quantity": 750.0,
+          "unit": "ml",
+          "estimated": true
+        },
+        {
+          "name": "sauce water",
+          "quantity": 75.0,
+          "unit": "ml"
+        },
+        {
+          "name": "olive oil",
+          "quantity": 2.0,
+          "unit": "tbsp"
+        },
+        {
+          "name": "capers",
+          "quantity": 1.0,
+          "unit": "tbsp"
+        },
+        {
+          "name": "chives",
+          "quantity": 1.0,
+          "unit": "tbsp"
+        },
+        {
+          "name": "salt",
+          "quantity": 1.0,
+          "unit": "g",
+          "estimated": true
+        },
+        {
+          "name": "black pepper",
+          "quantity": 0.2,
+          "unit": "g",
+          "estimated": true
+        },
+        {
+          "name": "extra capers",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "estimated": true
+        },
+        {
+          "name": "extra chives",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "estimated": true
+        },
+        {
+          "name": "garlic clove",
+          "quantity": 1.0,
+          "unit": "count"
+        }
+      ]
+    }
+  },
+  "04E": {
+    "revision": "peppers103",
+    "brief": {
+      "goal": "Produce at least eight curved strips of each colour. Supply each platter with equal numbers of red and yellow strips, free of seeds and core.",
+      "start": "One whole red and one whole yellow bell pepper with seeds and ribs, two divided platters and a scrap bowl."
+    }
+  },
+  "04M": {
+    "revision": "broth103",
+    "brief": {
+      "goal": "Recover the liquid separately, scrape the plates and stow all four items in the lower rack with clearance for the spray arm and door.",
+      "start": "Three soiled plates, a deep pot containing liquid, a partly loaded lower rack and a food-waste caddy."
+    }
+  },
+  "04P": {
+    "revision": "scale105",
+    "brief": {
+      "goal": "Prepare two 80 g samples within 5 g apiece, one from each pack. Preserve the source labels and return sealed remainders to their original cold shelf.",
+      "start": "Two dated packs of chilled chicken, two unequal sample boxes, matching lids and source labels."
+    }
+  },
+  "05C1": {
+    "revision": "stew110",
+    "brief": {
+      "goal": "Arrabbiata chicken stew with Parmesan dumplings",
+      "start": "Eight raw boneless, skinless chicken thighs, onion, stock and uncombined dumpling ingredients.",
+      "batch": "6 servings with 8 dumplings",
+      "ingredients": [
+        {
+          "name": "onion",
+          "quantity": 1.0,
+          "unit": "count"
+        },
+        {
+          "name": "chicken thigh",
+          "quantity": 8.0,
+          "unit": "count"
+        },
+        {
+          "name": "chicken stock",
+          "quantity": 250.0,
+          "unit": "ml"
+        },
+        {
+          "name": "chopped tomatoes",
+          "quantity": 800.0,
+          "unit": "g"
+        },
+        {
+          "name": "butter",
+          "quantity": 80.0,
+          "unit": "g"
+        },
+        {
+          "name": "self raising flour",
+          "quantity": 150.0,
+          "unit": "g"
+        },
+        {
+          "name": "parmesan",
+          "quantity": 80.0,
+          "unit": "g"
+        },
+        {
+          "name": "milk",
+          "quantity": 50.0,
+          "unit": "ml"
+        },
+        {
+          "name": "olive oil",
+          "quantity": 2.0,
+          "unit": "tbsp"
+        },
+        {
+          "name": "chilli flakes",
+          "quantity": 1.25,
+          "unit": "tsp"
+        },
+        {
+          "name": "tomato pesto",
+          "quantity": 4.0,
+          "unit": "tbsp"
+        },
+        {
+          "name": "thyme sprig",
+          "quantity": 5.0,
+          "unit": "count"
+        },
+        {
+          "name": "sugar",
+          "quantity": 2.0,
+          "unit": "tsp"
+        },
+        {
+          "name": "parsley",
+          "quantity": 10.0,
+          "unit": "g",
+          "estimated": true
+        },
+        {
+          "name": "salt",
+          "quantity": 0.5,
+          "unit": "tsp"
+        },
+        {
+          "name": "black pepper",
+          "quantity": 0.2,
+          "unit": "g",
+          "estimated": true
+        },
+        {
+          "name": "garlic clove",
+          "quantity": 2.0,
+          "unit": "count"
+        }
+      ]
+    }
+  },
+  "05C2": {
+    "revision": "salad108",
+    "brief": {
+      "goal": "Dressed new potato salad",
+      "start": "Raw intact potatoes and separate dressing components.",
+      "batch": "6 servings plus extra",
+      "ingredients": [
+        {
+          "name": "new potato",
+          "quantity": 800.0,
+          "unit": "g"
+        },
+        {
+          "name": "shallot",
+          "quantity": 3.0,
+          "unit": "count"
+        },
+        {
+          "name": "capers",
+          "quantity": 1.0,
+          "unit": "tbsp"
+        },
+        {
+          "name": "cornichon",
+          "quantity": 2.0,
+          "unit": "tbsp"
+        },
+        {
+          "name": "potato water",
+          "quantity": 1200.0,
+          "unit": "ml",
+          "estimated": true
+        },
+        {
+          "name": "mayonnaise",
+          "quantity": 3.0,
+          "unit": "tbsp"
+        },
+        {
+          "name": "olive oil",
+          "quantity": 3.0,
+          "unit": "tbsp"
+        },
+        {
+          "name": "white wine vinegar",
+          "quantity": 1.0,
+          "unit": "tbsp"
+        },
+        {
+          "name": "parsley",
+          "quantity": 10.0,
+          "unit": "g",
+          "estimated": true
+        },
+        {
+          "name": "salt",
+          "quantity": 3.0,
+          "unit": "g",
+          "estimated": true
+        }
+      ]
+    }
+  },
+  "05C3": {
+    "revision": "lentil111",
+    "brief": {
+      "goal": "Spiced carrot and lentil soup",
+      "start": "Dry spices and lentils, unheated grated carrot, stock and milk.",
+      "batch": "4 servings",
+      "ingredients": [
+        {
+          "name": "carrot",
+          "quantity": 600.0,
+          "unit": "g"
+        },
+        {
+          "name": "split red lentils",
+          "quantity": 140.0,
+          "unit": "g"
+        },
+        {
+          "name": "vegetable stock",
+          "quantity": 1000.0,
+          "unit": "ml"
+        },
+        {
+          "name": "milk",
+          "quantity": 125.0,
+          "unit": "ml"
+        },
+        {
+          "name": "plain yogurt",
+          "quantity": 60.0,
+          "unit": "g",
+          "estimated": true
+        },
+        {
+          "name": "naan",
+          "quantity": 4.0,
+          "unit": "count",
+          "estimated": true
+        },
+        {
+          "name": "cumin seed",
+          "quantity": 2.0,
+          "unit": "tsp"
+        },
+        {
+          "name": "chilli flakes",
+          "quantity": 0.4,
+          "unit": "g",
+          "estimated": true
+        },
+        {
+          "name": "olive oil",
+          "quantity": 2.0,
+          "unit": "tbsp"
+        },
+        {
+          "name": "salt",
+          "quantity": 1.0,
+          "unit": "g",
+          "estimated": true
+        }
+      ]
+    }
+  },
+  "05C4": {
+    "revision": "rt94",
+    "brief": {
+      "goal": "Pan-seared steaks with two-mushroom sauce",
+      "start": "Two raw chuck steaks, untrimmed king oyster and enoki mushrooms, dry foil and a clean pan. Salad components remain separate.",
+      "batch": "Two steaks sliced after resting with the same-pan sauce",
+      "ingredients": [
+        {
+          "name": "chuck steak",
+          "quantity": 2.0,
+          "unit": "count"
+        },
+        {
+          "name": "king oyster",
+          "quantity": 80.0,
+          "unit": "g"
+        },
+        {
+          "name": "enoki",
+          "quantity": 100.0,
+          "unit": "g"
+        },
+        {
+          "name": "salted butter",
+          "quantity": 10.0,
+          "unit": "g"
+        },
+        {
+          "name": "lettuce",
+          "quantity": 40.0,
+          "unit": "g",
+          "estimated": true
+        },
+        {
+          "name": "tomato",
+          "quantity": 60.0,
+          "unit": "g",
+          "estimated": true
+        },
+        {
+          "name": "oil",
+          "quantity": 0.5,
+          "unit": "tbsp"
+        },
+        {
+          "name": "sake",
+          "quantity": 1.0,
+          "unit": "tbsp"
+        },
+        {
+          "name": "soy sauce",
+          "quantity": 1.0,
+          "unit": "tbsp"
+        },
+        {
+          "name": "salt",
+          "quantity": 2.0,
+          "unit": "g",
+          "estimated": true
+        },
+        {
+          "name": "black pepper",
+          "quantity": 0.5,
+          "unit": "g",
+          "estimated": true
+        }
+      ]
+    }
+  },
+  "05C5": {
+    "revision": "mousse109",
+    "brief": {
+      "goal": "Dark chocolate mousse",
+      "start": "Unwhipped whites, sugar, solid dark chocolate, four empty glasses.",
+      "batch": "4 glasses",
+      "ingredients": [
+        {
+          "name": "dark chocolate",
+          "quantity": 150.0,
+          "unit": "g"
+        },
+        {
+          "name": "egg white",
+          "quantity": 6.0,
+          "unit": "count"
+        },
+        {
+          "name": "creme fraiche",
+          "quantity": 4.0,
+          "unit": "tbsp"
+        },
+        {
+          "name": "garnish chocolate",
+          "quantity": 8.0,
+          "unit": "g",
+          "estimated": true
+        },
+        {
+          "name": "caster sugar",
+          "quantity": 2.0,
+          "unit": "tbsp"
+        }
+      ]
+    }
+  },
+  "05E": {
+    "revision": "egg213",
+    "brief": {
+      "goal": "Cut at least 16 similar rounds. Draw out moisture, blot the batch and present two single layers with the trimmings set aside.",
+      "start": "Two whole aubergines, a raised sieve, a collecting bowl, salt, absorbent sheets and two plates."
+    }
+  },
+  "05M": {
+    "revision": "rinse118",
+    "brief": {
+      "goal": "Hand-wash the glasses and drain them on the mat. Load the remaining items at the right heights and start the correct wash programme.",
+      "start": "Two fragile glasses, four bowls, two metal plates, a padded mat and two dishwasher racks."
+    }
+  },
+  "05P": {
+    "revision": "fruit110",
+    "brief": {
+      "goal": "Choose one ripe apple and one ripe pear. Prepare eight cored wedges from each, split both fruits evenly between the boxes and return the unused fruit intact.",
+      "start": "Two apples and two pears of different ripeness, two divided boxes, two lids and a fruit drawer."
+    }
+  },
+  "06C1": {
+    "revision": "curry105",
+    "brief": {
+      "goal": "Chicken curry with yoghurt",
+      "start": "Three raw boneless skinless chicken thighs, half an onion, paste, unheated sauce ingredients, separate cooked rice and lime wedges.",
+      "batch": "2 plates with basmati rice and lime",
+      "ingredients": [
+        {
+          "name": "onion",
+          "quantity": 0.5,
+          "unit": "count"
+        },
+        {
+          "name": "chicken thigh",
+          "quantity": 3.0,
+          "unit": "count"
+        },
+        {
+          "name": "chopped tomatoes",
+          "quantity": 200.0,
+          "unit": "g"
+        },
+        {
+          "name": "greek yogurt",
+          "quantity": 50.0,
+          "unit": "g"
+        },
+        {
+          "name": "ground almond",
+          "quantity": 25.0,
+          "unit": "g"
+        },
+        {
+          "name": "water",
+          "quantity": 125.0,
+          "unit": "ml"
+        },
+        {
+          "name": "cooked basmati rice",
+          "quantity": 300.0,
+          "unit": "g",
+          "estimated": true
+        },
+        {
+          "name": "lime wedge",
+          "quantity": 2.0,
+          "unit": "count",
+          "estimated": true
+        },
+        {
+          "name": "sunflower oil",
+          "quantity": 1.0,
+          "unit": "tbsp"
+        },
+        {
+          "name": "garlic clove",
+          "quantity": 1.0,
+          "unit": "count"
+        },
+        {
+          "name": "ginger",
+          "quantity": 7.5,
+          "unit": "g",
+          "estimated": true
+        },
+        {
+          "name": "tikka paste",
+          "quantity": 1.5,
+          "unit": "tbsp"
+        },
+        {
+          "name": "coriander",
+          "quantity": 5.0,
+          "unit": "g",
+          "estimated": true
+        },
+        {
+          "name": "salt",
+          "quantity": 0.4,
+          "unit": "g",
+          "estimated": true
+        }
+      ]
+    }
+  },
+  "06C2": {
+    "revision": "tarts109",
+    "brief": {
+      "goal": "Individual fruit mince pies",
+      "start": "Loose pastry ingredients, fruit mincemeat, fresh fruit, empty twelve-well tray.",
+      "batch": "12 fruit mince pies",
+      "ingredients": [
+        {
+          "name": "fruit mincemeat",
+          "quantity": 450.0,
+          "unit": "g"
+        },
+        {
+          "name": "satsuma",
+          "quantity": 1.5,
+          "unit": "count"
+        },
+        {
+          "name": "apple",
+          "quantity": 0.75,
+          "unit": "count"
+        },
+        {
+          "name": "plain flour",
+          "quantity": 281.25,
+          "unit": "g"
+        },
+        {
+          "name": "egg",
+          "quantity": 0.75,
+          "unit": "count"
+        },
+        {
+          "name": "glazing egg",
+          "quantity": 0.75,
+          "unit": "count"
+        },
+        {
+          "name": "dusting flour",
+          "quantity": 6.0,
+          "unit": "g",
+          "estimated": true
+        },
+        {
+          "name": "unsalted butter",
+          "quantity": 195.0,
+          "unit": "g"
+        },
+        {
+          "name": "lemon",
+          "quantity": 0.75,
+          "unit": "count"
+        },
+        {
+          "name": "icing sugar",
+          "quantity": 3.75,
+          "unit": "g",
+          "estimated": true
+        },
+        {
+          "name": "caster sugar",
+          "quantity": 93.75,
+          "unit": "g"
+        },
+        {
+          "name": "sprinkling sugar",
+          "quantity": 6.0,
+          "unit": "g",
+          "estimated": true
+        }
+      ]
+    }
+  },
+  "06C3": {
+    "revision": "braise105",
+    "brief": {
+      "goal": "Beef stew with swede and potato mash",
+      "start": "Raw diced beef, mushrooms, root vegetables, stock and separate broccoli.",
+      "batch": "4 servings",
+      "ingredients": [
+        {
+          "name": "diced beef",
+          "quantity": 600.0,
+          "unit": "g"
+        },
+        {
+          "name": "chestnut mushroom",
+          "quantity": 320.0,
+          "unit": "g"
+        },
+        {
+          "name": "red onion",
+          "quantity": 4.0,
+          "unit": "count"
+        },
+        {
+          "name": "carrot",
+          "quantity": 320.0,
+          "unit": "g"
+        },
+        {
+          "name": "vegetable stock",
+          "quantity": 600.0,
+          "unit": "ml"
+        },
+        {
+          "name": "swede",
+          "quantity": 700.0,
+          "unit": "g"
+        },
+        {
+          "name": "potato",
+          "quantity": 850.0,
+          "unit": "g"
+        },
+        {
+          "name": "mash water",
+          "quantity": 2200.0,
+          "unit": "ml",
+          "estimated": true
+        },
+        {
+          "name": "broccoli",
+          "quantity": 160.0,
+          "unit": "g",
+          "estimated": true
+        },
+        {
+          "name": "rapeseed oil",
+          "quantity": 2.0,
+          "unit": "tbsp"
+        },
+        {
+          "name": "bay leaf",
+          "quantity": 2.0,
+          "unit": "count"
+        },
+        {
+          "name": "thyme",
+          "quantity": 2.0,
+          "unit": "tbsp"
+        },
+        {
+          "name": "garlic clove",
+          "quantity": 4.0,
+          "unit": "count"
+        },
+        {
+          "name": "tomato puree",
+          "quantity": 4.0,
+          "unit": "tbsp"
+        },
+        {
+          "name": "black pepper",
+          "quantity": 0.5,
+          "unit": "g",
+          "estimated": true
+        }
+      ]
+    }
+  },
+  "06C4": {
+    "revision": "scallop107",
+    "brief": {
+      "goal": "Blanched scallops and baby leaves with wasabi dressing",
+      "start": "Whole raw sashimi-grade scallops, loose baby leaves, separate dressing ingredients, water pot and cold bath.",
+      "batch": "150 g scallops sliced through the thickness and served over leaves",
+      "ingredients": [
+        {
+          "name": "scallop",
+          "quantity": 150.0,
+          "unit": "g"
+        },
+        {
+          "name": "baby leaves",
+          "quantity": 1.0,
+          "unit": "bag"
+        },
+        {
+          "name": "olive oil",
+          "quantity": 1.0,
+          "unit": "tbsp"
+        },
+        {
+          "name": "vinegar",
+          "quantity": 1.0,
+          "unit": "tbsp"
+        },
+        {
+          "name": "soy sauce",
+          "quantity": 0.5,
+          "unit": "tbsp"
+        },
+        {
+          "name": "wasabi",
+          "quantity": 0.333333,
+          "unit": "tsp"
+        },
+        {
+          "name": "salt",
+          "quantity": 0.5,
+          "unit": "g",
+          "estimated": true
+        },
+        {
+          "name": "black pepper",
+          "quantity": 0.2,
+          "unit": "g",
+          "estimated": true
+        }
+      ]
+    }
+  },
+  "06C5": {
+    "revision": "bread107",
+    "brief": {
+      "goal": "Irish soda bread",
+      "start": "Dry flours, oats, butter and separate buttermilk.",
+      "batch": "1 sliced loaf",
+      "ingredients": [
+        {
+          "name": "white flour",
+          "quantity": 250.0,
+          "unit": "g"
+        },
+        {
+          "name": "wholemeal flour",
+          "quantity": 250.0,
+          "unit": "g"
+        },
+        {
+          "name": "porridge oats",
+          "quantity": 100.0,
+          "unit": "g"
+        },
+        {
+          "name": "butter",
+          "quantity": 25.0,
+          "unit": "g"
+        },
+        {
+          "name": "buttermilk",
+          "quantity": 500.0,
+          "unit": "ml"
+        },
+        {
+          "name": "dusting flour",
+          "quantity": 5.0,
+          "unit": "g",
+          "estimated": true
+        },
+        {
+          "name": "serving butter",
+          "quantity": 10.0,
+          "unit": "g",
+          "estimated": true
+        },
+        {
+          "name": "bicarbonate",
+          "quantity": 1.0,
+          "unit": "tsp"
+        },
+        {
+          "name": "salt",
+          "quantity": 1.0,
+          "unit": "tsp"
+        }
+      ]
+    }
+  },
+  "06E": {
+    "revision": "serve103",
+    "brief": {
+      "goal": "Slide the thin edge under each tortilla and serve three intact tortillas per plate. Scrape crumbs, clean the blade and rest, and park the turner securely.",
+      "start": "Six soft corn tortillas lie on a griddle. Two empty plates, a slotted turner and a greasy utensil rest sit nearby."
+    }
+  },
+  "06M": {
+    "revision": "heat104",
+    "brief": {
+      "goal": "Bring the heavy vessel to 80 °C and the light one to 52 °C. Keep both within 3 °C of target together for five seconds off the heat, on their own trivets.",
+      "start": "A heavy pot starts cool. A lighter pan retains heat. Each contains a measured amount of water. Two marked trivets are available."
+    }
+  },
+  "06P": {
+    "revision": "orders102",
+    "brief": {
+      "goal": "Cut at least eighteen florets and eighteen coins. Send one bowl with twice as many florets as coins and the other with the reverse ratio. Each bowl needs at least six pieces of each kind. Deliver both to the named rear bays.",
+      "start": "Two different orders, two heads of broccoli, two cucumbers, two bowls and a loaded tray with one empty end."
+    }
+  },
+  "07C1": {
+    "revision": "crepe117",
+    "brief": {
+      "goal": "Thin pancake with a pan turn",
+      "start": "Unmixed egg, flour, milk, salt and an unheated pan.",
+      "batch": "1 demonstrated pancake, retain remaining batter",
+      "ingredients": [
+        {
+          "name": "plain flour",
+          "quantity": 100.0,
+          "unit": "g"
+        },
+        {
+          "name": "egg",
+          "quantity": 2.0,
+          "unit": "count"
+        },
+        {
+          "name": "milk",
+          "quantity": 300.0,
+          "unit": "ml"
+        },
+        {
+          "name": "sunflower oil",
+          "quantity": 1.0,
+          "unit": "tbsp"
+        },
+        {
+          "name": "salt",
+          "quantity": 0.4,
+          "unit": "g",
+          "estimated": true
+        },
+        {
+          "name": "frying oil",
+          "quantity": 6.0,
+          "unit": "ml",
+          "estimated": true
+        }
+      ]
+    }
+  },
+  "07C2": {
+    "revision": "ruby110",
+    "brief": {
+      "goal": "Braised red cabbage",
+      "start": "Unbraised cabbage and red onion, separate liquids and dry spice.",
+      "batch": "8 servings",
+      "ingredients": [
+        {
+          "name": "red cabbage",
+          "quantity": 900.0,
+          "unit": "g"
+        },
+        {
+          "name": "red onion",
+          "quantity": 1.0,
+          "unit": "count"
+        },
+        {
+          "name": "brown sugar",
+          "quantity": 70.0,
+          "unit": "g"
+        },
+        {
+          "name": "cider vinegar",
+          "quantity": 70.0,
+          "unit": "ml"
+        },
+        {
+          "name": "red wine",
+          "quantity": 150.0,
+          "unit": "ml"
+        },
+        {
+          "name": "butter",
+          "quantity": 25.0,
+          "unit": "g",
+          "estimated": true
+        },
+        {
+          "name": "cinnamon stick",
+          "quantity": 1.0,
+          "unit": "count"
+        },
+        {
+          "name": "salt",
+          "quantity": 1.0,
+          "unit": "g",
+          "estimated": true
+        },
+        {
+          "name": "black pepper",
+          "quantity": 0.25,
+          "unit": "g",
+          "estimated": true
+        }
+      ]
+    }
+  },
+  "07C3": {
+    "revision": "soup108",
+    "brief": {
+      "goal": "French onion soup with cheese toasts",
+      "start": "Raw sliced onions, fat, unmelted cheese and ungrilled baguette.",
+      "batch": "4 bowls",
+      "ingredients": [
+        {
+          "name": "onion",
+          "quantity": 1000.0,
+          "unit": "g"
+        },
+        {
+          "name": "beef stock",
+          "quantity": 1300.0,
+          "unit": "ml"
+        },
+        {
+          "name": "baguette slice",
+          "quantity": 8,
+          "unit": "count"
+        },
+        {
+          "name": "gruyere",
+          "quantity": 140.0,
+          "unit": "g"
+        },
+        {
+          "name": "plain flour",
+          "quantity": 2.0,
+          "unit": "tbsp"
+        },
+        {
+          "name": "butter",
+          "quantity": 50.0,
+          "unit": "g"
+        },
+        {
+          "name": "olive oil",
+          "quantity": 1.0,
+          "unit": "tbsp"
+        },
+        {
+          "name": "sugar",
+          "quantity": 1.0,
+          "unit": "tsp"
+        },
+        {
+          "name": "garlic clove",
+          "quantity": 4.0,
+          "unit": "count"
+        },
+        {
+          "name": "dry white wine",
+          "quantity": 250.0,
+          "unit": "ml"
+        }
+      ]
+    }
+  },
+  "07C4": {
+    "revision": "couscous109",
+    "brief": {
+      "goal": "Warm couscous salad with feta",
+      "start": "Dry couscous, hot stock, intact vegetables and separate cheese.",
+      "batch": "2 servings",
+      "ingredients": [
+        {
+          "name": "couscous",
+          "quantity": 100.0,
+          "unit": "g"
+        },
+        {
+          "name": "vegetable stock",
+          "quantity": 200.0,
+          "unit": "ml"
+        },
+        {
+          "name": "spring onion",
+          "quantity": 2.0,
+          "unit": "count"
+        },
+        {
+          "name": "red pepper",
+          "quantity": 1.0,
+          "unit": "count"
+        },
+        {
+          "name": "cucumber",
+          "quantity": 0.5,
+          "unit": "count"
+        },
+        {
+          "name": "feta",
+          "quantity": 50.0,
+          "unit": "g"
+        },
+        {
+          "name": "pine nuts",
+          "quantity": 2.0,
+          "unit": "tbsp"
+        },
+        {
+          "name": "pesto",
+          "quantity": 2.0,
+          "unit": "tbsp"
+        }
+      ]
+    }
+  },
+  "07C5": {
+    "revision": "fan104",
+    "brief": {
+      "goal": "Hasselback potatoes",
+      "start": "Thirteen whole skin-on potatoes totalling 1.5 kg. Uncut bases and separate oil.",
+      "batch": "13 potatoes, 1500 g total",
+      "ingredients": [
+        {
+          "name": "floury potato",
+          "quantity": 1500.0,
+          "unit": "g"
+        },
+        {
+          "name": "vegetable oil",
+          "quantity": 4.0,
+          "unit": "tbsp"
+        },
+        {
+          "name": "rosemary sprig",
+          "quantity": 3.0,
+          "unit": "count",
+          "estimated": true
+        },
+        {
+          "name": "sea salt",
+          "quantity": 2.0,
+          "unit": "g",
+          "estimated": true
+        },
+        {
+          "name": "garlic clove",
+          "quantity": 4.0,
+          "unit": "count"
+        }
+      ]
+    }
+  },
+  "07E": {
+    "revision": "shelf104",
+    "brief": {
+      "goal": "Isolate the leaking carton. Protect the eggs, wash and dry the shelf, reinstall it securely, return only intact stock and close the door without rebound.",
+      "start": "One leaking carton, one intact carton and a six-egg tray occupy a wet removable shelf. A clean temporary tray is available."
+    }
+  },
+  "07M": {
+    "revision": "heat7",
+    "brief": {
+      "goal": "Identify the two faults using the indicators. Restore sustained heating on both zones, then leave both zones off with the rejected pan on its rack.",
+      "start": "One zone has an incompatible pan. A magnetic pot sits off-centre on the other. One compatible replacement is on a rack. Test vessels contain water."
+    }
+  },
+  "07P": {
+    "revision": "harvest103",
+    "brief": {
+      "goal": "Supply each basket with four trimmed spears and eight carrot batons cut to the edible spear length. Keep the roots, peel and rinse water out.",
+      "start": "Eight whole asparagus spears, two large carrots, a sink and two draining baskets."
+    }
+  },
+  "08C1": {
+    "revision": "smoked108",
+    "brief": {
+      "goal": "Smoked haddock kedgeree",
+      "start": "Unpoached smoked haddock, uncooked rice, four unbroken eggs.",
+      "batch": "4 servings",
+      "ingredients": [
+        {
+          "name": "smoked haddock",
+          "quantity": 300.0,
+          "unit": "g"
+        },
+        {
+          "name": "milk",
+          "quantity": 300.0,
+          "unit": "ml"
+        },
+        {
+          "name": "egg",
+          "quantity": 4.0,
+          "unit": "count"
+        },
+        {
+          "name": "onion",
+          "quantity": 1.0,
+          "unit": "count"
+        },
+        {
+          "name": "long grain rice",
+          "quantity": 300.0,
+          "unit": "g"
+        },
+        {
+          "name": "rice water",
+          "quantity": 600.0,
+          "unit": "ml"
+        },
+        {
+          "name": "egg water",
+          "quantity": 750.0,
+          "unit": "ml",
+          "estimated": true
+        },
+        {
+          "name": "cold bath water",
+          "quantity": 750.0,
+          "unit": "ml",
+          "estimated": true
+        },
+        {
+          "name": "bay leaf",
+          "quantity": 2.0,
+          "unit": "count"
+        },
+        {
+          "name": "parsley",
+          "quantity": 12.0,
+          "unit": "g",
+          "estimated": true
+        },
+        {
+          "name": "fresh coriander",
+          "quantity": 12.0,
+          "unit": "g",
+          "estimated": true
+        },
+        {
+          "name": "vegetable oil",
+          "quantity": 2.0,
+          "unit": "tbsp"
+        },
+        {
+          "name": "ground coriander",
+          "quantity": 1.0,
+          "unit": "tsp"
+        },
+        {
+          "name": "turmeric",
+          "quantity": 1.0,
+          "unit": "tsp"
+        },
+        {
+          "name": "curry powder",
+          "quantity": 2.0,
+          "unit": "tsp"
+        },
+        {
+          "name": "salt",
+          "quantity": 1.0,
+          "unit": "g",
+          "estimated": true
+        }
+      ]
+    }
+  },
+  "08C2": {
+    "revision": "slice104",
+    "brief": {
+      "goal": "Rhubarb and custard blondies",
+      "start": "Uncooked rhubarb, solid butter and white chocolate, separate custard.",
+      "batch": "12 squares",
+      "ingredients": [
+        {
+          "name": "plain flour",
+          "quantity": 150.0,
+          "unit": "g"
+        },
+        {
+          "name": "baking powder",
+          "quantity": 0.5,
+          "unit": "tsp"
+        },
+        {
+          "name": "egg",
+          "quantity": 3.0,
+          "unit": "count"
+        },
+        {
+          "name": "white chocolate chips",
+          "quantity": 250.0,
+          "unit": "g"
+        },
+        {
+          "name": "rhubarb",
+          "quantity": 200.0,
+          "unit": "g"
+        },
+        {
+          "name": "custard",
+          "quantity": 4.0,
+          "unit": "tbsp"
+        },
+        {
+          "name": "fruit water",
+          "quantity": 2.0,
+          "unit": "tbsp"
+        },
+        {
+          "name": "tin butter",
+          "quantity": 5.0,
+          "unit": "g",
+          "estimated": true
+        },
+        {
+          "name": "salted butter",
+          "quantity": 225.0,
+          "unit": "g"
+        },
+        {
+          "name": "custard powder",
+          "quantity": 50.0,
+          "unit": "g"
+        },
+        {
+          "name": "brown sugar",
+          "quantity": 200.0,
+          "unit": "g"
+        },
+        {
+          "name": "batter caster sugar",
+          "quantity": 100.0,
+          "unit": "g"
+        },
+        {
+          "name": "vanilla extract",
+          "quantity": 2.0,
+          "unit": "tsp"
+        },
+        {
+          "name": "fruit caster sugar",
+          "quantity": 75.0,
+          "unit": "g"
+        },
+        {
+          "name": "pink colouring",
+          "quantity": 0.15,
+          "unit": "ml",
+          "estimated": true
+        }
+      ]
+    }
+  },
+  "08C3": {
+    "revision": "rt94",
+    "brief": {
+      "goal": "Chicken Caesar salad",
+      "start": "Two raw breasts, untorn bread and leaves, separate dressing components.",
+      "batch": "4 servings",
+      "ingredients": [
+        {
+          "name": "ciabatta",
+          "quantity": 1.0,
+          "unit": "count"
+        },
+        {
+          "name": "chicken breast",
+          "quantity": 2.0,
+          "unit": "count"
+        },
+        {
+          "name": "romaine head",
+          "quantity": 1.0,
+          "unit": "count"
+        },
+        {
+          "name": "anchovy",
+          "quantity": 2.0,
+          "unit": "count"
+        },
+        {
+          "name": "parmesan",
+          "quantity": 120.0,
+          "unit": "g",
+          "estimated": true
+        },
+        {
+          "name": "olive oil",
+          "quantity": 3.0,
+          "unit": "tbsp"
+        },
+        {
+          "name": "garlic clove",
+          "quantity": 1.0,
+          "unit": "count"
+        },
+        {
+          "name": "mayonnaise",
+          "quantity": 5.0,
+          "unit": "tbsp"
+        },
+        {
+          "name": "white wine vinegar",
+          "quantity": 1.0,
+          "unit": "tbsp"
+        },
+        {
+          "name": "salt",
+          "quantity": 1.0,
+          "unit": "g",
+          "estimated": true
+        },
+        {
+          "name": "black pepper",
+          "quantity": 0.2,
+          "unit": "g",
+          "estimated": true
+        }
+      ]
+    }
+  },
+  "08C4": {
+    "revision": "noodle106",
+    "brief": {
+      "goal": "Pork and vegetable noodle stir-fry",
+      "start": "Unbrowned mince, unmixed sauce and uncooked noodles.",
+      "batch": "4 servings",
+      "ingredients": [
+        {
+          "name": "pork mince",
+          "quantity": 350.0,
+          "unit": "g"
+        },
+        {
+          "name": "egg noodles",
+          "quantity": 350.0,
+          "unit": "g"
+        },
+        {
+          "name": "stir fry vegetables",
+          "quantity": 320.0,
+          "unit": "g"
+        },
+        {
+          "name": "noodle water",
+          "quantity": 1200.0,
+          "unit": "ml",
+          "estimated": true
+        },
+        {
+          "name": "sauce water",
+          "quantity": 2.0,
+          "unit": "tbsp"
+        },
+        {
+          "name": "sesame oil",
+          "quantity": 3.0,
+          "unit": "tbsp"
+        },
+        {
+          "name": "ginger",
+          "quantity": 15.0,
+          "unit": "g",
+          "estimated": true
+        },
+        {
+          "name": "garlic clove",
+          "quantity": 3.0,
+          "unit": "count"
+        },
+        {
+          "name": "soy sauce",
+          "quantity": 4.0,
+          "unit": "tbsp"
+        },
+        {
+          "name": "cornflour",
+          "quantity": 2.0,
+          "unit": "tsp"
+        },
+        {
+          "name": "sweet chilli sauce",
+          "quantity": 4.0,
+          "unit": "tbsp"
+        }
+      ]
+    }
+  },
+  "08C5": {
+    "revision": "thigh110",
+    "brief": {
+      "goal": "Crisp chicken thigh with lemon and brown butter",
+      "start": "One raw skin-on thigh, flour, seasonings, unmelted butter, lemon juice and chopped parsley. Green beans and small tomatoes are separate.",
+      "batch": "Two pieces from one 350 g thigh with pan sauce",
+      "ingredients": [
+        {
+          "name": "skin on thigh",
+          "quantity": 350.0,
+          "unit": "g"
+        },
+        {
+          "name": "cake flour",
+          "quantity": 10.0,
+          "unit": "g",
+          "estimated": true
+        },
+        {
+          "name": "salted butter",
+          "quantity": 30.0,
+          "unit": "g"
+        },
+        {
+          "name": "green beans",
+          "quantity": 60.0,
+          "unit": "g",
+          "estimated": true
+        },
+        {
+          "name": "small tomato",
+          "quantity": 4.0,
+          "unit": "count",
+          "estimated": true
+        },
+        {
+          "name": "salt",
+          "quantity": 0.5,
+          "unit": "tsp"
+        },
+        {
+          "name": "pepper",
+          "quantity": 0.3,
+          "unit": "g",
+          "estimated": true
+        },
+        {
+          "name": "olive oil",
+          "quantity": 1.0,
+          "unit": "tsp"
+        },
+        {
+          "name": "lemon juice",
+          "quantity": 1.0,
+          "unit": "tbsp"
+        },
+        {
+          "name": "parsley",
+          "quantity": 2.0,
+          "unit": "tbsp"
+        }
+      ]
+    }
+  },
+  "08E": {
+    "revision": "dry20",
+    "brief": {
+      "goal": "Protect the clean dishes, degrease both boards, rinse them at the clean station, stand them apart on the rack and leave both taps off.",
+      "start": "Water is running at both sinks. Two oily boards are in the dirty sink. Clean tableware and two marked brushes are at the other station."
+    }
+  },
+  "08M": {
+    "revision": "water05",
+    "brief": {
+      "goal": "Reach both individual marks within 10 mL, leave both taps off, return the vessels used for measuring and wipe the route dry.",
+      "start": "Two pots already contain different amounts of water. Each has a different target mark. A jug and measuring cup are at the island sink."
+    }
+  },
+  "08P": {
+    "revision": "salad107",
+    "brief": {
+      "goal": "Use the dirty and clean sinks in sequence. Supply each box with at least eight cucumber rounds and twelve tomato halves. Close both lids without trapping food.",
+      "start": "Two muddy cucumbers, twelve cherry tomatoes, two sinks, two colanders and two lidded boxes."
+    }
+  },
+  "09C1": {
+    "revision": "rice111",
+    "brief": {
+      "goal": "Tomato and mascarpone risotto",
+      "start": "Dry rice, raw onion and garlic, unmixed tomatoes and measured stock.",
+      "batch": "2 bowls",
+      "ingredients": [
+        {
+          "name": "onion",
+          "quantity": 1.0,
+          "unit": "count"
+        },
+        {
+          "name": "risotto rice",
+          "quantity": 175.0,
+          "unit": "g"
+        },
+        {
+          "name": "cherry tomatoes",
+          "quantity": 400.0,
+          "unit": "g"
+        },
+        {
+          "name": "vegetable stock",
+          "quantity": 600.0,
+          "unit": "ml"
+        },
+        {
+          "name": "parmesan",
+          "quantity": 20.0,
+          "unit": "g"
+        },
+        {
+          "name": "mascarpone",
+          "quantity": 30.0,
+          "unit": "g"
+        },
+        {
+          "name": "olive oil",
+          "quantity": 2.0,
+          "unit": "tbsp"
+        },
+        {
+          "name": "garlic clove",
+          "quantity": 1.0,
+          "unit": "count"
+        },
+        {
+          "name": "basil",
+          "quantity": 10.0,
+          "unit": "g",
+          "estimated": true
+        },
+        {
+          "name": "salt",
+          "quantity": 0.5,
+          "unit": "g",
+          "estimated": true
+        },
+        {
+          "name": "black pepper",
+          "quantity": 0.25,
+          "unit": "g",
+          "estimated": true
+        }
+      ]
+    }
+  },
+  "09C2": {
+    "revision": "chip104",
+    "brief": {
+      "goal": "Chocolate chip cookies",
+      "start": "Soft butter, two dry sugars, egg, flour and separate chips.",
+      "batch": "30 cookies",
+      "ingredients": [
+        {
+          "name": "egg",
+          "quantity": 1.0,
+          "unit": "count"
+        },
+        {
+          "name": "plain flour",
+          "quantity": 225.0,
+          "unit": "g"
+        },
+        {
+          "name": "chocolate chips",
+          "quantity": 200.0,
+          "unit": "g"
+        },
+        {
+          "name": "salted butter",
+          "quantity": 150.0,
+          "unit": "g"
+        },
+        {
+          "name": "muscovado",
+          "quantity": 80.0,
+          "unit": "g"
+        },
+        {
+          "name": "granulated sugar",
+          "quantity": 80.0,
+          "unit": "g"
+        },
+        {
+          "name": "vanilla extract",
+          "quantity": 2.0,
+          "unit": "tsp"
+        },
+        {
+          "name": "bicarbonate",
+          "quantity": 0.5,
+          "unit": "tsp"
+        },
+        {
+          "name": "salt",
+          "quantity": 0.25,
+          "unit": "tsp"
+        }
+      ]
+    }
+  },
+  "09C3": {
+    "revision": "crisp125",
+    "brief": {
+      "goal": "Crispy chilli beef",
+      "start": "Raw thin-cut steak, dry coating, fresh aromatics and separate sauce components.",
+      "batch": "2 noodle bowls from 350 g beef and one cracker dish",
+      "ingredients": [
+        {
+          "name": "minute steak",
+          "quantity": 350.0,
+          "unit": "g"
+        },
+        {
+          "name": "red pepper",
+          "quantity": 1.0,
+          "unit": "count"
+        },
+        {
+          "name": "cooked noodles",
+          "quantity": 300.0,
+          "unit": "g",
+          "estimated": true
+        },
+        {
+          "name": "prawn crackers",
+          "quantity": 30.0,
+          "unit": "g",
+          "estimated": true
+        },
+        {
+          "name": "sauce water",
+          "quantity": 2.0,
+          "unit": "tbsp"
+        },
+        {
+          "name": "cornflour",
+          "quantity": 3.0,
+          "unit": "tbsp"
+        },
+        {
+          "name": "five spice",
+          "quantity": 2.0,
+          "unit": "tsp"
+        },
+        {
+          "name": "vegetable oil",
+          "quantity": 100.0,
+          "unit": "ml"
+        },
+        {
+          "name": "red chilli",
+          "quantity": 1.0,
+          "unit": "count"
+        },
+        {
+          "name": "spring onion",
+          "quantity": 4.0,
+          "unit": "count"
+        },
+        {
+          "name": "garlic clove",
+          "quantity": 2.0,
+          "unit": "count"
+        },
+        {
+          "name": "ginger",
+          "quantity": 15.0,
+          "unit": "g",
+          "estimated": true
+        },
+        {
+          "name": "rice wine vinegar",
+          "quantity": 4.0,
+          "unit": "tbsp"
+        },
+        {
+          "name": "soy sauce",
+          "quantity": 1.0,
+          "unit": "tbsp"
+        },
+        {
+          "name": "sweet chilli sauce",
+          "quantity": 2.0,
+          "unit": "tbsp"
+        },
+        {
+          "name": "ketchup",
+          "quantity": 2.0,
+          "unit": "tbsp"
+        }
+      ]
+    }
+  },
+  "09C4": {
+    "revision": "bisque106",
+    "brief": {
+      "goal": "Seafood chowder",
+      "start": "Uncooked fish mix, separate cooked shellfish, raw bacon, potatoes and stock.",
+      "batch": "4 servings",
+      "ingredients": [
+        {
+          "name": "onion",
+          "quantity": 1.0,
+          "unit": "count"
+        },
+        {
+          "name": "streaky bacon",
+          "quantity": 100.0,
+          "unit": "g"
+        },
+        {
+          "name": "fish stock",
+          "quantity": 600.0,
+          "unit": "ml"
+        },
+        {
+          "name": "new potato",
+          "quantity": 225.0,
+          "unit": "g"
+        },
+        {
+          "name": "milk",
+          "quantity": 300.0,
+          "unit": "ml"
+        },
+        {
+          "name": "fish pie mix",
+          "quantity": 320.0,
+          "unit": "g"
+        },
+        {
+          "name": "single cream",
+          "quantity": 4.0,
+          "unit": "tbsp"
+        },
+        {
+          "name": "cooked shellfish",
+          "quantity": 250.0,
+          "unit": "g"
+        },
+        {
+          "name": "bread slice",
+          "quantity": 4.0,
+          "unit": "count",
+          "estimated": true
+        },
+        {
+          "name": "plain flour",
+          "quantity": 1.0,
+          "unit": "tbsp"
+        },
+        {
+          "name": "vegetable oil",
+          "quantity": 1.0,
+          "unit": "tbsp"
+        },
+        {
+          "name": "mace",
+          "quantity": 0.3,
+          "unit": "g",
+          "estimated": true
+        },
+        {
+          "name": "cayenne",
+          "quantity": 0.3,
+          "unit": "g",
+          "estimated": true
+        },
+        {
+          "name": "parsley",
+          "quantity": 12.0,
+          "unit": "g",
+          "estimated": true
+        },
+        {
+          "name": "salt",
+          "quantity": 0.5,
+          "unit": "g",
+          "estimated": true
+        },
+        {
+          "name": "black pepper",
+          "quantity": 0.2,
+          "unit": "g",
+          "estimated": true
+        }
+      ]
+    }
+  },
+  "09C5": {
+    "revision": "sweet108",
+    "brief": {
+      "goal": "Twice-fried candied sweet potato with black sesame",
+      "start": "One intact purple-skinned sweet potato, separate frying oil, cold water, sugar, soy and toasted black sesame.",
+      "batch": "One 500 g sweet potato cut into bite-sized skin-on chunks",
+      "ingredients": [
+        {
+          "name": "sweet potato",
+          "quantity": 500.0,
+          "unit": "g"
+        },
+        {
+          "name": "syrup water",
+          "quantity": 2.0,
+          "unit": "tbsp"
+        },
+        {
+          "name": "frying oil",
+          "quantity": 750.0,
+          "unit": "ml",
+          "estimated": true
+        },
+        {
+          "name": "black sesame",
+          "quantity": 2.0,
+          "unit": "tbsp"
+        },
+        {
+          "name": "sugar",
+          "quantity": 5.0,
+          "unit": "tbsp"
+        },
+        {
+          "name": "soy sauce",
+          "quantity": 1.0,
+          "unit": "tbsp"
+        }
+      ]
+    }
+  },
+  "09E": {
+    "revision": "basin105",
+    "brief": {
+      "goal": "Ladle four pieces of each vegetable into each bowl. Bring liquid levels within 10 mL of each other. Clean the drips and leave the washed ladle on its rest.",
+      "start": "A pot contains cooked soup with twelve carrot pieces and twelve potato pieces. Three bowls and a long-handled ladle are empty."
+    }
+  },
+  "09M": {
+    "revision": "warm102",
+    "brief": {
+      "goal": "Seat the rack while cold. Preheat to the marked air and rack bands, load both levels with clearance, recover the required temperature and switch off.",
+      "start": "Two cold baking trays, a partly seated rack and a pair of oven grips are on hand. The cavity and rack have separate thermometers."
+    }
+  },
+  "09P": {
+    "revision": "order115",
+    "brief": {
+      "goal": "Pack net portions of 120 g, 150 g and 180 g within 5 g each, including at least four florets per order. Seal and deliver each box to its numbered high bay.",
+      "start": "Cooked rice, broccoli florets, three boxes of unequal tare mass, matching lids and three numbered tickets are on the lower counter."
+    }
+  },
+  "10C1": {
+    "revision": "soup105",
+    "brief": {
+      "goal": "Fresh tomato soup",
+      "start": "Whole tomatoes, raw aromatics, separate stock and bay leaves.",
+      "batch": "4 lunch bowls",
+      "ingredients": [
+        {
+          "name": "ripe tomato",
+          "quantity": 1100.0,
+          "unit": "g"
+        },
+        {
+          "name": "onion",
+          "quantity": 1.0,
+          "unit": "count"
+        },
+        {
+          "name": "carrot",
+          "quantity": 1.0,
+          "unit": "count"
+        },
+        {
+          "name": "celery stick",
+          "quantity": 1.0,
+          "unit": "count"
+        },
+        {
+          "name": "vegetable stock",
+          "quantity": 1200.0,
+          "unit": "ml"
+        },
+        {
+          "name": "cream",
+          "quantity": 40.0,
+          "unit": "ml",
+          "estimated": true
+        },
+        {
+          "name": "bread slice",
+          "quantity": 4.0,
+          "unit": "count",
+          "estimated": true
+        },
+        {
+          "name": "olive oil",
+          "quantity": 2.0,
+          "unit": "tbsp"
+        },
+        {
+          "name": "tomato puree",
+          "quantity": 2.0,
+          "unit": "tsp"
+        },
+        {
+          "name": "sugar",
+          "quantity": 0.6,
+          "unit": "g",
+          "estimated": true
+        },
+        {
+          "name": "bay leaf",
+          "quantity": 2.0,
+          "unit": "count"
+        },
+        {
+          "name": "black pepper",
+          "quantity": 0.3,
+          "unit": "g",
+          "estimated": true
+        },
+        {
+          "name": "salt",
+          "quantity": 0.5,
+          "unit": "g",
+          "estimated": true
+        }
+      ]
+    }
+  },
+  "10C2": {
+    "revision": "scones108",
+    "brief": {
+      "goal": "Scones with jam and clotted cream",
+      "start": "Cold butter, dry ingredients, milk and unfilled heated tray.",
+      "batch": "8 scones",
+      "ingredients": [
+        {
+          "name": "self raising flour",
+          "quantity": 350.0,
+          "unit": "g"
+        },
+        {
+          "name": "butter",
+          "quantity": 85.0,
+          "unit": "g"
+        },
+        {
+          "name": "milk",
+          "quantity": 175.0,
+          "unit": "ml"
+        },
+        {
+          "name": "egg",
+          "quantity": 1.0,
+          "unit": "count",
+          "estimated": true
+        },
+        {
+          "name": "jam",
+          "quantity": 100.0,
+          "unit": "g",
+          "estimated": true
+        },
+        {
+          "name": "clotted cream",
+          "quantity": 100.0,
+          "unit": "g",
+          "estimated": true
+        },
+        {
+          "name": "dusting flour",
+          "quantity": 10.0,
+          "unit": "g",
+          "estimated": true
+        },
+        {
+          "name": "baking powder",
+          "quantity": 1.0,
+          "unit": "tsp"
+        },
+        {
+          "name": "caster sugar",
+          "quantity": 3.0,
+          "unit": "tbsp"
+        },
+        {
+          "name": "vanilla extract",
+          "quantity": 1.0,
+          "unit": "tsp"
+        },
+        {
+          "name": "lemon juice",
+          "quantity": 5.0,
+          "unit": "ml",
+          "estimated": true
+        },
+        {
+          "name": "salt",
+          "quantity": 0.25,
+          "unit": "tsp"
+        }
+      ]
+    }
+  },
+  "10C3": {
+    "revision": "curry105",
+    "brief": {
+      "goal": "Peanut and sweet potato curry",
+      "start": "Raw sweet potatoes, aromatics, peanut butter and unwilted spinach.",
+      "batch": "4 servings",
+      "ingredients": [
+        {
+          "name": "sweet potato",
+          "quantity": 500.0,
+          "unit": "g"
+        },
+        {
+          "name": "coconut milk",
+          "quantity": 400.0,
+          "unit": "ml"
+        },
+        {
+          "name": "spinach",
+          "quantity": 200.0,
+          "unit": "g"
+        },
+        {
+          "name": "cooked rice",
+          "quantity": 400.0,
+          "unit": "g",
+          "estimated": true
+        },
+        {
+          "name": "roasted peanut",
+          "quantity": 25.0,
+          "unit": "g",
+          "estimated": true
+        },
+        {
+          "name": "water",
+          "quantity": 200.0,
+          "unit": "ml"
+        },
+        {
+          "name": "onion",
+          "quantity": 1.0,
+          "unit": "count"
+        },
+        {
+          "name": "coconut oil",
+          "quantity": 1.0,
+          "unit": "tbsp"
+        },
+        {
+          "name": "garlic clove",
+          "quantity": 2.0,
+          "unit": "count"
+        },
+        {
+          "name": "ginger",
+          "quantity": 15.0,
+          "unit": "g",
+          "estimated": true
+        },
+        {
+          "name": "vegan red curry paste",
+          "quantity": 3.0,
+          "unit": "tbsp"
+        },
+        {
+          "name": "peanut butter",
+          "quantity": 1.0,
+          "unit": "tbsp"
+        },
+        {
+          "name": "lime",
+          "quantity": 1.0,
+          "unit": "count"
+        },
+        {
+          "name": "salt",
+          "quantity": 1.0,
+          "unit": "g",
+          "estimated": true
+        },
+        {
+          "name": "black pepper",
+          "quantity": 0.4,
+          "unit": "g",
+          "estimated": true
+        }
+      ]
+    }
+  },
+  "10C4": {
+    "revision": "noodle112",
+    "brief": {
+      "goal": "Spaghetti carbonara",
+      "start": "Dry spaghetti, raw pancetta, three eggs and ungrated cheese.",
+      "batch": "4 servings",
+      "ingredients": [
+        {
+          "name": "pancetta",
+          "quantity": 100.0,
+          "unit": "g"
+        },
+        {
+          "name": "pecorino",
+          "quantity": 50.0,
+          "unit": "g"
+        },
+        {
+          "name": "parmesan",
+          "quantity": 50.0,
+          "unit": "g"
+        },
+        {
+          "name": "egg",
+          "quantity": 3.0,
+          "unit": "count"
+        },
+        {
+          "name": "spaghetti",
+          "quantity": 350.0,
+          "unit": "g"
+        },
+        {
+          "name": "pasta water",
+          "quantity": 2500.0,
+          "unit": "ml",
+          "estimated": true
+        },
+        {
+          "name": "unsalted butter",
+          "quantity": 50.0,
+          "unit": "g"
+        },
+        {
+          "name": "garlic clove",
+          "quantity": 2.0,
+          "unit": "count"
+        },
+        {
+          "name": "sea salt",
+          "quantity": 1.0,
+          "unit": "tsp"
+        },
+        {
+          "name": "black pepper",
+          "quantity": 0.6,
+          "unit": "g",
+          "estimated": true
+        }
+      ]
+    }
+  },
+  "10C5": {
+    "revision": "roll110",
+    "brief": {
+      "goal": "Glazed pork rolls with asparagus and carrot",
+      "start": "Four whole asparagus stalks, uncut carrot, eight separate thin raw pork loin slices and unmixed seasoning.",
+      "batch": "Eight rolls enclosing one asparagus half and two carrot batons each",
+      "ingredients": [
+        {
+          "name": "pork loin",
+          "quantity": 8.0,
+          "unit": "slice"
+        },
+        {
+          "name": "asparagus",
+          "quantity": 4.0,
+          "unit": "stalk"
+        },
+        {
+          "name": "carrot",
+          "quantity": 90.0,
+          "unit": "g"
+        },
+        {
+          "name": "steaming water",
+          "quantity": 1.0,
+          "unit": "tbsp"
+        },
+        {
+          "name": "oil",
+          "quantity": 1.0,
+          "unit": "tsp"
+        },
+        {
+          "name": "sake",
+          "quantity": 1.0,
+          "unit": "tbsp"
+        },
+        {
+          "name": "mirin",
+          "quantity": 1.0,
+          "unit": "tbsp"
+        },
+        {
+          "name": "sugar",
+          "quantity": 1.0,
+          "unit": "tsp"
+        },
+        {
+          "name": "soy sauce",
+          "quantity": 1.0,
+          "unit": "tbsp"
+        },
+        {
+          "name": "salt",
+          "quantity": 1.0,
+          "unit": "g",
+          "estimated": true
+        },
+        {
+          "name": "black pepper",
+          "quantity": 0.25,
+          "unit": "g",
+          "estimated": true
+        }
+      ]
+    }
+  },
+  "10E": {
+    "revision": "dairy4",
+    "brief": {
+      "goal": "Rotate stock by date, stow both cartons and the cabbage on their assigned levels, close the door fully, put the empty crate away and clear the entire aisle.",
+      "start": "The fridge door is visibly open across the aisle. Older stock blocks a shelf. A delivery crate holds two milk cartons and one head of Chinese cabbage."
+    }
+  },
+  "10M": {
+    "revision": "steam104",
+    "brief": {
+      "goal": "Move the hot meal to a dry support. Vent until the humidity indicator clears, warm the serving tray in the remaining heat, then leave both trays stable and the oven off.",
+      "start": "A hot meal tray, a cold serving tray, a damp trivet, a dry trivet and oven grips are available."
+    }
+  },
+  "10P": {
+    "revision": "orchard110",
+    "brief": {
+      "goal": "Prepare sixteen cucumber slices and twelve cored pear wedges. Pack eight slices and six wedges in each box. Record both net weights, seal and return to the marked shelf.",
+      "start": "Two chilled cucumbers, two pears and two divided boxes with different tare masses are in the corner kitchen."
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "task_id": "02C3",
+  "title": "Fish cakes with tartare sauce",
+  "kitchen": "02",
+  "budget": {
+    "status": "pilot",
+    "simulation_s": 3960,
+    "inference_s": 1800,
+    "timed_path_s": {
+      "poach_and_rest_parallel_with_potatoes": 840,
+      "first_face": 300,
+      "second_face": 300
+    },
+    "estimated_other_work_s": 1200
+  },
+  "progress_milestones": [
+    "preparation",
+    "transformation",
+    "served"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "task_id": "05C2",
+  "title": "Dressed new potato salad",
+  "kitchen": "05",
+  "budget": {
+    "status": "pilot",
+    "simulation_s": 5700,
+    "inference_s": 1800,
+    "timed_path_s": {
+      "boil": 1200,
+      "cool_to_core_target": 2296.55
+    },
+    "estimated_other_work_s": 1020,
+    "calibration_note": "2296.55 s to the measured cooling endpoint. Keep the thermal endpoint. No new time scaling."
+  },
+  "progress_milestones": [
+    "preparation",
+    "transformation",
+    "served"
+  ],
+  "public_edits": {
+    "Cut the potatoes into chunks": "Halve each of the 16 potatoes",
+    "and serve.": "and serve a small portion in a separate bowl."
+  }
+}

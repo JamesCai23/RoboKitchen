@@ -1,0 +1,19 @@
+{
+  "task_id": "03C1",
+  "title": "Beef, onion and tofu simmered in mentsuyu",
+  "kitchen": "03",
+  "budget": {
+    "status": "pilot",
+    "simulation_s": 1800,
+    "inference_s": 1200,
+    "timed_path_s": {
+      "covered_simmer": 480
+    },
+    "estimated_other_work_s": 600
+  },
+  "progress_milestones": [
+    "preparation",
+    "transformation",
+    "served"
+  ]
+}

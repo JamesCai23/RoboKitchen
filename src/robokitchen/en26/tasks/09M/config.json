@@ -1,0 +1,21 @@
+{
+  "task_id": "09M",
+  "title": "Load a two-level oven after preheating",
+  "kitchen": "09",
+  "budget": {
+    "status": "pilot",
+    "simulation_s": 1080,
+    "inference_s": 900,
+    "timed_path_s": {},
+    "estimated_other_work_s": 480
+  },
+  "progress_milestones": [
+    "stage_seat",
+    "stage_preheat",
+    "stage_first",
+    "stage_second",
+    "stage_recover",
+    "released"
+  ],
+  "public_procedure": "Seat both rails while the oven is cold. Check the door clearance. Preheat to 175–185 °C for the air and 160–185 °C for the rack. Use grips to load the trays on separate levels. Close the door, allow both readings to return to range, then turn the heat off."
+}

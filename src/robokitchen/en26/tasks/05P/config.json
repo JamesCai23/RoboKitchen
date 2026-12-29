@@ -1,0 +1,18 @@
+{
+  "task_id": "05P",
+  "title": "Build two cored fruit boxes",
+  "kitchen": "05",
+  "budget": {
+    "status": "pilot",
+    "simulation_s": 840,
+    "inference_s": 900,
+    "timed_path_s": {},
+    "estimated_other_work_s": 360
+  },
+  "progress_milestones": [
+    "stage_select",
+    "stage_core",
+    "stage_portion",
+    "released"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "task_id": "07C2",
+  "title": "Braised red cabbage",
+  "kitchen": "07",
+  "budget": {
+    "status": "pilot",
+    "simulation_s": 2520,
+    "inference_s": 1200,
+    "timed_path_s": {
+      "covered": 600,
+      "open": 600
+    },
+    "estimated_other_work_s": 600
+  },
+  "progress_milestones": [
+    "preparation",
+    "transformation",
+    "served"
+  ]
+}

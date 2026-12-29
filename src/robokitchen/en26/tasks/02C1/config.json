@@ -1,0 +1,22 @@
+{
+  "task_id": "02C1",
+  "title": "Chicken and chorizo jambalaya",
+  "kitchen": "02",
+  "budget": {
+    "status": "pilot",
+    "simulation_s": 3540,
+    "inference_s": 1800,
+    "timed_path_s": {
+      "chicken": 480,
+      "onion": 240,
+      "vegetables": 300,
+      "rice": 1200
+    },
+    "estimated_other_work_s": 600
+  },
+  "progress_milestones": [
+    "preparation",
+    "transformation",
+    "served"
+  ]
+}

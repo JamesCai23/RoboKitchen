@@ -1,0 +1,19 @@
+{
+  "task_id": "03E",
+  "title": "Portion a seeded squash for two trays",
+  "kitchen": "03",
+  "budget": {
+    "status": "pilot",
+    "simulation_s": 840,
+    "inference_s": 900,
+    "timed_path_s": {},
+    "estimated_other_work_s": 360
+  },
+  "progress_milestones": [
+    "stage_scoop",
+    "stage_trim",
+    "stage_portion",
+    "stage_weigh",
+    "released"
+  ]
+}

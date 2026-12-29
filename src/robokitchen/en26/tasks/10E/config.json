@@ -1,0 +1,19 @@
+{
+  "task_id": "10E",
+  "title": "Restock a corner fridge and clear the aisle",
+  "kitchen": "10",
+  "budget": {
+    "status": "pilot",
+    "simulation_s": 360,
+    "inference_s": 300,
+    "timed_path_s": {},
+    "estimated_other_work_s": 120
+  },
+  "progress_milestones": [
+    "stage_rotate",
+    "stage_load",
+    "stage_close",
+    "stage_retreat",
+    "released"
+  ]
+}

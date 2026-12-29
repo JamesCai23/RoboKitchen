@@ -12,6 +12,10 @@
 
 </div>
 
+## EN26 task catalog
+
+[Inspect the EN26 pilot](docs/en26.md) with `robokitchen-en26 --catalog --check`. The catalog covers 80 tasks, 10 kitchens and matched live and paused budgets. The [paired material collection](https://huggingface.co/datasets/JamesCai678/RoboKitchen/tree/e9b755eb35ff4cffeb06d8ec42eae2df8e06c41b/materials/en26) includes four standalone ingredient samples and 15 reset layers. Complete procedures and runtime trials require a matching task workspace. The legacy English command retains its original task mapping.
+
 ## English edition candidate
 
 [Browse 80 English tasks](docs/english-tasks.md) across ten kitchens. The suite pairs 50 recipes and 30 kitchen operations with 81 physical interventions. Each task has an independent replay evaluator. Use `robokitchen-en list` to find an ID and `robokitchen-en show 03C4 --recipe` to inspect a public instruction. [Installation, trials and limitations](docs/english.md) cover the pinned dataset and the assisted controller.
@@ -20,7 +24,7 @@ This branch is under physical and visual review. A task definition or a negative
 
 **Can a robot get dinner ready while the kitchen keeps running?**
 
-A robot sears zucchini while a mushroom softens in a second pan. It has twenty seconds to get both into the bowl. While the policy thinks, the burners keep heating. [Try this task](src/robokitchen/tasks/01/08/robot.yaml) or [watch the π₁ reconstruction](https://huggingface.co/datasets/JamesCai678/RoboKitchen/blob/6e01beb6c121cb3f59d7818a1535ca451759d428/scenes/kitchen_01/pi1/simulation.mp4).
+A robot sears zucchini while a mushroom softens in a second pan. It has twenty seconds to get both into the bowl. While the policy thinks, the burners keep heating. [Try this task](src/robokitchen/tasks/01/08/robot.yaml) or [watch the π₁ reconstruction](https://huggingface.co/datasets/JamesCai678/RoboKitchen/blob/e9b755eb35ff4cffeb06d8ec42eae2df8e06c41b/scenes/kitchen_01/pi1/simulation.mp4).
 
 ## Why Kitchen?
 
@@ -80,7 +84,7 @@ The last command runs the guided cut, scores it and saves `evaluation.json` and 
 
 ### Scene Real2Sim from a robot demonstration
 
-We used the π₁ video to reconstruct the layout, props, robot motion and camera path in [Kitchen 01](https://huggingface.co/datasets/JamesCai678/RoboKitchen/tree/6e01beb6c121cb3f59d7818a1535ca451759d428/scenes/kitchen_01). The interactive USD scene starts with empty pans and movable groceries. A separate 1,079-frame replay preserves the edited take. Robot episodes reuse the ALOHA Tracer 2 link library and simulate new contacts.
+We used the π₁ video to reconstruct the layout, props, robot motion and camera path in [Kitchen 01](https://huggingface.co/datasets/JamesCai678/RoboKitchen/tree/e9b755eb35ff4cffeb06d8ec42eae2df8e06c41b/scenes/kitchen_01). The interactive USD scene starts with empty pans and movable groceries. A separate 1,079-frame replay preserves the edited take. Robot episodes reuse the ALOHA Tracer 2 link library and simulate new contacts.
 
 ### Task Real2Sim from a recipe and cooking video
 

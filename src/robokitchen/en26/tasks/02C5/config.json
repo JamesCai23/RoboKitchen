@@ -1,0 +1,19 @@
+{
+  "task_id": "02C5",
+  "title": "Lemon curd",
+  "kitchen": "02",
+  "budget": {
+    "status": "pilot",
+    "simulation_s": 1800,
+    "inference_s": 1200,
+    "timed_path_s": {
+      "water_bath": 600
+    },
+    "estimated_other_work_s": 540
+  },
+  "progress_milestones": [
+    "preparation",
+    "transformation",
+    "served"
+  ]
+}

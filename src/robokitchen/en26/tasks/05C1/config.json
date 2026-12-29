@@ -1,0 +1,23 @@
+{
+  "task_id": "05C1",
+  "title": "Arrabbiata chicken stew with Parmesan dumplings",
+  "kitchen": "05",
+  "budget": {
+    "status": "pilot",
+    "simulation_s": 3300,
+    "inference_s": 1800,
+    "timed_path_s": {
+      "onion": 420,
+      "chicken": 300,
+      "spices": 60,
+      "braise": 300,
+      "bake": 300
+    },
+    "estimated_other_work_s": 900
+  },
+  "progress_milestones": [
+    "preparation",
+    "transformation",
+    "served"
+  ]
+}

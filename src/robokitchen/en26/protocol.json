@@ -1,0 +1,62 @@
+{
+  "version": "en26-pilot-1",
+  "status": "pilot",
+  "review_s": 300,
+  "control_hz": 20,
+  "live_rtf": [
+    0.9,
+    1.1
+  ],
+  "modes": {
+    "live": {
+      "advance_during_deliberation": true
+    },
+    "paused": {
+      "advance_during_deliberation": false
+    }
+  },
+  "holdout_kitchens": [
+    "09",
+    "10"
+  ],
+  "observations": {
+    "rgb_min_hz": 10,
+    "thermal_min_hz": 10,
+    "stereo_pcm16_hz": 48000
+  },
+  "scoring": {
+    "reward": [
+      0,
+      1
+    ],
+    "progress": "mean_verified_milestones",
+    "report_lag": [
+      "mean_ms",
+      "peak_ms"
+    ]
+  },
+  "proposed_subsets": {
+    "video_clock": [
+      "01C3",
+      "01P",
+      "02C3",
+      "03C4",
+      "04C3",
+      "05C4",
+      "06M",
+      "07C1",
+      "07P",
+      "08C5",
+      "09C5",
+      "10M"
+    ],
+    "sensors": [
+      "01C3",
+      "03C4",
+      "05C4",
+      "06M",
+      "07C1",
+      "08C5"
+    ]
+  }
+}

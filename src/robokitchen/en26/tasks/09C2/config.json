@@ -1,0 +1,24 @@
+{
+  "task_id": "09C2",
+  "title": "Chocolate chip cookies",
+  "kitchen": "09",
+  "budget": {
+    "status": "pilot",
+    "simulation_s": 3240,
+    "inference_s": 1800,
+    "timed_path_s": {
+      "bake": 600,
+      "set": 120
+    },
+    "estimated_other_work_s": 1200
+  },
+  "progress_milestones": [
+    "preparation",
+    "transformation",
+    "served"
+  ],
+  "public_edits": {
+    "Form exactly 30 separate cookies.": "Make 30 cookies, 15 on each sheet.",
+    "lift onto a cooling rack.": "lift onto a cooling rack. Once cool, break one open to inspect the crumb and plate a sample."
+  }
+}

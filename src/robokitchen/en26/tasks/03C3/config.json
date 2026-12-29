@@ -1,0 +1,21 @@
+{
+  "task_id": "03C3",
+  "title": "Shakshuka",
+  "kitchen": "03",
+  "budget": {
+    "status": "pilot",
+    "simulation_s": 2580,
+    "inference_s": 1200,
+    "timed_path_s": {
+      "vegetables": 300,
+      "tomato": 600,
+      "eggs": 480
+    },
+    "estimated_other_work_s": 540
+  },
+  "progress_milestones": [
+    "preparation",
+    "transformation",
+    "served"
+  ]
+}

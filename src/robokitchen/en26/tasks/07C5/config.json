@@ -1,0 +1,20 @@
+{
+  "task_id": "07C5",
+  "title": "Hasselback potatoes",
+  "kitchen": "07",
+  "budget": {
+    "status": "pilot",
+    "simulation_s": 2400,
+    "inference_s": 1800,
+    "timed_path_s": {
+      "roast_to_baste": 300,
+      "roast_after_baste": 300
+    },
+    "estimated_other_work_s": 840
+  },
+  "progress_milestones": [
+    "preparation",
+    "transformation",
+    "served"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "task_id": "05C5",
+  "title": "Dark chocolate mousse",
+  "kitchen": "05",
+  "budget": {
+    "status": "pilot",
+    "simulation_s": 1860,
+    "inference_s": 1200,
+    "timed_path_s": {
+      "chill": 300
+    },
+    "estimated_other_work_s": 720
+  },
+  "progress_milestones": [
+    "preparation",
+    "transformation",
+    "served"
+  ]
+}

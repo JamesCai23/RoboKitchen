@@ -1,0 +1,20 @@
+{
+  "task_id": "06C5",
+  "title": "Irish soda bread",
+  "kitchen": "06",
+  "budget": {
+    "status": "pilot",
+    "simulation_s": 1920,
+    "inference_s": 1200,
+    "timed_path_s": {
+      "bake": 300,
+      "covered_cooling": 300
+    },
+    "estimated_other_work_s": 600
+  },
+  "progress_milestones": [
+    "preparation",
+    "transformation",
+    "served"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "task_id": "03C4",
+  "title": "Oven-baked salmon fillets",
+  "kitchen": "03",
+  "budget": {
+    "status": "pilot",
+    "simulation_s": 2220,
+    "inference_s": 1200,
+    "timed_path_s": {
+      "bake": 900
+    },
+    "estimated_other_work_s": 600
+  },
+  "progress_milestones": [
+    "preparation",
+    "transformation",
+    "served"
+  ]
+}

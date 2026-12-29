@@ -1,0 +1,23 @@
+{
+  "task_id": "09C4",
+  "title": "Seafood chowder",
+  "kitchen": "09",
+  "budget": {
+    "status": "pilot",
+    "simulation_s": 3300,
+    "inference_s": 1800,
+    "timed_path_s": {
+      "onion_and_bacon": 600,
+      "flour": 120,
+      "simmer": 720,
+      "fish": 240,
+      "seafood": 60
+    },
+    "estimated_other_work_s": 720
+  },
+  "progress_milestones": [
+    "preparation",
+    "transformation",
+    "served"
+  ]
+}

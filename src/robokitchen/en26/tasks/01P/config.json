@@ -1,0 +1,20 @@
+{
+  "task_id": "01P",
+  "title": "Two cuts from one courgette order",
+  "kitchen": "01",
+  "budget": {
+    "status": "pilot",
+    "simulation_s": 720,
+    "inference_s": 900,
+    "timed_path_s": {},
+    "estimated_other_work_s": 300
+  },
+  "progress_milestones": [
+    "stage_wash",
+    "stage_trim",
+    "stage_portion",
+    "stage_weigh",
+    "released"
+  ],
+  "public_procedure": "Wash both courgettes. Trim the four ends into the scrap dish. Reserve straight sections for the salad batons and cut the remaining lengths into griddle rounds. Tare and weigh each open tub separately. Wash the knife and return it to its block."
+}

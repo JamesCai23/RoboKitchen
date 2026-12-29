@@ -1,0 +1,19 @@
+{
+  "task_id": "05E",
+  "title": "Draw moisture from a full batch of aubergines",
+  "kitchen": "05",
+  "budget": {
+    "status": "pilot",
+    "simulation_s": 720,
+    "inference_s": 900,
+    "timed_path_s": {},
+    "estimated_other_work_s": 300
+  },
+  "progress_milestones": [
+    "stage_slice",
+    "stage_salt",
+    "stage_drain",
+    "stage_blot",
+    "released"
+  ]
+}
