@@ -6,8 +6,8 @@ import os
 from pathlib import Path
 
 DATASET = "JamesCai678/RoboKitchen"
-REVISION = "b486587cffb55bd50506bc28951d77a811a1bb0d"
-MANIFEST = "435537dcd7da43667c2ec45fece65b0c21f16763b8213ecad5ec1a246feeec11"
+REVISION = "dac3205f5779f4bb399a734ca36f7c94a0ac94ec"
+MANIFEST = "0642f3ec35796a8cbf3d2a0f997ae77e5a7aaa84a3707adbf8bcb01d4afb4cfd"
 
 
 def root():
@@ -19,7 +19,27 @@ def root():
 
 
 def asset_path(relative):
-    p = root() / relative
+    """Resolve dataset paths, including the original flat object library."""
+    base = root()
+    rel = Path(relative)
+    p = base / rel
+    # Keep native paths and existing installations usable. The directory
+    # index lets clients pass old asset IDs without scanning all models.
+    if (
+        not p.exists()
+        and len(rel.parts) >= 2
+        and rel.parts[0] == "assets"
+        and ".." not in rel.parts
+    ):
+        index = base / "assets" / "library" / "index.json"
+        if index.is_file():
+            directory = json.loads(index.read_bytes())["models"].get(rel.parts[1])
+            if directory:
+                library = base / "assets" / "library"
+                candidate = (base / directory).joinpath(*rel.parts[2:])
+                if not candidate.resolve().is_relative_to(library.resolve()):
+                    raise ValueError("Invalid library entry")
+                p = candidate
     if not p.exists():
         raise FileNotFoundError(
             f"Missing {p}. Run 'robokitchen fetch' or set ROBOKITCHEN_ASSETS before starting."
