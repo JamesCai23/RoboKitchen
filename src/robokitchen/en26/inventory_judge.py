@@ -7,6 +7,8 @@ No action name, authored phase or success flag enters the verdict.
 import math
 from collections import Counter
 from .decisions import verdict
+from .scale_history import History
+from . import alternate_operation
 from .physical import missed
 from .registry import check
 
@@ -72,7 +74,23 @@ def number(x):
     return x
 
 
-def inventory(items, groups, identities, *, reset):
+def native_contact(task,item):
+    """Physical alternatives for native logs without a per-object force sensor."""
+    if task=="08P":
+        bed=item.get("bed")
+        return bool(bed and abs(number(bed["base_gap_m"]))<.0008 and number(bed["wall_m"])>=-.0003
+                    and number(bed["lid_m"])>0 and 0<=number(item["speed_m_s"])<.015)
+    if task=="05M":
+        paths=item["contacts"]
+        rails=[int(p[15:]) for p in paths if p.startswith("/World/washer/p") and p[15:].isdigit()]
+        if item["zone"]=="upper":return any(750<=j<=797 for j in rails)
+        if item["zone"]=="lower":
+            return any(702<=j<=749 for j in rails) or any(p.startswith("/World/LowerTines/") for p in paths)
+        if item["zone"]=="mat":return any(p.startswith("/World/Mat/") for p in paths)
+    return False
+
+
+def inventory(items, groups, identities, *, reset, task=None):
     """All tracked units, including pieces outside any target zone, are required."""
     check(isinstance(items, dict), "missing inventory")
     if not reset:
@@ -91,8 +109,19 @@ def inventory(items, groups, identities, *, reset):
             check(identities[key] == (kind,origin), "material identity changed")
         matches = [i for i,g in enumerate(groups)
                    if kind == g["kind"] and zone == g["zone"] and origin in g["origins"]]
-        support = number(item["support_N"])
-        if not matches or support <= 0:
+        # A fixed socket can retain the last genuine contact pair while
+        # PhysX reports sleep. No force is emitted in that state.
+        sleep=item.get("sleeping_socket_step")
+        if sleep is not None:
+            check(task=="01E" and kind=="egg" and zone.startswith("socket_") and type(sleep) is int and sleep>0
+                  and item["support_N"] is None,"invalid sleeping support")
+        support = item["support_N"]
+        if support is None:
+            check(task in ("01E","05M","08P","09E"),"unmeasured object support")
+            supported=sleep is not None or native_contact(task,item)
+        else:
+            supported=number(support)>0
+        if not matches or not supported:
             invalid.append(key)
         else:
             check(len(matches) == 1, "ambiguous target")
@@ -122,13 +151,17 @@ def additional(task, v, row, spec):
         return max(amounts)-min(amounts) <= 10 and number(v["consecutive_same_bowl"]) == 0
     if task == "01P":
         weigh = next(x["limits"] for x in spec["ordered"] if x["stage"]=="weigh")
-        return (not missed(v, weigh) and number(v["knife_block_N"]) > 0
-                and number(v["knife_rinse_ml"]) > 0 and number(v["min_tub_reaction_N"]) > 0
+        on_scales=not missed(v,weigh) and number(v["min_tub_reaction_N"])>0
+        return (("scale_tracks" in row or on_scales) and number(v["knife_block_N"]) > 0
+                and number(v["knife_rinse_ml"]) > 0
                 and number(v["min_fracture_J"]) > 0 and number(v["min_wash_ml"]) > 0)
     if task == "07P":
         return (number(v["min_cut_work_J"]) > 0 and number(v["min_peeled_fraction"]) >= 1-1e-5
                 and number(v["spear_gauges"]) >= 1 and number(v["min_support_N"]) > 0)
     return True
+
+
+from .soup_service import Ladling
 
 
 def evaluate(contract, text, rows):
@@ -141,18 +174,30 @@ def evaluate(contract, text, rows):
     ids, spans, violations = {}, {}, {}
     counts = Counter()
     last, tail = -1, 0
+    substep_tail=0
+    cut_evidence = set()
+    if task=="09E": soup=Ladling(stages["dip"]["limits"]["ladle_ml"][0])
     errors = []
+    scales=History(task,spec,hz) if task=="01P" else None
     for index,row in enumerate(rows):
         tick = row["tick"]
         check(type(tick) is int and tick == index, "reset or tick gap")
         last = tick
         v = row["values"]
+        if task=="09E":
+            if soup.observe(tick,v,row["items"]):
+                # The cleaning interval belongs to the most recent real transfer.
+                counts["wash"]=0
+                spans.pop("wash",None)
+            v=dict(v,consecutive_same_bowl=soup.repeats)
         if spec["groups"]:
-            bad_items = inventory(row["items"], spec["groups"], ids, reset=tick==0)
+            bad_items = inventory(row["items"], spec["groups"], ids, reset=tick==0,task=task)
         else:
             bad_items = []
         if not tick:
             check(not missed(v, spec["initial"]), "invalid reset")
+            if task=="07M":
+                zones=alternate_operation.Zones(v,spec,hz)
             continue
         # The two 03E scales have no net reading before a valid tare. A
         # measured overload or a moving scale cannot witness a weighing.
@@ -165,28 +210,112 @@ def evaluate(contract, text, rows):
                 limits = {k:b for k,b in limits.items() if k!="scale_error_g"}
         for name in missed(v, limits):
             violations.setdefault(name, tick)
+        if scales:
+            scales.track(row,v)
+            if scales.enabled and not scales.ready:
+                spans.pop("weigh",None)
         prior = set(spans)
-        for key, stage in stages.items():
+        if task=="07M":
+            off=zones.step(row,spans,violations)
+        for key, stage in (() if task=="07M" else stages.items()):
             met = not (waiting and key=="weigh") and not missed(v, stage["limits"])
+            if task == "05P" and key in ("core", "portion"):
+                # A stroke must have transferred load while the fruit yielded.
+                # Only the resulting counts and geometry must persist.
+                gauge = "corer" if key == "core" else "knife"
+                field = gauge + "_N"
+                force = number(v[gauge + "_work_peak_N"])
+                if not missed({field: force}, {field: stage["limits"][field]}):
+                    cut_evidence.add(key)
+                geometry = {k:b for k,b in stage["limits"].items() if k != field}
+                met = key in cut_evidence and not missed(v, geometry)
+            if scales and scales.enabled and key=="weigh":
+                # Both per-ID samples already meet the full hold independently.
+                if scales.ready and "portion" in prior:
+                    spans["weigh"]=max(x["span"] for x in scales.samples.values())
+                continue
+            if task=="09E":
+                if key=="served":
+                    met=met and soup.ready_now and not soup.early and not soup.repeats and bool(soup.recipients)
+                    if not met:spans.pop("served",None)
+                elif key=="wash":
+                    met=met and soup.last_transfer is not None and not missed(
+                        dict(v,wash_ml=v["wash_ml"]-soup.wash_baseline),stage["limits"])
             if key in prior or not prior.issuperset(NEEDS[task].get(key,"").split()):
                 continue
             counts[key] = counts[key]+1 if met else 0
             required = math.ceil(hz * stage["hold_s"])
             if counts[key] > required:
                 spans[key] = [tick-required, tick]
-        errors = missed(v, spec["final"]) + bad_items
+        away=task=="09E" and v["rest_gap_mm"] is None
+        if away:
+            check(not row["rest_contact"],"rest contact without a gap reading")
+        final={k:b for k,b in spec["final"].items() if k!="rest_gap_mm" or not away}
+        errors = missed(v,final) + bad_items + (["rest_gap_mm"] if away else [])
+        if task=="07M" and not off:
+            errors.append("zone_not_off")
         if waiting or not additional(task,v,row,spec):
             errors.append("relation")
-        if number(row["assist_N"]) != 0 or number(row["support_N"]) <= 0:
+        if task in ("05M","08P") and row.get("support_N","absent") is None:
+            if not all(native_contact(task,item) for item in row["items"].values()):
+                errors.append("no_native_support")
+            if task=="05M":
+                cmd=row["command"]
+                # A present drive key with a null target is genuinely disengaged.
+                check(isinstance(cmd["grips"],list) and type(cmd["spin"]) is bool
+                      and isinstance(cmd["drives"],dict)
+                      and {"tap","washerDoor","washDial"} <= cmd["drives"].keys(),
+                      "incomplete dishwasher controls")
+                if cmd["grips"] or cmd["spin"] or any(v is not None for v in cmd["drives"].values()):
+                    errors.append("actuator_active")
+            else:
+                check(isinstance(row["fixture_loads"],dict),"invalid fixture load map")
+                if row["fixture_loads"]:
+                    errors.append("fixture_active")
+        elif task=="09P" and "commands" in row:
+            check(isinstance(row["commands"],list) and type(row["unheld"]) is bool
+                  and type(row["closures_attached"]) is bool, "incomplete bay controls")
+            if (row["commands"] or not row["unheld"] or not row["closures_attached"]
+                    or number(row["support_N"])<=0 or len(row["bay_errors_g"])!=3
+                    or max(map(number,row["bay_errors_g"]))>spec["always"]["balance_error_g"][1]):
+                errors.append("missing_latch_or_unassisted_bay_load")
+        elif task in ("01E","09E") and row["assist_N"] is None:
+            # A complete soup release packet implies assist_N=0 in the paired
+            # reader. A partial or unavailable packet can legitimately use None.
+            if task=="09E":
+                check(row.get("unassisted_substeps")!=list(range(3*tick-2,3*tick+1)),
+                      "missing assist_N on complete soup release packet")
+            # An unavailable contact packet cannot witness any release.
+            errors.append("no_release_packet")
+        elif scales and scales.enabled:
+            if not scales.ready:errors.append("not_weighed_since_change")
+            # A valid stored measurement is no excuse for a currently wrong pan reading.
+            for s,key in zip("ab",scales.keys):
+                name="net_"+s+"_g"
+                if row["scale_tracks"][key]["pad_N"]>0 and missed(v,{name:scales.limits[name]}):
+                    errors.append(name)
+            if not scales.supported or number(row["assist_N"])!=0:errors.append("unsupported_or_held")
+        elif number(row["assist_N"]) != 0 or number(row["support_N"]) <= 0:
             errors.append("unsupported_or_held")
         tail = 0 if errors else tail+1
+        if task=="09E":
+            # A completed control can cover the entire preceding 50 ms only
+            # when all three native physics steps also prove free support.
+            substep_tail=(substep_tail+1 if not errors and
+                          row.get("unassisted_substeps")==list(range(3*tick-2,3*tick+1)) else 0)
     check(last >= 0, "no reset")
-    released = tail > math.ceil(hz*spec["dwell_s"]) and not violations
+    if task=="01E" and errors==["no_release_packet"]:
+        raise ValueError("unobserved terminal release")
+    elapsed=max(0,tail-1,substep_tail)/hz
+    released = elapsed>=spec["dwell_s"] and not violations
     facts = {key:key in spans for key in stages}
     witnesses = {"stage_"+key:present for key,present in facts.items()}
     witnesses["released"] = released
     decision = verdict(text, {"goal":text["goal"], **CLAUSES[task]},
                        {"goal":released, **facts}, witnesses)
-    decision.update(steps=last, spans=spans, release_s=max(0,tail-1)/hz,
+    decision.update(steps=last, spans=spans, release_s=elapsed,
                     violations=violations, final_errors=errors)
+    if task=="07M":
+        decision["zone_spans"]=zones.by_zone
+    if scales and scales.enabled:decision["scale_history"]=scales.summary()
     return decision

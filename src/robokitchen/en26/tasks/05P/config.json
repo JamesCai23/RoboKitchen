@@ -3,16 +3,17 @@
   "title": "Build two cored fruit boxes",
   "kitchen": "05",
   "budget": {
-    "status": "pilot",
-    "simulation_s": 840,
-    "inference_s": 900,
-    "timed_path_s": {},
-    "estimated_other_work_s": 360
+    "budget_class": "short",
+    "wall_budget_s": 3600
   },
   "progress_milestones": [
     "stage_select",
     "stage_core",
     "stage_portion",
     "released"
-  ]
+  ],
+  "release_s": 1.0,
+  "reset": "scenes/en26/05P/scene.usda",
+  "build": "en26-638",
+  "timing_scope": "window"
 }

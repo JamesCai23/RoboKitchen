@@ -1,0 +1,43 @@
+{
+  "goal": "Lemon curd",
+  "batch": "one 200 g jar",
+  "start": "Whole lemons, eggs, solid butter, empty sieve and jar.",
+  "ingredients": [
+    {
+      "name": "lemon",
+      "quantity": 2.0,
+      "unit": "count"
+    },
+    {
+      "name": "egg",
+      "quantity": 2.0,
+      "unit": "count"
+    },
+    {
+      "name": "bath water",
+      "quantity": 500.0,
+      "unit": "ml",
+      "estimated": true
+    },
+    {
+      "name": "toast",
+      "quantity": 1.0,
+      "unit": "slice",
+      "estimated": true
+    },
+    {
+      "name": "caster sugar",
+      "quantity": 100.0,
+      "unit": "g"
+    },
+    {
+      "name": "butter",
+      "quantity": 50.0,
+      "unit": "g"
+    }
+  ],
+  "steps": [
+    "Put the lemon zest, juice, sugar and butter in a heatproof bowl over a pan of simmering water. Stir occasionally until the butter has melted. Then, using a small whisk, stir in the beaten egg. Keep gently whisking the mixture over the heat for around 10 mins until thickened like custard.",
+    "Pour the cooked curd through a sieve into a clean jug to remove the zest, then fill one sterilised jar and spread some curd on a separate piece of toast. Weigh the filled jar and the toast sample separately."
+  ]
+}

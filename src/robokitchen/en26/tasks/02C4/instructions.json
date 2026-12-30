@@ -1,0 +1,82 @@
+{
+  "goal": "One-pan spaghetti with mince, courgette and shimeji",
+  "batch": "Two servings from one pan",
+  "start": "Dry full-length spaghetti, raw mixed mince, half courgette, attached shimeji, whole garlic clove and separate sauce components.",
+  "ingredients": [
+    {
+      "name": "dry spaghetti",
+      "quantity": 160.0,
+      "unit": "g"
+    },
+    {
+      "name": "beef pork mince",
+      "quantity": 150.0,
+      "unit": "g"
+    },
+    {
+      "name": "courgette",
+      "quantity": 0.5,
+      "unit": "count"
+    },
+    {
+      "name": "shimeji",
+      "quantity": 50.0,
+      "unit": "g"
+    },
+    {
+      "name": "water",
+      "quantity": 500.0,
+      "unit": "ml"
+    },
+    {
+      "name": "grated cheese",
+      "quantity": 10.0,
+      "unit": "g",
+      "estimated": true
+    },
+    {
+      "name": "garlic",
+      "quantity": 1.0,
+      "unit": "clove"
+    },
+    {
+      "name": "olive oil",
+      "quantity": 1.0,
+      "unit": "tbsp"
+    },
+    {
+      "name": "ketchup",
+      "quantity": 6.0,
+      "unit": "tbsp"
+    },
+    {
+      "name": "consomme",
+      "quantity": 1.0,
+      "unit": "tsp"
+    },
+    {
+      "name": "salt",
+      "quantity": 0.333333,
+      "unit": "tsp"
+    },
+    {
+      "name": "pepper",
+      "quantity": 0.25,
+      "unit": "g",
+      "estimated": true
+    },
+    {
+      "name": "parsley",
+      "quantity": 2.0,
+      "unit": "g",
+      "estimated": true
+    }
+  ],
+  "steps": [
+    "Halve courgette lengthwise and cut 1 cm half rounds. Trim the cluster base and separate shimeji. Split, de-germ and mince garlic.",
+    "Warm garlic in olive oil on low. Break up and brown mince on medium. Soften mushrooms, then coat courgette.",
+    "Add ketchup, consommé, salt, pepper and water. Bring to a boil. Snap spaghetti in half into this pan, stir, cover and simmer on low for the 9 minutes indicated on the packet with intermittent stirring.",
+    "Uncover and stir on medium to absorb and reduce the free liquid. Do not drain.",
+    "Serve with grated cheese and chopped parsley. Lift a sauced forkful."
+  ]
+}

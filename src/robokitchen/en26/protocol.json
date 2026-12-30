@@ -1,5 +1,5 @@
 {
-  "version": "en26-pilot-2",
+  "version": "en26-wall-1",
   "status": "pilot",
   "review_s": 300,
   "control_hz": 20,
@@ -7,10 +7,14 @@
   "reference": {
     "access": "review_and_run",
     "video": "all_frames_of_reviewed_silent_clip",
-    "coverage": ["reference", "full", "partial"],
+    "coverage": [
+      "reference",
+      "full",
+      "partial"
+    ],
     "text_matched": true
   },
-  "budget_rule": "stop_at_first_limit",
+  "budget_rule": "control_wall_including_release",
   "live_rtf": [
     0.9,
     1.1
@@ -33,13 +37,24 @@
     "audio_history_s": 4,
     "thermal_scale_K": 0.01,
     "thermal_invalid": 0,
-    "agent_files": ["rgb_jpeg", "thermal_u16_png", "thermal_preview_png", "stereo_pcm16_wav", "stereo_spectrogram_png", "proprioception_json"],
+    "agent_files": [
+      "rgb_jpeg",
+      "thermal_u16_png",
+      "thermal_preview_png",
+      "stereo_pcm16_wav",
+      "stereo_spectrogram_png",
+      "proprioception_json"
+    ],
     "rgb_min_hz": 10,
     "thermal_min_hz": 10,
     "stereo_pcm16_hz": 48000
   },
   "scoring": {
-    "success_basis": ["written_goal", "explicit_written_operations", "released_result"],
+    "success_basis": [
+      "written_goal",
+      "explicit_written_operations",
+      "released_result"
+    ],
     "equivalent_paths": true,
     "video_only_difference": "analysis_only",
     "infrastructure_fault": "unscored_repeat_same_condition",
@@ -54,28 +69,199 @@
       "peak_ms"
     ]
   },
-  "proposed_subsets": {
-    "video_clock": [
+  "development_ablation": {
+    "status": "preregistered_plan_only",
+    "task_ids": [
       "01C3",
-      "01P",
       "02C3",
       "03C4",
       "04C3",
       "05C4",
       "06M",
       "07C1",
-      "07P",
       "08C5",
-      "09C5",
+      "09M",
       "10M"
     ],
-    "sensors": [
-      "01C3",
-      "03C4",
-      "05C4",
-      "06M",
-      "07C1",
-      "08C5"
-    ]
+    "selection": {
+      "01C3": "prawn116",
+      "02C3": "cakes105",
+      "03C4": "oven107",
+      "04C3": "shiso105",
+      "05C4": "steak126",
+      "06M": "heat104",
+      "07C1": "crepe117",
+      "08C5": "thigh157",
+      "09M": "warm102",
+      "10M": "steam104"
+    },
+    "conditions": [
+      {
+        "mode": "live",
+        "video": true,
+        "profile": "full"
+      },
+      {
+        "mode": "live",
+        "video": false,
+        "profile": "full"
+      },
+      {
+        "mode": "paused",
+        "video": true,
+        "profile": "full"
+      },
+      {
+        "mode": "paused",
+        "video": false,
+        "profile": "full"
+      },
+      {
+        "mode": "live",
+        "video": true,
+        "profile": "base"
+      },
+      {
+        "mode": "live",
+        "video": true,
+        "profile": "thermal"
+      },
+      {
+        "mode": "live",
+        "video": true,
+        "profile": "audio"
+      }
+    ],
+    "runs_per_model_seed": 70,
+    "views": {
+      "video_clock": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "sensors": [
+        0,
+        4,
+        5,
+        6
+      ]
+    },
+    "shared_condition": 0,
+    "freeze_before_holdout": true,
+    "exclude_pilots": true
+  },
+  "historical_proposals": {
+    "status": "superseded_not_scheduled",
+    "subsets": {
+      "video_clock": [
+        "01C3",
+        "01P",
+        "02C3",
+        "03C4",
+        "04C3",
+        "05C4",
+        "06M",
+        "07C1",
+        "07P",
+        "08C5",
+        "09C5",
+        "10M"
+      ],
+      "sensors": [
+        "01C3",
+        "03C4",
+        "05C4",
+        "06M",
+        "07C1",
+        "08C5"
+      ]
+    }
+  },
+  "wall_budget_s": {
+    "short": 3600,
+    "long": 7200
+  },
+  "budget_class": {
+    "01C1": "short",
+    "01C2": "long",
+    "01C3": "long",
+    "01C4": "short",
+    "01C5": "short",
+    "01E": "short",
+    "01M": "short",
+    "01P": "short",
+    "02C1": "long",
+    "02C2": "long",
+    "02C3": "long",
+    "02C4": "long",
+    "02C5": "short",
+    "02E": "short",
+    "02M": "short",
+    "02P": "short",
+    "03C1": "short",
+    "03C2": "short",
+    "03C3": "long",
+    "03C4": "short",
+    "03C5": "long",
+    "03E": "short",
+    "03M": "short",
+    "03P": "short",
+    "04C1": "short",
+    "04C2": "short",
+    "04C3": "short",
+    "04C4": "long",
+    "04C5": "long",
+    "04E": "short",
+    "04M": "short",
+    "04P": "short",
+    "05C1": "long",
+    "05C2": "long",
+    "05C3": "short",
+    "05C4": "long",
+    "05C5": "short",
+    "05E": "short",
+    "05M": "short",
+    "05P": "short",
+    "06C1": "long",
+    "06C2": "long",
+    "06C3": "long",
+    "06C4": "short",
+    "06C5": "short",
+    "06E": "short",
+    "06M": "short",
+    "06P": "short",
+    "07C1": "short",
+    "07C2": "long",
+    "07C3": "long",
+    "07C4": "short",
+    "07C5": "long",
+    "07E": "short",
+    "07M": "short",
+    "07P": "short",
+    "08C1": "long",
+    "08C2": "long",
+    "08C3": "long",
+    "08C4": "short",
+    "08C5": "long",
+    "08E": "short",
+    "08M": "short",
+    "08P": "short",
+    "09C1": "long",
+    "09C2": "long",
+    "09C3": "long",
+    "09C4": "long",
+    "09C5": "long",
+    "09E": "short",
+    "09M": "short",
+    "09P": "short",
+    "10C1": "long",
+    "10C2": "long",
+    "10C3": "short",
+    "10C4": "long",
+    "10C5": "short",
+    "10E": "short",
+    "10M": "short",
+    "10P": "short"
   }
 }

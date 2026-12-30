@@ -3,11 +3,8 @@
   "title": "Retain two traceable chilled samples",
   "kitchen": "04",
   "budget": {
-    "status": "pilot",
-    "simulation_s": 720,
-    "inference_s": 900,
-    "timed_path_s": {},
-    "estimated_other_work_s": 300
+    "budget_class": "short",
+    "wall_budget_s": 3600
   },
   "progress_milestones": [
     "stage_tare",
@@ -15,5 +12,10 @@
     "stage_seal",
     "stage_clean",
     "released"
-  ]
+  ],
+  "public_procedure": "Read the lot codes, tare each empty box and portion on a dedicated mat. Seal and label the samples, return the packs and clean the contact area. Leave at least 25 g in each original pack.",
+  "release_s": 1.0,
+  "reset": "scenes/en26/04P/scene.usda",
+  "build": "en26-638",
+  "timing_scope": "full"
 }

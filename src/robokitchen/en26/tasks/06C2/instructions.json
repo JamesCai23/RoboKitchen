@@ -1,0 +1,82 @@
+{
+  "goal": "Individual fruit mince pies",
+  "batch": "12 fruit mince pies",
+  "start": "Loose pastry ingredients, fruit mincemeat, fresh fruit, empty twelve-well tray.",
+  "ingredients": [
+    {
+      "name": "fruit mincemeat",
+      "quantity": 450.0,
+      "unit": "g"
+    },
+    {
+      "name": "satsuma",
+      "quantity": 1.5,
+      "unit": "count"
+    },
+    {
+      "name": "apple",
+      "quantity": 0.75,
+      "unit": "count"
+    },
+    {
+      "name": "plain flour",
+      "quantity": 281.25,
+      "unit": "g"
+    },
+    {
+      "name": "egg",
+      "quantity": 0.75,
+      "unit": "count"
+    },
+    {
+      "name": "glazing egg",
+      "quantity": 0.75,
+      "unit": "count"
+    },
+    {
+      "name": "dusting flour",
+      "quantity": 6.0,
+      "unit": "g",
+      "estimated": true
+    },
+    {
+      "name": "unsalted butter",
+      "quantity": 195.0,
+      "unit": "g"
+    },
+    {
+      "name": "lemon",
+      "quantity": 0.75,
+      "unit": "count"
+    },
+    {
+      "name": "icing sugar",
+      "quantity": 3.75,
+      "unit": "g",
+      "estimated": true
+    },
+    {
+      "name": "caster sugar",
+      "quantity": 93.75,
+      "unit": "g"
+    },
+    {
+      "name": "sprinkling sugar",
+      "quantity": 6.0,
+      "unit": "g",
+      "estimated": true
+    }
+  ],
+  "steps": [
+    "Rub 281.25 g flour and 195 g softened unsalted butter to crumbs.",
+    "Mix in 93.75 g caster sugar and 0.75 large egg equivalent weighed from beaten egg. Keep the separate 0.75 egg glaze allocation.",
+    "Tip out onto a lightly floured surface and fold until the pastry comes together, be careful not to over mix.",
+    "Wrap the pastry in cling film and chill for 10 mins.",
+    "Mix 450 g mincemeat with 1.5 segmented and chopped satsumas, 0.75 finely chopped apple and the zest from 0.75 lemon.",
+    "Heat oven to 220C/200C fan/gas 7.",
+    "Roll out the pastry to 3mm thick.",
+    "Cut 12 bases with the approximately 10 cm cutter. Fill one twelve-well tray. Add 1½ tbsp filling per pie. Brush each edge with the glaze egg. Keep the remaining filling separate.",
+    "Re-roll out the pastry to cut 7cm lids and press them on top to seal. Glaze with the beaten egg, sprinkle with the extra caster sugar, then make a small cut in the tops.",
+    "Bake the mince pies for 15-20 mins until golden brown. Leave to cool before releasing them from the muffin trays and dusting with a little more icing sugar before serving."
+  ]
+}

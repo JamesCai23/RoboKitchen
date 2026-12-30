@@ -1,0 +1,80 @@
+{
+  "goal": "Scones with jam and clotted cream",
+  "batch": "8 scones",
+  "start": "Cold butter, dry ingredients, milk and unfilled heated tray.",
+  "ingredients": [
+    {
+      "name": "self raising flour",
+      "quantity": 350.0,
+      "unit": "g"
+    },
+    {
+      "name": "butter",
+      "quantity": 85.0,
+      "unit": "g"
+    },
+    {
+      "name": "milk",
+      "quantity": 175.0,
+      "unit": "ml"
+    },
+    {
+      "name": "egg",
+      "quantity": 1.0,
+      "unit": "count",
+      "estimated": true
+    },
+    {
+      "name": "jam",
+      "quantity": 100.0,
+      "unit": "g",
+      "estimated": true
+    },
+    {
+      "name": "clotted cream",
+      "quantity": 100.0,
+      "unit": "g",
+      "estimated": true
+    },
+    {
+      "name": "dusting flour",
+      "quantity": 10.0,
+      "unit": "g",
+      "estimated": true
+    },
+    {
+      "name": "baking powder",
+      "quantity": 1.0,
+      "unit": "tsp"
+    },
+    {
+      "name": "caster sugar",
+      "quantity": 3.0,
+      "unit": "tbsp"
+    },
+    {
+      "name": "vanilla extract",
+      "quantity": 1.0,
+      "unit": "tsp"
+    },
+    {
+      "name": "lemon juice",
+      "quantity": 5.0,
+      "unit": "ml",
+      "estimated": true
+    },
+    {
+      "name": "salt",
+      "quantity": 0.25,
+      "unit": "tsp"
+    }
+  ],
+  "steps": [
+    "Heat the oven to 220C/200C fan/gas 7. Tip the self-raising flour into a large bowl with ¼ tsp salt and the baking powder, then mix.",
+    "Add the butter, then rub in with your fingers until the mix looks like fine crumbs. Stir in the caster sugar.",
+    "Put the milk into a jug and heat in the microwave for about 30 secs until warm, but not hot. Add the vanilla extract and a squeeze of lemon juice, then set aside for a moment.",
+    "Put a baking tray in the oven. Make a well in the dry mix, then add the liquid and combine it quickly with a cutlery knife – it will seem pretty wet at first.",
+    "Scatter some flour onto the work surface and tip the dough out. Dredge the dough and your hands with a little more flour, then fold the dough over 2-3 times until it’s a little smoother. Pat into a round about 4cm deep. Take a 5cm cutter (smooth-edged cutters tend to cut more cleanly, giving a better rise) and dip it into some flour. Plunge into the dough, then repeat until you have four scones. Press what’s left of the dough back into a round to cut out another four.",
+    "Brush the tops with a beaten egg, then carefully arrange on the hot baking tray. Bake for 10 mins until risen and golden on the top. Cool briefly, split and serve with jam and clotted cream."
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "goal": "Bring the heavy vessel to 80 °C and the light one to 52 °C. Keep both within 3 °C of target together for five seconds off the heat, on their own trivets.",
+  "start": "A heavy pot starts cool. A lighter pan retains heat. Each contains a measured amount of water. Two marked trivets are available.",
+  "procedure": "Read residual heat, choose start times and power separately, switch both zones off and transfer each vessel to its trivet while accounting for carryover."
+}

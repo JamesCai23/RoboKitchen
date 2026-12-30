@@ -3,14 +3,8 @@
   "title": "Garlic butter shrimp",
   "kitchen": "01",
   "budget": {
-    "status": "pilot",
-    "simulation_s": 2640,
-    "inference_s": 1800,
-    "timed_path_s": {
-      "marinate": 600
-    },
-    "estimated_other_work_s": 960,
-    "calibration_note": "31,016 controls at 20 Hz including 600 s marination. Searing is in other work."
+    "budget_class": "long",
+    "wall_budget_s": 7200
   },
   "progress_milestones": [
     "clean",
@@ -23,5 +17,9 @@
     "seared",
     "finished",
     "served"
-  ]
+  ],
+  "release_s": 1.0,
+  "reset": "scenes/en26/01C3/scene.usda",
+  "build": "en26-638",
+  "timing_scope": "window"
 }

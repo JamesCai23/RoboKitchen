@@ -1,0 +1,92 @@
+{
+  "goal": "Beef stew with swede and potato mash",
+  "batch": "4 servings",
+  "start": "Raw diced beef, mushrooms, root vegetables, stock and separate broccoli.",
+  "ingredients": [
+    {
+      "name": "diced beef",
+      "quantity": 600.0,
+      "unit": "g"
+    },
+    {
+      "name": "chestnut mushroom",
+      "quantity": 320.0,
+      "unit": "g"
+    },
+    {
+      "name": "red onion",
+      "quantity": 4.0,
+      "unit": "count"
+    },
+    {
+      "name": "carrot",
+      "quantity": 320.0,
+      "unit": "g"
+    },
+    {
+      "name": "vegetable stock",
+      "quantity": 600.0,
+      "unit": "ml"
+    },
+    {
+      "name": "swede",
+      "quantity": 700.0,
+      "unit": "g"
+    },
+    {
+      "name": "potato",
+      "quantity": 850.0,
+      "unit": "g"
+    },
+    {
+      "name": "mash water",
+      "quantity": 2200.0,
+      "unit": "ml",
+      "estimated": true
+    },
+    {
+      "name": "broccoli",
+      "quantity": 160.0,
+      "unit": "g",
+      "estimated": true
+    },
+    {
+      "name": "rapeseed oil",
+      "quantity": 2.0,
+      "unit": "tbsp"
+    },
+    {
+      "name": "bay leaf",
+      "quantity": 2.0,
+      "unit": "count"
+    },
+    {
+      "name": "thyme",
+      "quantity": 2.0,
+      "unit": "tbsp"
+    },
+    {
+      "name": "garlic clove",
+      "quantity": 4.0,
+      "unit": "count"
+    },
+    {
+      "name": "tomato puree",
+      "quantity": 4.0,
+      "unit": "tbsp"
+    },
+    {
+      "name": "black pepper",
+      "quantity": 0.5,
+      "unit": "g",
+      "estimated": true
+    }
+  ],
+  "steps": [
+    "Start the swede and potato mash in parallel with the beef. Heat the oil in a large non-stick pan and fry the beef in about three batches until well browned. Set aside.",
+    "Quarter the chestnut mushrooms. Add the mushrooms, bay and thyme to the pan, and cook for about 5 mins. Tip in the onions and garlic, and cook for a few minutes more until softened.",
+    "Return the beef to the pan and add the carrots, stock and tomato purée. Cover and simmer for 5 mins until the meat is tender and the liquid has reduced to a thick gravy.",
+    "For the mash, use a separate pan. Bring a large pan of water to the boil and add the swede. Boil for 5 mins, then add the potato and boil for 15-20 mins until tender. Drain and mash with plenty of black pepper.",
+    "Serve the beef and thick gravy on the swede and potato mash. Pick up and plate the long-stem broccoli."
+  ]
+}

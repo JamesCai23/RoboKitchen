@@ -1,0 +1,52 @@
+{
+  "goal": "Oven-baked salmon fillets",
+  "batch": "4 fillets",
+  "start": "Four separate RAW skinless salmon fillets outside an EMPTY white baking dish. No oil, seasoning, precooking or initial doneness. Prepared sides are separate.",
+  "ingredients": [
+    {
+      "name": "salmon fillet",
+      "quantity": 4.0,
+      "unit": "count"
+    },
+    {
+      "name": "herbs",
+      "quantity": 5.0,
+      "unit": "g",
+      "estimated": true
+    },
+    {
+      "name": "lemon slice",
+      "quantity": 4.0,
+      "unit": "count",
+      "estimated": true
+    },
+    {
+      "name": "steamed broccoli",
+      "quantity": 4.0,
+      "unit": "count",
+      "estimated": true
+    },
+    {
+      "name": "olive oil",
+      "quantity": 1.0,
+      "unit": "tbsp"
+    },
+    {
+      "name": "salt",
+      "quantity": 1.0,
+      "unit": "g",
+      "estimated": true
+    },
+    {
+      "name": "black pepper",
+      "quantity": 0.3,
+      "unit": "g",
+      "estimated": true
+    }
+  ],
+  "steps": [
+    "Heat the oven to 180 C or 160 C fan. Transfer four raw skinless fillets separately to the empty baking dish.",
+    "Brush each fillet with its share of the oil. Add salt and dark pepper as separate seasoning. Leave the dish uncovered for roasting.",
+    "Roast for 10–15 min, checking thickness at roughly 4 min per cm. Use a fork to check opaque, easily separated flakes. Serve all four with herbs, lemon and steamed long-stem broccoli. Squeeze lemon. Turn off the oven."
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "goal": "Peanut butter stuffed French toast",
+  "batch": "1 sandwich with four bread slices, peanut butter and red jam",
+  "start": "Unsliced bread, two separate spreads, uncracked eggs and a cool pan.",
+  "ingredients": [
+    {
+      "name": "white loaf",
+      "quantity": 200.0,
+      "unit": "g"
+    },
+    {
+      "name": "egg",
+      "quantity": 2,
+      "unit": "count"
+    },
+    {
+      "name": "whole milk",
+      "quantity": 12.5,
+      "unit": "ml"
+    },
+    {
+      "name": "red jam",
+      "quantity": 20.0,
+      "unit": "g",
+      "estimated": true
+    },
+    {
+      "name": "peanut butter",
+      "quantity": 1.0,
+      "unit": "tbsp"
+    },
+    {
+      "name": "sugar",
+      "quantity": 0.25,
+      "unit": "tbsp"
+    },
+    {
+      "name": "cinnamon",
+      "quantity": 0.1,
+      "unit": "g",
+      "estimated": true
+    },
+    {
+      "name": "vanilla extract",
+      "quantity": 0.25,
+      "unit": "tsp"
+    },
+    {
+      "name": "vegetable oil",
+      "quantity": 1.0,
+      "unit": "tbsp"
+    },
+    {
+      "name": "condensed milk",
+      "quantity": 1.25,
+      "unit": "tbsp"
+    },
+    {
+      "name": "salt",
+      "quantity": 0.1,
+      "unit": "g",
+      "estimated": true
+    }
+  ],
+  "steps": [
+    "Slice 200 g white bread into four thin layers. Set the trimmed crusts aside. Assemble two red jam seams and one peanut butter seam. Press the edges together.",
+    "Whisk two eggs with the listed milk, sugar, cinnamon, vanilla and salt. Dip all faces and edges of the single stack. Let the stack drip and keep the excess bath separate. Heat oil and fry for 3–4 min on each face. Drain on paper, drizzle condensed milk and cut through all layers."
+  ]
+}

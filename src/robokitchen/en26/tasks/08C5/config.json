@@ -3,19 +3,16 @@
   "title": "Crisp chicken thigh with lemon and brown butter",
   "kitchen": "08",
   "budget": {
-    "status": "pilot",
-    "simulation_s": 2460,
-    "inference_s": 1800,
-    "timed_path_s": {
-      "skin_side": 665.5,
-      "second_side": 682.8
-    },
-    "estimated_other_work_s": 480,
-    "calibration_note": "Skin and second face times are observed allowances, not per-face requirements."
+    "budget_class": "long",
+    "wall_budget_s": 7200
   },
   "progress_milestones": [
     "preparation",
     "transformation",
     "served"
-  ]
+  ],
+  "release_s": 1.0,
+  "reset": "scenes/en26/08C5/scene.usda",
+  "build": "en26-638",
+  "timing_scope": "window"
 }

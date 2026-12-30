@@ -3,18 +3,19 @@
   "title": "Thin pancake with a pan turn",
   "kitchen": "07",
   "budget": {
-    "status": "pilot",
-    "simulation_s": 720,
-    "inference_s": 1200,
-    "timed_path_s": {
-      "first_face": 60,
-      "second_face": 60
-    },
-    "estimated_other_work_s": 240
+    "budget_class": "short",
+    "wall_budget_s": 3600
   },
   "progress_milestones": [
     "preparation",
     "transformation",
     "served"
-  ]
+  ],
+  "public_edits": {
+    "Slide the single plain pancake onto its plate.": "Slide the single plain pancake onto its plate. Switch off the hob."
+  },
+  "release_s": 1.0,
+  "reset": "scenes/en26/07C1/scene.usda",
+  "build": "en26-638",
+  "timing_scope": "full"
 }

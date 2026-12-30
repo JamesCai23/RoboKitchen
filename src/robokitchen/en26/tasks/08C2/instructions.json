@@ -1,0 +1,90 @@
+{
+  "goal": "Rhubarb and custard blondies",
+  "batch": "12 squares",
+  "start": "Uncooked rhubarb, solid butter and white chocolate, separate custard.",
+  "ingredients": [
+    {
+      "name": "plain flour",
+      "quantity": 150.0,
+      "unit": "g"
+    },
+    {
+      "name": "baking powder",
+      "quantity": 0.5,
+      "unit": "tsp"
+    },
+    {
+      "name": "egg",
+      "quantity": 3.0,
+      "unit": "count"
+    },
+    {
+      "name": "white chocolate chips",
+      "quantity": 250.0,
+      "unit": "g"
+    },
+    {
+      "name": "rhubarb",
+      "quantity": 200.0,
+      "unit": "g"
+    },
+    {
+      "name": "custard",
+      "quantity": 4.0,
+      "unit": "tbsp"
+    },
+    {
+      "name": "fruit water",
+      "quantity": 2.0,
+      "unit": "tbsp"
+    },
+    {
+      "name": "tin butter",
+      "quantity": 5.0,
+      "unit": "g",
+      "estimated": true
+    },
+    {
+      "name": "salted butter",
+      "quantity": 225.0,
+      "unit": "g"
+    },
+    {
+      "name": "custard powder",
+      "quantity": 50.0,
+      "unit": "g"
+    },
+    {
+      "name": "brown sugar",
+      "quantity": 200.0,
+      "unit": "g"
+    },
+    {
+      "name": "batter caster sugar",
+      "quantity": 100.0,
+      "unit": "g"
+    },
+    {
+      "name": "vanilla extract",
+      "quantity": 2.0,
+      "unit": "tsp"
+    },
+    {
+      "name": "fruit caster sugar",
+      "quantity": 75.0,
+      "unit": "g"
+    },
+    {
+      "name": "pink colouring",
+      "quantity": 0.15,
+      "unit": "ml",
+      "estimated": true
+    }
+  ],
+  "steps": [
+    "For the rhubarb & custard swirl, put the rhubarb and sugar in a wide pan with 2 tbsp water. Cook over a medium heat, stirring frequently for about 10 mins, until the rhubarb breaks down and turns jammy. Add a few drops of food colouring to reproduce the pink swirl. Leave to cool.",
+    "Heat the oven to 180C/160C fan/gas 4. Put the butter and both sugars into a pan and put over a low heat. Melt together until smooth and shiny, then remove from the heat, and leave to cool for 10 mins while you sieve the flour, custard powder and baking powder in a bowl. Butter a 20 x 30cm baking tin and line with baking parchment.",
+    "Beat the eggs into the cooled sugar and butter mixture, then fold in the dry ingredients until you have a smooth batter. Stir in 150g of the chocolate chips and the vanilla. Pour into the brownie tin, then use a teaspoon to swirl rhubarb compote on top of the batter. Add dollops of the custard, then swirl a skewer through the compote to create a marbled pattern.",
+    "Bake for 10 mins until set and the edges are coming away from the sides of the tin, then cool in the tin for 10 minutes. Melt the remaining 100g chocolate in short blasts in the microwave. Use a spoon to drizzle the chocolate over the blondie in a zig-zag pattern. Cut into squares to serve."
+  ]
+}

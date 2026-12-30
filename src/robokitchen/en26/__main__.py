@@ -1,10 +1,10 @@
-"""Entry point for the current EN26 registry, distinct from the legacy English suite."""
+"""Entry point for the RoboKitchen EN26 task catalog."""
 import argparse
 import json
 import os
 from pathlib import Path
 
-from .catalog import catalog
+from .catalog import catalog, instructions
 from .metrics import settings
 from .registry import FINAL, IDS, ROOT, public_text, resolve, table
 
@@ -25,13 +25,13 @@ def main():
                                 and not (ROOT / FINAL / "selected.json").is_file())
     if args.catalog and args.root:
         cmd.error("choose --catalog or --root")
-    if portable and args.text:
-        cmd.error("full procedures require --root. Omit --text for the packaged brief")
     root = args.root or ROOT
     rows = catalog(tasks) if portable else resolve(root, tasks)
     if args.check:
         for key, row in rows.items():
-            if not portable:
+            if portable:
+                instructions(key)
+            else:
                 public_text(row, root)
             live, paused = (settings(key, mode) for mode in ("live","paused"))
             if not live.pop("advance_during_deliberation") or paused.pop("advance_during_deliberation") or live != paused:
@@ -51,7 +51,7 @@ def main():
                         })
     elif args.task:
         record = rows[args.task]
-        data = public_text(record, root) if args.text else dict(
+        data = (instructions(args.task) if portable else public_text(record, root)) if args.text else dict(
             record, mode=args.mode, settings=settings(args.task, args.mode))
     elif portable:
         data = {key: {field: row[field] for field in ("kitchen", "title", "revision")}

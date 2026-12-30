@@ -3,19 +3,16 @@
   "title": "Salmon, leek and potato traybake",
   "kitchen": "04",
   "budget": {
-    "status": "pilot",
-    "simulation_s": 4320,
-    "inference_s": 1800,
-    "timed_path_s": {
-      "parboil": 480,
-      "roast_with_parallel_leeks": 1200,
-      "broil": 480
-    },
-    "estimated_other_work_s": 1020
+    "budget_class": "long",
+    "wall_budget_s": 7200
   },
   "progress_milestones": [
     "preparation",
     "transformation",
     "served"
-  ]
+  ],
+  "release_s": 1.0,
+  "reset": "scenes/en26/04C5/scene.usda",
+  "build": "en26-638",
+  "timing_scope": "window"
 }

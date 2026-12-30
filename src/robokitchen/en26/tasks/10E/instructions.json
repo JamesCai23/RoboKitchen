@@ -1,0 +1,5 @@
+{
+  "goal": "Rotate stock by date, stow both cartons and the cabbage on their assigned levels, close the door fully, put the empty crate away and clear the entire aisle.",
+  "start": "The fridge door is visibly open across the aisle. Older stock blocks a shelf. A delivery crate holds two milk cartons and one head of Chinese cabbage.",
+  "procedure": "Read the labels, move older stock forward, load the new stock without crushing the leaves, clear the gasket and retreat with the empty crate."
+}

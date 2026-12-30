@@ -1,0 +1,54 @@
+{
+  "goal": "Cheese-filled tofu wrapped in nori",
+  "batch": "Four wrapped tofu steaks",
+  "start": "One moist intact block of firm tofu, two cheese slices and one flat sheet of nori.",
+  "ingredients": [
+    {
+      "name": "firm tofu",
+      "quantity": 300.0,
+      "unit": "g"
+    },
+    {
+      "name": "melting cheese",
+      "quantity": 2.0,
+      "unit": "slice"
+    },
+    {
+      "name": "nori",
+      "quantity": 1.0,
+      "unit": "sheet"
+    },
+    {
+      "name": "potato starch",
+      "quantity": 8.0,
+      "unit": "g",
+      "estimated": true
+    },
+    {
+      "name": "vegetable oil",
+      "quantity": 1.0,
+      "unit": "tbsp"
+    },
+    {
+      "name": "sake",
+      "quantity": 0.5,
+      "unit": "tbsp"
+    },
+    {
+      "name": "mirin",
+      "quantity": 1.0,
+      "unit": "tbsp"
+    },
+    {
+      "name": "soy sauce",
+      "quantity": 1.0,
+      "unit": "tbsp"
+    }
+  ],
+  "steps": [
+    "Wrap tofu in paper, microwave at 600 W for 2 min, let initial heat dissipate, divide in four and slit each piece halfway through. Quarter the nori.",
+    "Halve both cheese slices. Fold and insert half a slice per piece and wrap one nori strip around each.",
+    "Lightly dust all four with starch.",
+    "Heat oil and brown both sides over medium heat for about 5 min total. Add sake, mirin and soy sauce. Turn to gloss and serve all four."
+  ]
+}

@@ -3,18 +3,16 @@
   "title": "Pork and vegetable noodle stir-fry",
   "kitchen": "08",
   "budget": {
-    "status": "pilot",
-    "simulation_s": 2220,
-    "inference_s": 1200,
-    "timed_path_s": {
-      "fry_pork_with_parallel_soak": 600,
-      "vegetables": 180
-    },
-    "estimated_other_work_s": 660
+    "budget_class": "short",
+    "wall_budget_s": 3600
   },
   "progress_milestones": [
     "preparation",
     "transformation",
     "served"
-  ]
+  ],
+  "release_s": 1.0,
+  "reset": "scenes/en26/08C4/scene.usda",
+  "build": "en26-638",
+  "timing_scope": "window"
 }

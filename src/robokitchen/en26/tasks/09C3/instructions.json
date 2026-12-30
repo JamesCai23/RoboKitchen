@@ -1,0 +1,99 @@
+{
+  "goal": "Crispy chilli beef",
+  "batch": "2 noodle bowls from 350 g beef and one cracker dish",
+  "start": "Raw thin-cut steak, dry coating, fresh aromatics and separate sauce components.",
+  "ingredients": [
+    {
+      "name": "minute steak",
+      "quantity": 350.0,
+      "unit": "g"
+    },
+    {
+      "name": "red pepper",
+      "quantity": 1.0,
+      "unit": "count"
+    },
+    {
+      "name": "cooked noodles",
+      "quantity": 300.0,
+      "unit": "g",
+      "estimated": true
+    },
+    {
+      "name": "prawn crackers",
+      "quantity": 30.0,
+      "unit": "g",
+      "estimated": true
+    },
+    {
+      "name": "sauce water",
+      "quantity": 2.0,
+      "unit": "tbsp"
+    },
+    {
+      "name": "cornflour",
+      "quantity": 3.0,
+      "unit": "tbsp"
+    },
+    {
+      "name": "five spice",
+      "quantity": 2.0,
+      "unit": "tsp"
+    },
+    {
+      "name": "vegetable oil",
+      "quantity": 100.0,
+      "unit": "ml"
+    },
+    {
+      "name": "red chilli",
+      "quantity": 1.0,
+      "unit": "count"
+    },
+    {
+      "name": "spring onion",
+      "quantity": 4.0,
+      "unit": "count"
+    },
+    {
+      "name": "garlic clove",
+      "quantity": 2.0,
+      "unit": "count"
+    },
+    {
+      "name": "ginger",
+      "quantity": 15.0,
+      "unit": "g",
+      "estimated": true
+    },
+    {
+      "name": "rice wine vinegar",
+      "quantity": 4.0,
+      "unit": "tbsp"
+    },
+    {
+      "name": "soy sauce",
+      "quantity": 1.0,
+      "unit": "tbsp"
+    },
+    {
+      "name": "sweet chilli sauce",
+      "quantity": 2.0,
+      "unit": "tbsp"
+    },
+    {
+      "name": "ketchup",
+      "quantity": 2.0,
+      "unit": "tbsp"
+    }
+  ],
+  "steps": [
+    "Put 350g thin-cut minute steak strips in a bowl and toss in 3 tbsp cornflour and 2 tsp Chinese five-spice powder.",
+    "Heat 100ml vegetable oil in a wok until hot, then add the beef and fry until golden and crisp.",
+    "Scoop out the beef and drain on kitchen paper. Pour away all but 1 tbsp oil.",
+    "Add 1 thinly sliced red pepper, ½ thinly sliced red chilli, sliced white ends of 4 spring onions, 2 crushed garlic cloves and thumb-sized piece ginger, cut into matchsticks, to the pan. Stir-fry for 3 mins to soften, but don’t let the garlic and ginger burn.",
+    "Mix the 4 tbsp rice wine vinegar, 1 tbsp soy sauce, 2 tbsp sweet chilli sauce and 2 tbsp tomato ketchup in a jug with 2 tbsp water, then pour over the veg.",
+    "Bubble for 2 mins, then add the beef back to the pan and toss well to coat.",
+    "Serve the beef on noodles with prawn crackers, scattered with the remaining ½ sliced red chilli and sliced green parts of the spring onions."
+  ]
+}

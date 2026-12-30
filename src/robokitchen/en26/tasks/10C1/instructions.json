@@ -1,0 +1,85 @@
+{
+  "goal": "Fresh tomato soup",
+  "batch": "4 lunch bowls",
+  "start": "Whole tomatoes, raw aromatics, separate stock and bay leaves.",
+  "ingredients": [
+    {
+      "name": "ripe tomato",
+      "quantity": 1100.0,
+      "unit": "g"
+    },
+    {
+      "name": "onion",
+      "quantity": 1.0,
+      "unit": "count"
+    },
+    {
+      "name": "carrot",
+      "quantity": 1.0,
+      "unit": "count"
+    },
+    {
+      "name": "celery stick",
+      "quantity": 1.0,
+      "unit": "count"
+    },
+    {
+      "name": "vegetable stock",
+      "quantity": 1200.0,
+      "unit": "ml"
+    },
+    {
+      "name": "cream",
+      "quantity": 40.0,
+      "unit": "ml",
+      "estimated": true
+    },
+    {
+      "name": "bread slice",
+      "quantity": 4.0,
+      "unit": "count",
+      "estimated": true
+    },
+    {
+      "name": "olive oil",
+      "quantity": 2.0,
+      "unit": "tbsp"
+    },
+    {
+      "name": "tomato puree",
+      "quantity": 2.0,
+      "unit": "tsp"
+    },
+    {
+      "name": "sugar",
+      "quantity": 0.6,
+      "unit": "g",
+      "estimated": true
+    },
+    {
+      "name": "bay leaf",
+      "quantity": 2.0,
+      "unit": "count"
+    },
+    {
+      "name": "black pepper",
+      "quantity": 0.3,
+      "unit": "g",
+      "estimated": true
+    },
+    {
+      "name": "salt",
+      "quantity": 0.5,
+      "unit": "g",
+      "estimated": true
+    }
+  ],
+  "steps": [
+    "First, prepare your vegetables. You need 1-1.25kg/2lb 4oz-2lb 12oz ripe tomatoes. If the tomatoes are on their vines, pull them off. The green stalky bits should come off at the same time, but if they don't, just pull or twist them off afterwards. Throw the vines and green bits away and wash the tomatoes. Now cut each tomato into quarters and slice off any hard cores (they don't soften during cooking and you'd get hard bits in the soup at the end). Peel 1 medium onion and 1 small carrot and chop them into small pieces. Chop 1 celery stick roughly the same size.",
+    "Spoon 2 tbsp olive oil into a large heavy-based pan and heat it over a low heat. Hold your hand over the pan until you can feel the heat rising from the oil, then tip in the onion, carrot and celery and mix them together with a wooden spoon. Still with the heat low, cook the vegetables until they're soft and faintly coloured. This should take about 10 minutes and you should stir them two or three times so they cook evenly and don’t stick to the bottom of the pan.",
+    "Holding the tube over the pan, squirt in about 2 tsp of tomato purée, then stir it around so it turns the vegetables red. Shoot the tomatoes in off the chopping board, sprinkle in a good pinch of sugar and grind in a little black pepper. Tear 2 bay leaves into a few pieces and throw them into the pan. Stir to mix everything together, put the lid on the pan and let the tomatoes stew over a low heat for 10 minutes until they shrink down in the pan and their juices flow nicely. From time to time, give the pan a good shake – this will keep everything well mixed.",
+    "Slowly pour in the 1.2 litres/2 pints of hot stock, stirring at the same time to mix it with the vegetables. Turn up the heat as high as it will go and wait until everything is bubbling, then turn the heat down to low again and put the lid back on the pan. Cook gently for 10 minutes, stirring twice. At the end of cooking the tomatoes will have broken down and be very slushy-looking.",
+    "Remove from heat. Let steam clear, retrieve all bay fragments and blend in the pan using the immersion blender. Inspect smoothness before removing the blade.",
+    "Reheat gently with stirring until bubbles return. Season and serve hot with a cream spiral on each bowl and a slice of crusty bread alongside."
+  ]
+}

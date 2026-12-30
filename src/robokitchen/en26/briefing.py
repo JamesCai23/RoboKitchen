@@ -12,13 +12,15 @@ actual initial scene. Use the ingredients and tools present. Leave the result
 released and stable, and reserve time for the final hold after robot.done().
 
 Read condition.json for timing, available sensors and demonstration access.
-The simulation and deliberation limits are independent. Reaching either ends
-the attempt. In live mode physics continues while you think, inspect files or
-plan. In paused mode physics is frozen outside action execution and the final
-hold. Motion and explicit waits run at 1x in both modes. To wait, submit rows
-repeating the last targets at 20 Hz. Sleeping does not wait in simulation when
-paused. Commands must be issued in batches of 1 to 40 rows. A retry is a new
-request. Do not repeat a motion if its reply was lost.
+Review lasts up to 300 seconds. Once control starts, one wall-clock budget
+covers everything through the final release hold, including thinking, tool
+calls, code execution, video viewing and motion. Finish within wall_budget_s.
+In live mode physics advances while you think or use tools. In paused mode
+thinking and non-motion calls freeze physics while wall time keeps passing.
+In both modes motion, explicit waits and the final hold run at 1x. To wait
+in simulation, repeat the last targets at 20 Hz. Sleeping in paused mode
+spends wall time without advancing physics. Send 1 to 40 rows per batch.
+A retry is a new request. Do not repeat a motion if its reply was lost.
 
 robot.get_robot_state() reads the measured pose. robot.get_scene_state()
 adds the camera and a proprioception JSON path. Read files on demand. Sensor
@@ -39,8 +41,8 @@ def stage(prep, directory, *, approval=None):
         stage_reference(prep, root, approval)
     from .observation import PROFILES
     condition = dict(mode=prep.mode, sensors=list(PROFILES[prep.profile]),
-                     review_s=prep.budget["review_s"], simulation_s=prep.budget["simulation_s"],
-                     inference_s=prep.budget["inference_s"], release_s=prep.row["release_s"],
+                     review_s=prep.budget["review_s"], budget_class=prep.budget["budget_class"],
+                     wall_budget_s=prep.budget["wall_budget_s"], release_s=prep.row["release_s"],
                      reference=prep.reference)
     for name, value in (("instructions", prep.text), ("condition", condition)):
         (root / (name+".json")).write_text(json.dumps(value, indent=2, ensure_ascii=False,
@@ -51,7 +53,7 @@ def stage(prep, directory, *, approval=None):
 The entire silent reference.mp4 is available during review and execution.
 Seek by timestamp. Coverage is marked reference, full or partial. A partial
 clip can omit essential steps. Follow the written task throughout. Runtime
-viewing uses the same clocks as other deliberation.
+viewing counts toward the same wall-clock budget.
 """
     (root/"TASK.md").write_text(prompt)
     return condition

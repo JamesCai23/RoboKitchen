@@ -1,0 +1,46 @@
+{
+  "goal": "Thin pancake with a pan turn",
+  "batch": "1 demonstrated pancake, retain remaining batter",
+  "start": "Unmixed egg, flour, milk, salt and an unheated pan.",
+  "ingredients": [
+    {
+      "name": "plain flour",
+      "quantity": 100.0,
+      "unit": "g"
+    },
+    {
+      "name": "egg",
+      "quantity": 2.0,
+      "unit": "count"
+    },
+    {
+      "name": "milk",
+      "quantity": 300.0,
+      "unit": "ml"
+    },
+    {
+      "name": "sunflower oil",
+      "quantity": 1.0,
+      "unit": "tbsp"
+    },
+    {
+      "name": "salt",
+      "quantity": 0.4,
+      "unit": "g",
+      "estimated": true
+    },
+    {
+      "name": "frying oil",
+      "quantity": 6.0,
+      "unit": "ml",
+      "estimated": true
+    }
+  ],
+  "steps": [
+    "Put 100g plain flour, 2 large eggs, 300ml milk, 1 tbsp sunflower oil and a pinch of salt into a bowl, then whisk to a smooth batter. This should be similar in consistency to single cream.",
+    "Proceed directly to cooking.",
+    "Set a medium frying pan over a medium heat and carefully wipe it with some oiled kitchen paper.",
+    "Cook one thin pancake with about half a ladleful. Turn after about 1 min and cook the second side about 1 min. Measure and keep the rest of the batter.",
+    "Slide the single plain pancake onto its plate. Switch off the hob."
+  ]
+}

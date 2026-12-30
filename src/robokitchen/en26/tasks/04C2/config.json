@@ -3,11 +3,8 @@
   "title": "Flourless banana and egg pancakes",
   "kitchen": "04",
   "budget": {
-    "status": "pilot",
-    "simulation_s": 1560,
-    "inference_s": 1200,
-    "timed_path_s": {},
-    "estimated_other_work_s": 720
+    "budget_class": "short",
+    "wall_budget_s": 3600
   },
   "progress_milestones": [
     "preparation",
@@ -16,5 +13,9 @@
   ],
   "public_edits": {
     "Repeat with the remaining mixture.": "Make six pancakes in three batches of two."
-  }
+  },
+  "release_s": 1.0,
+  "reset": "scenes/en26/04C2/scene.usda",
+  "build": "en26-638",
+  "timing_scope": "window"
 }

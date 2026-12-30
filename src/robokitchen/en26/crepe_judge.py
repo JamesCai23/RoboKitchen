@@ -4,11 +4,12 @@ from .decisions import verdict
 from .physical import missed
 from .inventory_judge import number
 from .registry import check
+from .recipe_rules import time_ok
 
 LOTS = ("Flour","Eggs","Milk","BatchOil","Salt","FryingOil")
 CLAUSES = {"mix":"whisk to a smooth batter", "wipe":"wipe it with some oiled kitchen paper",
            "turn":"Turn after about 1 min", "cook":"cook the second side about 1 min",
-           "rest":"Measure and keep the rest of the batter", "plate":"single plain pancake"}
+           "rest":"Measure and keep the rest of the batter", "plate":"Slide the single plain pancake onto its plate. Switch off the hob."}
 
 
 def evaluate(contract, text, rows):
@@ -33,6 +34,16 @@ def evaluate(contract, text, rows):
         check(len(contact)==len(brown)==2,"two contact faces required")
         check(all(-1e-7 <= a-b <= 1/hz+1e-6 for a,b in zip(contact,previous)), "invalid contact clock")
         previous = contact
+        # The host starts with an empty portion ledger. The first positive
+        # scoop records all five bowl lots, including their measured zeros.
+        picked = number(row["picked_g"])
+        portion = row["portion_lots_g"]
+        bowl = row["bowl_lots_g"]
+        check(isinstance(portion,dict),"missing picked lots")
+        for lot in LOTS[:-1]:
+            number(bowl[lot])
+            if picked > 0 or portion:
+                number(portion[lot])
         if not i:
             initial = left
             egg_ids = {e["id"] for e in eggs}
@@ -49,8 +60,6 @@ def evaluate(contract, text, rows):
                   and abs(initial["FryingOil"]-.92*doses["frying oil"])<.01,"wrong issued quantities")
             continue
         check({e["id"] for e in eggs}==egg_ids, "replaced egg")
-        bowl = row["bowl_lots_g"]
-        portion = row["portion_lots_g"]
         egg_work = [number(e["seam_work_J"]) for e in eggs]+[number(e["wire_work_J"]) for e in eggs]
         if (min(egg_work)>0 and number(row["mixed_fraction"])>.95 and number(row["whisk_travel_m"])>0
                 and all(number(bowl[k])>0 for k in LOTS[:-1])):
@@ -60,13 +69,13 @@ def evaluate(contract, text, rows):
             begun.setdefault("wipe",i)
         if max(contact)>0 and "loaded" not in begun:
             begun["loaded"]=i
-        if min(contact)>0 and number(row["picked_g"])>0:
+        if min(contact)>0 and picked>0:
             begun.setdefault("turn",i)
         if (min(brown)>0 and number(row["gel"])>.9 and number(row["vapour_g"])>0
-                and number(row["radius_m"])>.08 and all(54<=s<=66 for s in contact)):
+                and number(row["radius_m"])>.08 and all(time_ok("07C1","face_contact_s",s) for s in contact)):
             begun.setdefault("cook",i)
-        rest = (number(row["bowl_g"])>0
-                and all(0<number(portion.get(k,0))<initial[k] and
+        rest = (picked>0 and number(row["bowl_g"])>0
+                and all(0<number(portion[k])<initial[k] and
                         abs(number(bowl[k])+number(portion[k])-initial[k])<.01 for k in LOTS[:-1]))
         # Weigh the remaining batter after the pour. The held physical state is
         # the retained inventory, independent of subsequent spring oscillation.
@@ -80,13 +89,15 @@ def evaluate(contract, text, rows):
                  and 0<=number(row["max_sheet_speed_m_s"])<.05
                  and abs(number(row["film_balance_g"]))<.01 and 0<number(row["film_g"])<row["picked_g"]
                  and abs(number(row["film_input_g"])-row["picked_g"])<.01
-                 and all(54<=s<=66 for s in contact))
+                 and all(time_ok("07C1","face_contact_s",s) for s in contact))
         end = dict(plated_pancakes=int(plate), pancakes_cooked=int("cook" in begun))
         stable = {"plate":plate,"rest":rest}
         tail = tail+1 if all(stable.values()) and not missed(end,contract["checkpoints"][-1]["limits"]) else 0
     check(last>=0, "no reset")
     pre = {k:k in begun and begun[k]<begun.get("loaded",last+1) for k in ("mix","wipe")}
     change = {k:k in begun for k in ("turn","cook")}
+    if "cook" in begun and not all(time_ok("07C1","face_contact_s",s) for s in previous):
+        begun.pop("cook")
     released = tail > ceil(hz*contract["timing"]["release_s"])
     facts = dict(pre, **change, plate=stable.get("plate",False),
                  rest=stable.get("rest",False) and "weigh" in begun)

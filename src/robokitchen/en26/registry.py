@@ -23,15 +23,19 @@ def check(condition, message):
         raise ValueError(message)
 
 
+PROTOCOL = read(HERE / "protocol.json")
+check(set(PROTOCOL["budget_class"]) == set(IDS)
+      and PROTOCOL["wall_budget_s"] == {"short": 3600, "long": 7200}
+      and sorted(PROTOCOL["budget_class"].values()) == ["long"] * 31 + ["short"] * 49,
+      "invalid fixed wall budget panel")
+
+
 def config(task):
     check(task in IDS, f"Unknown EN26 ID {task}")
     cfg = read(HERE / "tasks" / task / "config.json")
     check(cfg["task_id"] == task and cfg["kitchen"] == task[:2], f"{task} config ID")
-    budget = cfg["budget"]
-    for name in ("simulation_s", "inference_s"):
-        check(type(budget[name]) is int and budget[name] > 0, f"{task} invalid {name}")
-    check(budget["simulation_s"] > sum(budget["timed_path_s"].values()),
-          f"{task} deadline shorter than process")
+    label = PROTOCOL["budget_class"][task]
+    cfg["budget"] = dict(budget_class=label, wall_budget_s=PROTOCOL["wall_budget_s"][label])
     return cfg
 
 
@@ -124,7 +128,7 @@ def link(root, cfg, selected, aligned, scene):
                   (("start", "initial"), ("procedure", "operations"), ("measurements", "measurements")))
               and spec["finish"].startswith(recipe["goal"]), f"{key} operation/contract mismatch")
     return dict(cfg, revision=revision, title_zh=aligned["title"],
-                timing_scope=selected["timing_scope"], export_mode=scene["export_mode"],
+                timing_scope=cfg["timing_scope"], export_mode=scene["export_mode"],
                 release_s=spec["timing"]["release_s"], lots=len(doses) if cooking else 0,
                 paths={k: str(v) for k, v in links.items()})
 
@@ -182,13 +186,13 @@ def public_text(record, root=ROOT):
 
 def table(registry):
     out = csv.writer(sys.stdout, delimiter="\t", lineterminator="\n")
-    out.writerow(("task", "kitchen", "title", "title_zh", "revision", "simulation_s_pilot",
-                  "inference_s_pilot", "milestones", "lots", "timing_scope", "preview",
+    out.writerow(("task", "kitchen", "title", "title_zh", "revision", "budget_class",
+                  "wall_budget_s", "milestones", "lots", "timing_scope", "preview",
                   "scene", "entry", "source", "film_candidate", "contract", "payload_entry",
                   "window_payload_entry"))
     for k, row in registry.items():
         out.writerow((k, row["kitchen"], row["title"], row["title_zh"], row["revision"],
-                      row["budget"]["simulation_s"], row["budget"]["inference_s"],
+                      row["budget"]["budget_class"], row["budget"]["wall_budget_s"],
                       len(row["progress_milestones"]), row["lots"], row["timing_scope"],
                       row["export_mode"], *(row["paths"].get(n, "") for n in
                       ("scene", "entry", "source", "film", "contract", "payload_entry",

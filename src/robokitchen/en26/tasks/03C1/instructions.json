@@ -1,0 +1,52 @@
+{
+  "goal": "Beef, onion and tofu simmered in mentsuyu",
+  "batch": "Eight tofu blocks and 150 g sliced beef for two",
+  "start": "Raw sliced beef, one uncut block of firm tofu, half an onion and an empty pan.",
+  "ingredients": [
+    {
+      "name": "thin beef",
+      "quantity": 150.0,
+      "unit": "g"
+    },
+    {
+      "name": "firm tofu",
+      "quantity": 300.0,
+      "unit": "g"
+    },
+    {
+      "name": "onion",
+      "quantity": 100.0,
+      "unit": "g"
+    },
+    {
+      "name": "water",
+      "quantity": 150.0,
+      "unit": "ml"
+    },
+    {
+      "name": "oil",
+      "quantity": 0.5,
+      "unit": "tbsp"
+    },
+    {
+      "name": "sake",
+      "quantity": 1.0,
+      "unit": "tbsp"
+    },
+    {
+      "name": "sugar",
+      "quantity": 0.5,
+      "unit": "tbsp"
+    },
+    {
+      "name": "triple concentrate mentsuyu",
+      "quantity": 2.0,
+      "unit": "tbsp"
+    }
+  ],
+  "steps": [
+    "Cut onion into 7 mm slices. Blot the block, halve lengthwise and divide crosswise into four to make eight pieces.",
+    "Heat oil over medium heat, separate and brown beef. Add water and sake, boil, skim foam, then add sugar and concentrated mentsuyu.",
+    "Move beef aside. Set tofu and onion in the cleared area, return to a boil and cook covered on medium-low for about 8 min. Serve beef beside intact tofu and softened onion with broth."
+  ]
+}

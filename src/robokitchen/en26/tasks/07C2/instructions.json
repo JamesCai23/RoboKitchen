@@ -1,0 +1,58 @@
+{
+  "goal": "Braised red cabbage",
+  "batch": "8 servings",
+  "start": "Unbraised cabbage and red onion, separate liquids and dry spice.",
+  "ingredients": [
+    {
+      "name": "red cabbage",
+      "quantity": 900.0,
+      "unit": "g"
+    },
+    {
+      "name": "red onion",
+      "quantity": 1.0,
+      "unit": "count"
+    },
+    {
+      "name": "brown sugar",
+      "quantity": 70.0,
+      "unit": "g"
+    },
+    {
+      "name": "cider vinegar",
+      "quantity": 70.0,
+      "unit": "ml"
+    },
+    {
+      "name": "red wine",
+      "quantity": 150.0,
+      "unit": "ml"
+    },
+    {
+      "name": "butter",
+      "quantity": 25.0,
+      "unit": "g",
+      "estimated": true
+    },
+    {
+      "name": "cinnamon stick",
+      "quantity": 1.0,
+      "unit": "count"
+    },
+    {
+      "name": "salt",
+      "quantity": 1.0,
+      "unit": "g",
+      "estimated": true
+    },
+    {
+      "name": "black pepper",
+      "quantity": 0.25,
+      "unit": "g",
+      "estimated": true
+    }
+  ],
+  "steps": [
+    "Quarter the red cabbage and remove the core, then finely shred. Tip into a large pan with the red onion, brown sugar, cider vinegar, red wine, butter and cinnamon stick and season well. Bring to a simmer, then cover with a lid, lower the heat and cook for 10 mins, stirring every so often. Remove the lid and continue cooking for 10 mins until tender. Take out the cinnamon stick and serve the cabbage and onion in eight portions."
+  ]
+}

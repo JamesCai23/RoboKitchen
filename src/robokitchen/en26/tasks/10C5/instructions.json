@@ -1,0 +1,70 @@
+{
+  "goal": "Glazed pork rolls with asparagus and carrot",
+  "batch": "Eight rolls enclosing one asparagus half and two carrot batons each",
+  "start": "Four whole asparagus stalks, uncut carrot, eight separate thin raw pork loin slices and unmixed seasoning.",
+  "ingredients": [
+    {
+      "name": "pork loin",
+      "quantity": 8.0,
+      "unit": "slice"
+    },
+    {
+      "name": "asparagus",
+      "quantity": 4.0,
+      "unit": "stalk"
+    },
+    {
+      "name": "carrot",
+      "quantity": 90.0,
+      "unit": "g"
+    },
+    {
+      "name": "steaming water",
+      "quantity": 1.0,
+      "unit": "tbsp"
+    },
+    {
+      "name": "oil",
+      "quantity": 1.0,
+      "unit": "tsp"
+    },
+    {
+      "name": "sake",
+      "quantity": 1.0,
+      "unit": "tbsp"
+    },
+    {
+      "name": "mirin",
+      "quantity": 1.0,
+      "unit": "tbsp"
+    },
+    {
+      "name": "sugar",
+      "quantity": 1.0,
+      "unit": "tsp"
+    },
+    {
+      "name": "soy sauce",
+      "quantity": 1.0,
+      "unit": "tbsp"
+    },
+    {
+      "name": "salt",
+      "quantity": 1.0,
+      "unit": "g",
+      "estimated": true
+    },
+    {
+      "name": "black pepper",
+      "quantity": 0.25,
+      "unit": "g",
+      "estimated": true
+    }
+  ],
+  "steps": [
+    "Trim asparagus roots, peel the lower halves, halve the stalks and cut the carrot lengthwise into sixteen batons. Add 1 tbsp water, cover loosely, microwave at 600 W for 90 s, drain and let the initial heat dissipate.",
+    "Season eight pork slices. Put one asparagus half and two batons at the near edge of each, overlap the meat as you roll tightly and gently squeeze to secure.",
+    "Heat oil on medium. Place seam down, then roll the pieces for 4–5 min until browned and cooked through.",
+    "Add sake, mirin, sugar and soy and roll through the thickening sauce. Plate the full batch and show a cross-section."
+  ]
+}

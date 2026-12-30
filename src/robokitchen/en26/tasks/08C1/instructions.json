@@ -1,0 +1,101 @@
+{
+  "goal": "Smoked haddock kedgeree",
+  "batch": "4 servings",
+  "start": "Unpoached smoked haddock, uncooked rice, four unbroken eggs.",
+  "ingredients": [
+    {
+      "name": "smoked haddock",
+      "quantity": 300.0,
+      "unit": "g"
+    },
+    {
+      "name": "milk",
+      "quantity": 300.0,
+      "unit": "ml"
+    },
+    {
+      "name": "egg",
+      "quantity": 4.0,
+      "unit": "count"
+    },
+    {
+      "name": "onion",
+      "quantity": 1.0,
+      "unit": "count"
+    },
+    {
+      "name": "long grain rice",
+      "quantity": 300.0,
+      "unit": "g"
+    },
+    {
+      "name": "rice water",
+      "quantity": 600.0,
+      "unit": "ml"
+    },
+    {
+      "name": "egg water",
+      "quantity": 750.0,
+      "unit": "ml",
+      "estimated": true
+    },
+    {
+      "name": "cold bath water",
+      "quantity": 750.0,
+      "unit": "ml",
+      "estimated": true
+    },
+    {
+      "name": "bay leaf",
+      "quantity": 2.0,
+      "unit": "count"
+    },
+    {
+      "name": "parsley",
+      "quantity": 12.0,
+      "unit": "g",
+      "estimated": true
+    },
+    {
+      "name": "fresh coriander",
+      "quantity": 12.0,
+      "unit": "g",
+      "estimated": true
+    },
+    {
+      "name": "vegetable oil",
+      "quantity": 2.0,
+      "unit": "tbsp"
+    },
+    {
+      "name": "ground coriander",
+      "quantity": 1.0,
+      "unit": "tsp"
+    },
+    {
+      "name": "turmeric",
+      "quantity": 1.0,
+      "unit": "tsp"
+    },
+    {
+      "name": "curry powder",
+      "quantity": 2.0,
+      "unit": "tsp"
+    },
+    {
+      "name": "salt",
+      "quantity": 1.0,
+      "unit": "g",
+      "estimated": true
+    }
+  ],
+  "steps": [
+    "For the rice, heat 2 tbsp vegetable oil in a large, lidded pan, add 1 finely chopped large onion, then gently fry for 5 mins until softened but not coloured.",
+    "Add 1 tsp ground coriander, 1 tsp ground turmeric and 2 tsp curry powder, season with salt, then continue to fry until the mix starts to go brown and fragrant; about 3 mins.",
+    "Add 300g rinsed easy-cook long grain rice and stir in well. Add 600ml water, stir, then bring to the boil. Reduce to a simmer, then cover for 10 mins.",
+    "Take off the heat and leave to stand, covered, for 10-15 mins more. The rice will be perfectly cooked if you do not lift the lid before the end of the cooking.",
+    "Meanwhile, put 300g skin-on undyed smoked haddock fillet and 2 bay leaves in a frying pan, cover with 300ml milk, then poach for 10 mins until the flesh flakes. Remove from the milk, peel away the skin, then flake the flesh into thumb-sized pieces.",
+    "Place 4 eggs in a pan, cover with water, bring to the boil, then reduce to a simmer. Leave for 4½-5 mins, plunge into cold water, then peel and cut the eggs into quarters.",
+    "Gently mix the fish, eggs, a handful each of chopped parsley and coriander, and rice together in the pan. Serve hot, sprinkled with a few extra herbs."
+  ]
+}

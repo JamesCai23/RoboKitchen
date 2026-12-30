@@ -3,18 +3,16 @@
   "title": "Glazed pork rolls with asparagus and carrot",
   "kitchen": "10",
   "budget": {
-    "status": "pilot",
-    "simulation_s": 1740,
-    "inference_s": 1200,
-    "timed_path_s": {
-      "microwave": 90,
-      "sear": 300
-    },
-    "estimated_other_work_s": 600
+    "budget_class": "short",
+    "wall_budget_s": 3600
   },
   "progress_milestones": [
     "preparation",
     "transformation",
     "served"
-  ]
+  ],
+  "release_s": 1.0,
+  "reset": "scenes/en26/10C5/scene.usda",
+  "build": "en26-638",
+  "timing_scope": "window"
 }

@@ -3,19 +3,19 @@
   "title": "Soft scrambled eggs",
   "kitchen": "01",
   "budget": {
-    "status": "pilot",
-    "simulation_s": 720,
-    "inference_s": 1200,
-    "timed_path_s": {
-      "preheat": 60,
-      "rest1": 20,
-      "rest2": 10
-    },
-    "estimated_other_work_s": 240
+    "budget_class": "short",
+    "wall_budget_s": 3600
   },
   "progress_milestones": [
     "preparation",
     "transformation",
     "served"
-  ]
+  ],
+  "public_edits": {
+    "serve the velvety scramble without delay.": "serve the velvety scramble on the toast without delay."
+  },
+  "release_s": 1.0,
+  "reset": "scenes/en26/01C1/scene.usda",
+  "build": "en26-638",
+  "timing_scope": "window"
 }

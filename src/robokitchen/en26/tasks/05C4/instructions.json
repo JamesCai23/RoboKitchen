@@ -1,0 +1,73 @@
+{
+  "goal": "Pan-seared steaks with two-mushroom sauce",
+  "batch": "Two steaks sliced after resting with the same-pan sauce",
+  "start": "Two raw chuck steaks, untrimmed king oyster and enoki mushrooms, dry foil and a clean pan. Salad components remain separate.",
+  "ingredients": [
+    {
+      "name": "chuck steak",
+      "quantity": 2.0,
+      "unit": "count"
+    },
+    {
+      "name": "king oyster",
+      "quantity": 80.0,
+      "unit": "g"
+    },
+    {
+      "name": "enoki",
+      "quantity": 100.0,
+      "unit": "g"
+    },
+    {
+      "name": "salted butter",
+      "quantity": 10.0,
+      "unit": "g"
+    },
+    {
+      "name": "lettuce",
+      "quantity": 40.0,
+      "unit": "g",
+      "estimated": true
+    },
+    {
+      "name": "tomato",
+      "quantity": 60.0,
+      "unit": "g",
+      "estimated": true
+    },
+    {
+      "name": "oil",
+      "quantity": 0.5,
+      "unit": "tbsp"
+    },
+    {
+      "name": "sake",
+      "quantity": 1.0,
+      "unit": "tbsp"
+    },
+    {
+      "name": "soy sauce",
+      "quantity": 1.0,
+      "unit": "tbsp"
+    },
+    {
+      "name": "salt",
+      "quantity": 2.0,
+      "unit": "g",
+      "estimated": true
+    },
+    {
+      "name": "black pepper",
+      "quantity": 0.5,
+      "unit": "g",
+      "estimated": true
+    }
+  ],
+  "steps": [
+    "Halve the king oyster across its length then slice lengthwise. Trim enoki roots, halve across and separate the dense end.",
+    "Season each steak on both sides.",
+    "Heat oil. Sear on medium heat for about 90 s, turn after browning, sear about 90 s and remove both.",
+    "Wrap in foil and rest for about 5 min. Unwrap and draw a low angled knife towards you to cut each steak into seven slices. Serve one sliced steak per plate.",
+    "Use the same skillet and residues. Melt butter, soften both mushrooms, add sake and soy sauce, stir briefly and pour over the beef. Place the salad alongside."
+  ]
+}

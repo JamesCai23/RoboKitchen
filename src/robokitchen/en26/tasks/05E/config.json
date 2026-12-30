@@ -3,11 +3,8 @@
   "title": "Draw moisture from a full batch of aubergines",
   "kitchen": "05",
   "budget": {
-    "status": "pilot",
-    "simulation_s": 720,
-    "inference_s": 900,
-    "timed_path_s": {},
-    "estimated_other_work_s": 300
+    "budget_class": "short",
+    "wall_budget_s": 3600
   },
   "progress_milestones": [
     "stage_slice",
@@ -15,5 +12,9 @@
     "stage_drain",
     "stage_blot",
     "released"
-  ]
+  ],
+  "release_s": 1.0,
+  "reset": "scenes/en26/05E/scene.usda",
+  "build": "en26-638",
+  "timing_scope": "window"
 }

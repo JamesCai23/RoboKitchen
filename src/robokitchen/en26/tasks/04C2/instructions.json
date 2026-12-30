@@ -1,0 +1,40 @@
+{
+  "goal": "Flourless banana and egg pancakes",
+  "batch": "One full batch from two bananas and two eggs",
+  "start": "Two unpeeled bananas, two uncracked eggs, separate oil, icing sugar and mint.",
+  "ingredients": [
+    {
+      "name": "banana",
+      "quantity": 2.0,
+      "unit": "count"
+    },
+    {
+      "name": "egg",
+      "quantity": 2.0,
+      "unit": "count"
+    },
+    {
+      "name": "mint",
+      "quantity": 1.0,
+      "unit": "sprig",
+      "estimated": true
+    },
+    {
+      "name": "vegetable oil",
+      "quantity": 1.0,
+      "unit": "tbsp"
+    },
+    {
+      "name": "icing sugar",
+      "quantity": 3.0,
+      "unit": "g",
+      "estimated": true
+    }
+  ],
+  "steps": [
+    "Peel and slice bananas into bite-sized chunks. Mash with a fork in the bowl.",
+    "Crack both eggs and mix thoroughly, retaining a little pulp.",
+    "Spread oil over medium-low heat. Ladle small separate rounds, set and turn each to brown both faces. Make six pancakes in three batches of two.",
+    "Serve overlapping with sugar dusting and mint. Cut and lift a soft centre."
+  ]
+}

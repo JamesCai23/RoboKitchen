@@ -18,3 +18,23 @@ def catalog(tasks=IDS):
         check(set(brief) == fields and row["revision"], f"{task}: invalid brief")
         result[task] = dict(config(task), revision=row["revision"], brief=brief)
     return result
+
+def instructions(task):
+    """Return the complete published task, without the evaluator or its thresholds."""
+    check(task in IDS, "Unknown task ID")
+    row = read(HERE / "tasks" / task / "instructions.json")
+    brief = catalog([task])[task]["brief"]
+    check(brief == {name: row[name] for name in brief}, f"{task} instruction mismatch")
+    return row
+
+
+def reset_path(task):
+    """Resolve the stage from the matching, locally installed dataset."""
+    from ..data import asset_path
+
+    row = catalog([task])[task]
+    index = read(asset_path("scenes/en26/index.json"))
+    record = index["tasks"][task]
+    check(index["build"] == row["build"] and record["revision"] == row["revision"]
+          and record["scene"] == row["reset"], f"{task} reset mismatch")
+    return asset_path(row["reset"])

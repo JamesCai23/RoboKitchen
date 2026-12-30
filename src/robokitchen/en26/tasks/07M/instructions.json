@@ -1,0 +1,5 @@
+{
+  "goal": "Identify the two faults using the indicators. Restore sustained heating on both zones, then leave both zones off with the rejected pan on its rack.",
+  "start": "One zone has an incompatible pan. A magnetic pot sits off-centre on the other. One compatible replacement is on a rack. Test vessels contain water.",
+  "procedure": "Test at low power, switch off before changing vessels, swap the incompatible pan, centre the second and confirm energy transfer separately."
+}

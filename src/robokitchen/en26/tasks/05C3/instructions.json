@@ -1,0 +1,68 @@
+{
+  "goal": "Spiced carrot and lentil soup",
+  "batch": "4 servings",
+  "start": "Dry spices and lentils, unheated grated carrot, stock and milk.",
+  "ingredients": [
+    {
+      "name": "carrot",
+      "quantity": 600.0,
+      "unit": "g"
+    },
+    {
+      "name": "split red lentils",
+      "quantity": 140.0,
+      "unit": "g"
+    },
+    {
+      "name": "vegetable stock",
+      "quantity": 1000.0,
+      "unit": "ml"
+    },
+    {
+      "name": "milk",
+      "quantity": 125.0,
+      "unit": "ml"
+    },
+    {
+      "name": "plain yogurt",
+      "quantity": 60.0,
+      "unit": "g",
+      "estimated": true
+    },
+    {
+      "name": "naan",
+      "quantity": 4.0,
+      "unit": "count",
+      "estimated": true
+    },
+    {
+      "name": "cumin seed",
+      "quantity": 2.0,
+      "unit": "tsp"
+    },
+    {
+      "name": "chilli flakes",
+      "quantity": 0.4,
+      "unit": "g",
+      "estimated": true
+    },
+    {
+      "name": "olive oil",
+      "quantity": 2.0,
+      "unit": "tbsp"
+    },
+    {
+      "name": "salt",
+      "quantity": 1.0,
+      "unit": "g",
+      "estimated": true
+    }
+  ],
+  "steps": [
+    "Heat a large saucepan and dry-fry 2 tsp cumin seeds and a pinch of chilli flakes for 1 min, or until they start to jump around the pan and release their aromas.",
+    "Scoop out about half with a spoon and set aside. Add 2 tbsp olive oil, 600g coarsely grated carrots, 140g split red lentils, 1l hot vegetable stock and 125ml milk to the pan and bring to the boil.",
+    "Simmer for 15 mins until the lentils have swollen and softened.",
+    "Use the stick blender to purée the soup until smooth.",
+    "Season to taste and finish with a dollop of plain yogurt and a sprinkling of the reserved toasted spices. Serve with warmed naan breads."
+  ]
+}

@@ -3,11 +3,8 @@
   "title": "Spin two salad orders dry",
   "kitchen": "03",
   "budget": {
-    "status": "pilot",
-    "simulation_s": 480,
-    "inference_s": 300,
-    "timed_path_s": {},
-    "estimated_other_work_s": 180
+    "budget_class": "short",
+    "wall_budget_s": 3600
   },
   "progress_milestones": [
     "stage_wash",
@@ -16,5 +13,9 @@
     "stage_second",
     "released"
   ],
-  "public_procedure": "Inspect and wash the leaves. Fit the basket and lid. Spin the first batch at 150 rpm or faster, stop the spinner, unload and drain the outer bowl. Repeat with the other batch."
+  "public_procedure": "Inspect and wash the leaves. Fit the basket and lid. Spin the first batch at 150 rpm or faster, stop the spinner, unload and drain the outer bowl. Repeat with the other batch.",
+  "release_s": 1.0,
+  "reset": "scenes/en26/03P/scene.usda",
+  "build": "en26-638",
+  "timing_scope": "full"
 }

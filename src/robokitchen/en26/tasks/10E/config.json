@@ -3,11 +3,8 @@
   "title": "Restock a corner fridge and clear the aisle",
   "kitchen": "10",
   "budget": {
-    "status": "pilot",
-    "simulation_s": 360,
-    "inference_s": 300,
-    "timed_path_s": {},
-    "estimated_other_work_s": 120
+    "budget_class": "short",
+    "wall_budget_s": 3600
   },
   "progress_milestones": [
     "stage_rotate",
@@ -15,5 +12,9 @@
     "stage_close",
     "stage_retreat",
     "released"
-  ]
+  ],
+  "release_s": 1.0,
+  "reset": "scenes/en26/10E/scene.usda",
+  "build": "en26-638",
+  "timing_scope": "full"
 }

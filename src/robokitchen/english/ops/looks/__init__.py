@@ -1,1 +1,0 @@
-"""Room collision helper."""

@@ -3,18 +3,16 @@
   "title": "Crispy chilli beef",
   "kitchen": "09",
   "budget": {
-    "status": "pilot",
-    "simulation_s": 2100,
-    "inference_s": 1800,
-    "timed_path_s": {
-      "aromatics": 180,
-      "sauce": 120
-    },
-    "estimated_other_work_s": 840
+    "budget_class": "long",
+    "wall_budget_s": 7200
   },
   "progress_milestones": [
     "preparation",
     "transformation",
     "served"
-  ]
+  ],
+  "release_s": 1.0,
+  "reset": "scenes/en26/09C3/scene.usda",
+  "build": "en26-638",
+  "timing_scope": "window"
 }

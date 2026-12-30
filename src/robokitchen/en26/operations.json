@@ -202,7 +202,7 @@
     "revision": "water05",
     "source": "authority/previews/08M-levels.mp4",
     "coverage": "full",
-    "tag": "levels",
+    "tag": "water05",
     "frames": 252,
     "seconds": 24.0
   },
@@ -217,12 +217,12 @@
   },
   "09E": {
     "task": "09E",
-    "revision": "basin105",
-    "source": "authority/previews/09E-basin105.mp4",
+    "revision": "basin601",
+    "source": "authority/previews/09E-basin601.mp4",
     "coverage": "partial",
-    "tag": "basin105",
-    "frames": 368,
-    "seconds": 35.35
+    "tag": "basin601",
+    "frames": 694,
+    "seconds": 34.7
   },
   "09M": {
     "task": "09M",

@@ -3,15 +3,8 @@
   "title": "Dressed new potato salad",
   "kitchen": "05",
   "budget": {
-    "status": "pilot",
-    "simulation_s": 5700,
-    "inference_s": 1800,
-    "timed_path_s": {
-      "boil": 1200,
-      "cool_to_core_target": 2296.55
-    },
-    "estimated_other_work_s": 1020,
-    "calibration_note": "2296.55 s to the measured cooling endpoint. Keep the thermal endpoint. No new time scaling."
+    "budget_class": "long",
+    "wall_budget_s": 7200
   },
   "progress_milestones": [
     "preparation",
@@ -20,6 +13,10 @@
   ],
   "public_edits": {
     "Cut the potatoes into chunks": "Halve each of the 16 potatoes",
-    "and serve.": "and serve a small portion in a separate bowl."
-  }
+    "and serve.": "and serve a small portion in a separate bowl. Put the main portion in the serving bowl. Any salad left in the mixing bowl can stay there."
+  },
+  "release_s": 1.0,
+  "reset": "scenes/en26/05C2/scene.usda",
+  "build": "en26-638",
+  "timing_scope": "window"
 }

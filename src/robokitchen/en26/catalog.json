@@ -2438,7 +2438,7 @@
     }
   },
   "07C4": {
-    "revision": "couscous109",
+    "revision": "couscous603",
     "brief": {
       "goal": "Warm couscous salad with feta",
       "start": "Dry couscous, hot stock, intact vegetables and separate cheese.",
@@ -2796,7 +2796,7 @@
     }
   },
   "08C4": {
-    "revision": "noodle106",
+    "revision": "noodle603",
     "brief": {
       "goal": "Pork and vegetable noodle stir-fry",
       "start": "Unbrowned mince, unmixed sauce and uncooked noodles.",
@@ -3164,7 +3164,7 @@
     }
   },
   "09C4": {
-    "revision": "bisque106",
+    "revision": "bisque603",
     "brief": {
       "goal": "Seafood chowder",
       "start": "Uncooked fish mix, separate cooked shellfish, raw bacon, potatoes and stock.",
@@ -3301,7 +3301,7 @@
     }
   },
   "09E": {
-    "revision": "basin105",
+    "revision": "basin601",
     "brief": {
       "goal": "Ladle four pieces of each vegetable into each bowl. Bring liquid levels within 10 mL of each other. Clean the drips and leave the washed ladle on its rest.",
       "start": "A pot contains cooked soup with twelve carrot pieces and twelve potato pieces. Three bowls and a long-handled ladle are empty."

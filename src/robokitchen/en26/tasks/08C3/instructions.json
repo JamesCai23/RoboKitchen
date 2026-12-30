@@ -1,0 +1,75 @@
+{
+  "goal": "Chicken Caesar salad",
+  "batch": "4 servings",
+  "start": "Two raw breasts, untorn bread and leaves, separate dressing components.",
+  "ingredients": [
+    {
+      "name": "ciabatta",
+      "quantity": 1.0,
+      "unit": "count"
+    },
+    {
+      "name": "chicken breast",
+      "quantity": 2.0,
+      "unit": "count"
+    },
+    {
+      "name": "romaine head",
+      "quantity": 1.0,
+      "unit": "count"
+    },
+    {
+      "name": "anchovy",
+      "quantity": 2.0,
+      "unit": "count"
+    },
+    {
+      "name": "parmesan",
+      "quantity": 120.0,
+      "unit": "g",
+      "estimated": true
+    },
+    {
+      "name": "olive oil",
+      "quantity": 3.0,
+      "unit": "tbsp"
+    },
+    {
+      "name": "garlic clove",
+      "quantity": 1.0,
+      "unit": "count"
+    },
+    {
+      "name": "mayonnaise",
+      "quantity": 5.0,
+      "unit": "tbsp"
+    },
+    {
+      "name": "white wine vinegar",
+      "quantity": 1.0,
+      "unit": "tbsp"
+    },
+    {
+      "name": "salt",
+      "quantity": 1.0,
+      "unit": "g",
+      "estimated": true
+    },
+    {
+      "name": "black pepper",
+      "quantity": 0.2,
+      "unit": "g",
+      "estimated": true
+    }
+  ],
+  "steps": [
+    "Heat oven to 200C/fan 180C/gas 6. Tear 1 medium ciabatta into big, ragged croutons. Spread over a large baking sheet and sprinkle over 2 tbsp olive oil.",
+    "Rub the oil into the bread and season with a little salt. Bake for 8-10 mins, turning the croutons a few times during cooking so they brown evenly.",
+    "Rub 2 skinless, boneless chicken breasts with 1 tbsp olive oil, season. Place pan over a medium heat for 1 min, until hot, but not smoking. Lay the chicken on the pan (it will sizzle if it’s hot enough) and leave for 4 mins.",
+    "Turn the chicken, then cook for 4 mins more. Check if it’s cooked by poking the tip of a sharp knife into the thickest part; there should be no sign of pink and juices will run clear.",
+    "Bash 1 garlic clove with the flat of a knife and peel off the skin. Crush with a garlic crusher. Mash 2 anchovies with a fork against the side of a small bowl.",
+    "Grate a handful of parmesan cheese and mix with the garlic, anchovies, 5 tbsp Hellmann's Real Mayonnaise and 1 tbsp white wine vinegar. Season to taste. It should be the consistency of yogurt.",
+    "Shave the cheese with a peeler. Tear 1 large romaine lettuce into large pieces and put in a large bowl. Pull chicken into bite-size strips and scatter half over the leaves, along with half the croutons.",
+    "Add most of the dressing and toss with your fingers. Scatter the rest of the chicken and croutons, then drizzle with the remaining dressing. Sprinkle the parmesan on top and serve straight away."
+  ]
+}

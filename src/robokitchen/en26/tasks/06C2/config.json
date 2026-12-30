@@ -3,20 +3,16 @@
   "title": "Individual fruit mince pies",
   "kitchen": "06",
   "budget": {
-    "status": "pilot",
-    "simulation_s": 4980,
-    "inference_s": 1800,
-    "timed_path_s": {
-      "chill": 600,
-      "bake": 1200,
-      "cool_in_tin": 365
-    },
-    "estimated_other_work_s": 1320,
-    "calibration_note": "Allow the full 20 min bake and 365 s in-tin cooling observed in the selected run."
+    "budget_class": "long",
+    "wall_budget_s": 7200
   },
   "progress_milestones": [
     "preparation",
     "transformation",
     "served"
-  ]
+  ],
+  "release_s": 1.0,
+  "reset": "scenes/en26/06C2/scene.usda",
+  "build": "en26-638",
+  "timing_scope": "window"
 }

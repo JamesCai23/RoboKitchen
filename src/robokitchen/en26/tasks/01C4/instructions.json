@@ -1,0 +1,43 @@
+{
+  "goal": "Glazed carrot rounds without butter",
+  "batch": "One 100 g carrot portion, glazed and served",
+  "start": "An unpeeled half carrot and separate water, sugar, salt and consommé. No glaze at reset.",
+  "ingredients": [
+    {
+      "name": "carrot",
+      "quantity": 100.0,
+      "unit": "g"
+    },
+    {
+      "name": "water",
+      "quantity": 100.0,
+      "unit": "ml"
+    },
+    {
+      "name": "herb sprig",
+      "quantity": 1.0,
+      "unit": "sprig",
+      "estimated": true
+    },
+    {
+      "name": "sugar",
+      "quantity": 0.5,
+      "unit": "tbsp"
+    },
+    {
+      "name": "salt",
+      "quantity": 1.0,
+      "unit": "pinch"
+    },
+    {
+      "name": "consomme",
+      "quantity": 0.25,
+      "unit": "tsp"
+    }
+  ],
+  "steps": [
+    "Cut 1 cm rounds first. Peel the rims, preserving the core and collecting peelings.",
+    "Combine water, sugar, salt, consommé and carrot. Stir, bring to a boil over medium heat and simmer covered on low for about 10 min.",
+    "Uncover, raise heat and reduce while moving the rounds until shiny. Transfer rounds and the small green garnish to the dish and lift a round."
+  ]
+}

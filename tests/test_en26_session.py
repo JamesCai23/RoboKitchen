@@ -49,7 +49,10 @@ def test_panel(task, mode, monkeypatch):
     reply = s.call("1","step",{"actions":[[.05],[.10]]})
     ticks = 22 if mode == "live" else 2
     assert s.env.substeps == 3*ticks
-    assert reply["remaining_steps"] == 20*public["simulation_s"]-ticks
+    assert reply["time_s"] == ticks/20
+    assert not any(k.startswith("remaining_") for k in reply)
+    assert "simulation_s" not in public and "inference_s" not in public
+    assert public["wall_budget_s"] == {"short":3600,"long":7200}[public["budget_class"]]
     assert "private_N" not in reply and s.rows[-1]["private_N"] == 7.
     assert s.inference_s == pytest.approx(1.01)
     witnesses = dict.fromkeys(config(task)["progress_milestones"], True)
@@ -61,8 +64,8 @@ def test_panel(task, mode, monkeypatch):
     witnesses.popitem()
     with pytest.raises(ValueError):
         outcome(task,success=True,witnesses=witnesses)
-    s.spec["max_steps"] = ticks
-    with pytest.raises(TimeoutError, match="simulation"):
+    now[0] += public["wall_budget_s"]
+    with pytest.raises(TimeoutError, match="wall"):
         s.tick(settle=True)
     assert s.env.substeps == 3*ticks
 
@@ -79,8 +82,8 @@ def test_review_and_cutoff():
     p.open()
     p.end()
     s = bind(p)
-    s.start -= p.budget["inference_s"]+1
-    with pytest.raises(TimeoutError,match="inference"):
+    s.start -= p.budget["wall_budget_s"]+1
+    with pytest.raises(TimeoutError,match="wall"):
         s.call("1","step",{"actions":[[0.]]})
     assert not s.steps
 

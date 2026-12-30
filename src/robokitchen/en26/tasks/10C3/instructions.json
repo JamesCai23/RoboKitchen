@@ -1,0 +1,93 @@
+{
+  "goal": "Peanut and sweet potato curry",
+  "batch": "4 servings",
+  "start": "Raw sweet potatoes, aromatics, peanut butter and unwilted spinach.",
+  "ingredients": [
+    {
+      "name": "sweet potato",
+      "quantity": 500.0,
+      "unit": "g"
+    },
+    {
+      "name": "coconut milk",
+      "quantity": 400.0,
+      "unit": "ml"
+    },
+    {
+      "name": "spinach",
+      "quantity": 200.0,
+      "unit": "g"
+    },
+    {
+      "name": "cooked rice",
+      "quantity": 400.0,
+      "unit": "g",
+      "estimated": true
+    },
+    {
+      "name": "roasted peanut",
+      "quantity": 25.0,
+      "unit": "g",
+      "estimated": true
+    },
+    {
+      "name": "water",
+      "quantity": 200.0,
+      "unit": "ml"
+    },
+    {
+      "name": "onion",
+      "quantity": 1.0,
+      "unit": "count"
+    },
+    {
+      "name": "coconut oil",
+      "quantity": 1.0,
+      "unit": "tbsp"
+    },
+    {
+      "name": "garlic clove",
+      "quantity": 2.0,
+      "unit": "count"
+    },
+    {
+      "name": "ginger",
+      "quantity": 15.0,
+      "unit": "g",
+      "estimated": true
+    },
+    {
+      "name": "vegan red curry paste",
+      "quantity": 3.0,
+      "unit": "tbsp"
+    },
+    {
+      "name": "peanut butter",
+      "quantity": 1.0,
+      "unit": "tbsp"
+    },
+    {
+      "name": "lime",
+      "quantity": 1.0,
+      "unit": "count"
+    },
+    {
+      "name": "salt",
+      "quantity": 1.0,
+      "unit": "g",
+      "estimated": true
+    },
+    {
+      "name": "black pepper",
+      "quantity": 0.4,
+      "unit": "g",
+      "estimated": true
+    }
+  ],
+  "steps": [
+    "Melt 1 tbsp coconut oil in a saucepan over a medium heat and soften 1 chopped onion for 5 mins. Add 2 grated garlic cloves and a grated thumb-sized piece of ginger, and cook for 1 min until fragrant.",
+    "Stir in 3 tbsp Thai red curry paste, 1 tbsp smooth peanut butter and 500g/1lb 2oz sweet potato, peeled and cut into chunks, then add 400ml/14fl oz coconut milk and 200ml/7fl oz water.",
+    "Bring to the boil, turn down the heat and simmer, uncovered, for 10 mins or until the sweet potato is soft.",
+    "Stir through 200g/7oz spinach and the juice of 1 lime, and season well. Serve with cooked rice and sprinkle with the measured roasted peanuts."
+  ]
+}

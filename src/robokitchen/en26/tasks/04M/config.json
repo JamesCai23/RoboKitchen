@@ -3,16 +3,18 @@
   "title": "Make space for a stockpot",
   "kitchen": "04",
   "budget": {
-    "status": "pilot",
-    "simulation_s": 480,
-    "inference_s": 900,
-    "timed_path_s": {},
-    "estimated_other_work_s": 180
+    "budget_class": "short",
+    "wall_budget_s": 3600
   },
   "progress_milestones": [
     "stage_decant",
     "stage_scrape",
     "stage_load",
     "released"
-  ]
+  ],
+  "public_procedure": "Decant over a receiver, scrape into the caddy, fold rack tines where needed and rotate the pot handle clear of the door. Collect at least 95 mL of liquid in the receiver.",
+  "release_s": 1.0,
+  "reset": "scenes/en26/04M/scene.usda",
+  "build": "en26-638",
+  "timing_scope": "full"
 }

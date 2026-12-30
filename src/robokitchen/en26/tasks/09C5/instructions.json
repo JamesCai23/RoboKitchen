@@ -1,0 +1,45 @@
+{
+  "goal": "Twice-fried candied sweet potato with black sesame",
+  "batch": "One 500 g sweet potato cut into bite-sized skin-on chunks",
+  "start": "One intact purple-skinned sweet potato, separate frying oil, cold water, sugar, soy and toasted black sesame.",
+  "ingredients": [
+    {
+      "name": "sweet potato",
+      "quantity": 500.0,
+      "unit": "g"
+    },
+    {
+      "name": "syrup water",
+      "quantity": 2.0,
+      "unit": "tbsp"
+    },
+    {
+      "name": "frying oil",
+      "quantity": 750.0,
+      "unit": "ml",
+      "estimated": true
+    },
+    {
+      "name": "black sesame",
+      "quantity": 2.0,
+      "unit": "tbsp"
+    },
+    {
+      "name": "sugar",
+      "quantity": 5.0,
+      "unit": "tbsp"
+    },
+    {
+      "name": "soy sauce",
+      "quantity": 1.0,
+      "unit": "tbsp"
+    }
+  ],
+  "steps": [
+    "Cut into irregular bites. Soak in water for 10 min, drain and thoroughly blot dry.",
+    "Heat oil to 160 C, fry for 5 min, then remove all pieces.",
+    "Bring oil to 180 C, return the pieces and fry to a crisp crust. Drain.",
+    "In a separate skillet thicken sugar, soy sauce and measured syrup water over medium heat. Switch off before adding the sweet potato. Toss to coat.",
+    "Transfer to a lined tray and scatter black sesame. Serve with glossy faces visible."
+  ]
+}

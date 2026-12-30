@@ -1,0 +1,68 @@
+{
+  "goal": "Pork and vegetable noodle stir-fry",
+  "batch": "4 servings",
+  "start": "Unbrowned mince, unmixed sauce and uncooked noodles.",
+  "ingredients": [
+    {
+      "name": "pork mince",
+      "quantity": 350.0,
+      "unit": "g"
+    },
+    {
+      "name": "egg noodles",
+      "quantity": 350.0,
+      "unit": "g"
+    },
+    {
+      "name": "stir fry vegetables",
+      "quantity": 320.0,
+      "unit": "g"
+    },
+    {
+      "name": "noodle water",
+      "quantity": 1200.0,
+      "unit": "ml",
+      "estimated": true
+    },
+    {
+      "name": "sauce water",
+      "quantity": 2.0,
+      "unit": "tbsp"
+    },
+    {
+      "name": "sesame oil",
+      "quantity": 3.0,
+      "unit": "tbsp"
+    },
+    {
+      "name": "ginger",
+      "quantity": 15.0,
+      "unit": "g",
+      "estimated": true
+    },
+    {
+      "name": "garlic clove",
+      "quantity": 3.0,
+      "unit": "count"
+    },
+    {
+      "name": "soy sauce",
+      "quantity": 4.0,
+      "unit": "tbsp"
+    },
+    {
+      "name": "cornflour",
+      "quantity": 2.0,
+      "unit": "tsp"
+    },
+    {
+      "name": "sweet chilli sauce",
+      "quantity": 4.0,
+      "unit": "tbsp"
+    }
+  ],
+  "steps": [
+    "Mix 1 tbsp soy sauce with cornflour to make a paste. Stir in remaining soy, chilli sauce and 2 tbsp water. Heat the oil in a wok. Add the mince, break it up with a spoon and fry over a high heat for about 8 mins until browning. While the meat cooks, boil a kettle, then pour the hot water over the noodles. Set aside for 5-10 mins to soften.",
+    "Add ginger, garlic and vegetables. Stir-fry 2–3 min. Drain the softened noodles, add them with the prepared sauce and toss until coated. Serve."
+  ]
+}

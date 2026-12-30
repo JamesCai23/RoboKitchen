@@ -26,7 +26,12 @@ def sample(tick):
                          vessel+"_ml": 200.,
                          vessel+"_gap_mm": 0. if released else 50.,
                          vessel+"_offset_mm": 0. if released else 300.})
-    return dict(tick=tick, readings=readings, release=[20, 20] if released else [None, None],
+    # Unit sample, not physical evidence. Mirror the same vessel channels.
+    # The legacy square burner pulse has no separately scripted passive exchange.
+    charges = [dict(bulk=readings[k+"_C"], ml=readings[k+"_ml"],
+                    absorbed_J=.505 * readings[k+"_J"], loss_J=0.)
+               for k in ("heavy", "light")]
+    return dict(tick=tick, readings=readings, charges=charges, release=[20, 20] if released else [None, None],
                 support=["/World/Rust80","/World/Jade52"] if released else ["hot", "hot"],
                 command=[0, 0] if released else [1, 1], phase="success", reward=1)
 
@@ -59,8 +64,10 @@ def test_invalid_trace(fault):
         del rows[9]["readings"]["light_C"]
     if fault == "nan":
         rows[55]["readings"]["heavy_C"] = float("nan")
+        rows[55]["charges"][0]["bulk"] = float("nan")
     if fault == "bad_reset":
         rows[0]["readings"]["heavy_C"] = 80.
+        rows[0]["charges"][0]["bulk"] = 80.
     report = assess(prep.evaluation_contract(), prep.text, rows)
     assert report["status"] == "missing_or_invalid" and report["decision"] is None
 
@@ -78,9 +85,11 @@ def test_duration_and_labels():
         row.update(phase="failure", reward=0, success=False)
     assert score(rows)["success"]
     rows[70]["readings"]["light_C"] = 45.
+    rows[70]["charges"][1]["bulk"] = 45.
     assert not score(rows)["success"]
     rows[70] = sample(70)
     rows[7]["readings"]["heavy_ml"] = 0.
+    rows[7]["charges"][0]["ml"] = 0.
     assert score(rows)["violations"] == {"heavy_ml": 7}
     assert not score(rows)["success"]
 
@@ -91,6 +100,7 @@ def test_residual_heat_and_support():
     rows = [sample(t) for t in range(121)]
     for row in rows:
         row["readings"].update(light_W=0., light_J=0., light_C=52.)
+        row["charges"][1].update(absorbed_J=0., bulk=52.)
     def score():
         return assess(prep.evaluation_contract(), prep.text, rows)["decision"]
     assert score()["success"]

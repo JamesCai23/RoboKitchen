@@ -1,0 +1,93 @@
+{
+  "goal": "Creamy mushroom tagliatelle",
+  "batch": "4 bowls",
+  "start": "Uncooked pasta, mushrooms, wine and separate dairy.",
+  "ingredients": [
+    {
+      "name": "butter",
+      "quantity": 1.0,
+      "unit": "tbsp"
+    },
+    {
+      "name": "onion",
+      "quantity": 1.0,
+      "unit": "count"
+    },
+    {
+      "name": "chestnut mushroom",
+      "quantity": 250.0,
+      "unit": "g"
+    },
+    {
+      "name": "double cream",
+      "quantity": 200.0,
+      "unit": "ml"
+    },
+    {
+      "name": "tagliatelle",
+      "quantity": 300.0,
+      "unit": "g"
+    },
+    {
+      "name": "pasta water",
+      "quantity": 2000.0,
+      "unit": "ml",
+      "estimated": true
+    },
+    {
+      "name": "mixed leaf salad",
+      "quantity": 100.0,
+      "unit": "g",
+      "estimated": true
+    },
+    {
+      "name": "olive oil",
+      "quantity": 2.0,
+      "unit": "tbsp"
+    },
+    {
+      "name": "dry white wine",
+      "quantity": 100.0,
+      "unit": "ml"
+    },
+    {
+      "name": "lemon",
+      "quantity": 1.0,
+      "unit": "count"
+    },
+    {
+      "name": "parmesan",
+      "quantity": 200.0,
+      "unit": "g"
+    },
+    {
+      "name": "parsley",
+      "quantity": 10.0,
+      "unit": "g",
+      "estimated": true
+    },
+    {
+      "name": "salt",
+      "quantity": 2.0,
+      "unit": "g",
+      "estimated": true
+    },
+    {
+      "name": "black pepper",
+      "quantity": 0.5,
+      "unit": "g",
+      "estimated": true
+    },
+    {
+      "name": "garlic clove",
+      "quantity": 1.0,
+      "unit": "count"
+    }
+  ],
+  "steps": [
+    "Heat the oil and butter in a medium saucepan. Fry the onion over a low heat for 10 mins or until softened and translucent.",
+    "Add the mushrooms and cook for 10 mins over a medium heat. Add the garlic and cook for 2 mins. Add the wine and bring to a simmer, reduce the liquid by half.",
+    "Add the double cream and bring to a simmer, then add the lemon zest and parmesan. Season with salt and plenty of black pepper.",
+    "Meanwhile, cook the pasta for 8 minutes according to the packet. Reserve 100ml of the pasta water. Toss the pasta in the pan with the creamy sauce and enough of the reserved water to loosen. Stir through the parsley, divide into bowls and serve with the mixed leaf salad."
+  ]
+}

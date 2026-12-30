@@ -1,9 +1,13 @@
 """EN26 clock and task bindings for the original robot tool dispatcher."""
 import math
+import select
+import socket
+from concurrent.futures import Future, ThreadPoolExecutor
+from threading import Event
 import time
 from pathlib import Path
 
-from robokitchen.harness.control import Episode, InvalidCommand
+from robokitchen.harness.control import Episode
 from robokitchen.harness.runtime import interact
 from .metrics import PROTOCOL, settings, time_report, outcome
 from .observation import ObservationCamera, POSE, PROFILES, save_pose
@@ -32,7 +36,7 @@ class Preparation:
         for key in ("peak_lag_ms_lt", "mean_lag_ms_lt"):
             timing.pop(key, None)
         timing.update(mode=self.mode, review_s=self.budget["review_s"],
-                      simulation_s=self.budget["simulation_s"], inference_s=self.budget["inference_s"],
+                      budget_class=self.budget["budget_class"], wall_budget_s=self.budget["wall_budget_s"],
                       execution_rate=PROTOCOL["execution_rate"])
         return contract
 
@@ -40,7 +44,7 @@ class Preparation:
         check(self.started is None, "review cannot restart")
         self.started = time.monotonic()
         return {"instructions": self.text, "review_s": self.budget["review_s"],
-                "simulation_s": self.budget["simulation_s"], "inference_s": self.budget["inference_s"],
+                "budget_class": self.budget["budget_class"], "wall_budget_s": self.budget["wall_budget_s"],
                 "mode": self.mode, "sensors": list(PROFILES[self.profile]), "reference": self.reference,
                 "release_s": self.row["release_s"], "execution_rate": PROTOCOL["execution_rate"]}
 
@@ -55,8 +59,81 @@ class Preparation:
         check((task, kitchen, revision) == (self.task, self.row["kitchen"], self.row["revision"]),
               "reset does not match the reviewed task")
         check(resolve(self.root, [task])[task] == self.row, "selection changed during review")
+        check(self.budget == settings(self.task, self.mode), "budget changed during review")
         self.bound = True
         return Session(self, env, camera, root, measure)
+
+
+class _Inbound:
+    """Timestamp one complete request while the main thread runs physics."""
+    def __init__(self, channel, session):
+        self.channel = channel
+        self.session = session
+        self.received = None
+        self.reader, self.notify = socket.socketpair()
+        self.stopping = Event()
+        self.worker = ThreadPoolExecutor(max_workers=1)
+
+    def close(self):
+        self.stopping.set()
+        self.worker.shutdown(wait=True)
+        self.reader.close()
+        self.notify.close()
+
+    def fileno(self):
+        return self.reader.fileno()
+
+    def sendall(self, data):
+        # Limit transport stalls by the same control deadline. The
+        # receiver never touches simulator state or computes a budget.
+        left = self.session.limit - self.session.clock()
+        if left <= 0:
+            self.session.stop("wall")
+        previous = self.channel.gettimeout()
+        try:
+            self.channel.settimeout(left if previous is None else min(left, previous))
+            self.channel.sendall(data)
+        finally:
+            self.channel.settimeout(previous)
+        if not self.session.done:
+            # A request may already be readable. Timestamp it before
+            # scheduling physics or a reader for a fragmented request.
+            first = b""
+            if select.select([self.channel], [], [], 0)[0]:
+                first = self.channel.recv(32769)
+                if not first or first.endswith(b"\n"):
+                    self.received = self.session.clock()
+                    self.pending = Future()
+                    self.pending.set_result(first)
+                    self.notify.sendall(b"1")
+                    return
+            self.pending = self.worker.submit(self._read,first)
+
+    def _read(self,first):
+        # The transport still expects a single newline-delimited frame.
+        # Only the dispatcher decodes it or touches the simulator.
+        frame = bytearray(first)
+        try:
+            while not self.stopping.is_set():
+                if not select.select([self.channel], [], [], .05)[0]:
+                    continue
+                data = self.channel.recv(32769)
+                if not data:
+                    return b""
+                frame.extend(data)
+                if len(frame)>32769:
+                    raise ValueError("Invalid bridge frame")
+                if frame.endswith(b"\n"):
+                    self.received = self.session.clock()
+                    return bytes(frame)
+        finally:
+            self.notify.sendall(b"1")
+
+    def recv(self, size):
+        self.reader.recv(1)
+        data = self.pending.result()
+        check(len(data)<=size,"oversize request")
+        return data
 
 
 class Session(Episode):
@@ -67,15 +144,18 @@ class Session(Episode):
         self.inference_s = 0.
         self.reason = None
         live = self.budget["advance_during_deliberation"]
-        seconds = self.budget["simulation_s"]
-        spec = dict(control_hz=20, max_steps=20*seconds, max_calls=1000000)
-        opts = dict(timing="realtime" if live else "paused", latency_ms=0,
-                    timeout=math.ceil(seconds/0.9)+self.budget["inference_s"]+60)
+        self.limit = self.budget["wall_budget_s"]
+        # The shared validator takes upper bounds. Infinity keeps its
+        # per-request 40-row validation without an episode step or call cap.
+        # These internal sentinels never leave the dispatcher.
+        spec = dict(control_hz=PROTOCOL["control_hz"], max_steps=math.inf, max_calls=math.inf)
+        opts = dict(timing="realtime" if live else "paused", latency_ms=0, timeout=self.limit)
         super().__init__(env, ObservationCamera(camera, prep.profile), root, spec, opts, measure)
         self.waiting = 0.
         self.pace_origin = None
         self.active_s = 0.
         self.requests = 0
+        self.inbound = None
 
     def begin_motion(self):
         self.pace_origin = (self.t, self.clock())
@@ -89,67 +169,93 @@ class Session(Episode):
         self.reason = reason
         raise TimeoutError(reason)
 
-    def meter(self):
+    def meter(self, now):
+        # Telemetry only. Once the complete request has arrived the
+        # server may still be rendering or catching up to its timestamp.
+        if self.waiting is not None:
+            until = min(self.limit, now)
+            self.inference_s += max(0., until - self.waiting)
+            self.waiting = max(self.waiting, until)
+
+    def _check_wall(self):
+        elapsed = self.clock()
         if self.reason:
             self.stop(self.reason)
-        if self.waiting is not None:
-            now = self.clock()
-            self.inference_s += now - self.waiting
-            self.waiting = now
-            if self.inference_s >= self.budget["inference_s"]:
-                self.inference_s = float(self.budget["inference_s"])
-                self.stop("inference")
+        if elapsed >= self.limit:
+            self.stop("wall")
 
     def tick(self, row=None, *, settle=False):
-        if self.reason:
-            self.stop(self.reason)
-        if len(self.rows)-1 >= self.spec["max_steps"]:
-            self.stop("simulation")
-        if self.clock() >= self.options["timeout"]:
-            self.stop("watchdog")
-        if not self.live:
-            # Start a new paced interval after each pause. Never replay the paused time.
-            if self.pace_origin is None:
-                self.begin_motion()
-            sim0, wall0 = self.pace_origin
-            due = wall0 + (self.t - sim0) + 1 / self.hz
-            time.sleep(max(0., due - self.clock()))
-        super().tick(row, settle=settle)
-
-    def catch_up(self):
-        # A late request cannot earn motion or cooking time beyond the inference cutoff.
-        if self.reason:
-            self.stop(self.reason)
+        self._check_wall()
+        if not self.live and self.pace_origin is None:
+            self.begin_motion()
         if self.live:
-            due = self.clock()
-            if self.waiting is not None:
-                due = min(due, self.waiting+self.budget["inference_s"]-self.inference_s)
-            due = min(due, self.spec["max_steps"] / self.hz)
-            while len(self.rows) / self.hz <= due:
+            due = len(self.rows) / self.hz
+        else:
+            sim0, wall0 = self.pace_origin
+            due = wall0 + (len(self.rows) / self.hz - sim0)
+        # A partial interval cannot justify another physical sample.
+        if due > self.limit:
+            time.sleep(max(0., self.limit - self.clock()))
+            self.stop("wall")
+        try:
+            super().tick(row, settle=settle)
+        except TimeoutError:
+            self._check_wall()
+            raise
+        if not self.live:
+            delay = due - self.clock()
+            if delay > 0:
+                time.sleep(delay)
+        # Include state readout, capture and pacing even on the last tick.
+        # A late row stays in the private acquisition log, outside scoring.
+        self.rows[-1]["wall_s"] = self.clock()
+        if self.rows[-1]["wall_s"] > self.limit:
+            self.stop("wall")
+
+    def catch_up(self, received=None):
+        if self.reason:
+            self.stop(self.reason)
+        if received is None and self.inbound is not None:
+            received = self.inbound.received
+        polling = received is None and self.inbound is not None and self.waiting is not None
+        now = self.clock() if received is None else received
+        if self.live:
+            # Never accept a late request just because simulation is behind.
+            # At the deadline, evaluate only ticks actually completed in time.
+            while len(self.rows) / self.hz <= min(now, self.limit):
+                if self.clock() >= self.limit:
+                    break
+                if polling and self.inbound.received is not None:
+                    break
                 self.tick()
-        self.meter()
-        if len(self.rows)-1 >= self.spec["max_steps"]:
-            self.stop("simulation")
+        if polling and self.inbound.received is not None:
+            now = min(now, self.inbound.received)
+        self.meter(now)
+        self._check_wall()
 
     def call(self, uid, name, args):
         self.requests += 1
-        self.catch_up()
+        arrival = self.inbound.received if self.inbound is not None else self.clock()
+        self.catch_up(arrival)
+        if self.inbound is not None:
+            self.inbound.received = None
         self.waiting = None
         try:
-            if name == "step":
-                if (isinstance(args, dict) and isinstance(args.get("actions"), list)
-                        and len(args["actions"]) > self.spec["max_steps"] - (len(self.rows)-1)):
-                    raise InvalidCommand("Batch exceeds remaining simulation time")
-                if not self.live:
-                    self.begin_motion()
+            if name == "step" and not self.live:
+                self.begin_motion()
             reply = super().call(uid, name, args)
-            if "remaining_steps" in reply:
-                reply["remaining_steps"] = self.spec["max_steps"] - (len(self.rows)-1)
-                reply["remaining_inference_s"] = max(0., self.budget["inference_s"] - self.inference_s)
-                allowed = (*POSE, "time_s", "remaining_steps", "remaining_inference_s", "camera")
+            self._check_wall()
+            if name == "plan_motion" and "start_state" in reply:
+                # The detached planner echoes its input state. Limit this
+                # nested path to the same public pose fields as direct reads.
+                state = reply["start_state"]
+                reply["start_state"] = {k: state[k] for k in (*POSE, "time_s") if k in state}
+            if name in ("get_robot_state", "get_scene_state", "step"):
+                allowed = (*POSE, "time_s", "camera")
                 reply = {key: value for key, value in reply.items() if key in allowed}
                 if name == "get_scene_state":
                     reply["proprioception"] = save_pose(self.root, len(self.calls), reply)
+                    self._check_wall()
             return reply
         finally:
             self.end_motion()
@@ -157,39 +263,64 @@ class Session(Episode):
                 self.waiting = self.clock()
 
     def run(self, channel, judge):
-        """Trusted judge observes only the captured ticks. No messages or scores go back to policy."""
-        status = interact(channel, self)
-        self.waiting = None
-        if status == "done":
+        """The wall interval starts at control handoff and includes final release."""
+        check(not getattr(self, "_ran", False), "control cannot restart")
+        self._ran = True
+        self.inbound = _Inbound(channel, self)
+        # Normal host entry excludes review, binding, reset and all warmup.
+        # Direct tool users must retain any already charged calls or ticks.
+        if not self.requests and len(self.rows) == 1 and not self.inference_s:
+            self.start = time.monotonic()
+            self.waiting = 0.
+        try:
             try:
-                # Keep simulating under the last joint command, without forcing release.
-                for _ in range(math.ceil(self.prep.row["release_s"]*self.hz)):
-                    self.tick(settle=True)
+                status = interact(self.inbound, self)
+                if status == "done":
+                    # Keep last joint targets. Release is physically measured.
+                    for _ in range(math.ceil(self.prep.row["release_s"] * self.hz)):
+                        self.tick(settle=True)
             except TimeoutError:
                 status = "timeout"
             finally:
                 self.end_motion()
-        wall = self.clock()
+            # Exclude transport teardown and offline judging, including on
+            # timeout. Deadline equality is allowed only for a completed hold.
+            wall = self.clock()
+            if self.waiting is not None:
+                received = self.inbound.received
+                self.meter(wall if received is None else received)
+                self.waiting = None
+            if wall > self.limit or (wall >= self.limit and status != "done"):
+                status, self.reason = "timeout", "wall"
+        finally:
+            self.inbound.close()
+            self.inbound = None
+        on_time = len(self.rows)
+        while on_time > 1 and self.rows[on_time-1]["wall_s"] > self.limit:
+            on_time -= 1
+        sim = (on_time - 1) / self.hz
         result = dict(status=status, cause=self.reason or ("watchdog" if status=="timeout" else None),
                       protocol=PROTOCOL["version"], sensors=self.prep.profile,
                       video=self.prep.reference is not None, robot_calls=self.requests,
                       coverage=self.prep.reference["coverage"] if self.prep.reference else None,
                       camera_reads=sum("camera" in x for x in self.calls),
                       task=self.prep.task, revision=self.prep.row["revision"], mode=self.prep.mode,
-                      review_s=self.prep.elapsed, simulation_s=self.t, wall_s=wall,
+                      review_s=self.prep.elapsed, simulation_s=sim, wall_s=wall,
+                      scored_ticks=on_time-1, late_ticks=len(self.rows)-on_time,
                       inference_s=self.inference_s, decision=None)
-        result.update(time_report(self.prep.task, self.prep.mode, simulation_s=self.t,
+        result.update(time_report(self.prep.task, self.prep.mode, simulation_s=sim,
                                   wall_s=wall, inference_s=self.inference_s))
         if not self.live:
             result["motion_wall_s"] = self.active_s
-            result["motion_rtf"] = self.t / self.active_s if self.active_s else None
-        if self.live and len(self.rows)>1:
-            lag = [max(0, r["wall_s"]-r["tick"]/self.hz)*1000 for r in self.rows[1:]]
+            result["motion_rtf"] = sim / self.active_s if self.active_s else None
+        if self.live and on_time > 1:
+            lag = [max(0, r["wall_s"]-r["tick"]/self.hz)*1000 for r in self.rows[1:on_time]]
             result.update(mean_lag_ms=sum(lag)/len(lag), peak_lag_ms=max(lag))
         if (status not in {"done","timeout"} or result["cause"] == "watchdog"
                 or result["rtf_in_band"] is False):
             return result
-        verdict = judge(self.prep.row, tuple(self.rows))
+        trusted = self.rows if on_time == len(self.rows) else self.rows[:on_time]
+        verdict = judge(self.prep.row, tuple(trusted))
         if verdict is not None:
             result["decision"] = outcome(self.prep.task, success=verdict["success"],
                                          witnesses=verdict["witnesses"], timeout=status=="timeout")

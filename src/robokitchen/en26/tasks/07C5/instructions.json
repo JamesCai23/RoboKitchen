@@ -1,0 +1,40 @@
+{
+  "goal": "Hasselback potatoes",
+  "batch": "13 potatoes, 1500 g total",
+  "start": "Thirteen whole skin-on potatoes totalling 1.5 kg. Uncut bases and separate oil.",
+  "ingredients": [
+    {
+      "name": "floury potato",
+      "quantity": 1500.0,
+      "unit": "g"
+    },
+    {
+      "name": "vegetable oil",
+      "quantity": 4.0,
+      "unit": "tbsp"
+    },
+    {
+      "name": "rosemary sprig",
+      "quantity": 3.0,
+      "unit": "count",
+      "estimated": true
+    },
+    {
+      "name": "sea salt",
+      "quantity": 2.0,
+      "unit": "g",
+      "estimated": true
+    },
+    {
+      "name": "garlic clove",
+      "quantity": 4.0,
+      "unit": "count"
+    }
+  ],
+  "steps": [
+    "Preheat the oven to 200 C conventional or 180 C fan. Wash and dry all thirteen potatoes.",
+    "Brace each potato between two parallel wooden spoon handles. Cut slits a few millimetres apart, stopping at the handles. Keep the base and both ends intact.",
+    "Put the potatoes cut-side up on a shallow baking tray and drizzle over the oil. Rub each potato with your hands to coat well in the oil, getting some in between the slices. Toss in the bashed garlic, rosemary, and season well.",
+    "Roast for 10 mins until the potatoes are tender throughout and the tops are golden and crisp. Baste with any oil in the pan around minute 5 (between minutes 4 and 6) to get extra crisp potatoes."
+  ]
+}

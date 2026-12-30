@@ -3,21 +3,16 @@
   "title": "Tomato and mascarpone risotto",
   "kitchen": "09",
   "budget": {
-    "status": "pilot",
-    "simulation_s": 3540,
-    "inference_s": 1800,
-    "timed_path_s": {
-      "onion": 600,
-      "garlic": 60,
-      "rice": 120,
-      "stock": 1200
-    },
-    "estimated_other_work_s": 720,
-    "calibration_note": "Use the final recipe override for the 20 g Parmesan portion."
+    "budget_class": "long",
+    "wall_budget_s": 7200
   },
   "progress_milestones": [
     "preparation",
     "transformation",
     "served"
-  ]
+  ],
+  "release_s": 1.0,
+  "reset": "scenes/en26/09C1/scene.usda",
+  "build": "en26-638",
+  "timing_scope": "window"
 }

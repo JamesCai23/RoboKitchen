@@ -3,17 +3,16 @@
   "title": "Beef, onion and tofu simmered in mentsuyu",
   "kitchen": "03",
   "budget": {
-    "status": "pilot",
-    "simulation_s": 1800,
-    "inference_s": 1200,
-    "timed_path_s": {
-      "covered_simmer": 480
-    },
-    "estimated_other_work_s": 600
+    "budget_class": "short",
+    "wall_budget_s": 3600
   },
   "progress_milestones": [
     "preparation",
     "transformation",
     "served"
-  ]
+  ],
+  "release_s": 1.0,
+  "reset": "scenes/en26/03C1/scene.usda",
+  "build": "en26-638",
+  "timing_scope": "window"
 }

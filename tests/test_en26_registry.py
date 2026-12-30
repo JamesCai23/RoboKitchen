@@ -18,9 +18,9 @@ class TestBindings(unittest.TestCase):
         for task, row in self.rows.items():
             self.assertEqual("C" in task, "film" in row["paths"])
             self.assertNotIn("reset", row["progress_milestones"])
-            self.assertTrue(row["budget"]["simulation_s"] >= row["release_s"])
+            self.assertTrue(row["budget"]["wall_budget_s"] >= row["release_s"])
             self.assertNotIn("timeout_s", row["budget"])
-            self.assertEqual(row["budget"]["status"], "pilot")
+            self.assertIn(row["budget"]["budget_class"], {"short","long"})
 
     def test_public_fields(self):
         for task, row in self.rows.items():
@@ -69,8 +69,8 @@ class TestBindings(unittest.TestCase):
             self.assertEqual(report["rtf_in_band"], ok)
         report = time_report("01C3", "paused", simulation_s=100, wall_s=2000, inference_s=1900)
         self.assertIsNone(report["rtf_in_band"])
-        self.assertTrue(report["inference_over"])
-        self.assertFalse(report["simulation_over"])
+        self.assertFalse(report["wall_over"])
+        self.assertFalse({"simulation_over", "inference_over"} & report.keys())
 
     def test_diagnostics(self):
         for key, row in self.rows.items():
@@ -95,6 +95,6 @@ class TestBindings(unittest.TestCase):
         for wrong in (panel[:-1], panel + panel[:1], panel[:-1] + [dict(panel[-1], reward=None)]):
             with self.assertRaises(ValueError):
                 summary(wrong, seeds=[0, 1], tasks=ids)
-        for subset in PROTOCOL["proposed_subsets"].values():
+        for subset in PROTOCOL["historical_proposals"]["subsets"].values():
             self.assertEqual(len(subset), len(set(subset)))
             self.assertTrue(set(subset) <= set(IDS))

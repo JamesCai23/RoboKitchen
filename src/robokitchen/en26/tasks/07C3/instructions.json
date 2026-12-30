@@ -1,0 +1,65 @@
+{
+  "goal": "French onion soup with cheese toasts",
+  "batch": "4 bowls",
+  "start": "Raw sliced onions, fat, unmelted cheese and ungrilled baguette.",
+  "ingredients": [
+    {
+      "name": "onion",
+      "quantity": 1000.0,
+      "unit": "g"
+    },
+    {
+      "name": "beef stock",
+      "quantity": 1300.0,
+      "unit": "ml"
+    },
+    {
+      "name": "baguette slice",
+      "quantity": 8,
+      "unit": "count"
+    },
+    {
+      "name": "gruyere",
+      "quantity": 140.0,
+      "unit": "g"
+    },
+    {
+      "name": "plain flour",
+      "quantity": 2.0,
+      "unit": "tbsp"
+    },
+    {
+      "name": "butter",
+      "quantity": 50.0,
+      "unit": "g"
+    },
+    {
+      "name": "olive oil",
+      "quantity": 1.0,
+      "unit": "tbsp"
+    },
+    {
+      "name": "sugar",
+      "quantity": 1.0,
+      "unit": "tsp"
+    },
+    {
+      "name": "garlic clove",
+      "quantity": 4.0,
+      "unit": "count"
+    },
+    {
+      "name": "dry white wine",
+      "quantity": 250.0,
+      "unit": "ml"
+    }
+  ],
+  "steps": [
+    "Melt the butter with the olive oil in a large heavy-based pan. Add the onions and fry with the lid on for 10 mins until soft.",
+    "Sprinkle in the sugar and cook for 20 mins more, stirring frequently, until caramelised. The onions should be really golden, full of flavour and soft when pinched between your fingers. Take care towards the end to ensure that they don’t burn.",
+    "Add the garlic cloves for the final few minutes of the onions’ cooking time, then sprinkle in the plain flour and stir well.",
+    "Increase the heat and keep stirring as you gradually add the wine, followed by the beef stock. Cover and simmer for 15-20 mins.",
+    "To serve, turn on the grill, and toast the bread. Ladle the soup into heatproof bowls.",
+    "Place two toasted baguette slices on each bowl. Top with Gruyère and grill in place until melted."
+  ]
+}

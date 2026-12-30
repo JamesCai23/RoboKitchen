@@ -3,23 +3,22 @@ import math
 from statistics import mean
 
 if __package__:
-    from .registry import HERE, IDS, check, config, read
+    from .registry import PROTOCOL, IDS, check, config
 else:
-    from registry import HERE, IDS, check, config, read
-
-PROTOCOL = read(HERE / "protocol.json")
+    from registry import PROTOCOL, IDS, check, config
 
 
 def settings(task, mode):
     """Use the same deadlines for a matched live/paused pair."""
-    budget = config(task)["budget"]
-    return dict(review_s=PROTOCOL["review_s"], simulation_s=budget["simulation_s"],
-                inference_s=budget["inference_s"], status=budget["status"],
+    check(task in IDS and mode in PROTOCOL["modes"], "unknown task or clock mode")
+    label = PROTOCOL["budget_class"][task]
+    return dict(review_s=PROTOCOL["review_s"], budget_class=label,
+                wall_budget_s=PROTOCOL["wall_budget_s"][label],
                 advance_during_deliberation=PROTOCOL["modes"][mode]["advance_during_deliberation"])
 
 
 def time_report(task, mode, *, simulation_s, wall_s, inference_s):
-    """Wall starts at reset. The clock owner supplies actual, non-overlapping durations."""
+    """Control wall time includes deliberation, execution and the final hold."""
     for n in (simulation_s, wall_s, inference_s):
         check(type(n) in (int, float) and math.isfinite(n) and n >= 0, "invalid clock measurement")
     check(0 < wall_s and inference_s <= wall_s, "inconsistent elapsed time")
@@ -27,8 +26,8 @@ def time_report(task, mode, *, simulation_s, wall_s, inference_s):
     ratio = simulation_s / wall_s
     low, high = PROTOCOL["live_rtf"]
     return dict(rtf=ratio, rtf_in_band=low <= ratio <= high if mode == "live" else None,
-                simulation_over=simulation_s > limits["simulation_s"],
-                inference_over=inference_s > limits["inference_s"])
+                budget_class=limits["budget_class"], wall_budget_s=limits["wall_budget_s"],
+                wall_over=wall_s > limits["wall_budget_s"])
 
 
 def progress(task, witnesses):

@@ -1,0 +1,59 @@
+{
+  "goal": "Apple crumble",
+  "batch": "4 servings",
+  "start": "Unpeeled apples, cold solid butter, loose flour and sugar.",
+  "ingredients": [
+    {
+      "name": "bramley apple",
+      "quantity": 575.0,
+      "unit": "g"
+    },
+    {
+      "name": "plain flour",
+      "quantity": 175.0,
+      "unit": "g"
+    },
+    {
+      "name": "rolled oats",
+      "quantity": 1.0,
+      "unit": "tbsp"
+    },
+    {
+      "name": "double cream",
+      "quantity": 100.0,
+      "unit": "ml",
+      "estimated": true
+    },
+    {
+      "name": "apple caster sugar",
+      "quantity": 2.0,
+      "unit": "tbsp"
+    },
+    {
+      "name": "crumb caster sugar",
+      "quantity": 110.0,
+      "unit": "g"
+    },
+    {
+      "name": "butter",
+      "quantity": 110.0,
+      "unit": "g"
+    },
+    {
+      "name": "salt",
+      "quantity": 0.5,
+      "unit": "g",
+      "estimated": true
+    }
+  ],
+  "steps": [
+    "Heat the oven to 190C/170 fan/gas 5.",
+    "Toss 575g peeled, cored and sliced Bramley apples with 2 tbsp golden caster sugar and put in a 23cm round baking dish at least 5cm deep. Flatten down with your hand to prevent too much crumble falling through.",
+    "Put 175g plain flour and 110g golden caster sugar in a bowl with a good pinch of salt.",
+    "Slice in 110g cold butter and rub it in with your fingertips until the mixture looks like moist breadcrumbs. Shake the bowl and any big bits will come to the surface – rub them in.",
+    "Pour the crumb mix over the apples to form a pile in the centre, then use a fork to even out.",
+    "Gently press the surface with the back of the fork so the crumble holds together and goes crisp, then lightly drag the fork over the top for a decorative finish.",
+    "Sprinkle 1 tbsp rolled oats evenly over the surface.",
+    "Set on a baking tray and put in the preheated oven for 5 minutes, until the top is golden and the apples feel very soft when you insert a small, sharp knife. Leave to cool for 10 minutes before serving. Spoon out the apple filling and crumb with the cream."
+  ]
+}

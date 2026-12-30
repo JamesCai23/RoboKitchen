@@ -1,0 +1,49 @@
+{
+  "goal": "Soft scrambled eggs",
+  "batch": "one two-egg batch",
+  "start": "Two uncracked eggs, dairy, butter and a clean cool pan. Toast is separate.",
+  "ingredients": [
+    {
+      "name": "egg",
+      "quantity": 2.0,
+      "unit": "count"
+    },
+    {
+      "name": "single cream",
+      "quantity": 6.0,
+      "unit": "tbsp"
+    },
+    {
+      "name": "toast",
+      "quantity": 1.0,
+      "unit": "slice",
+      "estimated": true
+    },
+    {
+      "name": "butter",
+      "quantity": 8.0,
+      "unit": "g",
+      "estimated": true
+    },
+    {
+      "name": "salt",
+      "quantity": 0.4,
+      "unit": "g",
+      "estimated": true
+    },
+    {
+      "name": "black pepper",
+      "quantity": 0.2,
+      "unit": "g",
+      "estimated": true
+    }
+  ],
+  "steps": [
+    "Lightly whisk 2 large eggs, 6 tbsp single cream and a pinch of salt together until the mixture has just one consistency.",
+    "Heat a small non-stick frying pan for a minute or so, then add a knob of butter and let it melt. Don’t allow the butter to brown or it will discolour the eggs.",
+    "Pour in the egg mixture and let it sit, without stirring, for 20 seconds. Stir with a wooden spoon, lifting and folding it over from the bottom of the pan.",
+    "Let it sit for another 10 seconds then stir and fold again.",
+    "Repeat until the eggs are softly set and slightly runny in places. Remove from the heat and leave for a moment to finish cooking.",
+    "Give a final stir and serve the velvety scramble on the toast without delay."
+  ]
+}

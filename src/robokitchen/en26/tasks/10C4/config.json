@@ -3,17 +3,16 @@
   "title": "Spaghetti carbonara",
   "kitchen": "10",
   "budget": {
-    "status": "pilot",
-    "simulation_s": 2280,
-    "inference_s": 1800,
-    "timed_path_s": {
-      "boil_with_parallel_pork": 600
-    },
-    "estimated_other_work_s": 780
+    "budget_class": "long",
+    "wall_budget_s": 7200
   },
   "progress_milestones": [
     "preparation",
     "transformation",
     "served"
-  ]
+  ],
+  "release_s": 1.0,
+  "reset": "scenes/en26/10C4/scene.usda",
+  "build": "en26-638",
+  "timing_scope": "window"
 }

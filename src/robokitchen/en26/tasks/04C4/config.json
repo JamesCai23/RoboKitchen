@@ -3,15 +3,8 @@
   "title": "Creamy mushroom tagliatelle",
   "kitchen": "04",
   "budget": {
-    "status": "pilot",
-    "simulation_s": 3120,
-    "inference_s": 1800,
-    "timed_path_s": {
-      "onion": 600,
-      "mushrooms": 600,
-      "garlic": 120
-    },
-    "estimated_other_work_s": 840
+    "budget_class": "long",
+    "wall_budget_s": 7200
   },
   "progress_milestones": [
     "preparation",
@@ -20,5 +13,9 @@
   ],
   "public_edits": {
     "cook the pasta following pack instructions": "cook the pasta for 8 minutes according to the packet"
-  }
+  },
+  "release_s": 1.0,
+  "reset": "scenes/en26/04C4/scene.usda",
+  "build": "en26-638",
+  "timing_scope": "window"
 }

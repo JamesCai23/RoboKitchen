@@ -3,21 +3,16 @@
   "title": "Arrabbiata chicken stew with Parmesan dumplings",
   "kitchen": "05",
   "budget": {
-    "status": "pilot",
-    "simulation_s": 3300,
-    "inference_s": 1800,
-    "timed_path_s": {
-      "onion": 420,
-      "chicken": 300,
-      "spices": 60,
-      "braise": 300,
-      "bake": 300
-    },
-    "estimated_other_work_s": 900
+    "budget_class": "long",
+    "wall_budget_s": 7200
   },
   "progress_milestones": [
     "preparation",
     "transformation",
     "served"
-  ]
+  ],
+  "release_s": 1.0,
+  "reset": "scenes/en26/05C1/scene.usda",
+  "build": "en26-638",
+  "timing_scope": "window"
 }

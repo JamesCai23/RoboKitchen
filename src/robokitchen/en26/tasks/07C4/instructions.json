@@ -1,0 +1,50 @@
+{
+  "goal": "Warm couscous salad with feta",
+  "batch": "2 servings",
+  "start": "Dry couscous, hot stock, intact vegetables and separate cheese.",
+  "ingredients": [
+    {
+      "name": "couscous",
+      "quantity": 100.0,
+      "unit": "g"
+    },
+    {
+      "name": "vegetable stock",
+      "quantity": 200.0,
+      "unit": "ml"
+    },
+    {
+      "name": "spring onion",
+      "quantity": 2.0,
+      "unit": "count"
+    },
+    {
+      "name": "red pepper",
+      "quantity": 1.0,
+      "unit": "count"
+    },
+    {
+      "name": "cucumber",
+      "quantity": 0.5,
+      "unit": "count"
+    },
+    {
+      "name": "feta",
+      "quantity": 50.0,
+      "unit": "g"
+    },
+    {
+      "name": "pine nuts",
+      "quantity": 2.0,
+      "unit": "tbsp"
+    },
+    {
+      "name": "pesto",
+      "quantity": 2.0,
+      "unit": "tbsp"
+    }
+  ],
+  "steps": [
+    "Tip the couscous into a large bowl and pour over the stock. Cover, then leave for 10 mins until fluffy and all the stock has been absorbed. Meanwhile, slice the onions and pepper, and dice the cucumber. Add these to the couscous, fork through the pesto, crumble in the feta, then sprinkle over pine nuts to serve."
+  ]
+}

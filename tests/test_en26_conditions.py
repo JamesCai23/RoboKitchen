@@ -94,31 +94,67 @@ def test_time_and_inputs(tmp_path, mode, profile, now):
 @pytest.mark.parametrize("mode",["live","paused"])
 def test_cutoffs(tmp_path,mode,now):
     s=make(tmp_path,mode)
-    s.budget["inference_s"]=.2
-    now[0]+=1.
-    with pytest.raises(TimeoutError,match="inference"):
+    now[0]+=s.limit+1.
+    with pytest.raises(TimeoutError,match="wall"):
         s.call("1","step",{"actions":[[0.]]})
-    assert s.t==pytest.approx(.2 if s.live else 0)
-    assert s.inference_s==pytest.approx(.2)
-    assert s.steps==0
+    assert s.t == 0 and s.steps == 0
+    assert s.inference_s==pytest.approx(s.limit)
     s=make(tmp_path,mode)
-    s.spec["max_steps"]=2
     s.call("2","step",{"actions":[[0.]]*2})
-    with pytest.raises(TimeoutError,match="simulation"):
-        s.call("3","get_robot_state",{})
+    assert s.call("3","get_robot_state",{})["time_s"]==pytest.approx(.1)
 
 
 def test_no_free_release(tmp_path,now):
     s=make(tmp_path,"paused")
-    now[0]+=1.
+    now[0]+=1.   # before go, outside the control clock
     a,b=socket.socketpair()
     with a,b:
         b.sendall(b'["finish","done",{}]\n')
         result=s.run(a,lambda r,rows:None)
     assert result["motion_rtf"]==pytest.approx(1.)
-    assert result["wall_s"]==pytest.approx(1.1)
-    assert result["inference_s"]==pytest.approx(1.)
+    assert result["wall_s"]==pytest.approx(.1)
+    assert result["inference_s"]==pytest.approx(0.)
     assert result["robot_calls"]==1 and result["decision"] is None
+
+
+def test_late_render_does_not_consume_inference_after_receipt(tmp_path,now):
+    s=make(tmp_path,"live")
+    step=s.env.step
+    def slow(steps):
+        step(steps)
+        now[0]+=.085
+    s.env.step=slow
+    now[0]+=.211
+    s.call("1","step",{"actions":[[.04]]})
+    assert s.inference_s==pytest.approx(.211)
+    assert s.t==pytest.approx(.25) and s.steps==1
+    assert s.rows[-1]["wall_s"]>.6
+
+
+def test_socket_freezes_one_arrival_before_catchup(tmp_path,now):
+    s=make(tmp_path,"live")
+    step=s.env.step
+    def slow(steps):
+        step(steps)
+        now[0]+=.085
+    s.env.step=slow
+    # Place the timing event after control handoff.
+    from robokitchen.en26 import session
+    original=session._Inbound.sendall
+    def delayed(self, data):
+        if data == b"go\n":
+            now[0]+=.211
+        return original(self,data)
+    import unittest.mock
+    a,b=socket.socketpair()
+    with a,b,unittest.mock.patch.object(session._Inbound, "sendall", delayed):
+        b.sendall(b'["finish","done",{}]\n')
+        result=s.run(a,lambda r,rows:None)
+    assert result["status"]=="done"
+    assert result["simulation_s"]==pytest.approx(.30)
+    assert result["inference_s"]==pytest.approx(.211)
+    # The budget fix must not make an invalid slow episode look real time.
+    assert result["rtf_in_band"] is False and result["decision"] is None
 
 
 def test_prompt_match(tmp_path,monkeypatch):

@@ -3,18 +3,16 @@
   "title": "Apple crumble",
   "kitchen": "03",
   "budget": {
-    "status": "pilot",
-    "simulation_s": 2460,
-    "inference_s": 1200,
-    "timed_path_s": {
-      "bake": 300,
-      "rest": 600
-    },
-    "estimated_other_work_s": 720
+    "budget_class": "long",
+    "wall_budget_s": 7200
   },
   "progress_milestones": [
     "preparation",
     "transformation",
     "served"
-  ]
+  ],
+  "release_s": 1.0,
+  "reset": "scenes/en26/03C5/scene.usda",
+  "build": "en26-638",
+  "timing_scope": "window"
 }

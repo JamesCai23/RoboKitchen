@@ -1,0 +1,59 @@
+{
+  "goal": "Irish soda bread",
+  "batch": "1 sliced loaf",
+  "start": "Dry flours, oats, butter and separate buttermilk.",
+  "ingredients": [
+    {
+      "name": "white flour",
+      "quantity": 250.0,
+      "unit": "g"
+    },
+    {
+      "name": "wholemeal flour",
+      "quantity": 250.0,
+      "unit": "g"
+    },
+    {
+      "name": "porridge oats",
+      "quantity": 100.0,
+      "unit": "g"
+    },
+    {
+      "name": "butter",
+      "quantity": 25.0,
+      "unit": "g"
+    },
+    {
+      "name": "buttermilk",
+      "quantity": 500.0,
+      "unit": "ml"
+    },
+    {
+      "name": "dusting flour",
+      "quantity": 5.0,
+      "unit": "g",
+      "estimated": true
+    },
+    {
+      "name": "serving butter",
+      "quantity": 10.0,
+      "unit": "g",
+      "estimated": true
+    },
+    {
+      "name": "bicarbonate",
+      "quantity": 1.0,
+      "unit": "tsp"
+    },
+    {
+      "name": "salt",
+      "quantity": 1.0,
+      "unit": "tsp"
+    }
+  ],
+  "steps": [
+    "Preheat the oven to 200C/gas 6/fan 180C and dust a baking sheet with flour. Mix the dry ingredients in a large bowl, then rub in the butter. Pour in the buttermilk and mix it in quickly with a table knife, then bring the dough together very lightly with your fingertips (handle it very, very gently). Now shape it into a flat, round loaf measuring 20cm/8in in diameter.",
+    "Put the loaf on the baking sheet and score a deep cross in the top. (Traditionally, this lets the fairies out, but it also helps the bread to cook through.) Bake for 5 minutes until the bottom of the loaf sounds hollow when tapped. Flag any failure to produce the hollow sound at 5 minutes.",
+    "Transfer to a wire rack, cover with a clean tea towel (this keeps the crust nice and soft) and cool for 5 minutes. Slice across and spread butter."
+  ]
+}

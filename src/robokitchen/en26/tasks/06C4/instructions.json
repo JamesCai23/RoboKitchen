@@ -1,0 +1,55 @@
+{
+  "goal": "Blanched scallops and baby leaves with wasabi dressing",
+  "batch": "150 g scallops sliced through the thickness and served over leaves",
+  "start": "Whole raw sashimi-grade scallops, loose baby leaves, separate dressing ingredients, water pot and cold bath.",
+  "ingredients": [
+    {
+      "name": "scallop",
+      "quantity": 150.0,
+      "unit": "g"
+    },
+    {
+      "name": "baby leaves",
+      "quantity": 1.0,
+      "unit": "bag"
+    },
+    {
+      "name": "olive oil",
+      "quantity": 1.0,
+      "unit": "tbsp"
+    },
+    {
+      "name": "vinegar",
+      "quantity": 1.0,
+      "unit": "tbsp"
+    },
+    {
+      "name": "soy sauce",
+      "quantity": 0.5,
+      "unit": "tbsp"
+    },
+    {
+      "name": "wasabi",
+      "quantity": 0.333333,
+      "unit": "tsp"
+    },
+    {
+      "name": "salt",
+      "quantity": 0.5,
+      "unit": "g",
+      "estimated": true
+    },
+    {
+      "name": "black pepper",
+      "quantity": 0.2,
+      "unit": "g",
+      "estimated": true
+    }
+  ],
+  "steps": [
+    "Halve each scallop through the thickness.",
+    "Boil water, lower the heat, immerse for 5–10 seconds and transfer promptly to cold water to cool thoroughly. Drain.",
+    "Mix olive oil, vinegar, soy, wasabi, salt and pepper in the bowl.",
+    "Arrange the leaves first, then scallops. Spoon the mixed dressing over them and lift a slice."
+  ]
+}

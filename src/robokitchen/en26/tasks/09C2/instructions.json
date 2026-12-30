@@ -1,0 +1,62 @@
+{
+  "goal": "Chocolate chip cookies",
+  "batch": "30 cookies",
+  "start": "Soft butter, two dry sugars, egg, flour and separate chips.",
+  "ingredients": [
+    {
+      "name": "egg",
+      "quantity": 1.0,
+      "unit": "count"
+    },
+    {
+      "name": "plain flour",
+      "quantity": 225.0,
+      "unit": "g"
+    },
+    {
+      "name": "chocolate chips",
+      "quantity": 200.0,
+      "unit": "g"
+    },
+    {
+      "name": "salted butter",
+      "quantity": 150.0,
+      "unit": "g"
+    },
+    {
+      "name": "muscovado",
+      "quantity": 80.0,
+      "unit": "g"
+    },
+    {
+      "name": "granulated sugar",
+      "quantity": 80.0,
+      "unit": "g"
+    },
+    {
+      "name": "vanilla extract",
+      "quantity": 2.0,
+      "unit": "tsp"
+    },
+    {
+      "name": "bicarbonate",
+      "quantity": 0.5,
+      "unit": "tsp"
+    },
+    {
+      "name": "salt",
+      "quantity": 0.25,
+      "unit": "tsp"
+    }
+  ],
+  "steps": [
+    "Heat the oven to 190C/fan170C/gas 5 and line two baking sheets with non-stick baking paper.",
+    "Put 150g softened salted butter, 80g light brown muscovado sugar and 80g granulated sugar into a bowl and beat until creamy.",
+    "Beat in 2 tsp vanilla extract and 1 large egg.",
+    "Sift 225g plain flour, ½ tsp bicarbonate of soda and ¼ tsp salt into the bowl and mix it in with a wooden spoon.",
+    "Add 200g plain chocolate chips and stir well.",
+    "Use a teaspoon to make small scoops of the mixture, spacing them well apart on the baking trays. Make 30 cookies, 15 on each sheet.",
+    "Bake for 8–10 mins until they are light brown on the edges and still slightly soft in the centre if you press them.",
+    "Leave on the tray for a couple of mins to set and then lift onto a cooling rack. Once cool, break one open to inspect the crumb and plate a sample."
+  ]
+}
