@@ -38,6 +38,7 @@ def test_bad_asset_directory(tmp_path, monkeypatch):
         data.asset_path("assets/bad")
 
 
+@pytest.mark.skipif(not (data.root() / "assets/library/index.json").is_file(), reason="requires downloaded models")
 def test_all_grouped_models():
     index = json.loads(data.asset_path("assets/library/index.json").read_bytes())
     assert len(index["models"]) == 699

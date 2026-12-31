@@ -1,0 +1,23 @@
+{
+  "task_id": "03M",
+  "title": "Restore the dishwasher spray path",
+  "kitchen": "03",
+  "budget": {
+    "review_s": 600,
+    "simulation_budget_s": 10800,
+    "wall_budget_s": 14400
+  },
+  "progress_milestones": [
+    "stage_withdraw",
+    "stage_clean",
+    "stage_reseat",
+    "stage_test",
+    "released"
+  ],
+  "release_s": 1.0,
+  "reset": "scenes/en26/03M/scene.usda",
+  "build": "en26-638",
+  "timing_scope": "window",
+  "revision": "rinse115",
+  "protocol": "en26-dual-1"
+}

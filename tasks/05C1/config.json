@@ -1,0 +1,21 @@
+{
+  "task_id": "05C1",
+  "title": "Arrabbiata chicken stew with Parmesan dumplings",
+  "kitchen": "05",
+  "budget": {
+    "review_s": 600,
+    "simulation_budget_s": 10800,
+    "wall_budget_s": 14400
+  },
+  "progress_milestones": [
+    "preparation",
+    "transformation",
+    "served"
+  ],
+  "release_s": 1.0,
+  "reset": "scenes/en26/05C1/scene.usda",
+  "build": "en26-638",
+  "timing_scope": "window",
+  "revision": "stew110",
+  "protocol": "en26-dual-1"
+}

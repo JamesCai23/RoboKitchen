@@ -9,15 +9,15 @@ from .metrics import settings
 from .registry import FINAL, IDS, ROOT, public_text, resolve, table
 
 
-def main():
-    cmd = argparse.ArgumentParser(prog="robokitchen-en26")
+def main(argv=None, *, prog="robokitchen-en26"):
+    cmd = argparse.ArgumentParser(prog=prog)
     cmd.add_argument("--root", type=Path)
     cmd.add_argument("--catalog", action="store_true", help="use packaged briefs without a workspace")
     cmd.add_argument("--task", choices=IDS)
     cmd.add_argument("--mode", choices=("live", "paused"), default="live")
     cmd.add_argument("--text", action="store_true", help="emit only public task text")
     cmd.add_argument("--check", action="store_true", help="check registry, prompt and matched budgets")
-    args = cmd.parse_args()
+    args = cmd.parse_args(argv)
     if args.text and (not args.task or args.check):
         cmd.error("--text requires --task and excludes --check")
     tasks = [args.task] if args.task else IDS

@@ -1,0 +1,24 @@
+{
+  "task_id": "08M",
+  "title": "Top up unequal pots from the island",
+  "kitchen": "08",
+  "budget": {
+    "review_s": 600,
+    "simulation_budget_s": 10800,
+    "wall_budget_s": 14400
+  },
+  "progress_milestones": [
+    "stage_measure",
+    "stage_carry",
+    "stage_transfer",
+    "stage_wipe",
+    "released"
+  ],
+  "public_procedure": "Read the existing levels and the target marks of 300 mL for pot A and 425 mL for pot B. Measure the deficits, carry the water to the pots, pour and recheck. Shut off the taps, empty and stow the measures and wipe the route dry. Use both measures. Before carrying them to the pots, have at least 100 mL in the jug and 40 mL in the cup.",
+  "release_s": 1.0,
+  "reset": "scenes/en26/08M/scene.usda",
+  "build": "en26-638",
+  "timing_scope": "full",
+  "revision": "water05",
+  "protocol": "en26-dual-1"
+}

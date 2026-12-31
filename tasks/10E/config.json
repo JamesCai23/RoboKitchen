@@ -1,0 +1,23 @@
+{
+  "task_id": "10E",
+  "title": "Restock a corner fridge and clear the aisle",
+  "kitchen": "10",
+  "budget": {
+    "review_s": 600,
+    "simulation_budget_s": 10800,
+    "wall_budget_s": 14400
+  },
+  "progress_milestones": [
+    "stage_rotate",
+    "stage_load",
+    "stage_close",
+    "stage_retreat",
+    "released"
+  ],
+  "release_s": 1.0,
+  "reset": "scenes/en26/10E/scene.usda",
+  "build": "en26-638",
+  "timing_scope": "full",
+  "revision": "dairy4",
+  "protocol": "en26-dual-1"
+}

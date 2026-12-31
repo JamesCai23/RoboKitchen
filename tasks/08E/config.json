@@ -1,0 +1,23 @@
+{
+  "task_id": "08E",
+  "title": "Restore clean and dirty sink separation",
+  "kitchen": "08",
+  "budget": {
+    "review_s": 600,
+    "simulation_budget_s": 10800,
+    "wall_budget_s": 14400
+  },
+  "progress_milestones": [
+    "stage_stop",
+    "stage_protect",
+    "stage_scrub",
+    "stage_rinse",
+    "released"
+  ],
+  "release_s": 1.0,
+  "reset": "scenes/en26/08E/scene.usda",
+  "build": "en26-638",
+  "timing_scope": "full",
+  "revision": "dry20",
+  "protocol": "en26-dual-1"
+}

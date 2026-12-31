@@ -1,0 +1,28 @@
+{
+  "task_id": "01C3",
+  "title": "Garlic butter shrimp",
+  "kitchen": "01",
+  "budget": {
+    "review_s": 600,
+    "simulation_budget_s": 10800,
+    "wall_budget_s": 14400
+  },
+  "progress_milestones": [
+    "clean",
+    "marinade_start",
+    "marinade_end",
+    "floured",
+    "oil_ready",
+    "loaded",
+    "turned",
+    "seared",
+    "finished",
+    "served"
+  ],
+  "release_s": 1.0,
+  "reset": "scenes/en26/01C3/scene.usda",
+  "build": "en26-638",
+  "timing_scope": "window",
+  "revision": "prawn116",
+  "protocol": "en26-dual-1"
+}

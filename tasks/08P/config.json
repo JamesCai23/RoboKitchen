@@ -1,0 +1,23 @@
+{
+  "task_id": "08P",
+  "title": "Wash and seal two salad orders",
+  "kitchen": "08",
+  "budget": {
+    "review_s": 600,
+    "simulation_budget_s": 10800,
+    "wall_budget_s": 14400
+  },
+  "progress_milestones": [
+    "stage_prewash",
+    "stage_swap",
+    "stage_rinse",
+    "stage_cut",
+    "released"
+  ],
+  "release_s": 1.0,
+  "reset": "scenes/en26/08P/scene.usda",
+  "build": "en26-638",
+  "timing_scope": "window",
+  "revision": "salad107",
+  "protocol": "en26-dual-1"
+}

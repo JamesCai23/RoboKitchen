@@ -20,6 +20,4 @@ def test_preregistered_conditions():
     assert clock & sensors == {cells[panel["shared_condition"]]} == {("live", True, "full")}
     assert clock | sensors == set(cells) and len(cells) == len(set(cells)) == 7
     assert panel["runs_per_model_seed"] == len(cells) * len(tasks) == 70
-    history = PROTOCOL["historical_proposals"]
-    assert history["status"] == "superseded_not_scheduled"
-    assert {k: len(v) for k, v in history["subsets"].items()} == {"video_clock": 12, "sensors": 6}
+    assert "historical_proposals" not in PROTOCOL

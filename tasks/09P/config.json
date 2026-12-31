@@ -1,0 +1,24 @@
+{
+  "task_id": "09P",
+  "title": "Pack three orders at a low counter",
+  "kitchen": "09",
+  "budget": {
+    "review_s": 600,
+    "simulation_budget_s": 10800,
+    "wall_budget_s": 14400
+  },
+  "progress_milestones": [
+    "stage_tare",
+    "stage_pack",
+    "stage_seal",
+    "stage_carry",
+    "released"
+  ],
+  "public_procedure": "Tare the boxes separately. Portion and label the food, secure three different lids and carry each around the pillar to the high counter. Include at least 40 g of rice in each net portion.",
+  "release_s": 1.0,
+  "reset": "scenes/en26/09P/scene.usda",
+  "build": "en26-638",
+  "timing_scope": "window",
+  "revision": "order115",
+  "protocol": "en26-dual-1"
+}

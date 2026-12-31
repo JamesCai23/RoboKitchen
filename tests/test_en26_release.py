@@ -17,6 +17,6 @@ def test_release():
         assert brief["steps" if "C" in key else "procedure"]
         assert task["budget"]["wall_budget_s"] == settings(key, "live")["wall_budget_s"]
         budgets[task["budget"]["wall_budget_s"]] += 1
-    assert budgets == {3600: 49, 7200: 31}
+    assert budgets == {14400: 80}
     assert "Switch off the hob" in instructions("07C1")["steps"][-1]
     assert "raw" in instructions("01C3")["start"].lower()

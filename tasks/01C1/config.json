@@ -1,0 +1,24 @@
+{
+  "task_id": "01C1",
+  "title": "Soft scrambled eggs",
+  "kitchen": "01",
+  "budget": {
+    "review_s": 600,
+    "simulation_budget_s": 10800,
+    "wall_budget_s": 14400
+  },
+  "progress_milestones": [
+    "preparation",
+    "transformation",
+    "served"
+  ],
+  "public_edits": {
+    "serve the velvety scramble without delay.": "serve the velvety scramble on the toast without delay."
+  },
+  "release_s": 1.0,
+  "reset": "scenes/en26/01C1/scene.usda",
+  "build": "en26-638",
+  "timing_scope": "window",
+  "revision": "eggs105",
+  "protocol": "en26-dual-1"
+}

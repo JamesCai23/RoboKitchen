@@ -22,7 +22,7 @@ def test_catalog():
         live, paused = (settings(task, mode) for mode in ("live", "paused"))
         assert live.pop("advance_during_deliberation")
         assert not paused.pop("advance_during_deliberation")
-        assert live == paused and live["review_s"] == 300
+        assert live == paused and live["review_s"] == 600
 
 
 @pytest.mark.skipif(not (ROOT / FINAL / "selected.json").is_file(), reason="workspace unavailable")

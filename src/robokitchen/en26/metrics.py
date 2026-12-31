@@ -11,9 +11,9 @@ else:
 def settings(task, mode):
     """Use the same deadlines for a matched live/paused pair."""
     check(task in IDS and mode in PROTOCOL["modes"], "unknown task or clock mode")
-    label = PROTOCOL["budget_class"][task]
-    return dict(review_s=PROTOCOL["review_s"], budget_class=label,
-                wall_budget_s=PROTOCOL["wall_budget_s"][label],
+    return dict(review_s=PROTOCOL["review_s"],
+                simulation_budget_s=PROTOCOL["simulation_budget_s"],
+                wall_budget_s=PROTOCOL["wall_budget_s"],
                 advance_during_deliberation=PROTOCOL["modes"][mode]["advance_during_deliberation"])
 
 
@@ -26,7 +26,8 @@ def time_report(task, mode, *, simulation_s, wall_s, inference_s):
     ratio = simulation_s / wall_s
     low, high = PROTOCOL["live_rtf"]
     return dict(rtf=ratio, rtf_in_band=low <= ratio <= high if mode == "live" else None,
-                budget_class=limits["budget_class"], wall_budget_s=limits["wall_budget_s"],
+                simulation_budget_s=limits["simulation_budget_s"], wall_budget_s=limits["wall_budget_s"],
+                simulation_over=simulation_s > limits["simulation_budget_s"],
                 wall_over=wall_s > limits["wall_budget_s"])
 
 

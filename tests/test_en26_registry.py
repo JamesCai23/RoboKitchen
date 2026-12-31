@@ -20,7 +20,7 @@ class TestBindings(unittest.TestCase):
             self.assertNotIn("reset", row["progress_milestones"])
             self.assertTrue(row["budget"]["wall_budget_s"] >= row["release_s"])
             self.assertNotIn("timeout_s", row["budget"])
-            self.assertIn(row["budget"]["budget_class"], {"short","long"})
+            self.assertEqual(row["budget"]["simulation_budget_s"], 10800)
 
     def test_public_fields(self):
         for task, row in self.rows.items():
@@ -63,14 +63,15 @@ class TestBindings(unittest.TestCase):
             self.assertTrue(live.pop("advance_during_deliberation"))
             self.assertFalse(paused.pop("advance_during_deliberation"))
             self.assertEqual(live, paused)
-            self.assertEqual(live["review_s"], 300)
+            self.assertEqual(live["review_s"], 600)
         for sim, ok in [(89.999, False), (90, True), (110, True), (110.001, False)]:
             report = time_report("01C3", "live", simulation_s=sim, wall_s=100, inference_s=50)
             self.assertEqual(report["rtf_in_band"], ok)
         report = time_report("01C3", "paused", simulation_s=100, wall_s=2000, inference_s=1900)
         self.assertIsNone(report["rtf_in_band"])
         self.assertFalse(report["wall_over"])
-        self.assertFalse({"simulation_over", "inference_over"} & report.keys())
+        self.assertFalse(report["simulation_over"])
+        self.assertNotIn("inference_over", report)
 
     def test_diagnostics(self):
         for key, row in self.rows.items():
@@ -95,6 +96,6 @@ class TestBindings(unittest.TestCase):
         for wrong in (panel[:-1], panel + panel[:1], panel[:-1] + [dict(panel[-1], reward=None)]):
             with self.assertRaises(ValueError):
                 summary(wrong, seeds=[0, 1], tasks=ids)
-        for subset in PROTOCOL["historical_proposals"]["subsets"].values():
-            self.assertEqual(len(subset), len(set(subset)))
-            self.assertTrue(set(subset) <= set(IDS))
+        subset = PROTOCOL["development_ablation"]["task_ids"]
+        self.assertEqual(len(subset), len(set(subset)))
+        self.assertTrue(set(subset) <= set(IDS))

@@ -1,0 +1,24 @@
+{
+  "task_id": "07E",
+  "title": "Isolate a leaking milk carton",
+  "kitchen": "07",
+  "budget": {
+    "review_s": 600,
+    "simulation_budget_s": 10800,
+    "wall_budget_s": 14400
+  },
+  "progress_milestones": [
+    "stage_isolate",
+    "stage_stage",
+    "stage_remove",
+    "stage_wash",
+    "stage_install",
+    "released"
+  ],
+  "release_s": 1.0,
+  "reset": "scenes/en26/07E/scene.usda",
+  "build": "en26-638",
+  "timing_scope": "full",
+  "revision": "shelf104",
+  "protocol": "en26-dual-1"
+}

@@ -1,0 +1,23 @@
+{
+  "task_id": "04E",
+  "title": "Trim and divide two colours of pepper",
+  "kitchen": "04",
+  "budget": {
+    "review_s": 600,
+    "simulation_budget_s": 10800,
+    "wall_budget_s": 14400
+  },
+  "progress_milestones": [
+    "stage_open",
+    "stage_clean",
+    "stage_slice",
+    "released"
+  ],
+  "public_procedure": "Open each pepper, separate the stem, ribs and seeds, slice along the lobes and distribute the strips by colour. Use all eight strips of each colour across the two platters. Collect the discarded parts in the scrap bowl.",
+  "release_s": 1.0,
+  "reset": "scenes/en26/04E/scene.usda",
+  "build": "en26-638",
+  "timing_scope": "full",
+  "revision": "peppers103",
+  "protocol": "en26-dual-1"
+}

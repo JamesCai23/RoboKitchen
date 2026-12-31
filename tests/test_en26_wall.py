@@ -9,10 +9,6 @@ from robokitchen.en26 import registry, briefing, session
 from robokitchen.en26.metrics import settings, time_report
 from robokitchen.harness.control import InvalidCommand
 
-TWO_HOURS = set("""01C2 01C3 02C1 02C2 02C3 02C4 03C3 03C5 04C4 04C5 05C1 05C2 05C4
-06C1 06C2 06C3 07C2 07C3 07C5 08C1 08C2 08C3 08C5 09C1 09C2 09C3 09C4 09C5 10C1 10C2 10C4""".split())
-
-
 class Plant:
     joints = [dict(home=0.,limits=[-1.,1.],unit="rad")]
     n = 0
@@ -52,23 +48,16 @@ def perfect(record,rows):
     return dict(success=True,witnesses=dict.fromkeys(registry.config("06M")["progress_milestones"],True))
 
 
-def test_only_fixed_mapping_can_set_deadline(monkeypatch):
-    assert len(TWO_HOURS)==31
-    read=registry.read
-    def without_legacy(path):
-        data=read(path)
-        if path.name=="config.json": data.pop("budget")
-        return data
-    monkeypatch.setattr(registry,"read",without_legacy)
+def test_uniform_deadlines_across_the_suite():
     for k in registry.IDS:
-        label,seconds=("long",7200) if k in TWO_HOURS else ("short",3600)
-        assert registry.config(k)["budget"]==dict(budget_class=label,wall_budget_s=seconds)
+        budget = dict(review_s=600, wall_budget_s=14400, simulation_budget_s=10800)
+        assert registry.config(k)["budget"] == budget
         for mode in ("live","paused"):
-            assert settings(k,mode)==dict(review_s=300,budget_class=label,wall_budget_s=seconds,
-                                          advance_during_deliberation=mode=="live")
-            result=time_report(k,mode,simulation_s=seconds-1,wall_s=seconds,inference_s=seconds-1)
-            assert not result['wall_over']
-            assert not any(k in result for k in ("inference_over","simulation_over"))
+            assert settings(k, mode) == dict(budget, advance_during_deliberation=mode=="live")
+            report = time_report(k, mode, simulation_s=10800, wall_s=14400, inference_s=12800)
+            assert not report["wall_over"] and not report["simulation_over"]
+            assert "inference_over" not in report
+            assert time_report(k, mode, simulation_s=10800.05,wall_s=13000,inference_s=100)["simulation_over"]
 
 
 @pytest.mark.parametrize("task",["06M","01C3"])
@@ -87,7 +76,7 @@ def test_no_secondary_inference_timeout(fake,task):
 
 
 @pytest.mark.parametrize("mode",["live","paused"])
-def test_simulated_duration_is_diagnostic_only(fake,mode):
+def test_old_six_hundred_second_cap_is_not_reused(fake,mode):
     s=build(mode)
     # 602 simulated seconds. The historical 06M simulation cap was 600.
     for i in range(301):
@@ -197,6 +186,53 @@ def test_public_condition_and_review_are_separate(tmp_path):
         path.mkdir()
         data=briefing.stage(p,path)
         assert data==dict(mode=mode,sensors=["rgb","proprioception","thermal","audio"],
-                          review_s=300,budget_class="short",wall_budget_s=3600,release_s=5.,reference=None)
+                          review_s=600,simulation_budget_s=10800,wall_budget_s=14400,release_s=5.,reference=None)
         text=(path/"TASK.md").read_text()
         assert "wall_budget_s" in text and "remaining_" not in text and "independent" not in text
+
+        assert "10 minutes" in text and "3 hours" in text and "4 hours" in text
+        assert "simulation_budget_s" in text
+
+
+@pytest.mark.parametrize("mode", ["live", "paused"])
+def test_simulation_stops_even_inside_a_batch(fake, mode):
+    s = build(mode)
+    assert s.simulation_ticks == 216000
+    s.simulation_ticks = 3
+    with pytest.raises(TimeoutError, match="simulation"):
+        s.call("a", "step", dict(actions=[[0.]] * 4))
+    assert s.env.n == 3 and s.clock() == pytest.approx(.15)
+    with pytest.raises(TimeoutError, match="simulation"):
+        s.call("b", "get_robot_state", {})
+    assert s.env.n == 3
+
+
+@pytest.mark.parametrize("mode", ["live", "paused"])
+@pytest.mark.parametrize("ticks, status", [(1, "timeout"), (2, "done")])
+def test_simulation_cutoff_during_release(fake, mode, ticks, status):
+    s = build(mode, hold=.1)
+    s.simulation_ticks = ticks
+    result = finish(s, perfect)
+    assert result["status"] == status and result["scored_ticks"] == ticks == s.env.n
+    assert result["decision"]["reward"] == int(status == "done")
+    assert result["cause"] == ("simulation" if status == "timeout" else None)
+
+
+def test_thinking_only_advances_live_simulation(fake):
+    live, paused = build("live"), build("paused")
+    live.simulation_ticks = paused.simulation_ticks = 2
+    fake(.2)
+    paused.catch_up()
+    assert paused.t == 0 and paused.clock() == pytest.approx(.2)
+    with pytest.raises(TimeoutError, match="simulation"):
+        live.catch_up()
+    assert live.t == .1
+
+
+def test_first_deadline_is_wall_when_step_is_late(fake):
+    s = build("paused")
+    s.simulation_ticks = 3
+    s.limit = s.options["timeout"] = .12
+    with pytest.raises(TimeoutError, match="wall"):
+        s.call("b", "step", dict(actions=[[0.]] * 5))
+    assert s.t == .1 and s.env.n == 2

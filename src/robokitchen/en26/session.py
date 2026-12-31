@@ -36,7 +36,7 @@ class Preparation:
         for key in ("peak_lag_ms_lt", "mean_lag_ms_lt"):
             timing.pop(key, None)
         timing.update(mode=self.mode, review_s=self.budget["review_s"],
-                      budget_class=self.budget["budget_class"], wall_budget_s=self.budget["wall_budget_s"],
+                      simulation_budget_s=self.budget["simulation_budget_s"], wall_budget_s=self.budget["wall_budget_s"],
                       execution_rate=PROTOCOL["execution_rate"])
         return contract
 
@@ -44,7 +44,7 @@ class Preparation:
         check(self.started is None, "review cannot restart")
         self.started = time.monotonic()
         return {"instructions": self.text, "review_s": self.budget["review_s"],
-                "budget_class": self.budget["budget_class"], "wall_budget_s": self.budget["wall_budget_s"],
+                "simulation_budget_s": self.budget["simulation_budget_s"], "wall_budget_s": self.budget["wall_budget_s"],
                 "mode": self.mode, "sensors": list(PROFILES[self.profile]), "reference": self.reference,
                 "release_s": self.row["release_s"], "execution_rate": PROTOCOL["execution_rate"]}
 
@@ -145,9 +145,9 @@ class Session(Episode):
         self.reason = None
         live = self.budget["advance_during_deliberation"]
         self.limit = self.budget["wall_budget_s"]
-        # The shared validator takes upper bounds. Infinity keeps its
-        # per-request 40-row validation without an episode step or call cap.
-        # These internal sentinels never leave the dispatcher.
+        # The limit counts all physical ticks, including passive and release
+        # ticks. A batch may execute its legal prefix up to the deadline.
+        self.simulation_ticks = self.budget["simulation_budget_s"] * PROTOCOL["control_hz"]
         spec = dict(control_hz=PROTOCOL["control_hz"], max_steps=math.inf, max_calls=math.inf)
         opts = dict(timing="realtime" if live else "paused", latency_ms=0, timeout=self.limit)
         super().__init__(env, ObservationCamera(camera, prep.profile), root, spec, opts, measure)
@@ -177,15 +177,17 @@ class Session(Episode):
             self.inference_s += max(0., until - self.waiting)
             self.waiting = max(self.waiting, until)
 
-    def _check_wall(self):
+    def _check_deadlines(self):
         elapsed = self.clock()
         if self.reason:
             self.stop(self.reason)
         if elapsed >= self.limit:
             self.stop("wall")
+        if len(self.rows) - 1 >= self.simulation_ticks:
+            self.stop("simulation")
 
     def tick(self, row=None, *, settle=False):
-        self._check_wall()
+        self._check_deadlines()
         if not self.live and self.pace_origin is None:
             self.begin_motion()
         if self.live:
@@ -200,7 +202,7 @@ class Session(Episode):
         try:
             super().tick(row, settle=settle)
         except TimeoutError:
-            self._check_wall()
+            self._check_deadlines()
             raise
         if not self.live:
             delay = due - self.clock()
@@ -211,6 +213,10 @@ class Session(Episode):
         self.rows[-1]["wall_s"] = self.clock()
         if self.rows[-1]["wall_s"] > self.limit:
             self.stop("wall")
+        # The last required release sample may land exactly on the limit.
+        # Otherwise stop now, even inside a step batch or a Live idle period.
+        if len(self.rows) - 1 >= self.simulation_ticks and not settle:
+            self.stop("simulation")
 
     def catch_up(self, received=None):
         if self.reason:
@@ -231,7 +237,7 @@ class Session(Episode):
         if polling and self.inbound.received is not None:
             now = min(now, self.inbound.received)
         self.meter(now)
-        self._check_wall()
+        self._check_deadlines()
 
     def call(self, uid, name, args):
         self.requests += 1
@@ -244,7 +250,7 @@ class Session(Episode):
             if name == "step" and not self.live:
                 self.begin_motion()
             reply = super().call(uid, name, args)
-            self._check_wall()
+            self._check_deadlines()
             if name == "plan_motion" and "start_state" in reply:
                 # The detached planner echoes its input state. Limit this
                 # nested path to the same public pose fields as direct reads.
@@ -255,7 +261,7 @@ class Session(Episode):
                 reply = {key: value for key, value in reply.items() if key in allowed}
                 if name == "get_scene_state":
                     reply["proprioception"] = save_pose(self.root, len(self.calls), reply)
-                    self._check_wall()
+                    self._check_deadlines()
             return reply
         finally:
             self.end_motion()
@@ -290,8 +296,12 @@ class Session(Episode):
                 received = self.inbound.received
                 self.meter(wall if received is None else received)
                 self.waiting = None
-            if wall > self.limit or (wall >= self.limit and status != "done"):
+            if self.reason == "simulation":
+                status = "timeout"
+            elif wall > self.limit or (wall >= self.limit and status != "done"):
                 status, self.reason = "timeout", "wall"
+            elif len(self.rows) - 1 >= self.simulation_ticks and status != "done":
+                status, self.reason = "timeout", "simulation"
         finally:
             self.inbound.close()
             self.inbound = None

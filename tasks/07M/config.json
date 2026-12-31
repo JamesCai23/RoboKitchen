@@ -1,0 +1,23 @@
+{
+  "task_id": "07M",
+  "title": "Diagnose two unresponsive induction zones",
+  "kitchen": "07",
+  "budget": {
+    "review_s": 600,
+    "simulation_budget_s": 10800,
+    "wall_budget_s": 14400
+  },
+  "progress_milestones": [
+    "stage_test",
+    "stage_isolate",
+    "stage_seat",
+    "stage_power",
+    "released"
+  ],
+  "release_s": 1.0,
+  "reset": "scenes/en26/07M/scene.usda",
+  "build": "en26-638",
+  "timing_scope": "full",
+  "revision": "heat7",
+  "protocol": "en26-dual-1"
+}

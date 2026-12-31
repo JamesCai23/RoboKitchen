@@ -1,0 +1,24 @@
+{
+  "task_id": "07C5",
+  "title": "Hasselback potatoes",
+  "kitchen": "07",
+  "budget": {
+    "review_s": 600,
+    "simulation_budget_s": 10800,
+    "wall_budget_s": 14400
+  },
+  "progress_milestones": [
+    "preparation",
+    "transformation",
+    "served"
+  ],
+  "public_edits": {
+    "Baste with any oil in the pan at minute 5 to get extra crisp potatoes.": "Baste with any oil in the pan around minute 5 (between minutes 4 and 6) to get extra crisp potatoes."
+  },
+  "release_s": 1.0,
+  "reset": "scenes/en26/07C5/scene.usda",
+  "build": "en26-638",
+  "timing_scope": "window",
+  "revision": "fan104",
+  "protocol": "en26-dual-1"
+}

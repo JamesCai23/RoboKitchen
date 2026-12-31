@@ -1,4 +1,4 @@
-name: Public contracts
+name: RoboKitchen
 on: [push, pull_request]
 permissions:
   contents: read
@@ -10,9 +10,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - run: python -m pip install -e '.[test]'
       - run: python tools/release.py code
-      - run: python -m pip install -e '.[test,live]'
-      - run: python -m pytest -q tests/test_robot.py tests/test_task_suite.py tests/test_numbered_tasks.py tests/test_ingredients.py tests/test_release.py tests/test_motion_api.py tests/test_galley.py tests/test_induction.py tests/test_station_goals.py tests/test_room_bindings.py
+      - run: python tools/task_docs.py --check
       - run: robokitchen tasks --check
-      - run: robokitchen-en26 --catalog --check
-      - run: python -m pytest -q tests/test_en26*.py
+      - run: robokitchen prompt 01C3 --mode live
+      - run: python -m pytest -q

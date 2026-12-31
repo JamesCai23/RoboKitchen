@@ -41,8 +41,8 @@ def test_panel(task, mode, monkeypatch):
     monkeypatch.setattr(time, "sleep", lambda s: now.__setitem__(0,now[0]+s))
     p = Preparation(task, mode)
     public = p.open()
-    assert public["review_s"] == 300 and "paths" not in public
-    now[0] += 300
+    assert public["review_s"] == 600 and "paths" not in public
+    now[0] += 600
     p.end()
     s = bind(p)
     now[0] += 1.01
@@ -52,7 +52,7 @@ def test_panel(task, mode, monkeypatch):
     assert reply["time_s"] == ticks/20
     assert not any(k.startswith("remaining_") for k in reply)
     assert "simulation_s" not in public and "inference_s" not in public
-    assert public["wall_budget_s"] == {"short":3600,"long":7200}[public["budget_class"]]
+    assert public["wall_budget_s"] == 14400 and public["simulation_budget_s"] == 10800
     assert "private_N" not in reply and s.rows[-1]["private_N"] == 7.
     assert s.inference_s == pytest.approx(1.01)
     witnesses = dict.fromkeys(config(task)["progress_milestones"], True)
@@ -72,7 +72,7 @@ def test_panel(task, mode, monkeypatch):
 
 def test_review_and_cutoff():
     p = Preparation("01C3","paused")
-    with patch("time.monotonic",side_effect=[0,301]):
+    with patch("time.monotonic",side_effect=[0,601]):
         p.open()
         with pytest.raises(ValueError,match="expired"):
             p.end()

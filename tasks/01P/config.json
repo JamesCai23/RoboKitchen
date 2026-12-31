@@ -1,0 +1,24 @@
+{
+  "task_id": "01P",
+  "title": "Two cuts from one courgette order",
+  "kitchen": "01",
+  "budget": {
+    "review_s": 600,
+    "simulation_budget_s": 10800,
+    "wall_budget_s": 14400
+  },
+  "progress_milestones": [
+    "stage_wash",
+    "stage_trim",
+    "stage_portion",
+    "stage_weigh",
+    "released"
+  ],
+  "public_procedure": "Wash both courgettes. Trim the four ends into the scrap dish. Reserve straight sections for the salad batons and cut the remaining lengths into griddle rounds. Tare and weigh each open tub separately. Wash the knife and return it to its block. Cut the rounds 3–16 mm thick and the batons at least 40 mm long and at most 15 mm wide. Supply at least 40 g of rounds and 30 g of batons.",
+  "release_s": 1.0,
+  "reset": "scenes/en26/01P/scene.usda",
+  "build": "en26-638",
+  "timing_scope": "full",
+  "revision": "slice107",
+  "protocol": "en26-dual-1"
+}

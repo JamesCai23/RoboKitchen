@@ -1,0 +1,24 @@
+{
+  "task_id": "03E",
+  "title": "Portion a seeded squash for two trays",
+  "kitchen": "03",
+  "budget": {
+    "review_s": 600,
+    "simulation_budget_s": 10800,
+    "wall_budget_s": 14400
+  },
+  "progress_milestones": [
+    "stage_scoop",
+    "stage_trim",
+    "stage_portion",
+    "stage_weigh",
+    "released"
+  ],
+  "public_procedure": "Scoop out the cavity, trim the stem and cut 12 curved wedges. Use the scale to balance the trays and collect the waste separately. Put at least 120 g of wedges on each tray.",
+  "release_s": 1.0,
+  "reset": "scenes/en26/03E/scene.usda",
+  "build": "en26-638",
+  "timing_scope": "window",
+  "revision": "squash104",
+  "protocol": "en26-dual-1"
+}

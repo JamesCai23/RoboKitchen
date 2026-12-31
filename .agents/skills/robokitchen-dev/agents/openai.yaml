@@ -1,4 +1,0 @@
-interface:
-  display_name: "RoboKitchen"
-  short_description: "Develop and verify RoboKitchen code and assets"
-  default_prompt: "Use $robokitchen-dev to implement and validate this change across RoboKitchen and its pinned dataset."

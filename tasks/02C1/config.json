@@ -1,0 +1,24 @@
+{
+  "task_id": "02C1",
+  "title": "Chicken and chorizo jambalaya",
+  "kitchen": "02",
+  "budget": {
+    "review_s": 600,
+    "simulation_budget_s": 10800,
+    "wall_budget_s": 14400
+  },
+  "progress_milestones": [
+    "preparation",
+    "transformation",
+    "served"
+  ],
+  "public_edits": {
+    "verify tenderness.": "verify tenderness. Serve the cooked chicken and rice in four portions."
+  },
+  "release_s": 1.0,
+  "reset": "scenes/en26/02C1/scene.usda",
+  "build": "en26-638",
+  "timing_scope": "window",
+  "revision": "rice114",
+  "protocol": "en26-dual-1"
+}

@@ -1,14 +1,13 @@
 """Portable task briefs, separate from the complete workspace instructions."""
-from .registry import HERE, IDS, check, config, read
+from .registry import TASKS, IDS, check, config, read
 
 
 def catalog(tasks=IDS):
-    data = read(HERE / "catalog.json")
-    check(set(data) == set(IDS), "catalog mismatch")
     result = {}
     for task in tasks:
-        row = data[task]
-        brief = row["brief"]
+        row = config(task)
+        text = instructions(task)
+        brief = {k: v for k, v in text.items() if k not in ("steps", "procedure")}
         fields = {"goal", "start"}
         if "C" in task:
             fields |= {"ingredients", "batch"}
@@ -16,15 +15,14 @@ def catalog(tasks=IDS):
                 item["name"] and item["unit"] and item["quantity"] > 0
                 for item in brief["ingredients"]), f"{task}: missing dose")
         check(set(brief) == fields and row["revision"], f"{task}: invalid brief")
-        result[task] = dict(config(task), revision=row["revision"], brief=brief)
+        result[task] = dict(row, brief=brief)
     return result
 
 def instructions(task):
     """Return the complete published task, without the evaluator or its thresholds."""
     check(task in IDS, "Unknown task ID")
-    row = read(HERE / "tasks" / task / "instructions.json")
-    brief = catalog([task])[task]["brief"]
-    check(brief == {name: row[name] for name in brief}, f"{task} instruction mismatch")
+    row = read(TASKS / task / "instructions.json")
+    check(row["steps" if "C" in task else "procedure"], f"{task}: missing instructions")
     return row
 
 

@@ -1,0 +1,24 @@
+{
+  "task_id": "05M",
+  "title": "Separate hand-wash and machine-wash items",
+  "kitchen": "05",
+  "budget": {
+    "review_s": 600,
+    "simulation_budget_s": 10800,
+    "wall_budget_s": 14400
+  },
+  "progress_milestones": [
+    "stage_wash",
+    "stage_invert",
+    "stage_load",
+    "stage_wash_cycle",
+    "released"
+  ],
+  "public_procedure": "Sort by material, wash and invert the thin glasses, load both racks, check clearance and select the cycle. Place the four bowls in the upper rack and the two metal plates in the lower rack. Close the door and run the marked programme.",
+  "release_s": 1.0,
+  "reset": "scenes/en26/05M/scene.usda",
+  "build": "en26-638",
+  "timing_scope": "window",
+  "revision": "rinse118",
+  "protocol": "en26-dual-1"
+}

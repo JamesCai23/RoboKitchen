@@ -1,0 +1,25 @@
+{
+  "task_id": "06C3",
+  "title": "Beef stew with swede and potato mash",
+  "kitchen": "06",
+  "budget": {
+    "review_s": 600,
+    "simulation_budget_s": 10800,
+    "wall_budget_s": 14400
+  },
+  "progress_milestones": [
+    "preparation",
+    "transformation",
+    "served"
+  ],
+  "public_edits": {
+    "Heat the oil in a large non-stick pan": "Start the swede and potato mash in parallel with the beef. Heat the oil in a large non-stick pan",
+    "Start the mash early, before the shortened beef simmer.": "For the mash, use a separate pan."
+  },
+  "release_s": 1.0,
+  "reset": "scenes/en26/06C3/scene.usda",
+  "build": "en26-638",
+  "timing_scope": "window",
+  "revision": "braise105",
+  "protocol": "en26-dual-1"
+}

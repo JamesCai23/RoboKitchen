@@ -23,8 +23,7 @@ class ArmKitchen(Kitchen):
     microphone = None
     food = None
 
-    def __init__(self, app, *, parking, heading=math.pi, layout=None):
-        self.layout = layout
+    def __init__(self, app, *, parking, heading=math.pi):
         self.heading = heading
         self.origin = Rotation.from_rotvec([0, 0, heading]).as_matrix()
         self.parking = parking
@@ -56,10 +55,6 @@ class ArmKitchen(Kitchen):
         self._joint(world, "lift", False, 0.01)
         self._base(stage, world)
         self.touch = set()
-        if self.layout:
-            from .food import Food
-
-            self.food = Food(stage, self.layout)
         self.hits = {}
         self.actor_paths = {}
         for item in world.GetChildren():

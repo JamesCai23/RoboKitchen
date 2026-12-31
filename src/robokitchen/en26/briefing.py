@@ -11,10 +11,16 @@ During review the kitchen has not started. When control opens, observe the
 actual initial scene. Use the ingredients and tools present. Leave the result
 released and stable, and reserve time for the final hold after robot.done().
 
-Read condition.json for timing, available sensors and demonstration access.
-Review lasts up to 300 seconds. Once control starts, one wall-clock budget
-covers everything through the final release hold, including thinking, tool
-calls, code execution, video viewing and motion. Finish within wall_budget_s.
+You have up to 10 minutes (600 seconds) to review the task. You may start
+early. Review uses neither control budget. When control opens, both clocks
+start at zero. Finish before either limit is reached, including the final hold.
+
+- Sim Time is limited to 3 hours (10,800 seconds, simulation_budget_s).
+- Wall Time is limited to 4 hours (14,400 seconds, wall_budget_s).
+
+The first limit reached ends the trial. Wall Time includes reasoning, tools,
+code, video viewing, movement and waiting. The kitchen clock shows Sim Time.
+Check condition.json for your mode, sensors and required release duration.
 In live mode physics advances while you think or use tools. In paused mode
 thinking and non-motion calls freeze physics while wall time keeps passing.
 In both modes motion, explicit waits and the final hold run at 1x. To wait
@@ -41,7 +47,7 @@ def stage(prep, directory, *, approval=None):
         stage_reference(prep, root, approval)
     from .observation import PROFILES
     condition = dict(mode=prep.mode, sensors=list(PROFILES[prep.profile]),
-                     review_s=prep.budget["review_s"], budget_class=prep.budget["budget_class"],
+                     review_s=prep.budget["review_s"], simulation_budget_s=prep.budget["simulation_budget_s"],
                      wall_budget_s=prep.budget["wall_budget_s"], release_s=prep.row["release_s"],
                      reference=prep.reference)
     for name, value in (("instructions", prep.text), ("condition", condition)):
@@ -53,7 +59,7 @@ def stage(prep, directory, *, approval=None):
 The entire silent reference.mp4 is available during review and execution.
 Seek by timestamp. Coverage is marked reference, full or partial. A partial
 clip can omit essential steps. Follow the written task throughout. Runtime
-viewing counts toward the same wall-clock budget.
+viewing uses Wall Time. In live mode it also uses Sim Time.
 """
     (root/"TASK.md").write_text(prompt)
     return condition

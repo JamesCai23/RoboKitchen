@@ -1,0 +1,23 @@
+{
+  "task_id": "05E",
+  "title": "Draw moisture from a full batch of aubergines",
+  "kitchen": "05",
+  "budget": {
+    "review_s": 600,
+    "simulation_budget_s": 10800,
+    "wall_budget_s": 14400
+  },
+  "progress_milestones": [
+    "stage_slice",
+    "stage_salt",
+    "stage_drain",
+    "stage_blot",
+    "released"
+  ],
+  "release_s": 1.0,
+  "reset": "scenes/en26/05E/scene.usda",
+  "build": "en26-638",
+  "timing_scope": "window",
+  "revision": "egg213",
+  "protocol": "en26-dual-1"
+}

@@ -1,0 +1,24 @@
+{
+  "task_id": "02C4",
+  "title": "One-pan spaghetti with mince, courgette and shimeji",
+  "kitchen": "02",
+  "budget": {
+    "review_s": 600,
+    "simulation_budget_s": 10800,
+    "wall_budget_s": 14400
+  },
+  "progress_milestones": [
+    "preparation",
+    "transformation",
+    "served"
+  ],
+  "public_edits": {
+    "for the declared packet time": "for the 9 minutes indicated on the packet"
+  },
+  "release_s": 1.0,
+  "reset": "scenes/en26/02C4/scene.usda",
+  "build": "en26-638",
+  "timing_scope": "deferred",
+  "revision": "pasta168",
+  "protocol": "en26-dual-1"
+}

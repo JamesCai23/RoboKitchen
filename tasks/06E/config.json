@@ -1,0 +1,24 @@
+{
+  "task_id": "06E",
+  "title": "Serve six corn tortillas with a turner",
+  "kitchen": "06",
+  "budget": {
+    "review_s": 600,
+    "simulation_budget_s": 10800,
+    "wall_budget_s": 14400
+  },
+  "progress_milestones": [
+    "stage_edge_under",
+    "stage_loaded_lift",
+    "stage_served",
+    "stage_scrape",
+    "stage_clean",
+    "released"
+  ],
+  "release_s": 1.0,
+  "reset": "scenes/en26/06E/scene.usda",
+  "build": "en26-638",
+  "timing_scope": "full",
+  "revision": "serve103",
+  "protocol": "en26-dual-1"
+}

@@ -1,0 +1,21 @@
+{
+  "task_id": "03C5",
+  "title": "Apple crumble",
+  "kitchen": "03",
+  "budget": {
+    "review_s": 600,
+    "simulation_budget_s": 10800,
+    "wall_budget_s": 14400
+  },
+  "progress_milestones": [
+    "preparation",
+    "transformation",
+    "served"
+  ],
+  "release_s": 1.0,
+  "reset": "scenes/en26/03C5/scene.usda",
+  "build": "en26-638",
+  "timing_scope": "window",
+  "revision": "apple110",
+  "protocol": "en26-dual-1"
+}

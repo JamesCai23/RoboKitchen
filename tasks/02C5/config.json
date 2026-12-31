@@ -1,0 +1,24 @@
+{
+  "task_id": "02C5",
+  "title": "Lemon curd",
+  "kitchen": "02",
+  "budget": {
+    "review_s": 600,
+    "simulation_budget_s": 10800,
+    "wall_budget_s": 14400
+  },
+  "progress_milestones": [
+    "preparation",
+    "transformation",
+    "served"
+  ],
+  "public_edits": {
+    "pour into sterilised jars. Weigh the filled jar and a separate toast sample.": "fill one sterilised jar and spread some curd on a separate piece of toast. Weigh the filled jar and the toast sample separately."
+  },
+  "release_s": 1.0,
+  "reset": "scenes/en26/02C5/scene.usda",
+  "build": "en26-638",
+  "timing_scope": "window",
+  "revision": "lemon104",
+  "protocol": "en26-dual-1"
+}

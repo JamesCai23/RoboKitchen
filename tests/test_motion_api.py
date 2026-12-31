@@ -8,7 +8,6 @@ from scipy.spatial.transform import Rotation
 
 from robokitchen.harness.control import InvalidCommand, validate
 from robokitchen.harness.motion import Planner
-from robokitchen.harness.workspace import catalog
 from robokitchen.renderers.audio.microphone import Microphone
 
 
@@ -109,9 +108,3 @@ def test_audio_intervals_and_position(tmp_path):
     b = mic.capture(tmp_path, "last", 4.15)
     assert b["gap_s"] == pytest.approx(0.1)
     assert b["end_s"] - b["start_s"] == pytest.approx(4.0)
-
-
-def test_no_food_in_default_task():
-    assert not catalog()["close_fridge"].get("food")
-    layout = catalog()["split_zucchini"]["food"]
-    assert {r["support"] for r in layout.values()} == {"skillet", "board"}

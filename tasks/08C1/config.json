@@ -1,0 +1,21 @@
+{
+  "task_id": "08C1",
+  "title": "Smoked haddock kedgeree",
+  "kitchen": "08",
+  "budget": {
+    "review_s": 600,
+    "simulation_budget_s": 10800,
+    "wall_budget_s": 14400
+  },
+  "progress_milestones": [
+    "preparation",
+    "transformation",
+    "served"
+  ],
+  "release_s": 1.0,
+  "reset": "scenes/en26/08C1/scene.usda",
+  "build": "en26-638",
+  "timing_scope": "window",
+  "revision": "smoked108",
+  "protocol": "en26-dual-1"
+}

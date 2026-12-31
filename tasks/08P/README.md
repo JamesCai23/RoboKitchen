@@ -1,0 +1,30 @@
+# 08P · Wash and seal two salad orders
+
+Kitchen 08 · Kitchen operation
+
+## Goal
+
+Use the dirty and clean sinks in sequence. Supply each box with at least eight cucumber rounds and twelve tomato halves. Close both lids without trapping food.
+
+## Time limits
+
+Review for up to **10 minutes** before control. You can start early.
+At control start you have **3 hours of Sim Time** and **4 hours of Wall Time**. The first limit reached ends the task.
+Allow 1 second for the final unassisted hold. Wall Time includes reasoning, tools, actions and waits.
+
+- **Live** advances the simulation during reasoning and tool use.
+- **Paused** freezes the simulation while you reason or use non-motion tools.
+
+Motion, explicit waits and the final hold run at 1×. The kitchen clock shows Sim Time.
+
+## Start
+
+Two muddy cucumbers, twelve cherry tomatoes, two sinks, two colanders and two lidded boxes.
+
+## Procedure
+
+1. Prewash, change to a clean basket, rinse again and drain. Use clean tools for the cuts. Divide both vegetables and seal each box.
+
+---
+
+[All tasks](../) · [Instructions](instructions.json) · [Configuration](config.json) · [OpenUSD reset](https://huggingface.co/datasets/JamesCai678/RoboKitchen/blob/dac3205f5779f4bb399a734ca36f7c94a0ac94ec/scenes/en26/08P/scene.usda)

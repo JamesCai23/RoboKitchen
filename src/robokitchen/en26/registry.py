@@ -24,18 +24,22 @@ def check(condition, message):
 
 
 PROTOCOL = read(HERE / "protocol.json")
-check(set(PROTOCOL["budget_class"]) == set(IDS)
-      and PROTOCOL["wall_budget_s"] == {"short": 3600, "long": 7200}
-      and sorted(PROTOCOL["budget_class"].values()) == ["long"] * 31 + ["short"] * 49,
-      "invalid fixed wall budget panel")
+# A source checkout and a wheel use the same files, with no second catalog.
+_source = HERE.parents[2] / "tasks"
+TASKS = (_source if HERE.parent.parent.name == "src" and
+         (HERE.parents[2] / "pyproject.toml").is_file() else HERE.parent / "tasks")
+BUDGET = {key: PROTOCOL[key] for key in ("review_s", "simulation_budget_s", "wall_budget_s")}
+check(BUDGET == dict(review_s=600, simulation_budget_s=10800, wall_budget_s=14400)
+      and PROTOCOL["budget_rule"] == "first_of_simulation_or_wall_including_release",
+      "invalid EN26 trial limits")
 
 
 def config(task):
     check(task in IDS, f"Unknown EN26 ID {task}")
-    cfg = read(HERE / "tasks" / task / "config.json")
+    cfg = read(TASKS / task / "config.json")
     check(cfg["task_id"] == task and cfg["kitchen"] == task[:2], f"{task} config ID")
-    label = PROTOCOL["budget_class"][task]
-    cfg["budget"] = dict(budget_class=label, wall_budget_s=PROTOCOL["wall_budget_s"][label])
+    check(cfg["protocol"] == PROTOCOL["version"] and cfg["budget"] == BUDGET,
+          f"{task} timing differs from the active protocol")
     return cfg
 
 
@@ -186,13 +190,13 @@ def public_text(record, root=ROOT):
 
 def table(registry):
     out = csv.writer(sys.stdout, delimiter="\t", lineterminator="\n")
-    out.writerow(("task", "kitchen", "title", "title_zh", "revision", "budget_class",
+    out.writerow(("task", "kitchen", "title", "title_zh", "revision", "simulation_budget_s",
                   "wall_budget_s", "milestones", "lots", "timing_scope", "preview",
                   "scene", "entry", "source", "film_candidate", "contract", "payload_entry",
                   "window_payload_entry"))
     for k, row in registry.items():
         out.writerow((k, row["kitchen"], row["title"], row["title_zh"], row["revision"],
-                      row["budget"]["budget_class"], row["budget"]["wall_budget_s"],
+                      row["budget"]["simulation_budget_s"], row["budget"]["wall_budget_s"],
                       len(row["progress_milestones"]), row["lots"], row["timing_scope"],
                       row["export_mode"], *(row["paths"].get(n, "") for n in
                       ("scene", "entry", "source", "film", "contract", "payload_entry",

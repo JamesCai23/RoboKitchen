@@ -1,7 +1,7 @@
 """Inspect matched EN26 materials on a fresh, non-running USD stage."""
 from pathlib import Path
 
-from .registry import HERE, IDS, check, read
+from .registry import config, IDS, check, read
 
 
 def _entry(task, directory):
@@ -13,7 +13,7 @@ def _entry(task, directory):
     check(index["schema"] == 1 and index["scope"] == "reset-only", "unknown material format")
     check(task in IDS and task in index["tasks"], f"{task}: no EN26 material layer")
     item = index["tasks"][task]
-    check(item["revision"] == read(HERE / "catalog.json")[task]["revision"],
+    check(item["revision"] == config(task)["revision"],
           f"{task}: code and asset versions differ")
     for field in ("layer", "sample"):
         if field in item:

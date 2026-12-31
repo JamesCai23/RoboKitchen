@@ -1,0 +1,25 @@
+{
+  "task_id": "10P",
+  "title": "Prepare chilled pear and cucumber portions",
+  "kitchen": "10",
+  "budget": {
+    "review_s": 600,
+    "simulation_budget_s": 10800,
+    "wall_budget_s": 14400
+  },
+  "progress_milestones": [
+    "stage_retrieve",
+    "stage_tare",
+    "stage_wash",
+    "stage_portion",
+    "stage_weigh",
+    "released"
+  ],
+  "public_procedure": "Close the fridge after retrieval. Tare the empty boxes. Wash separately, remove the cores, portion into the correct compartments and weigh each order. Pack at least 80 g of fruit and cucumber in each box, excluding the box itself.",
+  "release_s": 1.0,
+  "reset": "scenes/en26/10P/scene.usda",
+  "build": "en26-638",
+  "timing_scope": "window",
+  "revision": "orchard110",
+  "protocol": "en26-dual-1"
+}
