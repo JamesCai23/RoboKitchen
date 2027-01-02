@@ -34,10 +34,17 @@ For a short interface check run this from a second terminal. This example reads 
 ```sh
 cd /tmp/robo-06m/agent
 python - <<'PY'
+import json
+from pathlib import Path
 from robot import robot
+
+joints = json.loads(Path("robot/description.json").read_text())["joints"]
 state = robot.get_robot_state()
 print(robot.get_scene_state()["camera"])
-robot.step([state["joint_positions"]] * 20)
+# An encoder at a mechanical stop can read just outside the admissible target range.
+hold = [max(j["limits"][0], min(j["limits"][1], q))
+        for j, q in zip(joints, state["joint_positions"], strict=True)]
+robot.step([hold] * 20)
 robot.done()
 PY
 ```
