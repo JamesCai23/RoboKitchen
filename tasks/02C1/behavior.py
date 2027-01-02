@@ -2,7 +2,7 @@
 from pathlib import Path
 import importlib, importlib.util, json, math, os, sys
 import numpy as np
-from pxr import UsdPhysics as P, PhysxSchema as X, PhysicsSchemaTools as T
+from pxr import Gf, UsdGeom as G, UsdPhysics as P, PhysxSchema as X, PhysicsSchemaTools as T
 
 def plain(obj):
     if isinstance(obj,dict):return {str(k):plain(v) for k,v in obj.items()}
@@ -180,6 +180,11 @@ class Adapter(Base):
             X.PhysxRigidBodyAPI.Apply(p).CreateSleepThresholdAttr(0.)
         P.Joint.Get(s,'/World/valve1/pivot').CreateJointEnabledAttr(True)
         self.dynamic([self.probe,'/World/HeatCover'])
+        # Both visible lid meshes were authored in world space at reset.
+        self.cover_rest_inverse=G.XformCache().GetLocalToWorldTransform(
+            s.GetPrimAtPath('/World/HeatCover')).GetInverse()
+        self.cover_ops={path:G.Xformable(s.GetPrimAtPath(path)).AddTransformOp(opSuffix='lidPose')
+                        for path in ('/World/Jambalaya/cover','/World/Jambalaya/knob')}
         raw=(self.source/'task/sensors.py').read_text()
         ns=dict(vars(cook),lfilter=lfilter)
         exec(raw[raw.index('class Audio:'):raw.index('class Capture:')],ns)
@@ -196,6 +201,7 @@ class Adapter(Base):
     def read(self):
         tr=self.actors.get_transforms();vel=self.actors.get_velocities()
         b=self.state;self.omega=vel[self.iv,5];b.lid[:]=tr[self.il,:3];b.lv[:]=vel[self.il,:3]
+        self.cover_pose=tr[self.il].copy()
         q=tr[self.iv,3:7]
         b.angle=float(np.clip(np.degrees(np.arctan2(2*(q[3]*q[2]+q[0]*q[1]),1-2*(q[1]**2+q[2]**2))),0.,100.))
     def advance(self,b,F):
@@ -247,5 +253,14 @@ class Adapter(Base):
             heat_J=b.heatJ,pan_C=b.H,heat_W=b.power,thermal_s=b.material,food_g=b.m,lid_xyz=b.lid,lid_N=b.lidN,stock_locations=b.loc)
     def surface(self):
         b=self.state
-        return {'/World/HeatCover':b.coverT+273.15,'/World/HeatPan':b.H.mean()+273.15}
-    def paint(self):pass
+        cover=b.coverT+273.15
+        pan=b.H.mean()+273.15
+        return {'/World/HeatCover':cover,'/World/HeatPan':pan,
+                '/World/Jambalaya/skillet':pan,'/World/Jambalaya/lip':pan,
+                **{path:cover for path in self.cover_ops}}
+    def paint(self):
+        x,y,z,qx,qy,qz,qw=self.cover_pose.tolist()
+        pose=Gf.Matrix4d(1).SetRotate(Gf.Quatd(qw,qx,qy,qz).GetNormalized())
+        pose.SetTranslateOnly(Gf.Vec3d(x,y,z))
+        delta=self.cover_rest_inverse*pose
+        for op in self.cover_ops.values():op.Set(delta)

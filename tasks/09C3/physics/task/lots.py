@@ -2,7 +2,7 @@ import json
 from pathlib import Path
 import numpy as np
 D=Path(__file__).resolve().parent
-ROOT=next(r for r in D.parents if r.name=='09C3' and (r/'references/quantities.json').is_file())
+ROOT = D.parents[2]  # Episode host, independent of its output directory name.
 def enc(x):
     if isinstance(x,np.ndarray): return x.tolist()
     return x.item()

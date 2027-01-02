@@ -108,3 +108,16 @@ def test_audio_intervals_and_position(tmp_path):
     b = mic.capture(tmp_path, "last", 4.15)
     assert b["gap_s"] == pytest.approx(0.1)
     assert b["end_s"] - b["start_s"] == pytest.approx(4.0)
+
+
+@pytest.mark.parametrize("sign", [-1, 1])
+def test_encoder_roundoff_at_end_stops(sign):
+    joints = [{"unit": "m", "limits": [-0.02, 0.02]}]
+    limit = sign * 0.02
+    measured = [limit + sign * 1.5e-8]
+    request = {"actions": [measured]}
+    assert validate("step", request, joints, [limit], measured, 1) == [[limit]]
+    assert abs(measured[0]) > abs(limit)
+    for q in (limit + sign * 2e-6, float("nan"), float("inf"), 0.0):
+        with pytest.raises(InvalidCommand):
+            validate("step", {"actions": [[q]]}, joints, [limit], measured, 1)

@@ -4,7 +4,7 @@ from pxr import UsdPhysics, UsdShade
 
 def open_pot(stage):
     pot = stage.GetPrimAtPath(PATHS['pot'])
-    dividers = [p for p in pot.GetChildren() if p.GetName().startswith("rail")]
+    dividers = [p for p in pot.GetAllChildren() if p.GetName().startswith("rail")]
     assert len(dividers) == 6
     for part in dividers:
         part.SetActive(False)

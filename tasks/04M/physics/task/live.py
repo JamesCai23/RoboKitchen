@@ -6,7 +6,7 @@ def prepare(stage):
     sc.CreateEnableGPUDynamicsAttr(False);sc.CreateBroadphaseTypeAttr("MBP")
     for p in stage.Traverse():
         if p.HasAPI(P.RigidBodyAPI) and str(p.GetPath()) not in PATHS.values():
-            P.RigidBodyAPI(p).CreateStartsAsleepAttr(True)
+            P.RigidBodyAPI(p).CreateStartsAsleepAttr(False)
         if p.HasAPI(P.CollisionAPI):
             api=X.PhysxCollisionAPI.Apply(p)
             # The rim underside sits 1.4 mm above the worktop. The sole

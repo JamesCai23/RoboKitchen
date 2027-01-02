@@ -191,9 +191,9 @@ class Adapter(Station):
         h=self.host
         tmp=Path(h.root)/'beef'
         shutil.copytree(self.folder,tmp,ignore=shutil.ignore_patterns('*.so','__pycache__'))
-        # lots.ROOT searches for the selected references folder relative to
-        # the payload. Bind explicitly when episode output is elsewhere.
         L=self.module('lots')
+        if L.ROOT != h.root.resolve():
+            raise RuntimeError('Unexpected episode root')
         sys.modules[self.pkg].__path__=[str(tmp)]
         L.D=tmp
         # Allow a gripped and severed item to settle back on its actual

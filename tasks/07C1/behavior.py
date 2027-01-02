@@ -299,6 +299,8 @@ class Adapter:
                    vessel_pose={k:[*v.p,v.a]for k,v in self.m.b.items()})
         return {'physical':_frozen(obs)}
 
+    spatial_paths = ('/World/Recipe/Plate/Glaze','/World/Recipe/Face0','/World/Recipe/Face1','/World/Recipe/SetEdge')
+
     def surface(self):
         if self._visual_tick!=self.tick or self.pending or self.n:raise RuntimeError('Stale mesh')
         if self._temperatures:return dict(self._temperatures)

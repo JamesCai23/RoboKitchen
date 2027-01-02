@@ -507,7 +507,14 @@ class Adapter(Base):
         env=dict(vars(K),self=k,stage=h.stage)
         exec(textwrap.dedent(layer),env)
         for part in k.parts:
+            # The composed station owns every rest pose. The construction mesh
+            # supplies tissue topology and mass only.
+            body = h.stage.GetPrimAtPath(part['path'])
+            part['pos'] = np.asarray(body.GetAttribute('xformOp:translate').Get(), dtype=float)
             part['mesh']=G.Mesh.Get(h.stage,part['path']+'/Tissue')
+        for tool in k.tooldata.values():
+            body = h.stage.GetPrimAtPath(tool['path'])
+            tool['home'] = np.asarray(body.GetAttribute('xformOp:translate').Get(), dtype=float)
         self._skin=env
         self._surface_init=textwrap.dedent(raw[raw.index('        self.tissue=Tissue('):raw.index('        self.scene_id=PhysicsSchemaTools.')])
         self._surface_workers=textwrap.dedent(raw[raw.index('        from concurrent.futures import ThreadPoolExecutor'):raw.index('    def contacts(')])

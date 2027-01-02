@@ -86,7 +86,7 @@ class Adapter(Station):
         tmp=Path(h.root)/'native'
         shutil.copytree(self.folder,tmp,ignore=shutil.ignore_patterns('*.so','__pycache__'))
         sys.modules[self.pkg].__path__=[str(tmp)]
-        refs=next(p/'references' for p in self.folder.parents if p.name==TASK)
+        refs = h.root / 'references'
         self.cal=json.loads((self.folder.parent/'amounts.json').read_text())['lots']
         def change(name,a,b):
             p=tmp/(name+'.py')

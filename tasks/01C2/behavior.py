@@ -660,7 +660,8 @@ class CurryDisplay:
     self.materials={};self.obj={};self.visible=set();self.touched={}
     old=self.stage.GetPrimAtPath('/World/Reset_01C2')
     if not old:raise ValueError('missing 01C2 initial layout')
-    G.Imageable(old).MakeInvisible()
+    # The typeless reset group does not propagate visibility to its children.
+    old.SetActive(False)
     self.buttons=[]
     for name,q in zip(a.keys,a.stations):
         base='/World/Curry/Keys/'+name

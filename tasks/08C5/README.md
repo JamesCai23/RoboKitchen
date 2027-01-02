@@ -47,4 +47,4 @@ Two pieces from one 350 g thigh with pan sauce
 
 ---
 
-[All tasks](../) · [Instructions](instructions.json) · [Configuration](config.json) · [OpenUSD reset](https://huggingface.co/datasets/JamesCai678/RoboKitchen/blob/ecd685820d29848bcba24ad1a23318203fa2fa1f/scenes/en26/08C5/scene.usda) · [Station](https://huggingface.co/datasets/JamesCai678/RoboKitchen/blob/ecd685820d29848bcba24ad1a23318203fa2fa1f/scenes/en26/08C5/station.json) · [Behavior](behavior.py) · [Physics](physics/) · [Criteria](criteria.json) · [Run](../../docs/runtime.md)
+[All tasks](../) · [Instructions](instructions.json) · [Configuration](config.json) · [OpenUSD reset](https://huggingface.co/datasets/JamesCai678/RoboKitchen/blob/a0e10bcd171744db34a5ba8ce4facb1866773b7f/scenes/en26/08C5/scene.usda) · [Station](https://huggingface.co/datasets/JamesCai678/RoboKitchen/blob/a0e10bcd171744db34a5ba8ce4facb1866773b7f/scenes/en26/08C5/station.json) · [Behavior](behavior.py) · [Physics](physics/) · [Criteria](criteria.json) · [Run](../../docs/runtime.md)

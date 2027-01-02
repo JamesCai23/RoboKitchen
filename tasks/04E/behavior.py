@@ -75,17 +75,11 @@ def snapshot(data):
     if isinstance(data,float) and not math.isfinite(data):raise ValueError('nonfinite sensor reading')
     return data
 
-def eigen_include666():
-    import os
-    include=Path(os.environ.get("EIGEN3_INCLUDE_DIR","/usr/include/eigen3"))
-    if not all((include/"Eigen"/f).is_file() for f in ("Core","Dense","Geometry","src/Core/util/Macros.h")):
-        raise FileNotFoundError("missing Eigen 3.4 headers: "+str(include))
-    return str(include)
-
 def compile666(task):
+    from robokitchen.runtime.station import eigen_include
     import subprocess
     subprocess.run(['g++','-O3','-std=c++17','-fPIC','-ffp-contract=off','-DEIGEN_DONT_PARALLELIZE',
-        '-DEIGEN_NO_DEBUG','-I'+eigen_include666(),'-shared',str(task/'mechanics.cpp'),'-l:liblapack.so.3',
+        '-DEIGEN_NO_DEBUG','-I'+eigen_include(),'-shared',str(task/'mechanics.cpp'),'-l:liblapack.so.3',
         '-o',str(task/'mechanics.so')],check=True)
 
 def native(host):

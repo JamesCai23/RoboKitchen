@@ -80,7 +80,8 @@ class Adapter(Station):
         self.spec=spec
         # Compose native food, boxes and supports only after the room disables
         # unused kitchen bodies. Keep the original joints and mass distribution.
-        layer=self.host.asset.parent/'initial.usdc'
+        from robokitchen.data import asset_path
+        layer=asset_path(h.station['initial'])
         h.stage.GetSessionLayer().subLayerPaths.append(str(layer))
         self.gravity=PhysicsSchemaTools.sdfPathToInt(spec.ROOT+'/Gravity')
         self.meter=physics.Contacts(h.sim,h.eng)

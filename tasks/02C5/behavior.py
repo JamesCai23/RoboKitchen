@@ -184,6 +184,10 @@ class Adapter(Base):
         self.link=self.pair=None
         self.toolN=0.
         self.paths={name:'/World/C_'+name for name in m.keys}
+        for name, path in self.paths.items():
+            if path in self.host.station.get("initial_positions_m", {}):
+                prim = self.host.stage.GetPrimAtPath(path)
+                m.start[m.idn[name], :3] = prim.GetAttribute('xformOp:translate').Get()
         self.state=f=m.Material()
         self.c=c=m.Controller.__new__(m.Controller)
         c.f=f;c.go=m.start.copy();c.held=set();c.loose={}

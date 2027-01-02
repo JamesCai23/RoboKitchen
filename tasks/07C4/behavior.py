@@ -400,20 +400,14 @@ class Exchange:
         return dict(pair_impulse_Ns=self.arm_history,origin_m=self.origins,reaction_N=self.forces,
                     moment_Nm=self.moments,events=self.samples,work_J=self.J)
 
-def eigen_include666():
-    import os
-    include=Path(os.environ.get("EIGEN3_INCLUDE_DIR","/usr/include/eigen3"))
-    if not all((include/"Eigen"/f).is_file() for f in ("Core","Dense","Geometry","src/Core/util/Macros.h")):
-        raise FileNotFoundError("missing Eigen 3.4 headers: "+str(include))
-    return str(include)
-
 def compile666(tmp):
+    from robokitchen.runtime.station import eigen_include
     import shlex
     bridge_source(tmp/"contact.cpp")
     build=tmp/'build.sh'
     text=build.read_text()
     assert '-I/usr/include/eigen3' in text
-    build.write_text(text.replace('-I/usr/include/eigen3','-I'+shlex.quote(eigen_include666())))
+    build.write_text(text.replace('-I/usr/include/eigen3','-I'+shlex.quote(eigen_include())))
     subprocess.run(['bash',str(tmp/'build.sh')],check=True)
 
 class Adapter(Station):

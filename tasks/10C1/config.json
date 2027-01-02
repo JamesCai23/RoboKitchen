@@ -29,6 +29,15 @@
       6
     ],
     "use_fabric": true,
-    "warmup_frames": 18
+    "warmup_frames": 18,
+    "build": {
+      "sources": [
+        "task/rays.cpp",
+        "task/support.cpp",
+        "task/heat.cpp"
+      ],
+      "output": "task/librays.so",
+      "avx2": true
+    }
   }
 }

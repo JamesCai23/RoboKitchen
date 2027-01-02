@@ -69,7 +69,8 @@ class Audio:
         # damped modes of the board, wire and plate from the measured impulse.
         fric=np.sum(np.linalg.norm(w.net[:,:2],axis=1)*np.minimum(.4,np.linalg.norm(w.vel[:,:2],axis=1)))
         load=np.linalg.norm(w.net,axis=1)
-        delta=0. if self.last_force is None else sum(np.maximum(0,load-self.last_force))
+        rise = np.zeros_like(load) if self.last_force is None else np.maximum(0., load - self.last_force)
+        delta = rise.sum()
         self.last_force=load
         squeeze=float(w.squeeze.sum())
         change=max(0.,squeeze-getattr(self,'squeeze',0.))
@@ -109,7 +110,9 @@ class Audio:
         elif m.flow>0:origin=r.lip
         elif bubble or pan_flow:origin=PAN
         elif seeds.hit:origin=TRAY
-        elif delta and r.piece is not None:origin=w.pose[r.piece,:3]
+        elif delta:
+            # Localize the impact from the bodies carrying the new load.
+            origin = np.average(w.pose[:, :3], axis=0, weights=rise)
         x=float(np.clip((origin[0]-.12)*.88,-.8,.8))
         self.events=dict(impact=impact,oil_hiss=hiss,pan_bubble=bubble,drain=drain,wet_splash=splash,
                          friction=rub,paper=pulp,wire_m_s=wire,water_m_s=lift,pan=x)

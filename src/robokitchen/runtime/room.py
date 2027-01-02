@@ -47,6 +47,45 @@ class Room(ArmKitchen):
             original = attr.Get()
             if not np.allclose(original,position,atol=1e-8,rtol=0):
                 attr.Set(type(original)(*position))
+        for path, degrees in self.station.get("initial_yaw_deg", {}).items():
+            body = G.Xformable(self.stage.GetPrimAtPath(path))
+            if not body or not body.GetPrim().IsActive():
+                raise RuntimeError(f"Missing movable object {path}")
+            ops = [op for op in body.GetOrderedXformOps() if op.GetOpName() == "xformOp:rotateZ"]
+            yaw = ops[0] if ops else body.AddRotateZOp()
+            yaw.Set(float(degrees))
+        # Flat rectangular supports need a continuous bearing surface under thin tools.
+        for path in self.station.get("box_supports", ()):
+            prim = self.stage.GetPrimAtPath(path)
+            if not prim or not prim.IsA(G.Mesh) or not prim.HasAPI(P.CollisionAPI):
+                raise RuntimeError(f"Missing support mesh {path}")
+            P.MeshCollisionAPI.Apply(prim).CreateApproximationAttr().Set("boundingCube")
+        # Contact margins follow the installed colliders, including dynamic layers.
+        for path, margin in self.station.get("contact_margins_m", {}).items():
+            prim = self.stage.GetPrimAtPath(path)
+            if not prim or not prim.IsActive() or not prim.HasAPI(P.CollisionAPI):
+                raise RuntimeError(f"Missing contact surface {path}")
+            rest, contact = margin["rest"], margin["contact"]
+            if not (np.isfinite(contact) and 0 <= rest < contact):
+                raise ValueError(f"Invalid contact offsets for {path}")
+            collider = X.PhysxCollisionAPI.Apply(prim)
+            collider.CreateContactOffsetAttr().Set(float(contact))
+            collider.CreateRestOffsetAttr().Set(float(rest))
+        # Resolve loaded arm joints before contact forces can split their anchors.
+        solver = self.station["robot_solver"]
+        for prim in self.stage.GetPrimAtPath("/World").GetChildren():
+            if not prim.GetName().startswith("robot_") or not prim.HasAPI(P.RigidBodyAPI):
+                continue
+            body = P.RigidBodyAPI(prim)
+            if not body.GetRigidBodyEnabledAttr().Get() or body.GetKinematicEnabledAttr().Get():
+                continue
+            rb = X.PhysxRigidBodyAPI.Apply(prim)
+            for attr, minimum in (
+                (rb.CreateSolverPositionIterationCountAttr(), solver["position_iterations"]),
+                (rb.CreateSolverVelocityIterationCountAttr(), solver["velocity_iterations"]),
+            ):
+                if attr.Get() < minimum:
+                    attr.Set(minimum)
         # Thin moving objects need swept contacts in addition to discrete overlap.
         swept = self.station.get("continuous_collision", ())
         if swept:

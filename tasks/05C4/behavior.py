@@ -343,7 +343,7 @@ def _bar(stage,path,pos,size,heading=0.):
     P.CollisionAPI.Apply(box.GetPrim())
     return box.GetPrim()
 
-def _hull(stage,path,v):
+def _hull_samples(v):
     # Convex proxy in the same local frame. Extreme samples bound the authored shape.
     v=np.asarray(v,float)
     if len(v)>100:
@@ -352,6 +352,22 @@ def _hull(stage,path,v):
         r=np.sqrt(1.-z*z)
         directions=np.vstack((np.eye(3),-np.eye(3),np.c_[r*np.cos(t*2.4),r*np.sin(t*2.4),z]))
         v=v[np.unique(np.argmax(directions@v.T,axis=1))]
+    return v
+
+def _turner_crossbar(v):
+    # Both ends of the thin crossbar must support load independently.
+    # Clip the existing hull on x=0, sharing one cut face on the same body.
+    v=_hull_samples(v)
+    tri=ConvexHull(v).simplices
+    a,b=v[tri.ravel()],v[np.roll(tri,-1,axis=1).ravel()]
+    mask=a[:,0]*b[:,0]<0
+    a,b=a[mask],b[mask]
+    seam=a+(b-a)*(a[:,0]/(a[:,0]-b[:,0]))[:,None]
+    seam[:,0]=0.
+    return [np.unique(np.vstack((v[side],seam)),axis=0) for side in (v[:,0]<=0,v[:,0]>=0)]
+
+def _hull(stage,path,v):
+    v=_hull_samples(v)
     mesh=ConvexHull(v)
     q=mesh.simplices.copy()
     a,b,c=v[q].transpose(1,0,2)
@@ -505,6 +521,11 @@ class Adapter:
             n=d.names[i]
             if n=="knife":continue
             q=w.q[i]
+            # Use the published station poses for both the surface and its rigid body.
+            rest = self.host.station.get("rest_poses", {}).get(ST + "/" + n)
+            if rest is not None:
+                q[:3] = rest["translation_m"]
+                q[[3,5,4]] = np.radians(rest["rotate_xyz_deg"])
             body=_movable(s,n,q[:3],w.inertia_mass[i],native,q[[3,5,4]])
             self.actor_mass[i]=P.MassAPI(body).GetMassAttr()
             p=_path(n)+"/c"
@@ -521,7 +542,11 @@ class Adapter:
                     hulls.append(_bar(s,p+str(j),(.106*math.cos(a),.106*math.sin(a),.047),(.005,.034,.088),a))
             elif n in ("spoon","fork","spatula","turner","tongs"):
                 for j,v in enumerate(shapes[n]):
-                    if len(v)>3 and np.linalg.matrix_rank(v-v[0])==3:hulls.append(_hull(s,p+str(j),v))
+                    if n=="turner" and j==1:
+                        left,right=_turner_crossbar(v)
+                        hulls.extend((_hull(s,p+"1",left),_hull(s,p+"1_right",right)))
+                    elif len(v)>3 and np.linalg.matrix_rank(v-v[0])==3:
+                        hulls.append(_hull(s,p+str(j),v))
             else:
                 points=np.vstack(shapes[n])
                 if n.startswith(("K","E")):

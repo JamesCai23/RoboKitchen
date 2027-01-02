@@ -58,7 +58,7 @@ robokitchen run 06M --mode paused --out /tmp/robo-06m
 
 Connect to the generated `agent/robot.py` client from a second terminal. To drive the same robot with an existing sequence of 20 joint targets per tick, supply `--actions targets.npy`. Both modes use the [same host](src/robokitchen/runtime/host.py), physical models, sensors and judge. Each episode records the complete camera stream, temperature planes, stereo audio, proprioception and control inputs.
 
-Build `en26-unified-1` uses a [pinned Hugging Face release](https://huggingface.co/datasets/JamesCai678/RoboKitchen/tree/ecd685820d29848bcba24ad1a23318203fa2fa1f). See [06M's station](https://huggingface.co/datasets/JamesCai678/RoboKitchen/blob/ecd685820d29848bcba24ad1a23318203fa2fa1f/scenes/en26/06M/station.json) and [its behavior](tasks/06M/behavior.py) for the two parts of a task.
+Build `en26-unified-1` uses a [pinned Hugging Face release](https://huggingface.co/datasets/JamesCai678/RoboKitchen/tree/a0e10bcd171744db34a5ba8ce4facb1866773b7f). See [06M's station](https://huggingface.co/datasets/JamesCai678/RoboKitchen/blob/a0e10bcd171744db34a5ba8ce4facb1866773b7f/scenes/en26/06M/station.json) and [its behavior](tasks/06M/behavior.py) for the two parts of a task.
 
 ## Run conditions
 

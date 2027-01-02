@@ -27,13 +27,18 @@ def validate(name, args, joints, last, measured, remaining):
         or not 1 <= len(rows) <= min(40, remaining)
     ):
         raise InvalidCommand("Expected 1 to 40 actions within the remaining budget")
+    targets = []
     for index, row in enumerate(rows):
         if type(row) is not list or len(row) != len(joints):
             raise InvalidCommand("Invalid joint count")
+        target = []
         for i, (q, j) in enumerate(zip(row, joints, strict=True)):
             lo, hi = j["limits"]
-            if type(q) not in (int, float) or not lo <= q <= hi:
+            # Project sub-micrometre encoder noise onto the physical end stop.
+            if type(q) not in (int, float) or not lo - 1e-7 <= q <= hi + 1e-7:
                 raise InvalidCommand("Target outside the joint limits")
+            q = min(hi, max(lo, q))
+            target.append(q)
             if (
                 abs(q - last[i])
                 > j.get("increment", 0.1 if j["unit"] == "rad" else 0.005) + 1e-9
@@ -41,8 +46,9 @@ def validate(name, args, joints, last, measured, remaining):
                 raise InvalidCommand("Target changes too quickly")
             if index == 0 and j["unit"] == "rad" and abs(q - measured[i]) > 1:
                 raise InvalidCommand("Target too far from measured state")
-        last = row
-    return rows
+        last = target
+        targets.append(target)
+    return targets
 
 
 class Episode:

@@ -161,7 +161,15 @@ class Sensors:
             k.kitchen_clock.publish(k.tick)
         posed=time.monotonic_ns()
         self.mount()
-        self.render()
+        # Project spatial temperature fields from the same pose and geometry as RGB.
+        if hasattr(k.adapter, 'raster_begin'):
+            k.adapter.raster_begin()
+            try:
+                self.render()
+            finally:
+                k.adapter.raster_join()
+        else:
+            self.render()
         stamp=time.monotonic_ns()
         im,depth,seg=[a.get_data() for a in self.ann]
         aovs=time.monotonic_ns()
@@ -243,7 +251,7 @@ class Sensors:
             ref=path
             while ref and ref not in fields:ref=ref.rpartition('/')[0]
             if not ref:continue
-            if hasattr(k.adapter,'surface_at') and (ref in ('/World/Recipe/Plate/Glaze','/World/Recipe/Face0','/World/Recipe/Face1','/World/Recipe/SetEdge') or ref in getattr(k.adapter,'spatial_paths',()) or ref in getattr(k.adapter,'spatial_fields',())):
+            if hasattr(k.adapter,'surface_at') and (ref in getattr(k.adapter,'spatial_paths',()) or ref in getattr(k.adapter,'spatial_fields',())):
                 per_ray.append((ident,ref))
             else:
                 value=float(fields[ref])

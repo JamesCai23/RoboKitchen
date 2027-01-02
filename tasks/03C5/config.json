@@ -36,7 +36,8 @@
         "task/optics.cpp",
         "task/layout.cpp"
       ],
-      "output": "task/support.so"
+      "output": "task/support.so",
+      "openmp": true
     }
   }
 }

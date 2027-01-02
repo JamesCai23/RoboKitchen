@@ -1,12 +1,12 @@
 # Robot runtime
 
-[Tasks](../tasks/) · [Evaluation](evaluation.md) · [Station index](https://huggingface.co/datasets/JamesCai678/RoboKitchen/blob/ecd685820d29848bcba24ad1a23318203fa2fa1f/scenes/en26/index.json)
+[Tasks](../tasks/) · [Evaluation](evaluation.md) · [Station index](https://huggingface.co/datasets/JamesCai678/RoboKitchen/blob/a0e10bcd171744db34a5ba8ce4facb1866773b7f/scenes/en26/index.json)
 
 Use `robokitchen run` for demonstrations and interactive trials. In either case the caller sends 20 robot targets per control tick. The simulator computes contacts, food state and sensor readings. Both inputs go through the same command validation, release period, recorder and physical judge.
 
 ## Install
 
-Use a Linux environment with NVIDIA Isaac Sim and its RTX, Replicator and PhysX extensions installed locally. Use its Python 3.12 environment with Vulkan, FFmpeg and ffprobe on PATH, an executable temporary directory, a C++17 compiler with OpenMP, Python development headers, the CUDA toolkit with nvcc, and Eigen 3.4. The Kit installation must include omni.volume for volumetric steam. Set `EIGEN3_INCLUDE_DIR` if Eigen is outside `/usr/include/eigen3`. Isaac Sim supplies its own OpenUSD bindings. The optional `usd` extra is for a separate CPU inspection environment.
+Use a Linux environment with NVIDIA Isaac Sim and its RTX, Replicator and PhysX extensions installed locally. Use its Python 3.12 environment with Vulkan, FFmpeg and ffprobe on PATH, an executable temporary directory, an AVX2-capable CPU, a C++17 compiler with OpenMP, Python development headers, the CUDA toolkit with nvcc, and Eigen 3.4. The Kit installation must include omni.volume for volumetric steam. Set `EIGEN3_INCLUDE_DIR` if Eigen is outside `/usr/include/eigen3`. Isaac Sim supplies its own OpenUSD bindings. The optional `usd` extra is for a separate CPU inspection environment.
 
 From the repository root in the Isaac environment run
 
@@ -17,7 +17,7 @@ robokitchen fetch
 robokitchen scene 06M
 ```
 
-The [data module](../src/robokitchen/data.py) pins one dataset revision. To use an existing copy set `ROBOKITCHEN_ASSETS` to the directory containing `manifest.json`. Preserve its relative paths. Each [configuration](../tasks/06M/config.json) identifies a kitchen, revision, station, physics and clock. The host checks the build, ID, revision and model paths before loading Kit.
+The [data module](../src/robokitchen/data.py) pins one dataset revision. To use an existing copy set `ROBOKITCHEN_ASSETS` to the directory containing `manifest.json`. Preserve its relative paths. Each [configuration](../tasks/06M/config.json) identifies a kitchen, revision, station, physics and clock. The host checks the build, station schema, ID, revision and model paths before loading Kit. Station schema 3 supplies the same initial poses, contact settings and robot solver settings to both modes. If you have an older local copy, fetch the pinned revision before starting an episode.
 
 ## Connect a controller
 

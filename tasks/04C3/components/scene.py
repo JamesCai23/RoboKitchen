@@ -202,7 +202,7 @@ def build(e):
         convex(e,N+key,forms[key][0]-m.DOCK+e.dock)
         e.lookup[N+key]=key
     # Tang of the knife and handle of the spoon have physical wooden rests.
-    for name,center,top in [('bladeRest',[1.923,.102],.9585),('ladleRest',[1.894,.162],.982),
+    for name,center,top in [('bladeRest',[1.923,.102],.95992),('ladleRest',[1.894,.162],.9791),
                              ('sieveRest',[1.849,.221],.941)]:
         h=top-.927
         box(e,N+name,np.array([*center,.927+h/2]),[.006,.015,h/2],True)

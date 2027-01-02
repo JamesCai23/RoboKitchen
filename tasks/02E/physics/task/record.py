@@ -27,3 +27,36 @@ class Acoustics:
         offset=float(np.clip((where[0]-.28)*1.42,-.85,.85));p=.5+.5*offset
         raw=pad[:2400]
         return np.clip(raw[:,None]*A([math.sqrt(1-p),math.sqrt(p)])*32767,-32767,32767).astype('<i2')
+
+def sync(sensor,k):
+    from peel_display import matrix,TOOLS
+    stamps={};data=k.data
+    if not hasattr(sensor,'cache'):
+        sensor.cache={}
+        sensor.prev=np.full((len(data.ids),12),np.nan)
+        sensor.baked=set()
+    # Resolve properties first. Group only writes in the Sdf change block.
+    tissue=[];xforms=[]
+    for r in k.skins:
+        if not r.free or (id(r)in sensor.baked and not (k.case=='peel_on_food'and r is k.skins[-1] and k.stage in ('pick_wet_strip','trim'))):continue
+        for ix,points in r.meshes():
+            if ix not in sensor.cache:
+                m=UsdGeom.Mesh.Get(sensor.s,data.ids[ix]+'/Tissue/Periderm')
+                sensor.cache[ix]=(m.GetPointsAttr(),m.GetExtentAttr(),m.GetNormalsAttr())
+                xforms.append((sensor.food[ix],Gf.Matrix4d(1.)))
+            a=Vt.Vec3fArray.FromNumpy(np.ascontiguousarray(points,dtype='f'))
+            tissue.append((*sensor.cache[ix],a,UsdGeom.PointBased.ComputeExtent(a)))
+        if r.done:sensor.baked.add(id(r))
+    now=np.column_stack((k.x,k.q.reshape(-1,9)))
+    for j in np.flatnonzero((now!=sensor.prev).any(1)):
+        if j not in sensor.cache:xforms.append((sensor.food[j],matrix(k.q[j],k.x[j])))
+    with Sdf.ChangeBlock():
+        for op,val in xforms:op.Set(val)
+        for points,extent,normals,a,e in tissue:
+            points.Set(a);extent.Set(e);normals.Block()
+    sensor.prev[:]=now
+    for j,name in enumerate(data.ids):
+        stamps[name]=k.T[j]
+        stamps[name+'/core']=k.core[j]
+    stamps.update(dict(zip(TOOLS,k.metal)))
+    return stamps

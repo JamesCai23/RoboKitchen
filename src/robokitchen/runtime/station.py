@@ -1,5 +1,6 @@
 """Bind released task code to the corresponding OpenUSD room and model inventory."""
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -15,6 +16,10 @@ def inspect(task):
     record = read(asset_path(cfg["station"]))
     index = read(asset_path("scenes/en26/index.json"))
     entry = index["tasks"][task]
+    check(index.get("schema") == 3 and index.get("robot_solver") == {
+        "position_iterations": 64, "velocity_iterations": 8,
+    }, "Robot physics and scene data must match. Run 'robokitchen fetch'.")
+    record = dict(record, robot_solver=index["robot_solver"], initial=entry["initial"])
     label = cfg["build"]
     room = f"kitchen_{task[:2]}"
     folder = Path("scenes/en26") / task
@@ -46,11 +51,29 @@ def _link(target, local):
     local.symlink_to(target, target_is_directory=target.is_dir())
 
 
+def eigen_include():
+    """Find one Eigen installation for all native task modules."""
+    setting = os.environ.get("EIGEN3_INCLUDE_DIR")
+    roots = [setting] if setting else [
+        "/usr/include/eigen3",
+        "/usr/local/include/eigen3",
+        "/opt/en26/native/include/eigen3",
+    ]
+    headers = ("Core", "Dense", "Geometry", "src/Core/util/Macros.h")
+    for root in roots:
+        path = Path(root).expanduser().resolve()
+        if all((path / "Eigen" / header).is_file() for header in headers):
+            return str(path)
+    raise FileNotFoundError("Set EIGEN3_INCLUDE_DIR to the directory containing the Eigen 3.4 headers.")
+
+
 def compile_model(payload, recipe):
     """Compile the model inside this episode. Compiled binaries are never distributed."""
     output = payload / recipe["output"]
     flags = ["-std=c++17", "-O3", "-fPIC", "-shared", "-ffp-contract=off"]
-    if len(recipe["sources"]) > 1:
+    if recipe.get("avx2"):
+        flags.append("-mavx2")
+    if recipe.get("openmp"):
         flags.extend(["-fopenmp", "-fno-math-errno"])
     subprocess.run(["c++", *flags, *recipe["sources"], "-o", str(output)],
                    cwd=payload, check=True)
