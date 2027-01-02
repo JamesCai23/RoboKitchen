@@ -1,0 +1,130 @@
+{
+  "id": "04C3",
+  "lots": {
+    "pork_mince": {
+      "unit": "g",
+      "issued": 100.0,
+      "asset": "task/model.py#pork_mince",
+      "resolution": "Assigned mass",
+      "body_masses_g": [
+        100.0
+      ],
+      "total_g": 100.0
+    },
+    "aubergine": {
+      "unit": "count",
+      "issued": 3.0,
+      "asset": "task/model.py#aubergine",
+      "resolution": "Individual estimates using baseline edible density and resized Japanese forms, includes 5 g per cap",
+      "body_masses_g": [
+        84,
+        90,
+        80
+      ],
+      "total_g": 254
+    },
+    "shiso": {
+      "unit": "leaf",
+      "issued": 4.0,
+      "asset": "task/model.py#shiso",
+      "resolution": "Four estimated leaf masses including petioles",
+      "body_masses_g": [
+        0.86,
+        1.03,
+        0.91,
+        0.98
+      ],
+      "total_g": 3.7800000000000002
+    },
+    "long_onion": {
+      "unit": "stalk",
+      "issued": 0.5,
+      "asset": "task/model.py#long_onion",
+      "resolution": "Single allocated white half, estimated 190 mm",
+      "body_masses_g": [
+        36
+      ],
+      "total_g": 36
+    },
+    "potato_starch": {
+      "unit": "g",
+      "issued": 6.0,
+      "asset": "task/model.py#potato_starch",
+      "resolution": "Assigned mass",
+      "body_masses_g": [
+        6.0
+      ],
+      "total_g": 6.0
+    },
+    "vegetable_oil": {
+      "unit": "tbsp",
+      "issued": 1.5,
+      "asset": "task/model.py#vegetable_oil",
+      "resolution": "15 mL tbsp or 5 mL tsp, estimated bulk density 0.920 g/mL",
+      "body_masses_g": [
+        20.7
+      ],
+      "total_g": 20.7
+    },
+    "sake": {
+      "unit": "tbsp",
+      "issued": 2.0,
+      "asset": "task/model.py#sake",
+      "resolution": "15 mL tbsp or 5 mL tsp, estimated bulk density 0.990 g/mL",
+      "body_masses_g": [
+        29.7
+      ],
+      "total_g": 29.7
+    },
+    "sugar": {
+      "unit": "tbsp",
+      "issued": 1.0,
+      "asset": "task/model.py#sugar",
+      "resolution": "15 mL tbsp or 5 mL tsp, estimated bulk density 0.600 g/mL",
+      "body_masses_g": [
+        9
+      ],
+      "total_g": 9
+    },
+    "soy_sauce": {
+      "unit": "tbsp",
+      "issued": 2.0,
+      "asset": "task/model.py#soy_sauce",
+      "resolution": "15 mL tbsp or 5 mL tsp, estimated bulk density 1.180 g/mL",
+      "body_masses_g": [
+        35.4
+      ],
+      "total_g": 35.4
+    },
+    "grated_ginger": {
+      "unit": "tsp",
+      "issued": 0.5,
+      "asset": "task/model.py#grated_ginger",
+      "resolution": "15 mL tbsp or 5 mL tsp, estimated bulk density 1.000 g/mL",
+      "body_masses_g": [
+        2.5
+      ],
+      "total_g": 2.5
+    },
+    "salt": {
+      "unit": "g",
+      "issued": 0.6,
+      "asset": "task/model.py#salt",
+      "resolution": "Assigned mass",
+      "body_masses_g": [
+        0.6
+      ],
+      "total_g": 0.6
+    },
+    "black_pepper": {
+      "unit": "g",
+      "issued": 0.2,
+      "asset": "task/model.py#black_pepper",
+      "resolution": "Assigned mass",
+      "body_masses_g": [
+        0.2
+      ],
+      "total_g": 0.2
+    }
+  }
+}

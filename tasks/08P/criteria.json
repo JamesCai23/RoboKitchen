@@ -1,0 +1,303 @@
+{
+  "id": "08P",
+  "revision": "salad107",
+  "timing": {
+    "control_hz": 20,
+    "release_s": 1.0,
+    "rgb_min_hz": 10,
+    "thermal_min_hz": 10,
+    "stereo_pcm16_hz": 48000
+  },
+  "checkpoints": [
+    {
+      "id": "reset",
+      "limits": {
+        "cucumbers": [
+          2.0,
+          2.0
+        ],
+        "tomatoes": [
+          12.0,
+          12.0
+        ],
+        "soil_g": [
+          0.5,
+          null
+        ]
+      }
+    },
+    {
+      "id": "stage_prewash",
+      "limits": {
+        "dirty_rinse_ml": [
+          250.0,
+          null
+        ]
+      },
+      "hold_s": 0.1
+    },
+    {
+      "id": "stage_swap",
+      "limits": {
+        "clean_basket_stock_g": [
+          150.0,
+          null
+        ]
+      },
+      "hold_s": 0.1
+    },
+    {
+      "id": "stage_rinse",
+      "limits": {
+        "clean_rinse_ml": [
+          200.0,
+          null
+        ],
+        "soil_g": [
+          null,
+          0.01
+        ],
+        "drain_ml": [
+          50.0,
+          null
+        ]
+      },
+      "hold_s": 0.1
+    },
+    {
+      "id": "stage_cut",
+      "limits": {
+        "joined_cuts": [
+          0.0,
+          0.0
+        ],
+        "halved_tomatoes": [
+          12.0,
+          12.0
+        ],
+        "knife_N": [
+          0.1,
+          null
+        ]
+      },
+      "hold_s": 0.1
+    },
+    {
+      "id": "released",
+      "limits": {
+        "joined_cuts": [
+          0.0,
+          0.0
+        ],
+        "soil_g": [
+          null,
+          0.01
+        ],
+        "trapped_count": [
+          0.0,
+          0.0
+        ],
+        "lid_a_gap_mm": [
+          null,
+          1.0
+        ],
+        "lid_a_clips": [
+          2.0,
+          null
+        ],
+        "box_a_pool_ml": [
+          null,
+          1.0
+        ],
+        "lid_b_gap_mm": [
+          null,
+          1.0
+        ],
+        "lid_b_clips": [
+          2.0,
+          null
+        ],
+        "box_b_pool_ml": [
+          null,
+          1.0
+        ]
+      },
+      "hold_s": 1.0
+    }
+  ],
+  "measurements": {
+    "initial": {
+      "cucumbers": [
+        2.0,
+        2.0
+      ],
+      "tomatoes": [
+        12.0,
+        12.0
+      ],
+      "soil_g": [
+        0.5,
+        null
+      ]
+    },
+    "ordered": [
+      {
+        "stage": "prewash",
+        "limits": {
+          "dirty_rinse_ml": [
+            250.0,
+            null
+          ]
+        },
+        "hold_s": 0.1
+      },
+      {
+        "stage": "swap",
+        "limits": {
+          "clean_basket_stock_g": [
+            150.0,
+            null
+          ]
+        },
+        "hold_s": 0.1
+      },
+      {
+        "stage": "rinse",
+        "limits": {
+          "clean_rinse_ml": [
+            200.0,
+            null
+          ],
+          "soil_g": [
+            null,
+            0.01
+          ],
+          "drain_ml": [
+            50.0,
+            null
+          ]
+        },
+        "hold_s": 0.1
+      },
+      {
+        "stage": "cut",
+        "limits": {
+          "joined_cuts": [
+            0.0,
+            0.0
+          ],
+          "halved_tomatoes": [
+            12.0,
+            12.0
+          ],
+          "knife_N": [
+            0.1,
+            null
+          ]
+        },
+        "hold_s": 0.1
+      }
+    ],
+    "final": {
+      "joined_cuts": [
+        0.0,
+        0.0
+      ],
+      "soil_g": [
+        null,
+        0.01
+      ],
+      "trapped_count": [
+        0.0,
+        0.0
+      ],
+      "lid_a_gap_mm": [
+        null,
+        1.0
+      ],
+      "lid_a_clips": [
+        2.0,
+        null
+      ],
+      "box_a_pool_ml": [
+        null,
+        1.0
+      ],
+      "lid_b_gap_mm": [
+        null,
+        1.0
+      ],
+      "lid_b_clips": [
+        2.0,
+        null
+      ],
+      "box_b_pool_ml": [
+        null,
+        1.0
+      ]
+    },
+    "always": {
+      "dirty_basket_in_clean_s": [
+        0.0,
+        0.0
+      ],
+      "unwashed_cuts": [
+        0.0,
+        0.0
+      ],
+      "dirty_tool_cuts": [
+        0.0,
+        0.0
+      ],
+      "balance_error_g": [
+        null,
+        2.0
+      ]
+    },
+    "groups": [
+      {
+        "kind": "round",
+        "origins": [
+          "cucumber1",
+          "cucumber2"
+        ],
+        "zone": "box_a",
+        "min": 8,
+        "max": null,
+        "start": "-"
+      },
+      {
+        "kind": "tomato_half",
+        "origins": [
+          "tomatoes"
+        ],
+        "zone": "box_a",
+        "min": 12,
+        "max": 12,
+        "start": "-"
+      },
+      {
+        "kind": "round",
+        "origins": [
+          "cucumber1",
+          "cucumber2"
+        ],
+        "zone": "box_b",
+        "min": 8,
+        "max": null,
+        "start": "-"
+      },
+      {
+        "kind": "tomato_half",
+        "origins": [
+          "tomatoes"
+        ],
+        "zone": "box_b",
+        "min": 12,
+        "max": 12,
+        "start": "-"
+      }
+    ],
+    "dwell_s": 1.0
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "id": "03C4",
+  "lots": {
+    "salmon_fillet": {
+      "unit": "count",
+      "issued": 4,
+      "asset": "task/reset.usdc @ /Salmon/fillet_01..04",
+      "resolution": "Each skinless cut weighed from signed surface volume times estimated tissue densities. Counts control. Recheck solver bodies at reset.",
+      "body_masses_g": [
+        143.61135163460344,
+        150.0464959345066,
+        149.55321058934123,
+        167.5933407348719
+      ],
+      "total_g": 610.8043988933232
+    },
+    "lemon_slice": {
+      "unit": "count",
+      "issued": 4,
+      "asset": "task/reset.usdc @ /Salmon/lemon_01..04",
+      "resolution": "Individual issued model weights for four wedge cuts at estimated bulk density 970 kg/m\u00b3, preserve rind and debit juice on squeeze.",
+      "body_masses_g": [
+        15.6,
+        14.2,
+        16.8,
+        15.2
+      ],
+      "total_g": 61.8
+    },
+    "steamed_broccoli": {
+      "unit": "count",
+      "issued": 4,
+      "asset": "task/reset.usdc @ /Salmon/broccoli_01..04",
+      "resolution": "One long-stem branching serving per count, prepared. Model weights inferred for edible bunches, no water tare.",
+      "body_masses_g": [
+        41.4,
+        39.6,
+        44.1,
+        42.1
+      ],
+      "total_g": 167.2
+    },
+    "herbs": {
+      "unit": "g",
+      "issued": 5,
+      "asset": "task/reset.usdc @ /Salmon/herbs_01..04",
+      "resolution": "Five net grams of fronds and stems weighed out in four unequal sprigs by construction.",
+      "body_masses_g": [
+        1.31,
+        1.15,
+        1.2,
+        1.34
+      ],
+      "total_g": 5.0
+    },
+    "olive_oil": {
+      "unit": "tbsp",
+      "issued": 1,
+      "asset": "task/reset.usdc @ /Salmon/oil_bowl/olive_oil",
+      "resolution": "Inferred metric tablespoon fill 15.0 ml \u00d7 0.910 g/ml excluding vessel. Track brush carry, remains and runoff separately.",
+      "body_masses_g": [
+        13.65
+      ],
+      "total_g": 13.65
+    },
+    "salt": {
+      "unit": "g",
+      "issued": 1,
+      "asset": "task/reset.usdc @ /Salmon/seasoning_bowl/salt",
+      "resolution": "Assigned 1 g dry coarse salt lot, measured apart from pepper. Reserve and misses retained.",
+      "body_masses_g": [
+        1.0
+      ],
+      "total_g": 1.0
+    },
+    "black_pepper": {
+      "unit": "g",
+      "issued": 0.3,
+      "asset": "task/reset.usdc @ /Salmon/seasoning_bowl/black_pepper",
+      "resolution": "Assigned 0.3 g dry pepper lot, separate grain field.",
+      "body_masses_g": [
+        0.3
+      ],
+      "total_g": 0.3
+    }
+  }
+}

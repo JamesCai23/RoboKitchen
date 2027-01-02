@@ -17,6 +17,7 @@ FORMATS = {
     ".jpg",
     ".jpeg",
     ".npz",
+    ".xml",
     ".yaml",
     ".json",
     ".mdl",

@@ -1,0 +1,86 @@
+{
+  "id": "07C4",
+  "lots": {
+    "couscous": {
+      "unit": "g",
+      "issued": 100.0,
+      "asset": "task/food.py",
+      "resolution": "792 independent parcels with dry masses proportional to contact volume",
+      "body_masses_g": [
+        100
+      ],
+      "total_g": 100
+    },
+    "vegetable_stock": {
+      "unit": "ml",
+      "issued": 200.0,
+      "asset": "task/stock.py",
+      "resolution": "200 mL at 1.000 g/mL in graduated jug",
+      "body_masses_g": [
+        200
+      ],
+      "total_g": 200
+    },
+    "spring_onion": {
+      "unit": "count",
+      "issued": 2.0,
+      "asset": "task/food.py",
+      "resolution": "two stalks divided into conforming bonded internodes",
+      "body_masses_g": [
+        18,
+        21
+      ],
+      "total_g": 39
+    },
+    "red_pepper": {
+      "unit": "count",
+      "issued": 1.0,
+      "asset": "task/food.py",
+      "resolution": "one hollow lobed pepper with bonded wall strips",
+      "body_masses_g": [
+        142
+      ],
+      "total_g": 142
+    },
+    "cucumber": {
+      "unit": "count",
+      "issued": 0.5,
+      "asset": "task/food.py",
+      "resolution": "one allocated half, bonded sections through skin and seeded flesh",
+      "body_masses_g": [
+        143
+      ],
+      "total_g": 143
+    },
+    "feta": {
+      "unit": "g",
+      "issued": 50.0,
+      "asset": "task/food.py",
+      "resolution": "one 50 g block partitioned by Voronoi cell volume",
+      "body_masses_g": [
+        50
+      ],
+      "total_g": 50
+    },
+    "pine_nuts": {
+      "unit": "tbsp",
+      "issued": 2.0,
+      "asset": "task/food.py",
+      "resolution": "two separate 15 mL bulk measures (51 and 52 kernels) at an estimated packed density of 0.60 g/mL",
+      "body_masses_g": [
+        18
+      ],
+      "total_g": 18
+    },
+    "pesto": {
+      "unit": "tbsp",
+      "issued": 2.0,
+      "asset": "task/stock.py",
+      "resolution": "two 15 mL spoon measures at 1.03 g/mL, held together in one dose cup",
+      "body_masses_g": [
+        30.9
+      ],
+      "total_g": 30.9
+    }
+  }
+}

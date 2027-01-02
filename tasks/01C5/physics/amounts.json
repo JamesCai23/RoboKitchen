@@ -1,0 +1,168 @@
+{
+  "id": "01C5",
+  "lots": {
+    "canned_chickpeas": {
+      "unit": "g",
+      "issued": 400.0,
+      "asset": "task/mill.py#canned_chickpeas",
+      "resolution": "net edible lot weighed in solver",
+      "body_masses_g": [
+        400.0
+      ],
+      "total_g": 400.0
+    },
+    "red_onion": {
+      "unit": "count",
+      "issued": 1.0,
+      "asset": "task/mill.py#red_onion",
+      "resolution": "one mass per model in increasing ID order, inferred from volume and density",
+      "body_masses_g": [
+        85.0
+      ],
+      "total_g": 85.0
+    },
+    "parsley": {
+      "unit": "g",
+      "issued": 8.0,
+      "asset": "task/mill.py#parsley",
+      "resolution": "net edible lot weighed in solver",
+      "body_masses_g": [
+        8.0
+      ],
+      "total_g": 8.0
+    },
+    "plain_flour": {
+      "unit": "tbsp",
+      "issued": 2.0,
+      "asset": "task/mill.py#plain_flour",
+      "resolution": "30.0 mL level dose at estimated density 0.5333 g/mL",
+      "body_masses_g": [
+        16.0
+      ],
+      "total_g": 16.0
+    },
+    "pitta": {
+      "unit": "count",
+      "issued": 4.0,
+      "asset": "task/mill.py#pitta",
+      "resolution": "one mass per model in increasing ID order, inferred from volume and density",
+      "body_masses_g": [
+        58.0,
+        60.0,
+        61.0,
+        59.0
+      ],
+      "total_g": 238.0
+    },
+    "salad": {
+      "unit": "g",
+      "issued": 100.0,
+      "asset": "task/mill.py#salad",
+      "resolution": "net edible lot weighed in solver",
+      "body_masses_g": [
+        100.0
+      ],
+      "total_g": 100.0
+    },
+    "cucumber": {
+      "unit": "g",
+      "issued": 80.0,
+      "asset": "task/mill.py#cucumber",
+      "resolution": "net edible lot weighed in solver",
+      "body_masses_g": [
+        80.0
+      ],
+      "total_g": 80.0
+    },
+    "green_olives": {
+      "unit": "g",
+      "issued": 40.0,
+      "asset": "task/mill.py#green_olives",
+      "resolution": "net edible lot weighed in solver",
+      "body_masses_g": [
+        40.0
+      ],
+      "total_g": 40.0
+    },
+    "hummus": {
+      "unit": "g",
+      "issued": 80.0,
+      "asset": "task/mill.py#hummus",
+      "resolution": "net edible lot weighed in solver",
+      "body_masses_g": [
+        80.0
+      ],
+      "total_g": 80.0
+    },
+    "cumin": {
+      "unit": "tsp",
+      "issued": 1.0,
+      "asset": "task/mill.py#cumin",
+      "resolution": "5.0 mL level dose at estimated density 0.4200 g/mL",
+      "body_masses_g": [
+        2.1
+      ],
+      "total_g": 2.1
+    },
+    "coriander": {
+      "unit": "tsp",
+      "issued": 1.0,
+      "asset": "task/mill.py#coriander",
+      "resolution": "5.0 mL level dose at estimated density 0.3700 g/mL",
+      "body_masses_g": [
+        1.85
+      ],
+      "total_g": 1.85
+    },
+    "harissa": {
+      "unit": "tsp",
+      "issued": 0.5,
+      "asset": "task/mill.py#harissa",
+      "resolution": "2.5 mL level dose at estimated density 1.0800 g/mL",
+      "body_masses_g": [
+        2.7
+      ],
+      "total_g": 2.7
+    },
+    "sunflower_oil": {
+      "unit": "tbsp",
+      "issued": 2.0,
+      "asset": "task/mill.py#sunflower_oil",
+      "resolution": "30.0 mL level dose at estimated density 0.9200 g/mL",
+      "body_masses_g": [
+        27.6
+      ],
+      "total_g": 27.6
+    },
+    "tomato_salsa": {
+      "unit": "g",
+      "issued": 200.0,
+      "asset": "task/mill.py#tomato_salsa",
+      "resolution": "net edible lot weighed in solver",
+      "body_masses_g": [
+        200.0
+      ],
+      "total_g": 200.0
+    },
+    "salt": {
+      "unit": "g",
+      "issued": 0.4,
+      "asset": "task/mill.py#salt",
+      "resolution": "net edible lot weighed in solver",
+      "body_masses_g": [
+        0.4
+      ],
+      "total_g": 0.4
+    },
+    "garlic_clove": {
+      "unit": "count",
+      "issued": 1.0,
+      "asset": "task/mill.py#garlic_clove",
+      "resolution": "one mass per model in increasing ID order, inferred from volume and density",
+      "body_masses_g": [
+        5.2
+      ],
+      "total_g": 5.2
+    }
+  }
+}

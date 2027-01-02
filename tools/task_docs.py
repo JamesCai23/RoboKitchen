@@ -26,7 +26,9 @@ def pages():
         rows.append(f"| [{key}]({key}/) | {cfg['kitchen']} | [{name}]({key}/) | {group} |")
         page = prompt(key) + (
             "\n---\n\n[All tasks](../) · [Instructions](instructions.json) · "
-            f"[Configuration](config.json) · [OpenUSD reset]({BASE}/{cfg['reset']})\n"
+            f"[Configuration](config.json) · [OpenUSD reset]({BASE}/{cfg['reset']}) · "
+            f"[Station]({BASE}/{cfg['station']}) · [Behavior](behavior.py) · "
+            "[Physics](physics/) · [Criteria](criteria.json) · [Run](../../docs/runtime.md)\n"
         )
         yield ROOT / "tasks" / key / "README.md", page
     yield ROOT / "tasks/README.md", "\n".join(rows) + "\n"

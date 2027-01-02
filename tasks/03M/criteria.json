@@ -1,0 +1,248 @@
+{
+  "id": "03M",
+  "revision": "rinse115",
+  "timing": {
+    "control_hz": 20,
+    "release_s": 1.0,
+    "rgb_min_hz": 10,
+    "thermal_min_hz": 10,
+    "stereo_pcm16_hz": 48000
+  },
+  "checkpoints": [
+    {
+      "id": "reset",
+      "limits": {
+        "filter_scraps_g": [
+          1.0,
+          null
+        ],
+        "arm_clearance_mm": [
+          null,
+          0.0
+        ],
+        "nested_depth_mm": [
+          10.0,
+          null
+        ]
+      }
+    },
+    {
+      "id": "stage_withdraw",
+      "limits": {
+        "rack_extension_mm": [
+          150.0,
+          null
+        ]
+      },
+      "hold_s": 0.1
+    },
+    {
+      "id": "stage_clean",
+      "limits": {
+        "filter_lift_mm": [
+          20.0,
+          null
+        ],
+        "filter_rinse_ml": [
+          80.0,
+          null
+        ],
+        "waste_g": [
+          0.9,
+          null
+        ]
+      },
+      "hold_s": 0.1
+    },
+    {
+      "id": "stage_reseat",
+      "limits": {
+        "lock_depth_mm": [
+          3.0,
+          null
+        ],
+        "nested_depth_mm": [
+          null,
+          1.0
+        ],
+        "arm_clearance_mm": [
+          5.0,
+          null
+        ]
+      },
+      "hold_s": 0.1
+    },
+    {
+      "id": "stage_test",
+      "limits": {
+        "arm_travel_deg": [
+          330.0,
+          null
+        ],
+        "door_deg": [
+          null,
+          2.0
+        ]
+      },
+      "hold_s": 0.1
+    },
+    {
+      "id": "released",
+      "limits": {
+        "filter_scraps_g": [
+          null,
+          0.05
+        ],
+        "lock_depth_mm": [
+          3.0,
+          null
+        ],
+        "nested_depth_mm": [
+          null,
+          1.0
+        ],
+        "arm_clearance_mm": [
+          5.0,
+          null
+        ],
+        "min_exposure_pct": [
+          65.0,
+          null
+        ],
+        "door_deg": [
+          null,
+          2.0
+        ],
+        "latch_depth_mm": [
+          2.0,
+          null
+        ],
+        "spray_ml_s": [
+          30.0,
+          null
+        ]
+      },
+      "hold_s": 1.0
+    }
+  ],
+  "measurements": {
+    "initial": {
+      "filter_scraps_g": [
+        1.0,
+        null
+      ],
+      "arm_clearance_mm": [
+        null,
+        0.0
+      ],
+      "nested_depth_mm": [
+        10.0,
+        null
+      ]
+    },
+    "ordered": [
+      {
+        "stage": "withdraw",
+        "limits": {
+          "rack_extension_mm": [
+            150.0,
+            null
+          ]
+        },
+        "hold_s": 0.1
+      },
+      {
+        "stage": "clean",
+        "limits": {
+          "filter_lift_mm": [
+            20.0,
+            null
+          ],
+          "filter_rinse_ml": [
+            80.0,
+            null
+          ],
+          "waste_g": [
+            0.9,
+            null
+          ]
+        },
+        "hold_s": 0.1
+      },
+      {
+        "stage": "reseat",
+        "limits": {
+          "lock_depth_mm": [
+            3.0,
+            null
+          ],
+          "nested_depth_mm": [
+            null,
+            1.0
+          ],
+          "arm_clearance_mm": [
+            5.0,
+            null
+          ]
+        },
+        "hold_s": 0.1
+      },
+      {
+        "stage": "test",
+        "limits": {
+          "arm_travel_deg": [
+            330.0,
+            null
+          ],
+          "door_deg": [
+            null,
+            2.0
+          ]
+        },
+        "hold_s": 0.1
+      }
+    ],
+    "final": {
+      "filter_scraps_g": [
+        null,
+        0.05
+      ],
+      "lock_depth_mm": [
+        3.0,
+        null
+      ],
+      "nested_depth_mm": [
+        null,
+        1.0
+      ],
+      "arm_clearance_mm": [
+        5.0,
+        null
+      ],
+      "min_exposure_pct": [
+        65.0,
+        null
+      ],
+      "door_deg": [
+        null,
+        2.0
+      ],
+      "latch_depth_mm": [
+        2.0,
+        null
+      ],
+      "spray_ml_s": [
+        30.0,
+        null
+      ]
+    },
+    "always": {
+      "unlatched_flow_ml": [
+        null,
+        1.0
+      ]
+    },
+    "groups": [],
+    "dwell_s": 1.0
+  }
+}

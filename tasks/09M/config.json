@@ -18,8 +18,21 @@
   "public_procedure": "Seat both rails while the oven is cold. Check the door clearance. Preheat to 175–185 °C for the air and 160–185 °C for the rack. Use grips to load the trays on separate levels. Close the door, allow both readings to return to range, then turn the heat off. Leave at least 30 mm between the two trays.",
   "release_s": 1.0,
   "reset": "scenes/en26/09M/scene.usda",
-  "build": "en26-638",
+  "build": "en26-unified-1",
   "timing_scope": "full",
   "revision": "warm102",
-  "protocol": "en26-dual-1"
+  "protocol": "en26-dual-2",
+  "station": "scenes/en26/09M/station.json",
+  "physics": {
+    "integration": "physx",
+    "attach": false,
+    "clock_subdivision": "fixed",
+    "ticks_per_second": 20,
+    "render_bounces": [
+      3,
+      6
+    ],
+    "use_fabric": true,
+    "warmup_frames": 0
+  }
 }

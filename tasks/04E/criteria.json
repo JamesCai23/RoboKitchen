@@ -1,0 +1,237 @@
+{
+  "id": "04E",
+  "revision": "peppers103",
+  "timing": {
+    "control_hz": 20,
+    "release_s": 1.0,
+    "rgb_min_hz": 10,
+    "thermal_min_hz": 10,
+    "stereo_pcm16_hz": 48000
+  },
+  "checkpoints": [
+    {
+      "id": "reset",
+      "limits": {
+        "whole_count": [
+          2.0,
+          2.0
+        ],
+        "attached_cores": [
+          2.0,
+          2.0
+        ],
+        "seed_count": [
+          12.0,
+          null
+        ]
+      }
+    },
+    {
+      "id": "stage_open",
+      "limits": {
+        "opened_lobes": [
+          2.0,
+          null
+        ],
+        "knife_N": [
+          0.1,
+          null
+        ]
+      },
+      "hold_s": 0.1
+    },
+    {
+      "id": "stage_clean",
+      "limits": {
+        "attached_cores": [
+          0.0,
+          0.0
+        ],
+        "attached_ribs_g": [
+          null,
+          0.1
+        ]
+      },
+      "hold_s": 0.1
+    },
+    {
+      "id": "stage_slice",
+      "limits": {
+        "joined_cuts": [
+          0.0,
+          0.0
+        ],
+        "strip_count": [
+          16.0,
+          null
+        ]
+      },
+      "hold_s": 0.1
+    },
+    {
+      "id": "released",
+      "limits": {
+        "joined_cuts": [
+          0.0,
+          0.0
+        ],
+        "food_seeds": [
+          0.0,
+          0.0
+        ],
+        "core_on_food_g": [
+          null,
+          0.1
+        ],
+        "min_curvature_deg": [
+          10.0,
+          null
+        ],
+        "max_wall_mm": [
+          null,
+          10.0
+        ],
+        "scrap_capture_pct": [
+          98.0,
+          null
+        ]
+      },
+      "hold_s": 1.0
+    }
+  ],
+  "measurements": {
+    "initial": {
+      "whole_count": [
+        2.0,
+        2.0
+      ],
+      "attached_cores": [
+        2.0,
+        2.0
+      ],
+      "seed_count": [
+        12.0,
+        null
+      ]
+    },
+    "ordered": [
+      {
+        "stage": "open",
+        "limits": {
+          "opened_lobes": [
+            2.0,
+            null
+          ],
+          "knife_N": [
+            0.1,
+            null
+          ]
+        },
+        "hold_s": 0.1
+      },
+      {
+        "stage": "clean",
+        "limits": {
+          "attached_cores": [
+            0.0,
+            0.0
+          ],
+          "attached_ribs_g": [
+            null,
+            0.1
+          ]
+        },
+        "hold_s": 0.1
+      },
+      {
+        "stage": "slice",
+        "limits": {
+          "joined_cuts": [
+            0.0,
+            0.0
+          ],
+          "strip_count": [
+            16.0,
+            null
+          ]
+        },
+        "hold_s": 0.1
+      }
+    ],
+    "final": {
+      "joined_cuts": [
+        0.0,
+        0.0
+      ],
+      "food_seeds": [
+        0.0,
+        0.0
+      ],
+      "core_on_food_g": [
+        null,
+        0.1
+      ],
+      "min_curvature_deg": [
+        10.0,
+        null
+      ],
+      "max_wall_mm": [
+        null,
+        10.0
+      ],
+      "scrap_capture_pct": [
+        98.0,
+        null
+      ]
+    },
+    "always": {
+      "balance_error_g": [
+        null,
+        2.0
+      ]
+    },
+    "groups": [
+      {
+        "kind": "red_strip",
+        "origins": [
+          "red"
+        ],
+        "zone": "plate_a_red",
+        "min": 1,
+        "max": null,
+        "start": "-"
+      },
+      {
+        "kind": "yellow_strip",
+        "origins": [
+          "yellow"
+        ],
+        "zone": "plate_a_yellow",
+        "min": 1,
+        "max": null,
+        "start": "-"
+      },
+      {
+        "kind": "red_strip",
+        "origins": [
+          "red"
+        ],
+        "zone": "plate_b_red",
+        "min": 1,
+        "max": null,
+        "start": "-"
+      },
+      {
+        "kind": "yellow_strip",
+        "origins": [
+          "yellow"
+        ],
+        "zone": "plate_b_yellow",
+        "min": 1,
+        "max": null,
+        "start": "-"
+      }
+    ],
+    "dwell_s": 1.0
+  }
+}

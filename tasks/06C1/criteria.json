@@ -1,0 +1,49 @@
+{
+  "id": "06C1",
+  "revision": "curry105",
+  "timing": {
+    "control_hz": 20,
+    "release_s": 1.0,
+    "rgb_min_hz": 10,
+    "thermal_min_hz": 10,
+    "stereo_pcm16_hz": 48000
+  },
+  "checkpoints": [
+    {
+      "id": "reset",
+      "limits": {
+        "raw_thighs": [
+          3.0,
+          3.0
+        ],
+        "cooked_chicken_g": [
+          0.0,
+          0.0
+        ],
+        "mixed_sauce_ml": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "preparation"
+    },
+    {
+      "id": "transformation"
+    },
+    {
+      "id": "served",
+      "limits": {
+        "servings_plated": [
+          2.0,
+          2.0
+        ],
+        "thighs_used": [
+          3.0,
+          3.0
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "id": "09C4",
+  "revision": "bisque603",
+  "timing": {
+    "control_hz": 20,
+    "release_s": 1.0,
+    "rgb_min_hz": 10,
+    "thermal_min_hz": 10,
+    "stereo_pcm16_hz": 48000
+  },
+  "checkpoints": [
+    {
+      "id": "reset",
+      "limits": {
+        "cooked_fish_mix_g": [
+          0.0,
+          0.0
+        ],
+        "cooked_bacon_g": [
+          0.0,
+          0.0
+        ],
+        "chowder_ml": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "preparation"
+    },
+    {
+      "id": "transformation"
+    },
+    {
+      "id": "served",
+      "limits": {
+        "servings": [
+          4.0,
+          4.0
+        ]
+      }
+    }
+  ]
+}

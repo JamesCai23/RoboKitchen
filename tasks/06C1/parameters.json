@@ -1,0 +1,92 @@
+{
+  "quantities": {
+    "id": "06C1",
+    "policy": "One binding amount per lot. A prototype describes one object or a sample. For counts, weigh the actual pieces and sum them. For gram lots, portion or rebuild the assets to the assigned total. For volume or fractional allocations record the measured dose and mass. Track actual transfers and surplus separately. Bind quantities in work/payload/amounts.json before submission.",
+    "lots": {
+      "onion": {
+        "quantity": 0.5,
+        "unit": "count",
+        "estimated": false,
+        "control": "piece count or allocated fraction"
+      },
+      "chicken_thigh": {
+        "quantity": 3.0,
+        "unit": "count",
+        "estimated": false,
+        "control": "piece count or allocated fraction"
+      },
+      "chopped_tomatoes": {
+        "quantity": 200.0,
+        "unit": "g",
+        "estimated": false,
+        "control": "lot mass"
+      },
+      "greek_yogurt": {
+        "quantity": 50.0,
+        "unit": "g",
+        "estimated": false,
+        "control": "lot mass"
+      },
+      "ground_almond": {
+        "quantity": 25.0,
+        "unit": "g",
+        "estimated": false,
+        "control": "lot mass"
+      },
+      "water": {
+        "quantity": 125.0,
+        "unit": "ml",
+        "estimated": false,
+        "control": "measured dose"
+      },
+      "cooked_basmati_rice": {
+        "quantity": 300.0,
+        "unit": "g",
+        "estimated": true,
+        "control": "lot mass"
+      },
+      "lime_wedge": {
+        "quantity": 2.0,
+        "unit": "count",
+        "estimated": true,
+        "control": "piece count or allocated fraction"
+      },
+      "sunflower_oil": {
+        "quantity": 1.0,
+        "unit": "tbsp",
+        "estimated": false,
+        "control": "measured dose"
+      },
+      "garlic_clove": {
+        "quantity": 1.0,
+        "unit": "count",
+        "estimated": false,
+        "control": "piece count or allocated fraction"
+      },
+      "ginger": {
+        "quantity": 7.5,
+        "unit": "g",
+        "estimated": true,
+        "control": "lot mass"
+      },
+      "tikka_paste": {
+        "quantity": 1.5,
+        "unit": "tbsp",
+        "estimated": false,
+        "control": "measured dose"
+      },
+      "coriander": {
+        "quantity": 5.0,
+        "unit": "g",
+        "estimated": true,
+        "control": "lot mass"
+      },
+      "salt": {
+        "quantity": 0.4,
+        "unit": "g",
+        "estimated": true,
+        "control": "lot mass"
+      }
+    }
+  }
+}

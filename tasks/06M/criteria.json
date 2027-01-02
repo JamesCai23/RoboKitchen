@@ -1,0 +1,204 @@
+{
+  "id": "06M",
+  "revision": "heat104",
+  "timing": {
+    "control_hz": 20,
+    "release_s": 5.0,
+    "rgb_min_hz": 10,
+    "thermal_min_hz": 10,
+    "stereo_pcm16_hz": 48000
+  },
+  "checkpoints": [
+    {
+      "id": "reset",
+      "limits": {
+        "heavy_C": [
+          10.0,
+          40.0
+        ],
+        "light_C": [
+          25.0,
+          75.0
+        ],
+        "heavy_W": [
+          0.0,
+          0.0
+        ],
+        "light_W": [
+          0.0,
+          0.0
+        ],
+        "heavy_ml": [
+          50.0,
+          null
+        ],
+        "light_ml": [
+          50.0,
+          null
+        ]
+      }
+    },
+    {
+      "id": "stage_heat",
+      "limits": {
+        "heavy_W": [
+          20.0,
+          null
+        ]
+      },
+      "hold_s": 0.5
+    },
+    {
+      "id": "stage_energy",
+      "limits": {
+        "heavy_J": [
+          100.0,
+          null
+        ],
+        "light_J": [
+          20.0,
+          null
+        ]
+      },
+      "hold_s": 0.1
+    },
+    {
+      "id": "released",
+      "limits": {
+        "heavy_C": [
+          77.0,
+          83.0
+        ],
+        "light_C": [
+          49.0,
+          55.0
+        ],
+        "heavy_W": [
+          0.0,
+          0.0
+        ],
+        "light_W": [
+          0.0,
+          0.0
+        ],
+        "heavy_gap_mm": [
+          null,
+          2.0
+        ],
+        "light_gap_mm": [
+          null,
+          2.0
+        ],
+        "heavy_offset_mm": [
+          null,
+          20.0
+        ],
+        "light_offset_mm": [
+          null,
+          20.0
+        ]
+      },
+      "hold_s": 5.0
+    }
+  ],
+  "measurements": {
+    "initial": {
+      "heavy_C": [
+        10.0,
+        40.0
+      ],
+      "light_C": [
+        25.0,
+        75.0
+      ],
+      "heavy_W": [
+        0.0,
+        0.0
+      ],
+      "light_W": [
+        0.0,
+        0.0
+      ],
+      "heavy_ml": [
+        50.0,
+        null
+      ],
+      "light_ml": [
+        50.0,
+        null
+      ]
+    },
+    "ordered": [
+      {
+        "stage": "heat",
+        "limits": {
+          "heavy_W": [
+            20.0,
+            null
+          ]
+        },
+        "hold_s": 0.5
+      },
+      {
+        "stage": "energy",
+        "limits": {
+          "heavy_J": [
+            100.0,
+            null
+          ],
+          "light_J": [
+            20.0,
+            null
+          ]
+        },
+        "hold_s": 0.1
+      }
+    ],
+    "final": {
+      "heavy_C": [
+        77.0,
+        83.0
+      ],
+      "light_C": [
+        49.0,
+        55.0
+      ],
+      "heavy_W": [
+        0.0,
+        0.0
+      ],
+      "light_W": [
+        0.0,
+        0.0
+      ],
+      "heavy_gap_mm": [
+        null,
+        2.0
+      ],
+      "light_gap_mm": [
+        null,
+        2.0
+      ],
+      "heavy_offset_mm": [
+        null,
+        20.0
+      ],
+      "light_offset_mm": [
+        null,
+        20.0
+      ]
+    },
+    "always": {
+      "heavy_ml": [
+        45.0,
+        null
+      ],
+      "light_ml": [
+        45.0,
+        null
+      ]
+    },
+    "groups": [],
+    "dwell_s": 5.0
+  }
+}

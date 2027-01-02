@@ -17,8 +17,21 @@
   "public_procedure": "Read the lot codes, tare each empty box and portion on a dedicated mat. Seal and label the samples, return the packs and clean the contact area. Leave at least 25 g in each original pack.",
   "release_s": 1.0,
   "reset": "scenes/en26/04P/scene.usda",
-  "build": "en26-638",
+  "build": "en26-unified-1",
   "timing_scope": "full",
   "revision": "scale105",
-  "protocol": "en26-dual-1"
+  "protocol": "en26-dual-2",
+  "station": "scenes/en26/04P/station.json",
+  "physics": {
+    "integration": "physx",
+    "attach": false,
+    "clock_subdivision": "durations",
+    "ticks_per_second": 20,
+    "render_bounces": [
+      3,
+      6
+    ],
+    "use_fabric": true,
+    "warmup_frames": 0
+  }
 }

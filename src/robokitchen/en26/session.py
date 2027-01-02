@@ -32,6 +32,7 @@ class Preparation:
         """Apply trial pacing in memory, retaining the original development record."""
         contract = read(self.root / self.row["paths"]["contract"])
         timing = contract["timing"]
+        timing["rtf_policy"] = "diagnostic_only"
         timing["rtf"] = list(PROTOCOL["live_rtf"]) if self.mode == "live" else None
         for key in ("peak_lag_ms_lt", "mean_lag_ms_lt"):
             timing.pop(key, None)
@@ -326,8 +327,7 @@ class Session(Episode):
         if self.live and on_time > 1:
             lag = [max(0, r["wall_s"]-r["tick"]/self.hz)*1000 for r in self.rows[1:on_time]]
             result.update(mean_lag_ms=sum(lag)/len(lag), peak_lag_ms=max(lag))
-        if (status not in {"done","timeout"} or result["cause"] == "watchdog"
-                or result["rtf_in_band"] is False):
+        if (status not in {"done","timeout"} or result["cause"] == "watchdog"):
             return result
         trusted = self.rows if on_time == len(self.rows) else self.rows[:on_time]
         verdict = judge(self.prep.row, tuple(trusted))

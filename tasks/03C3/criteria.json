@@ -1,0 +1,45 @@
+{
+  "id": "03C3",
+  "revision": "shak108",
+  "timing": {
+    "control_hz": 20,
+    "release_s": 1.0,
+    "rgb_min_hz": 10,
+    "thermal_min_hz": 10,
+    "stereo_pcm16_hz": 48000
+  },
+  "checkpoints": [
+    {
+      "id": "reset",
+      "limits": {
+        "uncracked_eggs": [
+          4.0,
+          4.0
+        ],
+        "eggs_in_sauce": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "preparation"
+    },
+    {
+      "id": "transformation"
+    },
+    {
+      "id": "served",
+      "limits": {
+        "eggs_in_sauce": [
+          4.0,
+          4.0
+        ],
+        "servings": [
+          2.0,
+          2.0
+        ]
+      }
+    }
+  ]
+}

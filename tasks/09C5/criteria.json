@@ -1,0 +1,45 @@
+{
+  "id": "09C5",
+  "revision": "sweet108",
+  "timing": {
+    "control_hz": 20,
+    "release_s": 1.0,
+    "rgb_min_hz": 10,
+    "thermal_min_hz": 10,
+    "stereo_pcm16_hz": 48000
+  },
+  "checkpoints": [
+    {
+      "id": "reset",
+      "limits": {
+        "whole_sweet_potatoes": [
+          1.0,
+          1.0
+        ],
+        "fried_pieces": [
+          0.0,
+          0.0
+        ],
+        "glazed_pieces": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "preparation"
+    },
+    {
+      "id": "transformation"
+    },
+    {
+      "id": "served",
+      "limits": {
+        "single_fry_pieces_served": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  ]
+}

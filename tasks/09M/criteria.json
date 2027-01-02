@@ -1,0 +1,331 @@
+{
+  "id": "09M",
+  "revision": "warm102",
+  "timing": {
+    "control_hz": 20,
+    "release_s": 1.0,
+    "rgb_min_hz": 10,
+    "thermal_min_hz": 10,
+    "stereo_pcm16_hz": 48000
+  },
+  "checkpoints": [
+    {
+      "id": "reset",
+      "limits": {
+        "rack_C": [
+          10.0,
+          35.0
+        ],
+        "air_C": [
+          10.0,
+          35.0
+        ],
+        "left_rail_mm": [
+          null,
+          5.0
+        ],
+        "trays_inside": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "stage_seat",
+      "limits": {
+        "rack_C": [
+          null,
+          40.0
+        ],
+        "left_rail_mm": [
+          20.0,
+          null
+        ],
+        "right_rail_mm": [
+          20.0,
+          null
+        ]
+      },
+      "hold_s": 0.1
+    },
+    {
+      "id": "stage_preheat",
+      "limits": {
+        "air_C": [
+          175.0,
+          185.0
+        ],
+        "rack_C": [
+          160.0,
+          185.0
+        ],
+        "trays_inside": [
+          0.0,
+          0.0
+        ],
+        "heater_W": [
+          10.0,
+          null
+        ]
+      },
+      "hold_s": 0.5
+    },
+    {
+      "id": "stage_first",
+      "limits": {
+        "trays_inside": [
+          1.0,
+          1.0
+        ],
+        "grip_N": [
+          1.0,
+          null
+        ]
+      },
+      "hold_s": 0.1
+    },
+    {
+      "id": "stage_second",
+      "limits": {
+        "trays_inside": [
+          2.0,
+          2.0
+        ],
+        "grip_N": [
+          1.0,
+          null
+        ]
+      },
+      "hold_s": 0.1
+    },
+    {
+      "id": "stage_recover",
+      "limits": {
+        "air_C": [
+          175.0,
+          185.0
+        ],
+        "rack_C": [
+          160.0,
+          185.0
+        ],
+        "door_deg": [
+          null,
+          2.0
+        ]
+      },
+      "hold_s": 1.0
+    },
+    {
+      "id": "released",
+      "limits": {
+        "trays_inside": [
+          2.0,
+          2.0
+        ],
+        "door_deg": [
+          null,
+          2.0
+        ],
+        "heater_W": [
+          0.0,
+          0.0
+        ],
+        "tray_spacing_mm": [
+          30.0,
+          null
+        ],
+        "max_tilt_deg": [
+          null,
+          5.0
+        ],
+        "gasket_gap_mm": [
+          null,
+          2.0
+        ],
+        "left_rail_mm": [
+          20.0,
+          null
+        ],
+        "right_rail_mm": [
+          20.0,
+          null
+        ]
+      },
+      "hold_s": 1.0
+    }
+  ],
+  "measurements": {
+    "initial": {
+      "rack_C": [
+        10.0,
+        35.0
+      ],
+      "air_C": [
+        10.0,
+        35.0
+      ],
+      "left_rail_mm": [
+        null,
+        5.0
+      ],
+      "trays_inside": [
+        0.0,
+        0.0
+      ]
+    },
+    "ordered": [
+      {
+        "stage": "seat",
+        "limits": {
+          "rack_C": [
+            null,
+            40.0
+          ],
+          "left_rail_mm": [
+            20.0,
+            null
+          ],
+          "right_rail_mm": [
+            20.0,
+            null
+          ]
+        },
+        "hold_s": 0.1
+      },
+      {
+        "stage": "preheat",
+        "limits": {
+          "air_C": [
+            175.0,
+            185.0
+          ],
+          "rack_C": [
+            160.0,
+            185.0
+          ],
+          "trays_inside": [
+            0.0,
+            0.0
+          ],
+          "heater_W": [
+            10.0,
+            null
+          ]
+        },
+        "hold_s": 0.5
+      },
+      {
+        "stage": "first",
+        "limits": {
+          "trays_inside": [
+            1.0,
+            1.0
+          ],
+          "grip_N": [
+            1.0,
+            null
+          ]
+        },
+        "hold_s": 0.1
+      },
+      {
+        "stage": "second",
+        "limits": {
+          "trays_inside": [
+            2.0,
+            2.0
+          ],
+          "grip_N": [
+            1.0,
+            null
+          ]
+        },
+        "hold_s": 0.1
+      },
+      {
+        "stage": "recover",
+        "limits": {
+          "air_C": [
+            175.0,
+            185.0
+          ],
+          "rack_C": [
+            160.0,
+            185.0
+          ],
+          "door_deg": [
+            null,
+            2.0
+          ]
+        },
+        "hold_s": 1.0
+      }
+    ],
+    "final": {
+      "trays_inside": [
+        2.0,
+        2.0
+      ],
+      "door_deg": [
+        null,
+        2.0
+      ],
+      "heater_W": [
+        0.0,
+        0.0
+      ],
+      "tray_spacing_mm": [
+        30.0,
+        null
+      ],
+      "max_tilt_deg": [
+        null,
+        5.0
+      ],
+      "gasket_gap_mm": [
+        null,
+        2.0
+      ],
+      "left_rail_mm": [
+        20.0,
+        null
+      ],
+      "right_rail_mm": [
+        20.0,
+        null
+      ]
+    },
+    "always": {
+      "unprotected_hot_N": [
+        null,
+        0.01
+      ]
+    },
+    "groups": [
+      {
+        "kind": "tray",
+        "origins": [
+          "tray1",
+          "tray2"
+        ],
+        "zone": "level_a",
+        "min": 1,
+        "max": 1,
+        "start": "-"
+      },
+      {
+        "kind": "tray",
+        "origins": [
+          "tray1",
+          "tray2"
+        ],
+        "zone": "level_b",
+        "min": 1,
+        "max": 1,
+        "start": "-"
+      }
+    ],
+    "dwell_s": 1.0
+  }
+}

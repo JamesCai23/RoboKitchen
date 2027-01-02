@@ -1,0 +1,49 @@
+{
+  "id": "09C2",
+  "revision": "chip104",
+  "timing": {
+    "control_hz": 20,
+    "release_s": 1.0,
+    "rgb_min_hz": 10,
+    "thermal_min_hz": 10,
+    "stereo_pcm16_hz": 48000
+  },
+  "checkpoints": [
+    {
+      "id": "reset",
+      "limits": {
+        "mixed_dough_g": [
+          0.0,
+          0.0
+        ],
+        "formed_cookies": [
+          0.0,
+          0.0
+        ],
+        "baked_cookies": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "preparation"
+    },
+    {
+      "id": "transformation"
+    },
+    {
+      "id": "served",
+      "limits": {
+        "distinct_cookie_ids": [
+          30.0,
+          30.0
+        ],
+        "finished_cookies": [
+          30.0,
+          30.0
+        ]
+      }
+    }
+  ]
+}

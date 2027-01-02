@@ -1,0 +1,72 @@
+{
+ "id": "07C5",
+ "lots": {
+  "floury_potato": {
+   "unit": "g",
+   "issued": 1500.0,
+   "asset": "payload/task/material.py lots.floury_potato",
+   "resolution": "13 weighed portions scaled by volume at 1080 kg/m3",
+   "body_masses_g": [
+    117,
+    104,
+    128,
+    109,
+    119,
+    95,
+    126,
+    112,
+    131,
+    115,
+    103,
+    122,
+    119
+   ],
+   "total_g": 1500
+  },
+  "vegetable_oil": {
+   "unit": "tbsp",
+   "issued": 4.0,
+   "asset": "payload/task/material.py lots.vegetable_oil",
+   "resolution": "4 x 15 mL at 0.920 g/mL",
+   "body_masses_g": [
+    55.2
+   ],
+   "total_g": 55.2
+  },
+  "rosemary_sprig": {
+   "unit": "count",
+   "issued": 3.0,
+   "asset": "payload/task/material.py lots.rosemary_sprig",
+   "resolution": "assigned lot with estimated unit masses, net of tare",
+   "body_masses_g": [
+    1.2,
+    1.5,
+    1.3
+   ],
+   "total_g": 4.0
+  },
+  "sea_salt": {
+   "unit": "g",
+   "issued": 2.0,
+   "asset": "payload/task/material.py lots.sea_salt",
+   "resolution": "assigned lot with estimated unit masses, net of tare",
+   "body_masses_g": [
+    2.0
+   ],
+   "total_g": 2.0
+  },
+  "garlic_clove": {
+   "unit": "count",
+   "issued": 4.0,
+   "asset": "payload/task/material.py lots.garlic_clove",
+   "resolution": "assigned lot with estimated unit masses, net of tare",
+   "body_masses_g": [
+    4.6,
+    4.1,
+    5.2,
+    4.3
+   ],
+   "total_g": 18.2
+  }
+ }
+}

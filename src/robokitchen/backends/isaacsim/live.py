@@ -18,7 +18,7 @@ from robokitchen.scenes.kitchen.live import LiveKitchen
 cv2.setNumThreads(1)
 from robokitchen.data import asset_path
 
-ASSET = asset_path("scenes/kitchen_01/scene.usda")
+
 PRESETS = {
     "room": ([1.49, -3.84, 1.72], [-0.44, -0.54, 0.94]),
     "pantry": ([-0.73, -0.44, 1.39], [-0.96, 0.52, 1.03]),
@@ -38,7 +38,7 @@ dt = 1 / 60
 class Kitchen:
     tote_profile = "webbing"
     with_robot = False
-    asset = ASSET
+    asset = None
 
     def __init__(self, app, *, adaptive_tote=False):
         self.adaptive_tote = adaptive_tote
@@ -106,6 +106,8 @@ class Kitchen:
         self.generation += 1
         self.keys.clear()
         self.paused = False
+        if self.asset is None:
+            self.asset = asset_path("scenes/kitchen_01/scene.usda")
         if not self.ctx.open_stage(str(self.asset)):
             raise RuntimeError("Cannot open kitchen")
         stage = self.ctx.get_stage()

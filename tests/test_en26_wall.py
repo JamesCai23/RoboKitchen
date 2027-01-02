@@ -147,7 +147,8 @@ def test_late_sample_is_not_a_witness(fake,mode):
     if mode=="paused":
         assert seen==list(range(20)) and result["decision"]["reward"]==0
     else:
-        assert result['rtf_in_band'] is False and not seen and result['decision'] is None
+        assert result['rtf_in_band'] is False
+        assert seen == list(range(20)) and result['decision']['reward'] == 0
 
 
 def test_camera_time_is_charged_when_physics_paused(fake):

@@ -1,0 +1,325 @@
+{
+  "id": "04P",
+  "revision": "scale105",
+  "timing": {
+    "control_hz": 20,
+    "release_s": 1.0,
+    "rgb_min_hz": 10,
+    "thermal_min_hz": 10,
+    "stereo_pcm16_hz": 48000
+  },
+  "checkpoints": [
+    {
+      "id": "reset",
+      "limits": {
+        "pack_count": [
+          2.0,
+          2.0
+        ],
+        "pack_a_g": [
+          120.0,
+          null
+        ],
+        "pack_b_g": [
+          120.0,
+          null
+        ]
+      }
+    },
+    {
+      "id": "stage_tare",
+      "limits": {
+        "tare_a_g": [
+          10.0,
+          null
+        ],
+        "tare_b_g": [
+          10.0,
+          null
+        ]
+      },
+      "hold_s": 0.1
+    },
+    {
+      "id": "stage_portion",
+      "limits": {
+        "mat_load_N": [
+          0.5,
+          null
+        ],
+        "net_a_g": [
+          75.0,
+          85.0
+        ],
+        "net_b_g": [
+          75.0,
+          85.0
+        ]
+      },
+      "hold_s": 0.1
+    },
+    {
+      "id": "stage_seal",
+      "limits": {
+        "sample_seam_a_mm": [
+          null,
+          1.0
+        ],
+        "pack_seam_a_mm": [
+          null,
+          1.0
+        ],
+        "sample_seam_b_mm": [
+          null,
+          1.0
+        ],
+        "pack_seam_b_mm": [
+          null,
+          1.0
+        ]
+      },
+      "hold_s": 0.1
+    },
+    {
+      "id": "stage_clean",
+      "limits": {
+        "wipe_N": [
+          0.05,
+          null
+        ]
+      },
+      "hold_s": 0.1
+    },
+    {
+      "id": "released",
+      "limits": {
+        "soil_g": [
+          null,
+          0.02
+        ],
+        "net_a_g": [
+          75.0,
+          85.0
+        ],
+        "sample_seam_a_mm": [
+          null,
+          1.0
+        ],
+        "pack_seam_a_mm": [
+          null,
+          1.0
+        ],
+        "label_error_a_mm": [
+          null,
+          4.0
+        ],
+        "shelf_offset_a_mm": [
+          null,
+          15.0
+        ],
+        "remainder_a_g": [
+          25.0,
+          null
+        ],
+        "net_b_g": [
+          75.0,
+          85.0
+        ],
+        "sample_seam_b_mm": [
+          null,
+          1.0
+        ],
+        "pack_seam_b_mm": [
+          null,
+          1.0
+        ],
+        "label_error_b_mm": [
+          null,
+          4.0
+        ],
+        "shelf_offset_b_mm": [
+          null,
+          15.0
+        ],
+        "remainder_b_g": [
+          25.0,
+          null
+        ]
+      },
+      "hold_s": 1.0
+    }
+  ],
+  "measurements": {
+    "initial": {
+      "pack_count": [
+        2.0,
+        2.0
+      ],
+      "pack_a_g": [
+        120.0,
+        null
+      ],
+      "pack_b_g": [
+        120.0,
+        null
+      ]
+    },
+    "ordered": [
+      {
+        "stage": "tare",
+        "limits": {
+          "tare_a_g": [
+            10.0,
+            null
+          ],
+          "tare_b_g": [
+            10.0,
+            null
+          ]
+        },
+        "hold_s": 0.1
+      },
+      {
+        "stage": "portion",
+        "limits": {
+          "mat_load_N": [
+            0.5,
+            null
+          ],
+          "net_a_g": [
+            75.0,
+            85.0
+          ],
+          "net_b_g": [
+            75.0,
+            85.0
+          ]
+        },
+        "hold_s": 0.1
+      },
+      {
+        "stage": "seal",
+        "limits": {
+          "sample_seam_a_mm": [
+            null,
+            1.0
+          ],
+          "pack_seam_a_mm": [
+            null,
+            1.0
+          ],
+          "sample_seam_b_mm": [
+            null,
+            1.0
+          ],
+          "pack_seam_b_mm": [
+            null,
+            1.0
+          ]
+        },
+        "hold_s": 0.1
+      },
+      {
+        "stage": "clean",
+        "limits": {
+          "wipe_N": [
+            0.05,
+            null
+          ]
+        },
+        "hold_s": 0.1
+      }
+    ],
+    "final": {
+      "soil_g": [
+        null,
+        0.02
+      ],
+      "net_a_g": [
+        75.0,
+        85.0
+      ],
+      "sample_seam_a_mm": [
+        null,
+        1.0
+      ],
+      "pack_seam_a_mm": [
+        null,
+        1.0
+      ],
+      "label_error_a_mm": [
+        null,
+        4.0
+      ],
+      "shelf_offset_a_mm": [
+        null,
+        15.0
+      ],
+      "remainder_a_g": [
+        25.0,
+        null
+      ],
+      "net_b_g": [
+        75.0,
+        85.0
+      ],
+      "sample_seam_b_mm": [
+        null,
+        1.0
+      ],
+      "pack_seam_b_mm": [
+        null,
+        1.0
+      ],
+      "label_error_b_mm": [
+        null,
+        4.0
+      ],
+      "shelf_offset_b_mm": [
+        null,
+        15.0
+      ],
+      "remainder_b_g": [
+        25.0,
+        null
+      ]
+    },
+    "always": {
+      "cross_lot_g": [
+        null,
+        0.05
+      ],
+      "balance_error_g": [
+        null,
+        2.0
+      ],
+      "scale_error_g": [
+        null,
+        1.0
+      ]
+    },
+    "groups": [
+      {
+        "kind": "poultry",
+        "origins": [
+          "pack_a"
+        ],
+        "zone": "sample_a",
+        "min": 1,
+        "max": null,
+        "start": "-"
+      },
+      {
+        "kind": "poultry",
+        "origins": [
+          "pack_b"
+        ],
+        "zone": "sample_b",
+        "min": 1,
+        "max": null,
+        "start": "-"
+      }
+    ],
+    "dwell_s": 1.0
+  }
+}

@@ -80,6 +80,9 @@ class Episode:
             self.env.drive(row)
             self.steps += 1
         self.env.step(60 // self.hz)
+        recording = getattr(self.env, "recording", None)
+        if recording is not None:
+            recording.tick(self.env.tick, self.env.state(), row, self.env.pcm[-1], settle=settle)
         self.rows.append(
             dict(
                 tick=len(self.rows),

@@ -1,0 +1,45 @@
+{
+  "id": "07C2",
+  "revision": "ruby110",
+  "timing": {
+    "control_hz": 20,
+    "release_s": 1.0,
+    "rgb_min_hz": 10,
+    "thermal_min_hz": 10,
+    "stereo_pcm16_hz": 48000
+  },
+  "checkpoints": [
+    {
+      "id": "reset",
+      "limits": {
+        "braised_cabbage_g": [
+          0.0,
+          0.0
+        ],
+        "cooked_onion_g": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "preparation"
+    },
+    {
+      "id": "transformation"
+    },
+    {
+      "id": "served",
+      "limits": {
+        "servings": [
+          8.0,
+          8.0
+        ],
+        "cinnamon_sticks_served": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,283 @@
+{
+  "id": "01P",
+  "revision": "slice107",
+  "timing": {
+    "control_hz": 20,
+    "release_s": 1.0,
+    "rgb_min_hz": 10,
+    "thermal_min_hz": 10,
+    "stereo_pcm16_hz": 48000
+  },
+  "checkpoints": [
+    {
+      "id": "reset",
+      "limits": {
+        "stock_count": [
+          2.0,
+          2.0
+        ],
+        "joined_cuts": [
+          18.0,
+          null
+        ],
+        "wash_ml": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "stage_wash",
+      "limits": {
+        "wash_ml": [
+          150.0,
+          null
+        ]
+      },
+      "hold_s": 0.1
+    },
+    {
+      "id": "stage_trim",
+      "limits": {
+        "trim_g": [
+          2.0,
+          null
+        ]
+      },
+      "hold_s": 0.1
+    },
+    {
+      "id": "stage_portion",
+      "limits": {
+        "joined_cuts": [
+          0.0,
+          0.0
+        ],
+        "cut_N": [
+          0.1,
+          null
+        ]
+      },
+      "hold_s": 0.1
+    },
+    {
+      "id": "stage_weigh",
+      "limits": {
+        "tare_a_g": [
+          10.0,
+          null
+        ],
+        "tare_b_g": [
+          10.0,
+          null
+        ],
+        "lid_on_scale_g": [
+          null,
+          1.0
+        ],
+        "net_a_g": [
+          40.0,
+          null
+        ],
+        "net_b_g": [
+          30.0,
+          null
+        ]
+      },
+      "hold_s": 0.1
+    },
+    {
+      "id": "released",
+      "limits": {
+        "joined_cuts": [
+          0.0,
+          0.0
+        ],
+        "min_round_mm": [
+          3.0,
+          null
+        ],
+        "max_round_mm": [
+          null,
+          16.0
+        ],
+        "min_baton_length_mm": [
+          40.0,
+          null
+        ],
+        "max_baton_width_mm": [
+          null,
+          15.0
+        ],
+        "scraps_on_scale_g": [
+          null,
+          0.5
+        ],
+        "waste_captured_pct": [
+          98.0,
+          null
+        ],
+        "knife_residue_g": [
+          null,
+          0.02
+        ],
+        "block_depth_mm": [
+          45.0,
+          null
+        ]
+      },
+      "hold_s": 1.0
+    }
+  ],
+  "measurements": {
+    "initial": {
+      "stock_count": [
+        2.0,
+        2.0
+      ],
+      "joined_cuts": [
+        18.0,
+        null
+      ],
+      "wash_ml": [
+        0.0,
+        0.0
+      ]
+    },
+    "ordered": [
+      {
+        "stage": "wash",
+        "limits": {
+          "wash_ml": [
+            150.0,
+            null
+          ]
+        },
+        "hold_s": 0.1
+      },
+      {
+        "stage": "trim",
+        "limits": {
+          "trim_g": [
+            2.0,
+            null
+          ]
+        },
+        "hold_s": 0.1
+      },
+      {
+        "stage": "portion",
+        "limits": {
+          "joined_cuts": [
+            0.0,
+            0.0
+          ],
+          "cut_N": [
+            0.1,
+            null
+          ]
+        },
+        "hold_s": 0.1
+      },
+      {
+        "stage": "weigh",
+        "limits": {
+          "tare_a_g": [
+            10.0,
+            null
+          ],
+          "tare_b_g": [
+            10.0,
+            null
+          ],
+          "lid_on_scale_g": [
+            null,
+            1.0
+          ],
+          "net_a_g": [
+            40.0,
+            null
+          ],
+          "net_b_g": [
+            30.0,
+            null
+          ]
+        },
+        "hold_s": 0.1
+      }
+    ],
+    "final": {
+      "joined_cuts": [
+        0.0,
+        0.0
+      ],
+      "min_round_mm": [
+        3.0,
+        null
+      ],
+      "max_round_mm": [
+        null,
+        16.0
+      ],
+      "min_baton_length_mm": [
+        40.0,
+        null
+      ],
+      "max_baton_width_mm": [
+        null,
+        15.0
+      ],
+      "scraps_on_scale_g": [
+        null,
+        0.5
+      ],
+      "waste_captured_pct": [
+        98.0,
+        null
+      ],
+      "knife_residue_g": [
+        null,
+        0.02
+      ],
+      "block_depth_mm": [
+        45.0,
+        null
+      ]
+    },
+    "always": {
+      "balance_error_g": [
+        null,
+        2.0
+      ],
+      "scale_error_g": [
+        null,
+        2.0
+      ]
+    },
+    "groups": [
+      {
+        "kind": "round",
+        "origins": [
+          "courgette1",
+          "courgette2"
+        ],
+        "zone": "tub_a",
+        "min": 12,
+        "max": null,
+        "start": "-"
+      },
+      {
+        "kind": "baton",
+        "origins": [
+          "courgette1",
+          "courgette2"
+        ],
+        "zone": "tub_b",
+        "min": 8,
+        "max": null,
+        "start": "-"
+      }
+    ],
+    "dwell_s": 1.0
+  }
+}

@@ -1,0 +1,245 @@
+{
+  "id": "03P",
+  "revision": "green106",
+  "timing": {
+    "control_hz": 20,
+    "release_s": 1.0,
+    "rgb_min_hz": 10,
+    "thermal_min_hz": 10,
+    "stereo_pcm16_hz": 48000
+  },
+  "checkpoints": [
+    {
+      "id": "reset",
+      "limits": {
+        "heads": [
+          2.0,
+          2.0
+        ],
+        "grit_g": [
+          0.1,
+          null
+        ]
+      }
+    },
+    {
+      "id": "stage_wash",
+      "limits": {
+        "rinse_ml": [
+          300.0,
+          null
+        ]
+      },
+      "hold_s": 0.1
+    },
+    {
+      "id": "stage_first",
+      "limits": {
+        "a_in_basket": [
+          8.0,
+          null
+        ],
+        "rpm": [
+          150.0,
+          null
+        ],
+        "lid_gap_mm": [
+          null,
+          2.0
+        ]
+      },
+      "hold_s": 2.0
+    },
+    {
+      "id": "stage_drain",
+      "limits": {
+        "outer_pool_ml": [
+          null,
+          5.0
+        ],
+        "rpm": [
+          null,
+          10.0
+        ],
+        "drained_ml": [
+          10.0,
+          null
+        ]
+      },
+      "hold_s": 0.1
+    },
+    {
+      "id": "stage_second",
+      "limits": {
+        "b_in_basket": [
+          8.0,
+          null
+        ],
+        "rpm": [
+          150.0,
+          null
+        ],
+        "lid_gap_mm": [
+          null,
+          2.0
+        ]
+      },
+      "hold_s": 2.0
+    },
+    {
+      "id": "released",
+      "limits": {
+        "grit_g": [
+          null,
+          0.01
+        ],
+        "basket_count": [
+          0.0,
+          0.0
+        ],
+        "rpm": [
+          null,
+          5.0
+        ],
+        "box_a_pool_ml": [
+          null,
+          1.0
+        ],
+        "box_b_pool_ml": [
+          null,
+          1.0
+        ]
+      },
+      "hold_s": 1.0
+    }
+  ],
+  "measurements": {
+    "initial": {
+      "heads": [
+        2.0,
+        2.0
+      ],
+      "grit_g": [
+        0.1,
+        null
+      ]
+    },
+    "ordered": [
+      {
+        "stage": "wash",
+        "limits": {
+          "rinse_ml": [
+            300.0,
+            null
+          ]
+        },
+        "hold_s": 0.1
+      },
+      {
+        "stage": "first",
+        "limits": {
+          "a_in_basket": [
+            8.0,
+            null
+          ],
+          "rpm": [
+            150.0,
+            null
+          ],
+          "lid_gap_mm": [
+            null,
+            2.0
+          ]
+        },
+        "hold_s": 2.0
+      },
+      {
+        "stage": "drain",
+        "limits": {
+          "outer_pool_ml": [
+            null,
+            5.0
+          ],
+          "rpm": [
+            null,
+            10.0
+          ],
+          "drained_ml": [
+            10.0,
+            null
+          ]
+        },
+        "hold_s": 0.1
+      },
+      {
+        "stage": "second",
+        "limits": {
+          "b_in_basket": [
+            8.0,
+            null
+          ],
+          "rpm": [
+            150.0,
+            null
+          ],
+          "lid_gap_mm": [
+            null,
+            2.0
+          ]
+        },
+        "hold_s": 2.0
+      }
+    ],
+    "final": {
+      "grit_g": [
+        null,
+        0.01
+      ],
+      "basket_count": [
+        0.0,
+        0.0
+      ],
+      "rpm": [
+        null,
+        5.0
+      ],
+      "box_a_pool_ml": [
+        null,
+        1.0
+      ],
+      "box_b_pool_ml": [
+        null,
+        1.0
+      ]
+    },
+    "always": {
+      "torn_g": [
+        null,
+        2.0
+      ]
+    },
+    "groups": [
+      {
+        "kind": "leaf",
+        "origins": [
+          "head_a"
+        ],
+        "zone": "box_a",
+        "min": 8,
+        "max": null,
+        "start": "-"
+      },
+      {
+        "kind": "leaf",
+        "origins": [
+          "head_b"
+        ],
+        "zone": "box_b",
+        "min": 8,
+        "max": null,
+        "start": "-"
+      }
+    ],
+    "dwell_s": 1.0
+  }
+}

@@ -1,11 +1,11 @@
 import json
 import unittest
+from unittest.mock import patch
 
 from robokitchen.en26.metrics import PROTOCOL, outcome, progress, settings, summary, time_report
-from robokitchen.en26.registry import ROOT, FINAL, IDS, config, link, public_text, read, resolve
+from robokitchen.en26.registry import IDS, config, public_text, read, resolve
 
 
-@unittest.skipUnless((ROOT / FINAL / "selected.json").is_file(), "requires mounted EN26 workspace")
 class TestBindings(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -14,9 +14,9 @@ class TestBindings(unittest.TestCase):
     def test_inventory(self):
         self.assertEqual(set(self.rows), set(IDS))
         self.assertEqual(sum(r["lots"] for r in self.rows.values()), 571)
-        self.assertEqual(sum("film" in r["paths"] for r in self.rows.values()), 50)
+        self.assertEqual(sum("C" in k for k in self.rows), 50)
         for task, row in self.rows.items():
-            self.assertEqual("C" in task, "film" in row["paths"])
+            self.assertEqual(row["station"], f"scenes/en26/{task}/station.json")
             self.assertNotIn("reset", row["progress_milestones"])
             self.assertTrue(row["budget"]["wall_budget_s"] >= row["release_s"])
             self.assertNotIn("timeout_s", row["budget"])
@@ -49,13 +49,13 @@ class TestBindings(unittest.TestCase):
 
     def test_mixed_version_refused(self):
         key = "09C1"
-        selected = read(ROOT / FINAL / "selected.json")[key]
-        aligned = read(ROOT / FINAL / "alignment/index.json")["tasks"][key]
-        scene = read(ROOT / FINAL / "scenes/index.json")[key]
-        with self.assertRaisesRegex(ValueError, "mixed"):
-            link(ROOT, config(key), selected, aligned, dict(scene, revision="older"))
-        with self.assertRaisesRegex(ValueError, "override"):
-            link(ROOT, config(key), selected, dict(aligned, source="workspaces/09C1/references/recipe.json"), scene)
+        for field in ("revision", "build", "station"):
+            changed = dict(config(key), **{field: "older"})
+            def change_one(path):
+                return changed if path.name == "config.json" else read(path)
+            with patch("robokitchen.en26.registry.read", side_effect=change_one):
+                with self.assertRaises(ValueError):
+                    resolve(tasks=[key])
 
     def test_matching_clocks(self):
         for task in IDS:

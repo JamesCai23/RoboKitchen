@@ -12,7 +12,7 @@ import pytest
 
 from robokitchen.en26 import briefing, demo
 from robokitchen.en26.session import Preparation, Session
-from robokitchen.en26.registry import IDS, ROOT, FINAL, read
+from robokitchen.en26.registry import TASKS, IDS, ROOT, read
 from robokitchen.en26.metrics import settings
 from robokitchen.en26.decisions import verdict
 from robokitchen.en26.observation import PROFILES
@@ -197,7 +197,7 @@ def test_equivalent_execution():
                        dict(facts, turn=False), evidence)["success"]
 
 
-@pytest.mark.skipif(not (ROOT/FINAL/"selected.json").exists(), reason="requires task workspace")
+@pytest.mark.skipif(not (TASKS / "06M" / "criteria.json").is_file(), reason="requires installed task contracts")
 def test_evaluation_pacing_is_independent_of_authoring_records():
     for task in IDS:
         live, paused = (Preparation(task, mode) for mode in ("live","paused"))

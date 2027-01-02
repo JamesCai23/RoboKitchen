@@ -1,0 +1,269 @@
+{
+  "id": "10M",
+  "revision": "steam104",
+  "timing": {
+    "control_hz": 20,
+    "release_s": 1.0,
+    "rgb_min_hz": 10,
+    "thermal_min_hz": 10,
+    "stereo_pcm16_hz": 48000
+  },
+  "checkpoints": [
+    {
+      "id": "reset",
+      "limits": {
+        "meal_C": [
+          65.0,
+          null
+        ],
+        "tray_C": [
+          10.0,
+          30.0
+        ],
+        "humidity_pct": [
+          65.0,
+          null
+        ],
+        "rack_C": [
+          80.0,
+          null
+        ],
+        "damp_g": [
+          2.0,
+          null
+        ]
+      }
+    },
+    {
+      "id": "stage_clear",
+      "limits": {
+        "damp_pad_offset_mm": [
+          75.0,
+          null
+        ]
+      },
+      "hold_s": 0.1
+    },
+    {
+      "id": "stage_unload",
+      "limits": {
+        "grip_N": [
+          1.0,
+          null
+        ],
+        "hot_gap_mm": [
+          null,
+          2.0
+        ]
+      },
+      "hold_s": 0.1
+    },
+    {
+      "id": "stage_vent",
+      "limits": {
+        "door_deg": [
+          10.0,
+          60.0
+        ],
+        "humidity_pct": [
+          null,
+          50.0
+        ],
+        "rack_C": [
+          55.0,
+          null
+        ]
+      },
+      "hold_s": 0.5
+    },
+    {
+      "id": "stage_warm",
+      "limits": {
+        "tray_C": [
+          40.0,
+          null
+        ],
+        "rack_clearance_mm": [
+          null,
+          2.0
+        ]
+      },
+      "hold_s": 0.1
+    },
+    {
+      "id": "released",
+      "limits": {
+        "hot_gap_mm": [
+          null,
+          2.0
+        ],
+        "service_gap_mm": [
+          null,
+          2.0
+        ],
+        "dry_pad_g": [
+          null,
+          0.5
+        ],
+        "max_tray_tilt_deg": [
+          null,
+          5.0
+        ],
+        "tray_C": [
+          40.0,
+          null
+        ],
+        "humidity_pct": [
+          null,
+          55.0
+        ]
+      },
+      "hold_s": 1.0
+    }
+  ],
+  "measurements": {
+    "initial": {
+      "meal_C": [
+        65.0,
+        null
+      ],
+      "tray_C": [
+        10.0,
+        30.0
+      ],
+      "humidity_pct": [
+        65.0,
+        null
+      ],
+      "rack_C": [
+        80.0,
+        null
+      ],
+      "damp_g": [
+        2.0,
+        null
+      ]
+    },
+    "ordered": [
+      {
+        "stage": "clear",
+        "limits": {
+          "damp_pad_offset_mm": [
+            75.0,
+            null
+          ]
+        },
+        "hold_s": 0.1
+      },
+      {
+        "stage": "unload",
+        "limits": {
+          "grip_N": [
+            1.0,
+            null
+          ],
+          "hot_gap_mm": [
+            null,
+            2.0
+          ]
+        },
+        "hold_s": 0.1
+      },
+      {
+        "stage": "vent",
+        "limits": {
+          "door_deg": [
+            10.0,
+            60.0
+          ],
+          "humidity_pct": [
+            null,
+            50.0
+          ],
+          "rack_C": [
+            55.0,
+            null
+          ]
+        },
+        "hold_s": 0.5
+      },
+      {
+        "stage": "warm",
+        "limits": {
+          "tray_C": [
+            40.0,
+            null
+          ],
+          "rack_clearance_mm": [
+            null,
+            2.0
+          ]
+        },
+        "hold_s": 0.1
+      }
+    ],
+    "final": {
+      "hot_gap_mm": [
+        null,
+        2.0
+      ],
+      "service_gap_mm": [
+        null,
+        2.0
+      ],
+      "dry_pad_g": [
+        null,
+        0.5
+      ],
+      "max_tray_tilt_deg": [
+        null,
+        5.0
+      ],
+      "tray_C": [
+        40.0,
+        null
+      ],
+      "humidity_pct": [
+        null,
+        55.0
+      ]
+    },
+    "always": {
+      "heater_W": [
+        0.0,
+        0.0
+      ],
+      "hot_damp_N": [
+        null,
+        0.01
+      ],
+      "unprotected_hot_N": [
+        null,
+        0.01
+      ]
+    },
+    "groups": [
+      {
+        "kind": "tray",
+        "origins": [
+          "meal"
+        ],
+        "zone": "dry_pad",
+        "min": 1,
+        "max": 1,
+        "start": "rack"
+      },
+      {
+        "kind": "tray",
+        "origins": [
+          "serving"
+        ],
+        "zone": "service_spot",
+        "min": 1,
+        "max": 1,
+        "start": "-"
+      }
+    ],
+    "dwell_s": 1.0
+  }
+}

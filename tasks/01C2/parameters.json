@@ -1,0 +1,221 @@
+{
+  "recipe": {
+    "id": "01C2",
+    "title": "Thai green chicken curry from scratch",
+    "batch": "4 bowls",
+    "ingredients": {
+      "lemongrass": {
+        "quantity": 1.0,
+        "unit": "count",
+        "basis": "specified recipe",
+        "line": 1,
+        "status": "already combined at reset in one pre-soaked lot",
+        "lot": "soaked_lemongrass"
+      },
+      "lime_juice": {
+        "quantity": 1.0,
+        "unit": "tbsp",
+        "basis": "specified recipe",
+        "line": 2,
+        "status": "already combined at reset in one pre-soaked lot",
+        "lot": "soaked_lemongrass"
+      },
+      "green_chilli": {
+        "quantity": 6.0,
+        "unit": "count",
+        "basis": "specified recipe",
+        "line": 6,
+        "status": "required"
+      },
+      "shallot": {
+        "quantity": 5.0,
+        "unit": "count",
+        "basis": "specified recipe",
+        "line": 8,
+        "status": "required"
+      },
+      "galangal": {
+        "quantity": 3.0,
+        "unit": "cm",
+        "basis": "specified recipe",
+        "line": 9,
+        "status": "required"
+      },
+      "coriander_stalk": {
+        "quantity": 2.0,
+        "unit": "tbsp",
+        "basis": "specified recipe",
+        "line": 11,
+        "status": "required"
+      },
+      "shrimp_paste": {
+        "quantity": 1.0,
+        "unit": "tsp",
+        "basis": "specified recipe",
+        "line": 13,
+        "status": "required"
+      },
+      "coconut_milk": {
+        "quantity": 800.0,
+        "unit": "g",
+        "basis": "specified recipe",
+        "line": 15,
+        "status": "required"
+      },
+      "green_paste": {
+        "quantity": 2.0,
+        "unit": "tbsp",
+        "basis": "specified recipe",
+        "line": 16,
+        "status": "intermediate from this preparation only"
+      },
+      "chicken": {
+        "quantity": 500.0,
+        "unit": "g",
+        "basis": "specified recipe",
+        "line": 17,
+        "status": "required"
+      },
+      "chicken_stock": {
+        "quantity": 100.0,
+        "unit": "ml",
+        "basis": "specified recipe",
+        "line": 18,
+        "status": "required"
+      },
+      "lime_leaf": {
+        "quantity": 4.0,
+        "unit": "count",
+        "basis": "specified recipe",
+        "line": 21,
+        "status": "required"
+      },
+      "green_bean": {
+        "quantity": 50.0,
+        "unit": "g",
+        "basis": "specified recipe",
+        "line": 22,
+        "status": "required"
+      },
+      "aubergine": {
+        "quantity": 100.0,
+        "unit": "g",
+        "basis": "specified recipe",
+        "line": 23,
+        "status": "required"
+      },
+      "lime_wedge": {
+        "quantity": 4.0,
+        "unit": "count",
+        "basis": "estimated for this batch",
+        "line": 28,
+        "status": "required",
+        "estimated": true
+      },
+      "cooked_rice": {
+        "quantity": 400.0,
+        "unit": "g",
+        "basis": "estimated for this batch",
+        "line": 29,
+        "status": "required",
+        "estimated": true
+      },
+      "onion_ice_water": {
+        "quantity": 120.0,
+        "unit": "ml",
+        "basis": "estimated for this batch",
+        "line": null,
+        "status": "required",
+        "estimated": true
+      }
+    },
+    "seasonings": {
+      "cumin_seed": {
+        "quantity": 0.5,
+        "unit": "tsp",
+        "basis": "specified recipe",
+        "line": 5,
+        "status": "required"
+      },
+      "vegetable_oil": {
+        "quantity": 2.0,
+        "unit": "tbsp",
+        "basis": "specified recipe",
+        "line": 14,
+        "status": "required"
+      },
+      "fish_sauce": {
+        "quantity": 1.5,
+        "unit": "tbsp",
+        "basis": "specified recipe",
+        "line": 19,
+        "status": "required"
+      },
+      "palm_sugar": {
+        "quantity": 2.0,
+        "unit": "tsp",
+        "basis": "specified recipe",
+        "line": 20,
+        "status": "required"
+      },
+      "coriander_garnish": {
+        "quantity": 5.0,
+        "unit": "g",
+        "basis": "estimated for this batch",
+        "line": 25,
+        "status": "required",
+        "estimated": true
+      },
+      "red_chilli": {
+        "quantity": 1.0,
+        "unit": "count",
+        "basis": "specified recipe",
+        "line": 26,
+        "status": "required"
+      },
+      "spring_onion": {
+        "quantity": 1.0,
+        "unit": "count",
+        "basis": "specified recipe",
+        "line": 27,
+        "status": "required"
+      },
+      "garlic_clove": {
+        "quantity": 4.0,
+        "unit": "count",
+        "basis": "specified recipe",
+        "line": 7,
+        "status": "required"
+      },
+      "peppercorn": {
+        "quantity": 1.0,
+        "unit": "tsp",
+        "basis": "specified recipe",
+        "line": 3,
+        "status": "required"
+      },
+      "coriander_seed": {
+        "quantity": 1.0,
+        "unit": "tsp",
+        "basis": "specified recipe",
+        "line": 4,
+        "status": "required"
+      },
+      "coriander_leaf": {
+        "quantity": 1.0,
+        "unit": "tbsp",
+        "basis": "specified recipe",
+        "line": 12,
+        "status": "required"
+      },
+      "basil": {
+        "quantity": 8.0,
+        "unit": "g",
+        "basis": "estimated for this batch",
+        "line": 24,
+        "status": "required",
+        "estimated": true
+      }
+    }
+  }
+}

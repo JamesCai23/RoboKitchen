@@ -1,0 +1,45 @@
+{
+  "id": "09C3",
+  "revision": "crisp125",
+  "timing": {
+    "control_hz": 20,
+    "release_s": 1.0,
+    "rgb_min_hz": 10,
+    "thermal_min_hz": 10,
+    "stereo_pcm16_hz": 48000
+  },
+  "checkpoints": [
+    {
+      "id": "reset",
+      "limits": {
+        "cooked_beef_g": [
+          0.0,
+          0.0
+        ],
+        "coated_beef_g": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "preparation"
+    },
+    {
+      "id": "transformation"
+    },
+    {
+      "id": "served",
+      "limits": {
+        "noodle_bowls": [
+          2.0,
+          2.0
+        ],
+        "cracker_dishes": [
+          1.0,
+          1.0
+        ]
+      }
+    }
+  ]
+}

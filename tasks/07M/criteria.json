@@ -1,0 +1,300 @@
+{
+  "id": "07M",
+  "revision": "heat7",
+  "timing": {
+    "control_hz": 20,
+    "release_s": 1.0,
+    "rgb_min_hz": 10,
+    "thermal_min_hz": 10,
+    "stereo_pcm16_hz": 48000
+  },
+  "checkpoints": [
+    {
+      "id": "reset",
+      "limits": {
+        "wrong_on_zone": [
+          1.0,
+          1.0
+        ],
+        "other_offset_mm": [
+          30.0,
+          null
+        ],
+        "a_W": [
+          0.0,
+          0.0
+        ],
+        "b_W": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "stage_test",
+      "limits": {
+        "a_dial": [
+          0.03,
+          null
+        ],
+        "b_dial": [
+          0.03,
+          null
+        ],
+        "a_W": [
+          null,
+          5.0
+        ],
+        "b_W": [
+          null,
+          5.0
+        ]
+      },
+      "hold_s": 0.1
+    },
+    {
+      "id": "stage_isolate",
+      "limits": {
+        "a_dial": [
+          null,
+          0.01
+        ],
+        "b_dial": [
+          null,
+          0.01
+        ]
+      },
+      "hold_s": 0.1
+    },
+    {
+      "id": "stage_seat",
+      "limits": {
+        "a_offset_mm": [
+          null,
+          15.0
+        ],
+        "b_offset_mm": [
+          null,
+          15.0
+        ],
+        "wrong_rack_gap_mm": [
+          null,
+          2.0
+        ]
+      },
+      "hold_s": 0.1
+    },
+    {
+      "id": "stage_power",
+      "limits": {
+        "a_W": [
+          20.0,
+          null
+        ],
+        "b_W": [
+          20.0,
+          null
+        ],
+        "a_offset_mm": [
+          null,
+          15.0
+        ],
+        "b_offset_mm": [
+          null,
+          15.0
+        ]
+      },
+      "hold_s": 1.0
+    },
+    {
+      "id": "released",
+      "limits": {
+        "a_dial": [
+          null,
+          0.01
+        ],
+        "b_dial": [
+          null,
+          0.01
+        ],
+        "a_W": [
+          0.0,
+          0.0
+        ],
+        "b_W": [
+          0.0,
+          0.0
+        ],
+        "a_J": [
+          20.0,
+          null
+        ],
+        "b_J": [
+          20.0,
+          null
+        ],
+        "wrong_rack_gap_mm": [
+          null,
+          2.0
+        ],
+        "a_offset_mm": [
+          null,
+          15.0
+        ],
+        "b_offset_mm": [
+          null,
+          15.0
+        ]
+      },
+      "hold_s": 1.0
+    }
+  ],
+  "measurements": {
+    "initial": {
+      "wrong_on_zone": [
+        1.0,
+        1.0
+      ],
+      "other_offset_mm": [
+        30.0,
+        null
+      ],
+      "a_W": [
+        0.0,
+        0.0
+      ],
+      "b_W": [
+        0.0,
+        0.0
+      ]
+    },
+    "ordered": [
+      {
+        "stage": "test",
+        "limits": {
+          "a_dial": [
+            0.03,
+            null
+          ],
+          "b_dial": [
+            0.03,
+            null
+          ],
+          "a_W": [
+            null,
+            5.0
+          ],
+          "b_W": [
+            null,
+            5.0
+          ]
+        },
+        "hold_s": 0.1
+      },
+      {
+        "stage": "isolate",
+        "limits": {
+          "a_dial": [
+            null,
+            0.01
+          ],
+          "b_dial": [
+            null,
+            0.01
+          ]
+        },
+        "hold_s": 0.1
+      },
+      {
+        "stage": "seat",
+        "limits": {
+          "a_offset_mm": [
+            null,
+            15.0
+          ],
+          "b_offset_mm": [
+            null,
+            15.0
+          ],
+          "wrong_rack_gap_mm": [
+            null,
+            2.0
+          ]
+        },
+        "hold_s": 0.1
+      },
+      {
+        "stage": "power",
+        "limits": {
+          "a_W": [
+            20.0,
+            null
+          ],
+          "b_W": [
+            20.0,
+            null
+          ],
+          "a_offset_mm": [
+            null,
+            15.0
+          ],
+          "b_offset_mm": [
+            null,
+            15.0
+          ]
+        },
+        "hold_s": 1.0
+      }
+    ],
+    "final": {
+      "a_dial": [
+        null,
+        0.01
+      ],
+      "b_dial": [
+        null,
+        0.01
+      ],
+      "a_W": [
+        0.0,
+        0.0
+      ],
+      "b_W": [
+        0.0,
+        0.0
+      ],
+      "a_J": [
+        20.0,
+        null
+      ],
+      "b_J": [
+        20.0,
+        null
+      ],
+      "wrong_rack_gap_mm": [
+        null,
+        2.0
+      ],
+      "a_offset_mm": [
+        null,
+        15.0
+      ],
+      "b_offset_mm": [
+        null,
+        15.0
+      ]
+    },
+    "always": {
+      "live_move_mm": [
+        null,
+        2.0
+      ],
+      "min_water_ml": [
+        30.0,
+        null
+      ]
+    },
+    "groups": [],
+    "dwell_s": 1.0
+  }
+}

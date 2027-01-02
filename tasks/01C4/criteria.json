@@ -1,0 +1,45 @@
+{
+  "id": "01C4",
+  "revision": "glaze158",
+  "timing": {
+    "control_hz": 20,
+    "release_s": 1.0,
+    "rgb_min_hz": 10,
+    "thermal_min_hz": 10,
+    "stereo_pcm16_hz": 48000
+  },
+  "checkpoints": [
+    {
+      "id": "reset",
+      "limits": {
+        "peeled_rounds": [
+          0.0,
+          0.0
+        ],
+        "glazed_rounds": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "preparation"
+    },
+    {
+      "id": "transformation"
+    },
+    {
+      "id": "served",
+      "limits": {
+        "unglazed_served_rounds": [
+          0.0,
+          0.0
+        ],
+        "garnish_sprigs": [
+          1.0,
+          1.0
+        ]
+      }
+    }
+  ]
+}

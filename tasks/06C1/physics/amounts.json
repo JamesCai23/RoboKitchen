@@ -1,0 +1,163 @@
+{
+ "id": "06C1",
+ "lots": {
+  "onion": {
+   "unit": "count",
+   "issued": 0.5,
+   "asset": "task/model.py onion",
+   "resolution": "Half bulb with equal-width slices integrated by section",
+   "body_masses_g": [
+    86.0
+   ],
+   "total_g": 86.0,
+   "slice_g": [
+    2.4080000000000035,
+    6.535999999999997,
+    9.632000000000005,
+    11.695999999999998,
+    12.727999999999998,
+    12.728000000000009,
+    11.696,
+    9.63199999999999,
+    6.536000000000007,
+    2.4079999999999937
+   ],
+   "volume_ml": 89.79719001510828,
+   "density_kg_m3": 957.7137100340287
+  },
+  "chicken_thigh": {
+   "unit": "count",
+   "issued": 3.0,
+   "asset": "task/model.py chicken_thigh",
+   "resolution": "Integrated raw chart at 1040 kg/m3",
+   "body_masses_g": [
+    135.95454942830852,
+    134.04684554276665,
+    134.81931210184828
+   ],
+   "total_g": 404.8207070729235
+  },
+  "chopped_tomatoes": {
+   "unit": "g",
+   "issued": 200.0,
+   "asset": "task/model.py chopped_tomatoes",
+   "resolution": "Net allocation by portion excluding tare, count masses estimated from dimensions",
+   "body_masses_g": [
+    200
+   ],
+   "total_g": 200
+  },
+  "greek_yogurt": {
+   "unit": "g",
+   "issued": 50.0,
+   "asset": "task/model.py greek_yogurt",
+   "resolution": "Net allocation by portion excluding tare, count masses estimated from dimensions",
+   "body_masses_g": [
+    50
+   ],
+   "total_g": 50
+  },
+  "ground_almond": {
+   "unit": "g",
+   "issued": 25.0,
+   "asset": "task/model.py ground_almond",
+   "resolution": "Net allocation by portion excluding tare, count masses estimated from dimensions",
+   "body_masses_g": [
+    25
+   ],
+   "total_g": 25
+  },
+  "water": {
+   "unit": "ml",
+   "issued": 125.0,
+   "asset": "task/model.py water",
+   "resolution": "Net allocation by portion excluding tare, count masses estimated from dimensions",
+   "body_masses_g": [
+    125
+   ],
+   "total_g": 125
+  },
+  "cooked_basmati_rice": {
+   "unit": "g",
+   "issued": 300.0,
+   "asset": "task/model.py cooked_basmati_rice",
+   "resolution": "Net allocation by portion excluding tare, count masses estimated from dimensions",
+   "body_masses_g": [
+    150.0,
+    150.0
+   ],
+   "total_g": 300.0
+  },
+  "lime_wedge": {
+   "unit": "count",
+   "issued": 2.0,
+   "asset": "task/model.py lime_wedge",
+   "resolution": "Net allocation by portion excluding tare, count masses estimated from dimensions",
+   "body_masses_g": [
+    12.4,
+    13.1
+   ],
+   "total_g": 25.5
+  },
+  "sunflower_oil": {
+   "unit": "tbsp",
+   "issued": 1.0,
+   "asset": "task/model.py sunflower_oil",
+   "resolution": "15 ml per tbsp at 0.92 oil or 1.10 paste g/ml",
+   "body_masses_g": [
+    13.8
+   ],
+   "total_g": 13.8
+  },
+  "garlic_clove": {
+   "unit": "count",
+   "issued": 1.0,
+   "asset": "task/model.py garlic_clove",
+   "resolution": "Net allocation by portion excluding tare, count masses estimated from dimensions",
+   "body_masses_g": [
+    4.8
+   ],
+   "total_g": 4.8
+  },
+  "ginger": {
+   "unit": "g",
+   "issued": 7.5,
+   "asset": "task/model.py ginger",
+   "resolution": "Net allocation by portion excluding tare, count masses estimated from dimensions",
+   "body_masses_g": [
+    7.5
+   ],
+   "total_g": 7.5
+  },
+  "tikka_paste": {
+   "unit": "tbsp",
+   "issued": 1.5,
+   "asset": "task/model.py tikka_paste",
+   "resolution": "15 ml per tbsp at 0.92 oil or 1.10 paste g/ml",
+   "body_masses_g": [
+    24.75
+   ],
+   "total_g": 24.75
+  },
+  "coriander": {
+   "unit": "g",
+   "issued": 5.0,
+   "asset": "task/model.py coriander",
+   "resolution": "Net allocation by portion excluding tare, count masses estimated from dimensions",
+   "body_masses_g": [
+    5.0
+   ],
+   "total_g": 5.0
+  },
+  "salt": {
+   "unit": "g",
+   "issued": 0.4,
+   "asset": "task/model.py salt",
+   "resolution": "Net allocation by portion excluding tare, count masses estimated from dimensions",
+   "body_masses_g": [
+    0.4
+   ],
+   "total_g": 0.4
+  }
+ }
+}

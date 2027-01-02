@@ -2,12 +2,8 @@
 import pytest
 from robokitchen.en26 import crepe_judge
 from robokitchen.en26.decisions import verdict
-from robokitchen.en26.registry import ROOT, FINAL, config
+from robokitchen.en26.registry import ROOT, config
 from robokitchen.en26.session import Preparation
-
-workspace = pytest.mark.skipif(not (ROOT/FINAL/"selected.json").is_file(),
-                               reason="requires mounted task workspace")
-
 
 def test_shutdown_is_part_of_the_published_serving_instruction():
     original = "Slide the single plain pancake onto its plate."
@@ -20,7 +16,6 @@ def test_shutdown_is_part_of_the_published_serving_instruction():
         verdict({"goal": fields["goal"], "steps": [original]}, fields, facts, {})
 
 
-@workspace
 @pytest.mark.parametrize("task,phrase,field,limit", [
     ("01C1","on the toast","toast_servings",1),
     ("01C5","Fill the four toasted pittas","filled_pittas",4),
@@ -50,7 +45,6 @@ def test_public_requirements_are_supported_by_the_task(task, phrase, field, limi
     assert any(group["limits"].get(field, [None])[0] == limit for group in groups)
 
 
-@workspace
 def test_potato_salad_describes_both_serving_bowls():
     text = " ".join(Preparation("05C2","live").text["steps"])
     assert "small portion in a separate bowl" in text and "main portion in the serving bowl" in text

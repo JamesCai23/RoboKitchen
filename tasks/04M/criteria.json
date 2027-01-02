@@ -1,0 +1,223 @@
+{
+  "id": "04M",
+  "revision": "broth103",
+  "timing": {
+    "control_hz": 20,
+    "release_s": 1.0,
+    "rgb_min_hz": 10,
+    "thermal_min_hz": 10,
+    "stereo_pcm16_hz": 48000
+  },
+  "checkpoints": [
+    {
+      "id": "reset",
+      "limits": {
+        "liquid_ml": [
+          100.0,
+          null
+        ],
+        "dirty_plates": [
+          3.0,
+          3.0
+        ]
+      }
+    },
+    {
+      "id": "stage_decant",
+      "limits": {
+        "receiver_ml": [
+          95.0,
+          null
+        ],
+        "pot_tilt_deg": [
+          30.0,
+          null
+        ]
+      },
+      "hold_s": 0.1
+    },
+    {
+      "id": "stage_scrape",
+      "limits": {
+        "scraper_N": [
+          0.1,
+          null
+        ],
+        "caddy_g": [
+          1.0,
+          null
+        ]
+      },
+      "hold_s": 0.1
+    },
+    {
+      "id": "stage_load",
+      "limits": {
+        "rack_items": [
+          4.0,
+          4.0
+        ],
+        "handle_clearance_mm": [
+          5.0,
+          null
+        ]
+      },
+      "hold_s": 0.1
+    },
+    {
+      "id": "released",
+      "limits": {
+        "rack_items": [
+          4.0,
+          4.0
+        ],
+        "min_spacing_mm": [
+          4.0,
+          null
+        ],
+        "spray_gap_mm": [
+          6.0,
+          null
+        ],
+        "handle_clearance_mm": [
+          5.0,
+          null
+        ],
+        "liquid_ml": [
+          null,
+          3.0
+        ],
+        "residue_g": [
+          null,
+          0.2
+        ],
+        "lost_liquid_ml": [
+          null,
+          3.0
+        ]
+      },
+      "hold_s": 1.0
+    }
+  ],
+  "measurements": {
+    "initial": {
+      "liquid_ml": [
+        100.0,
+        null
+      ],
+      "dirty_plates": [
+        3.0,
+        3.0
+      ]
+    },
+    "ordered": [
+      {
+        "stage": "decant",
+        "limits": {
+          "receiver_ml": [
+            95.0,
+            null
+          ],
+          "pot_tilt_deg": [
+            30.0,
+            null
+          ]
+        },
+        "hold_s": 0.1
+      },
+      {
+        "stage": "scrape",
+        "limits": {
+          "scraper_N": [
+            0.1,
+            null
+          ],
+          "caddy_g": [
+            1.0,
+            null
+          ]
+        },
+        "hold_s": 0.1
+      },
+      {
+        "stage": "load",
+        "limits": {
+          "rack_items": [
+            4.0,
+            4.0
+          ],
+          "handle_clearance_mm": [
+            5.0,
+            null
+          ]
+        },
+        "hold_s": 0.1
+      }
+    ],
+    "final": {
+      "rack_items": [
+        4.0,
+        4.0
+      ],
+      "min_spacing_mm": [
+        4.0,
+        null
+      ],
+      "spray_gap_mm": [
+        6.0,
+        null
+      ],
+      "handle_clearance_mm": [
+        5.0,
+        null
+      ],
+      "liquid_ml": [
+        null,
+        3.0
+      ],
+      "residue_g": [
+        null,
+        0.2
+      ],
+      "lost_liquid_ml": [
+        null,
+        3.0
+      ]
+    },
+    "always": {
+      "drain_solids_g": [
+        null,
+        0.1
+      ],
+      "balance_error_ml": [
+        null,
+        3.0
+      ]
+    },
+    "groups": [
+      {
+        "kind": "plate",
+        "origins": [
+          "dish1",
+          "dish2",
+          "dish3"
+        ],
+        "zone": "lower_rack",
+        "min": 3,
+        "max": 3,
+        "start": "-"
+      },
+      {
+        "kind": "pot",
+        "origins": [
+          "stockpot"
+        ],
+        "zone": "lower_rack",
+        "min": 1,
+        "max": 1,
+        "start": "-"
+      }
+    ],
+    "dwell_s": 1.0
+  }
+}

@@ -1,0 +1,252 @@
+{
+  "id": "08M",
+  "revision": "water05",
+  "timing": {
+    "control_hz": 20,
+    "release_s": 1.0,
+    "rgb_min_hz": 10,
+    "thermal_min_hz": 10,
+    "stereo_pcm16_hz": 48000
+  },
+  "checkpoints": [
+    {
+      "id": "reset",
+      "limits": {
+        "pot_a_ml": [
+          130.0,
+          160.0
+        ],
+        "pot_b_ml": [
+          205.0,
+          235.0
+        ],
+        "transfer_a_ml": [
+          0.0,
+          0.0
+        ],
+        "transfer_b_ml": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "stage_measure",
+      "limits": {
+        "jug_ml": [
+          100.0,
+          null
+        ],
+        "cup_ml": [
+          40.0,
+          null
+        ]
+      },
+      "hold_s": 0.1
+    },
+    {
+      "id": "stage_carry",
+      "limits": {
+        "jug_travel_mm": [
+          200.0,
+          null
+        ],
+        "cup_travel_mm": [
+          200.0,
+          null
+        ]
+      },
+      "hold_s": 0.1
+    },
+    {
+      "id": "stage_transfer",
+      "limits": {
+        "transfer_a_ml": [
+          130.0,
+          null
+        ],
+        "transfer_b_ml": [
+          180.0,
+          null
+        ]
+      },
+      "hold_s": 0.1
+    },
+    {
+      "id": "stage_wipe",
+      "limits": {
+        "wipe_N": [
+          0.05,
+          null
+        ]
+      },
+      "hold_s": 0.1
+    },
+    {
+      "id": "released",
+      "limits": {
+        "pot_a_ml": [
+          290.0,
+          310.0
+        ],
+        "pot_b_ml": [
+          415.0,
+          435.0
+        ],
+        "tap_a_ml_s": [
+          0.0,
+          0.0
+        ],
+        "tap_b_ml_s": [
+          0.0,
+          0.0
+        ],
+        "jug_slot_mm": [
+          null,
+          8.0
+        ],
+        "cup_slot_mm": [
+          null,
+          8.0
+        ],
+        "route_water_ml": [
+          null,
+          1.0
+        ],
+        "jug_ml": [
+          null,
+          2.0
+        ],
+        "cup_ml": [
+          null,
+          2.0
+        ]
+      },
+      "hold_s": 1.0
+    }
+  ],
+  "measurements": {
+    "initial": {
+      "pot_a_ml": [
+        130.0,
+        160.0
+      ],
+      "pot_b_ml": [
+        205.0,
+        235.0
+      ],
+      "transfer_a_ml": [
+        0.0,
+        0.0
+      ],
+      "transfer_b_ml": [
+        0.0,
+        0.0
+      ]
+    },
+    "ordered": [
+      {
+        "stage": "measure",
+        "limits": {
+          "jug_ml": [
+            100.0,
+            null
+          ],
+          "cup_ml": [
+            40.0,
+            null
+          ]
+        },
+        "hold_s": 0.1
+      },
+      {
+        "stage": "carry",
+        "limits": {
+          "jug_travel_mm": [
+            200.0,
+            null
+          ],
+          "cup_travel_mm": [
+            200.0,
+            null
+          ]
+        },
+        "hold_s": 0.1
+      },
+      {
+        "stage": "transfer",
+        "limits": {
+          "transfer_a_ml": [
+            130.0,
+            null
+          ],
+          "transfer_b_ml": [
+            180.0,
+            null
+          ]
+        },
+        "hold_s": 0.1
+      },
+      {
+        "stage": "wipe",
+        "limits": {
+          "wipe_N": [
+            0.05,
+            null
+          ]
+        },
+        "hold_s": 0.1
+      }
+    ],
+    "final": {
+      "pot_a_ml": [
+        290.0,
+        310.0
+      ],
+      "pot_b_ml": [
+        415.0,
+        435.0
+      ],
+      "tap_a_ml_s": [
+        0.0,
+        0.0
+      ],
+      "tap_b_ml_s": [
+        0.0,
+        0.0
+      ],
+      "jug_slot_mm": [
+        null,
+        8.0
+      ],
+      "cup_slot_mm": [
+        null,
+        8.0
+      ],
+      "route_water_ml": [
+        null,
+        1.0
+      ],
+      "jug_ml": [
+        null,
+        2.0
+      ],
+      "cup_ml": [
+        null,
+        2.0
+      ]
+    },
+    "always": {
+      "balance_error_ml": [
+        null,
+        3.0
+      ],
+      "discarded_ml": [
+        null,
+        2.0
+      ]
+    },
+    "groups": [],
+    "dwell_s": 1.0
+  }
+}

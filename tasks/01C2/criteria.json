@@ -1,0 +1,49 @@
+{
+  "id": "01C2",
+  "revision": "curry106",
+  "timing": {
+    "control_hz": 20,
+    "release_s": 1.0,
+    "rgb_min_hz": 10,
+    "thermal_min_hz": 10,
+    "stereo_pcm16_hz": 48000
+  },
+  "checkpoints": [
+    {
+      "id": "reset",
+      "limits": {
+        "chicken_cooked_g": [
+          0.0,
+          0.0
+        ],
+        "curry_paste_g": [
+          0.0,
+          0.0
+        ],
+        "soaked_lemongrass_lots": [
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "id": "preparation"
+    },
+    {
+      "id": "transformation"
+    },
+    {
+      "id": "served",
+      "limits": {
+        "rice_bowls": [
+          4.0,
+          4.0
+        ],
+        "raw_chicken_pieces": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  ]
+}

@@ -17,8 +17,21 @@
   },
   "release_s": 1.0,
   "reset": "scenes/en26/04C2/scene.usda",
-  "build": "en26-638",
+  "build": "en26-unified-1",
   "timing_scope": "window",
   "revision": "cook111",
-  "protocol": "en26-dual-1"
+  "protocol": "en26-dual-2",
+  "station": "scenes/en26/04C2/station.json",
+  "physics": {
+    "integration": "physx",
+    "attach": false,
+    "clock_subdivision": "fixed",
+    "ticks_per_second": 20,
+    "render_bounces": [
+      3,
+      6
+    ],
+    "use_fabric": true,
+    "warmup_frames": 0
+  }
 }

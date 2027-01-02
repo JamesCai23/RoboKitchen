@@ -1,0 +1,45 @@
+{
+  "id": "04C5",
+  "revision": "fish110",
+  "timing": {
+    "control_hz": 20,
+    "release_s": 1.0,
+    "rgb_min_hz": 10,
+    "thermal_min_hz": 10,
+    "stereo_pcm16_hz": 48000
+  },
+  "checkpoints": [
+    {
+      "id": "reset",
+      "limits": {
+        "raw_salmon": [
+          2.0,
+          2.0
+        ],
+        "cooked_salmon": [
+          0.0,
+          0.0
+        ],
+        "cooked_potato_g": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "preparation"
+    },
+    {
+      "id": "transformation"
+    },
+    {
+      "id": "served",
+      "limits": {
+        "cooked_salmon_servings": [
+          2.0,
+          2.0
+        ]
+      }
+    }
+  ]
+}

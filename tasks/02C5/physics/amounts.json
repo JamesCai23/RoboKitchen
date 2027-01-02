@@ -1,0 +1,70 @@
+{
+  "id": "02C5",
+  "lots": {
+    "lemon": {
+      "unit": "count",
+      "issued": 2.0,
+      "body_masses_g": [
+        119,
+        131
+      ],
+      "total_g": 250,
+      "asset": "task/art.py L0 L1",
+      "resolution": "whole fruit, 62 and 65 mm diameter, rind + juice + pulp"
+    },
+    "egg": {
+      "unit": "count",
+      "issued": 2.0,
+      "body_masses_g": [
+        56,
+        61
+      ],
+      "total_g": 117,
+      "asset": "task/art.py E0 E1",
+      "resolution": "shell, whites and yolks from two 43/45 mm eggs"
+    },
+    "bath_water": {
+      "unit": "ml",
+      "issued": 500.0,
+      "body_masses_g": [
+        481
+      ],
+      "total_g": 481,
+      "asset": "task/art.py Bath",
+      "resolution": "500 ml hot water at 0.962 g/ml"
+    },
+    "toast": {
+      "unit": "slice",
+      "issued": 1.0,
+      "body_masses_g": [
+        36
+      ],
+      "total_g": 36,
+      "asset": "task/art.py Bread",
+      "resolution": "one thick browned 97 x 104 mm slice"
+    },
+    "caster_sugar": {
+      "unit": "g",
+      "issued": 100.0,
+      "body_masses_g": [
+        100
+      ],
+      "total_g": 100,
+      "asset": "task/art.py Sugar",
+      "resolution": "one weighed dry pour"
+    },
+    "butter": {
+      "unit": "g",
+      "issued": 50.0,
+      "body_masses_g": [
+        12,
+        13,
+        11,
+        14
+      ],
+      "total_g": 50,
+      "asset": "task/art.py Butter",
+      "resolution": "four cold portions of the weighed 50 g"
+    }
+  }
+}

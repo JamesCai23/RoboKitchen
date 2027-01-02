@@ -1,0 +1,288 @@
+{
+  "id": "05M",
+  "revision": "rinse118",
+  "timing": {
+    "control_hz": 20,
+    "release_s": 1.0,
+    "rgb_min_hz": 10,
+    "thermal_min_hz": 10,
+    "stereo_pcm16_hz": 48000
+  },
+  "checkpoints": [
+    {
+      "id": "reset",
+      "limits": {
+        "glasses_dirty": [
+          2.0,
+          2.0
+        ],
+        "bowls_unloaded": [
+          4.0,
+          4.0
+        ],
+        "plates_unloaded": [
+          2.0,
+          2.0
+        ]
+      }
+    },
+    {
+      "id": "stage_wash",
+      "limits": {
+        "min_glass_rinse_ml": [
+          75.0,
+          null
+        ],
+        "max_glass_soil_g": [
+          null,
+          0.02
+        ]
+      },
+      "hold_s": 0.1
+    },
+    {
+      "id": "stage_invert",
+      "limits": {
+        "min_glass_tilt_deg": [
+          160.0,
+          null
+        ]
+      },
+      "hold_s": 0.1
+    },
+    {
+      "id": "stage_load",
+      "limits": {
+        "upper_items": [
+          4.0,
+          4.0
+        ],
+        "lower_items": [
+          2.0,
+          2.0
+        ],
+        "arm_clearance_mm": [
+          6.0,
+          null
+        ]
+      },
+      "hold_s": 0.1
+    },
+    {
+      "id": "stage_wash_cycle",
+      "limits": {
+        "cycle_angle_error_deg": [
+          null,
+          3.0
+        ],
+        "machine_flow_ml_s": [
+          25.0,
+          null
+        ]
+      },
+      "hold_s": 0.1
+    },
+    {
+      "id": "released",
+      "limits": {
+        "min_glass_tilt_deg": [
+          160.0,
+          null
+        ],
+        "max_glass_soil_g": [
+          null,
+          0.02
+        ],
+        "puddle_ml": [
+          null,
+          2.0
+        ],
+        "upper_items": [
+          4.0,
+          4.0
+        ],
+        "lower_items": [
+          2.0,
+          2.0
+        ],
+        "arm_clearance_mm": [
+          6.0,
+          null
+        ],
+        "door_deg": [
+          null,
+          2.0
+        ],
+        "machine_flow_ml_s": [
+          25.0,
+          null
+        ],
+        "cycle_angle_error_deg": [
+          null,
+          3.0
+        ]
+      },
+      "hold_s": 1.0
+    }
+  ],
+  "measurements": {
+    "initial": {
+      "glasses_dirty": [
+        2.0,
+        2.0
+      ],
+      "bowls_unloaded": [
+        4.0,
+        4.0
+      ],
+      "plates_unloaded": [
+        2.0,
+        2.0
+      ]
+    },
+    "ordered": [
+      {
+        "stage": "wash",
+        "limits": {
+          "min_glass_rinse_ml": [
+            75.0,
+            null
+          ],
+          "max_glass_soil_g": [
+            null,
+            0.02
+          ]
+        },
+        "hold_s": 0.1
+      },
+      {
+        "stage": "invert",
+        "limits": {
+          "min_glass_tilt_deg": [
+            160.0,
+            null
+          ]
+        },
+        "hold_s": 0.1
+      },
+      {
+        "stage": "load",
+        "limits": {
+          "upper_items": [
+            4.0,
+            4.0
+          ],
+          "lower_items": [
+            2.0,
+            2.0
+          ],
+          "arm_clearance_mm": [
+            6.0,
+            null
+          ]
+        },
+        "hold_s": 0.1
+      },
+      {
+        "stage": "wash_cycle",
+        "limits": {
+          "cycle_angle_error_deg": [
+            null,
+            3.0
+          ],
+          "machine_flow_ml_s": [
+            25.0,
+            null
+          ]
+        },
+        "hold_s": 0.1
+      }
+    ],
+    "final": {
+      "min_glass_tilt_deg": [
+        160.0,
+        null
+      ],
+      "max_glass_soil_g": [
+        null,
+        0.02
+      ],
+      "puddle_ml": [
+        null,
+        2.0
+      ],
+      "upper_items": [
+        4.0,
+        4.0
+      ],
+      "lower_items": [
+        2.0,
+        2.0
+      ],
+      "arm_clearance_mm": [
+        6.0,
+        null
+      ],
+      "door_deg": [
+        null,
+        2.0
+      ],
+      "machine_flow_ml_s": [
+        25.0,
+        null
+      ],
+      "cycle_angle_error_deg": [
+        null,
+        3.0
+      ]
+    },
+    "always": {
+      "glass_in_machine": [
+        0.0,
+        0.0
+      ],
+      "fractured_rims": [
+        0.0,
+        0.0
+      ]
+    },
+    "groups": [
+      {
+        "kind": "glass",
+        "origins": [
+          "glass1",
+          "glass2"
+        ],
+        "zone": "mat",
+        "min": 2,
+        "max": 2,
+        "start": "-"
+      },
+      {
+        "kind": "bowl",
+        "origins": [
+          "b1",
+          "b2",
+          "b3",
+          "b4"
+        ],
+        "zone": "upper",
+        "min": 4,
+        "max": 4,
+        "start": "-"
+      },
+      {
+        "kind": "plate",
+        "origins": [
+          "p1",
+          "p2"
+        ],
+        "zone": "lower",
+        "min": 2,
+        "max": 2,
+        "start": "-"
+      }
+    ],
+    "dwell_s": 1.0
+  }
+}

@@ -17,8 +17,21 @@
   "public_procedure": "Keep the heat off. Move the damp pad aside. With grips, place the meal on a dry pad. Vent to 50% humidity or less while keeping the rack at least 55 °C. Use the remaining heat to warm the serving tray to at least 40 °C, then take it out for service.",
   "release_s": 1.0,
   "reset": "scenes/en26/10M/scene.usda",
-  "build": "en26-638",
+  "build": "en26-unified-1",
   "timing_scope": "full",
   "revision": "steam104",
-  "protocol": "en26-dual-1"
+  "protocol": "en26-dual-2",
+  "station": "scenes/en26/10M/station.json",
+  "physics": {
+    "integration": "physx",
+    "attach": false,
+    "clock_subdivision": "fixed",
+    "ticks_per_second": 20,
+    "render_bounces": [
+      3,
+      6
+    ],
+    "use_fabric": true,
+    "warmup_frames": 18
+  }
 }

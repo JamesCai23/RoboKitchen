@@ -1,0 +1,272 @@
+{
+  "id": "02P",
+  "revision": "flow102",
+  "timing": {
+    "control_hz": 20,
+    "release_s": 1.0,
+    "rgb_min_hz": 10,
+    "thermal_min_hz": 10,
+    "stereo_pcm16_hz": 48000
+  },
+  "checkpoints": [
+    {
+      "id": "reset",
+      "limits": {
+        "water_a_ml": [
+          0.0,
+          0.0
+        ],
+        "water_b_ml": [
+          0.0,
+          0.0
+        ],
+        "jug_ml": [
+          725.0,
+          null
+        ]
+      }
+    },
+    {
+      "id": "stage_measure",
+      "limits": {
+        "pour_ml_s": [
+          10.0,
+          null
+        ]
+      },
+      "hold_s": 0.1
+    },
+    {
+      "id": "stage_fill",
+      "limits": {
+        "water_a_ml": [
+          290.0,
+          310.0
+        ],
+        "water_b_ml": [
+          415.0,
+          435.0
+        ]
+      },
+      "hold_s": 0.1
+    },
+    {
+      "id": "stage_assemble",
+      "limits": {
+        "insert_a_gap_mm": [
+          null,
+          2.0
+        ],
+        "lid_a_gap_mm": [
+          null,
+          2.0
+        ],
+        "insert_b_gap_mm": [
+          null,
+          2.0
+        ],
+        "lid_b_gap_mm": [
+          null,
+          2.0
+        ]
+      },
+      "hold_s": 0.1
+    },
+    {
+      "id": "released",
+      "limits": {
+        "water_a_ml": [
+          290.0,
+          310.0
+        ],
+        "water_b_ml": [
+          415.0,
+          435.0
+        ],
+        "jug_ml": [
+          null,
+          3.0
+        ],
+        "jug_slot_mm": [
+          null,
+          5.0
+        ],
+        "insert_a_gap_mm": [
+          null,
+          2.0
+        ],
+        "lid_a_gap_mm": [
+          null,
+          2.0
+        ],
+        "lid_a_tilt_deg": [
+          null,
+          3.0
+        ],
+        "water_gap_a_mm": [
+          8.0,
+          null
+        ],
+        "match_error_a_mm": [
+          null,
+          2.0
+        ],
+        "insert_b_gap_mm": [
+          null,
+          2.0
+        ],
+        "lid_b_gap_mm": [
+          null,
+          2.0
+        ],
+        "lid_b_tilt_deg": [
+          null,
+          3.0
+        ],
+        "water_gap_b_mm": [
+          8.0,
+          null
+        ],
+        "match_error_b_mm": [
+          null,
+          2.0
+        ]
+      },
+      "hold_s": 1.0
+    }
+  ],
+  "measurements": {
+    "initial": {
+      "water_a_ml": [
+        0.0,
+        0.0
+      ],
+      "water_b_ml": [
+        0.0,
+        0.0
+      ],
+      "jug_ml": [
+        725.0,
+        null
+      ]
+    },
+    "ordered": [
+      {
+        "stage": "measure",
+        "limits": {
+          "pour_ml_s": [
+            10.0,
+            null
+          ]
+        },
+        "hold_s": 0.1
+      },
+      {
+        "stage": "fill",
+        "limits": {
+          "water_a_ml": [
+            290.0,
+            310.0
+          ],
+          "water_b_ml": [
+            415.0,
+            435.0
+          ]
+        },
+        "hold_s": 0.1
+      },
+      {
+        "stage": "assemble",
+        "limits": {
+          "insert_a_gap_mm": [
+            null,
+            2.0
+          ],
+          "lid_a_gap_mm": [
+            null,
+            2.0
+          ],
+          "insert_b_gap_mm": [
+            null,
+            2.0
+          ],
+          "lid_b_gap_mm": [
+            null,
+            2.0
+          ]
+        },
+        "hold_s": 0.1
+      }
+    ],
+    "final": {
+      "water_a_ml": [
+        290.0,
+        310.0
+      ],
+      "water_b_ml": [
+        415.0,
+        435.0
+      ],
+      "jug_ml": [
+        null,
+        3.0
+      ],
+      "jug_slot_mm": [
+        null,
+        5.0
+      ],
+      "insert_a_gap_mm": [
+        null,
+        2.0
+      ],
+      "lid_a_gap_mm": [
+        null,
+        2.0
+      ],
+      "lid_a_tilt_deg": [
+        null,
+        3.0
+      ],
+      "water_gap_a_mm": [
+        8.0,
+        null
+      ],
+      "match_error_a_mm": [
+        null,
+        2.0
+      ],
+      "insert_b_gap_mm": [
+        null,
+        2.0
+      ],
+      "lid_b_gap_mm": [
+        null,
+        2.0
+      ],
+      "lid_b_tilt_deg": [
+        null,
+        3.0
+      ],
+      "water_gap_b_mm": [
+        8.0,
+        null
+      ],
+      "match_error_b_mm": [
+        null,
+        2.0
+      ]
+    },
+    "always": {
+      "spill_ml": [
+        null,
+        3.0
+      ],
+      "balance_error_ml": [
+        null,
+        3.0
+      ]
+    },
+    "groups": [],
+    "dwell_s": 1.0
+  }
+}

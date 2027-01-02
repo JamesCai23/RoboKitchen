@@ -1,0 +1,158 @@
+{
+  "id": "10C5",
+  "lots": {
+    "pork_loin": {
+      "quantity": 8.0,
+      "unit": "slice",
+      "estimated": false,
+      "control": "piece count or allocated fraction",
+      "issued": 8.0,
+      "asset": "task/geometry.py",
+      "body_masses_g": [
+        17.002415430000003,
+        17.264021774999996,
+        18.82881,
+        18.209551360000006,
+        17.925027120000003,
+        17.97067272,
+        18.197379200000004,
+        18.062819774999998
+      ],
+      "total_g": 143.46069738,
+      "resolution": "Per-piece mesh dimensions and density. The whole carrot lot is normalized to 90 g; spoon volumes are 15 and 5 mL, sugar 3 g per tsp."
+    },
+    "asparagus": {
+      "quantity": 4.0,
+      "unit": "stalk",
+      "estimated": false,
+      "control": "piece count or allocated fraction",
+      "issued": 4.0,
+      "asset": "task/geometry.py",
+      "body_masses_g": [
+        22.68229493767971,
+        26.408669830463047,
+        26.28686908947817,
+        24.13026912574459
+      ],
+      "total_g": 99.50810298336552,
+      "resolution": "Per-piece mesh dimensions and density. The whole carrot lot is normalized to 90 g; spoon volumes are 15 and 5 mL, sugar 3 g per tsp."
+    },
+    "carrot": {
+      "quantity": 90.0,
+      "unit": "g",
+      "estimated": false,
+      "control": "lot mass",
+      "issued": 90.0,
+      "asset": "task/geometry.py",
+      "body_masses_g": [
+        89.99999999999999
+      ],
+      "total_g": 89.99999999999999,
+      "resolution": "Per-piece mesh dimensions and density. The whole carrot lot is normalized to 90 g; spoon volumes are 15 and 5 mL, sugar 3 g per tsp."
+    },
+    "steaming_water": {
+      "quantity": 1.0,
+      "unit": "tbsp",
+      "estimated": false,
+      "control": "measured dose",
+      "issued": 1.0,
+      "asset": "task/model.py",
+      "body_masses_g": [
+        15.0
+      ],
+      "total_g": 15.0,
+      "resolution": "Per-piece mesh dimensions and density. The whole carrot lot is normalized to 90 g; spoon volumes are 15 and 5 mL, sugar 3 g per tsp."
+    },
+    "oil": {
+      "quantity": 1.0,
+      "unit": "tsp",
+      "estimated": false,
+      "control": "measured dose",
+      "issued": 1.0,
+      "asset": "task/model.py",
+      "body_masses_g": [
+        4.55
+      ],
+      "total_g": 4.55,
+      "resolution": "Per-piece mesh dimensions and density. The whole carrot lot is normalized to 90 g; spoon volumes are 15 and 5 mL, sugar 3 g per tsp."
+    },
+    "sake": {
+      "quantity": 1.0,
+      "unit": "tbsp",
+      "estimated": false,
+      "control": "measured dose",
+      "issued": 1.0,
+      "asset": "task/model.py",
+      "body_masses_g": [
+        14.8
+      ],
+      "total_g": 14.8,
+      "resolution": "Per-piece mesh dimensions and density. The whole carrot lot is normalized to 90 g; spoon volumes are 15 and 5 mL, sugar 3 g per tsp."
+    },
+    "mirin": {
+      "quantity": 1.0,
+      "unit": "tbsp",
+      "estimated": false,
+      "control": "measured dose",
+      "issued": 1.0,
+      "asset": "task/model.py",
+      "body_masses_g": [
+        17.1
+      ],
+      "total_g": 17.1,
+      "resolution": "Per-piece mesh dimensions and density. The whole carrot lot is normalized to 90 g; spoon volumes are 15 and 5 mL, sugar 3 g per tsp."
+    },
+    "sugar": {
+      "quantity": 1.0,
+      "unit": "tsp",
+      "estimated": false,
+      "control": "measured dose",
+      "issued": 1.0,
+      "asset": "task/model.py",
+      "body_masses_g": [
+        3.0
+      ],
+      "total_g": 3.0,
+      "resolution": "Per-piece mesh dimensions and density. The whole carrot lot is normalized to 90 g; spoon volumes are 15 and 5 mL, sugar 3 g per tsp."
+    },
+    "soy_sauce": {
+      "quantity": 1.0,
+      "unit": "tbsp",
+      "estimated": false,
+      "control": "measured dose",
+      "issued": 1.0,
+      "asset": "task/model.py",
+      "body_masses_g": [
+        17.4
+      ],
+      "total_g": 17.4,
+      "resolution": "Per-piece mesh dimensions and density. The whole carrot lot is normalized to 90 g; spoon volumes are 15 and 5 mL, sugar 3 g per tsp."
+    },
+    "salt": {
+      "quantity": 1.0,
+      "unit": "g",
+      "estimated": true,
+      "control": "lot mass",
+      "issued": 1.0,
+      "asset": "task/model.py",
+      "body_masses_g": [
+        1.0
+      ],
+      "total_g": 1.0,
+      "resolution": "Per-piece mesh dimensions and density. The whole carrot lot is normalized to 90 g; spoon volumes are 15 and 5 mL, sugar 3 g per tsp."
+    },
+    "black_pepper": {
+      "quantity": 0.25,
+      "unit": "g",
+      "estimated": true,
+      "control": "lot mass",
+      "issued": 0.25,
+      "asset": "task/model.py",
+      "body_masses_g": [
+        0.25
+      ],
+      "total_g": 0.25,
+      "resolution": "Per-piece mesh dimensions and density. The whole carrot lot is normalized to 90 g; spoon volumes are 15 and 5 mL, sugar 3 g per tsp."
+    }
+  }
+}

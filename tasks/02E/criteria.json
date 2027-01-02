@@ -1,0 +1,251 @@
+{
+  "id": "02E",
+  "revision": "peel104",
+  "timing": {
+    "control_hz": 20,
+    "release_s": 1.0,
+    "rgb_min_hz": 10,
+    "thermal_min_hz": 10,
+    "stereo_pcm16_hz": 48000
+  },
+  "checkpoints": [
+    {
+      "id": "reset",
+      "limits": {
+        "stock_g": [
+          270.0,
+          330.0
+        ],
+        "carrot_count": [
+          2.0,
+          2.0
+        ],
+        "joined_cuts": [
+          26.0,
+          null
+        ]
+      }
+    },
+    {
+      "id": "stage_peel",
+      "limits": {
+        "peel_g": [
+          3.0,
+          null
+        ],
+        "peeler_N": [
+          0.05,
+          null
+        ]
+      },
+      "hold_s": 0.1
+    },
+    {
+      "id": "stage_portion",
+      "limits": {
+        "knife_N": [
+          0.1,
+          null
+        ],
+        "joined_cuts": [
+          0.0,
+          0.0
+        ]
+      },
+      "hold_s": 0.1
+    },
+    {
+      "id": "stage_load",
+      "limits": {
+        "lower_count": [
+          12.0,
+          12.0
+        ],
+        "upper_count": [
+          16.0,
+          16.0
+        ]
+      },
+      "hold_s": 0.1
+    },
+    {
+      "id": "released",
+      "limits": {
+        "lower_count": [
+          12.0,
+          12.0
+        ],
+        "upper_count": [
+          16.0,
+          16.0
+        ],
+        "joined_cuts": [
+          0.0,
+          0.0
+        ],
+        "peel_on_food_g": [
+          null,
+          0.2
+        ],
+        "min_round_mm": [
+          6.0,
+          null
+        ],
+        "max_round_mm": [
+          null,
+          15.0
+        ],
+        "min_baton_length_mm": [
+          35.0,
+          null
+        ],
+        "max_baton_width_mm": [
+          null,
+          8.0
+        ],
+        "offcuts_missing_g": [
+          null,
+          1.0
+        ],
+        "scrap_capture_pct": [
+          98.0,
+          null
+        ]
+      },
+      "hold_s": 1.0
+    }
+  ],
+  "measurements": {
+    "initial": {
+      "stock_g": [
+        270.0,
+        330.0
+      ],
+      "carrot_count": [
+        2.0,
+        2.0
+      ],
+      "joined_cuts": [
+        26.0,
+        null
+      ]
+    },
+    "ordered": [
+      {
+        "stage": "peel",
+        "limits": {
+          "peel_g": [
+            3.0,
+            null
+          ],
+          "peeler_N": [
+            0.05,
+            null
+          ]
+        },
+        "hold_s": 0.1
+      },
+      {
+        "stage": "portion",
+        "limits": {
+          "knife_N": [
+            0.1,
+            null
+          ],
+          "joined_cuts": [
+            0.0,
+            0.0
+          ]
+        },
+        "hold_s": 0.1
+      },
+      {
+        "stage": "load",
+        "limits": {
+          "lower_count": [
+            12.0,
+            12.0
+          ],
+          "upper_count": [
+            16.0,
+            16.0
+          ]
+        },
+        "hold_s": 0.1
+      }
+    ],
+    "final": {
+      "lower_count": [
+        12.0,
+        12.0
+      ],
+      "upper_count": [
+        16.0,
+        16.0
+      ],
+      "joined_cuts": [
+        0.0,
+        0.0
+      ],
+      "peel_on_food_g": [
+        null,
+        0.2
+      ],
+      "min_round_mm": [
+        6.0,
+        null
+      ],
+      "max_round_mm": [
+        null,
+        15.0
+      ],
+      "min_baton_length_mm": [
+        35.0,
+        null
+      ],
+      "max_baton_width_mm": [
+        null,
+        8.0
+      ],
+      "offcuts_missing_g": [
+        null,
+        1.0
+      ],
+      "scrap_capture_pct": [
+        98.0,
+        null
+      ]
+    },
+    "always": {
+      "balance_error_g": [
+        null,
+        2.0
+      ]
+    },
+    "groups": [
+      {
+        "kind": "round",
+        "origins": [
+          "carrot1",
+          "carrot2"
+        ],
+        "zone": "lower",
+        "min": 12,
+        "max": 12,
+        "start": "-"
+      },
+      {
+        "kind": "baton",
+        "origins": [
+          "carrot1",
+          "carrot2"
+        ],
+        "zone": "upper",
+        "min": 16,
+        "max": 16,
+        "start": "-"
+      }
+    ],
+    "dwell_s": 1.0
+  }
+}

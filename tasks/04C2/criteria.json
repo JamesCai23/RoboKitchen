@@ -1,0 +1,49 @@
+{
+  "id": "04C2",
+  "revision": "cook111",
+  "timing": {
+    "control_hz": 20,
+    "release_s": 1.0,
+    "rgb_min_hz": 10,
+    "thermal_min_hz": 10,
+    "stereo_pcm16_hz": 48000
+  },
+  "checkpoints": [
+    {
+      "id": "reset",
+      "limits": {
+        "unpeeled_bananas": [
+          2.0,
+          2.0
+        ],
+        "uncracked_eggs": [
+          2.0,
+          2.0
+        ],
+        "pancakes": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "preparation"
+    },
+    {
+      "id": "transformation"
+    },
+    {
+      "id": "served",
+      "limits": {
+        "bananas_used": [
+          2.0,
+          2.0
+        ],
+        "eggs_used": [
+          2.0,
+          2.0
+        ]
+      }
+    }
+  ]
+}

@@ -4,59 +4,33 @@ import json
 import subprocess
 
 if __package__:
-    from .registry import ROOT, FINAL, resolve, read, check
+    from .registry import ROOT, resolve, read, check
 else:
-    from registry import ROOT, FINAL, resolve, read, check
+    from registry import ROOT, resolve, read, check
 
 
 def media_path(root, row):
-    original=Path(root)/row["source"]
-    if row["kind"]=="recipe" or original.is_file():
-        return original
-    return Path.home()/".cache"/"robokitchen-en26"/row["source"]
+    return Path(root) / row["source"]
 
 
 def candidates(root=ROOT):
-    root=Path(root).resolve()
-    rows=resolve(root)
-    selected=read(root/FINAL/"selected.json")
-    manifest=root/FINAL/"recordings.json"
-    index={r["id"]:r for r in read(manifest)["tasks"]} if manifest.is_file() else {}
-    stored=read(Path(__file__).with_name("operations.json"))
-    results={}
-    for k,row in rows.items():
-        rev=row["revision"]
-        if "film" in row["paths"]:
-            kind="recipe"
-            source=row["paths"]["film"]
-            tag=rev
-            coverage="reference"
-        else:
-            kind="simulation"
-            item=index.get(k)
-            if item is None and stored[k]["revision"]==rev and selected[k]["clip"]==stored[k]["source"]:
-                saved=stored[k]
-                item=dict(revision=rev,recordings=[dict(url=str((root/saved["source"]).resolve()),
-                          coverage=saved["coverage"],tag=saved["tag"])])
-            if not item or not item.get("recordings"):
-                results[k]=dict(task=k,revision=rev,kind=kind,available=False,reason="missing recording index")
-                continue
-            clip=item["recordings"][0]
-            path=(root/FINAL/clip["url"]).resolve()
-            check(path.is_relative_to(root),f"{k} media path outside workspace")
-            source=str(path.relative_to(root))
-            coverage=clip["coverage"]
-            tag=clip["tag"]
-        bound=(rev==selected[k]["revision"] and (kind=="recipe" or (
-            item["revision"]==rev and path==(root/selected[k]["clip"]).resolve())))
-        # The water05 selection explicitly names levels. Its PCM and timing were checked
-        # against m08r05wet1. Require the exact triple and both live manifest bindings.
-        alias=(k,rev,tag,source)==("08M","water05","levels","authority/previews/08M-levels.mp4")
-        results[k]=dict(task=k,revision=rev,kind=kind,source=source,tag=tag,coverage=coverage,
-                        tag_matches=tag==rev,bound=bound and (tag==rev or alias))
-        results[k]["available"]=media_path(root,results[k]).is_file()
-    check(selected==read(root/FINAL/"selected.json"),"selection changed during demonstration lookup")
-    return results
+    """An optional local clip can add context, never a different physical task."""
+    root = Path(root).resolve()
+    clips = {}
+    for key, row in resolve().items():
+        revision = row["revision"]
+        record = dict(task=key, revision=revision, bound=False, available=False)
+        path = root / "references" / (key + ".json")
+        if path.is_file():
+            info = read(path)
+            location = (path.parent / info["file"]).resolve()
+            check(location.is_relative_to(path.parent), "reference outside media folder")
+            record.update(kind="recipe" if "C" in key else "simulation", tag=revision,
+                          source=str(location.relative_to(root)), coverage=info["coverage"],
+                          bound=(info["task"] == key and info["revision"] == revision),
+                          available=location.is_file())
+        clips[key] = record
+    return clips
 
 
 def probe(path):

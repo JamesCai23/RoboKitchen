@@ -1,0 +1,309 @@
+{
+  "id": "09P",
+  "revision": "order115",
+  "timing": {
+    "control_hz": 20,
+    "release_s": 1.0,
+    "rgb_min_hz": 10,
+    "thermal_min_hz": 10,
+    "stereo_pcm16_hz": 48000
+  },
+  "checkpoints": [
+    {
+      "id": "reset",
+      "limits": {
+        "rice_g": [
+          270.0,
+          null
+        ],
+        "florets": [
+          12.0,
+          null
+        ],
+        "min_tare_difference_g": [
+          5.0,
+          null
+        ]
+      }
+    },
+    {
+      "id": "stage_tare",
+      "limits": {
+        "min_tare_g": [
+          10.0,
+          null
+        ],
+        "tared_boxes": [
+          3.0,
+          3.0
+        ]
+      },
+      "hold_s": 0.1
+    },
+    {
+      "id": "stage_pack",
+      "limits": {
+        "net_a_g": [
+          115.0,
+          125.0
+        ],
+        "net_b_g": [
+          145.0,
+          155.0
+        ],
+        "net_c_g": [
+          175.0,
+          185.0
+        ]
+      },
+      "hold_s": 0.1
+    },
+    {
+      "id": "stage_seal",
+      "limits": {
+        "max_lid_gap_mm": [
+          null,
+          1.0
+        ],
+        "max_ticket_offset_mm": [
+          null,
+          3.0
+        ]
+      },
+      "hold_s": 0.1
+    },
+    {
+      "id": "stage_carry",
+      "limits": {
+        "min_path_mm": [
+          250.0,
+          null
+        ],
+        "min_height_gain_mm": [
+          100.0,
+          null
+        ]
+      },
+      "hold_s": 0.1
+    },
+    {
+      "id": "released",
+      "limits": {
+        "net_a_g": [
+          115.0,
+          125.0
+        ],
+        "net_b_g": [
+          145.0,
+          155.0
+        ],
+        "net_c_g": [
+          175.0,
+          185.0
+        ],
+        "min_rice_g": [
+          40.0,
+          null
+        ],
+        "max_lid_gap_mm": [
+          null,
+          1.0
+        ],
+        "max_ticket_offset_mm": [
+          null,
+          3.0
+        ],
+        "max_bay_error_mm": [
+          null,
+          10.0
+        ]
+      },
+      "hold_s": 1.0
+    }
+  ],
+  "measurements": {
+    "initial": {
+      "rice_g": [
+        270.0,
+        null
+      ],
+      "florets": [
+        12.0,
+        null
+      ],
+      "min_tare_difference_g": [
+        5.0,
+        null
+      ]
+    },
+    "ordered": [
+      {
+        "stage": "tare",
+        "limits": {
+          "min_tare_g": [
+            10.0,
+            null
+          ],
+          "tared_boxes": [
+            3.0,
+            3.0
+          ]
+        },
+        "hold_s": 0.1
+      },
+      {
+        "stage": "pack",
+        "limits": {
+          "net_a_g": [
+            115.0,
+            125.0
+          ],
+          "net_b_g": [
+            145.0,
+            155.0
+          ],
+          "net_c_g": [
+            175.0,
+            185.0
+          ]
+        },
+        "hold_s": 0.1
+      },
+      {
+        "stage": "seal",
+        "limits": {
+          "max_lid_gap_mm": [
+            null,
+            1.0
+          ],
+          "max_ticket_offset_mm": [
+            null,
+            3.0
+          ]
+        },
+        "hold_s": 0.1
+      },
+      {
+        "stage": "carry",
+        "limits": {
+          "min_path_mm": [
+            250.0,
+            null
+          ],
+          "min_height_gain_mm": [
+            100.0,
+            null
+          ]
+        },
+        "hold_s": 0.1
+      }
+    ],
+    "final": {
+      "net_a_g": [
+        115.0,
+        125.0
+      ],
+      "net_b_g": [
+        145.0,
+        155.0
+      ],
+      "net_c_g": [
+        175.0,
+        185.0
+      ],
+      "min_rice_g": [
+        40.0,
+        null
+      ],
+      "max_lid_gap_mm": [
+        null,
+        1.0
+      ],
+      "max_ticket_offset_mm": [
+        null,
+        3.0
+      ],
+      "max_bay_error_mm": [
+        null,
+        10.0
+      ]
+    },
+    "always": {
+      "scale_error_g": [
+        null,
+        1.0
+      ],
+      "balance_error_g": [
+        null,
+        2.0
+      ],
+      "pillar_penetration_mm": [
+        null,
+        1.0
+      ]
+    },
+    "groups": [
+      {
+        "kind": "floret",
+        "origins": [
+          "broccoli"
+        ],
+        "zone": "box_a",
+        "min": 4,
+        "max": null,
+        "start": "-"
+      },
+      {
+        "kind": "rice_portion",
+        "origins": [
+          "rice"
+        ],
+        "zone": "box_a",
+        "min": 1,
+        "max": null,
+        "start": "-"
+      },
+      {
+        "kind": "floret",
+        "origins": [
+          "broccoli"
+        ],
+        "zone": "box_b",
+        "min": 4,
+        "max": null,
+        "start": "-"
+      },
+      {
+        "kind": "rice_portion",
+        "origins": [
+          "rice"
+        ],
+        "zone": "box_b",
+        "min": 1,
+        "max": null,
+        "start": "-"
+      },
+      {
+        "kind": "floret",
+        "origins": [
+          "broccoli"
+        ],
+        "zone": "box_c",
+        "min": 4,
+        "max": null,
+        "start": "-"
+      },
+      {
+        "kind": "rice_portion",
+        "origins": [
+          "rice"
+        ],
+        "zone": "box_c",
+        "min": 1,
+        "max": null,
+        "start": "-"
+      }
+    ],
+    "dwell_s": 1.0
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "id": "01C3",
+  "lots": {
+    "shrimp": {
+      "unit": "count",
+      "issued": 14.0,
+      "body_masses_g": [
+        8.793081156909466,
+        9.962727315723896,
+        9.65114589780569,
+        8.230441249907017,
+        8.654830045998096,
+        8.862665854394436,
+        8.885236456990242,
+        9.586288593709469,
+        9.857911616563797,
+        8.113076910376549,
+        9.20040812343359,
+        8.783485740423203,
+        10.029556229710579,
+        8.680013008415699
+      ],
+      "total_g": 127.29086820036173,
+      "asset": "task/meal.usdc /World/Meal/shrimp_01 through shrimp_14",
+      "resolution": "Count controls. USD mass readback for fourteen separate calibrated sealed tissue assemblies. Includes tail and vein. Embedded fibres replace muscle and have no additive mass. Prototype excluded."
+    },
+    "cake_flour": {
+      "unit": "tbsp",
+      "issued": 1.0,
+      "asset": "task/meal.usdc /World/Meal/cake_flour",
+      "body_masses_g": [
+        8.1
+      ],
+      "total_g": 8.1,
+      "resolution": "Level dose with 15 mL tablespoon and 5 mL teaspoon. Measured solid volume 15.0000000 mL. Inferred bulk density 540.0000 kg/m\u00b3 excluding container."
+    },
+    "salted_butter": {
+      "unit": "g",
+      "issued": 10.0,
+      "asset": "task/meal.usdc /World/Meal/salted_butter",
+      "body_masses_g": [
+        10.0
+      ],
+      "total_g": 10.0,
+      "resolution": "Assigned net mass Measured solid volume 10.8459870 mL. Inferred bulk density 922.0000 kg/m\u00b3 excluding container."
+    },
+    "wash_potato_starch": {
+      "unit": "tbsp",
+      "issued": 0.5,
+      "asset": "task/meal.usdc /World/Meal/wash_potato_starch",
+      "body_masses_g": [
+        4.949999999999999
+      ],
+      "total_g": 4.949999999999999,
+      "resolution": "Level dose with 15 mL tablespoon and 5 mL teaspoon. Measured solid volume 7.5000000 mL. Inferred bulk density 660.0000 kg/m\u00b3 excluding container."
+    },
+    "lemon": {
+      "unit": "wedge",
+      "issued": 1.0,
+      "asset": "task/meal.usdc /World/Meal/lemon",
+      "body_masses_g": [
+        18.925447200184717
+      ],
+      "total_g": 18.925447200184717,
+      "resolution": "One wedge with two juice segments, pith and thin rind. Measured solid volume 19.4906768 mL. Inferred bulk density 971.0000 kg/m\u00b3 excluding container."
+    },
+    "garlic": {
+      "unit": "clove",
+      "issued": 1.0,
+      "asset": "task/meal.usdc /World/Meal/garlic",
+      "body_masses_g": [
+        4.207769157008711
+      ],
+      "total_g": 4.207769157008711,
+      "resolution": "One complete clove attached around a split plane and central germ. Measured solid volume 3.9695935 mL. Inferred bulk density 1060.0000 kg/m\u00b3 excluding container."
+    },
+    "olive_oil": {
+      "unit": "tbsp",
+      "issued": 1.0,
+      "asset": "task/meal.usdc /World/Meal/olive_oil",
+      "body_masses_g": [
+        13.649999999999999
+      ],
+      "total_g": 13.649999999999999,
+      "resolution": "Level dose with 15 mL tablespoon and 5 mL teaspoon. Measured solid volume 15.0000000 mL. Inferred bulk density 910.0000 kg/m\u00b3 excluding container."
+    },
+    "parsley": {
+      "unit": "tbsp",
+      "issued": 1.0,
+      "asset": "task/meal.usdc /World/Meal/parsley",
+      "body_masses_g": [
+        3.2849999999999997
+      ],
+      "total_g": 3.2849999999999997,
+      "resolution": "Level dose with 15 mL tablespoon and 5 mL teaspoon. Measured solid volume 15.0000000 mL. Inferred bulk density 219.0000 kg/m\u00b3 excluding container."
+    },
+    "wash_salt": {
+      "unit": "tsp",
+      "issued": 0.5,
+      "asset": "task/meal.usdc /World/Meal/wash_salt",
+      "body_masses_g": [
+        2.925
+      ],
+      "total_g": 2.925,
+      "resolution": "Level dose with 15 mL tablespoon and 5 mL teaspoon. Measured solid volume 2.5000000 mL. Inferred bulk density 1170.0000 kg/m\u00b3 excluding container."
+    },
+    "sake": {
+      "unit": "tbsp",
+      "issued": 1.0,
+      "asset": "task/meal.usdc /World/Meal/sake",
+      "body_masses_g": [
+        14.729999999999999
+      ],
+      "total_g": 14.729999999999999,
+      "resolution": "Level dose with 15 mL tablespoon and 5 mL teaspoon. Measured solid volume 15.0000000 mL. Inferred bulk density 982.0000 kg/m\u00b3 excluding container."
+    },
+    "marinade_salt": {
+      "unit": "tsp",
+      "issued": 0.333333,
+      "asset": "task/meal.usdc /World/Meal/marinade_salt",
+      "body_masses_g": [
+        1.9499980500000003
+      ],
+      "total_g": 1.9499980500000003,
+      "resolution": "Level dose with 15 mL tablespoon and 5 mL teaspoon. Measured solid volume 1.6666650 mL. Inferred bulk density 1170.0000 kg/m\u00b3 excluding container."
+    },
+    "black_pepper": {
+      "unit": "g",
+      "issued": 0.25,
+      "asset": "task/meal.usdc /World/Meal/black_pepper",
+      "body_masses_g": [
+        0.25
+      ],
+      "total_g": 0.25,
+      "resolution": "Assigned net mass from packet estimate. Measured solid volume 0.4716981 mL. Inferred bulk density 530.0000 kg/m\u00b3 excluding container."
+    }
+  }
+}

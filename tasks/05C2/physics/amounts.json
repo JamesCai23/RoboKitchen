@@ -1,0 +1,122 @@
+{
+  "id": "05C2",
+  "lots": {
+    "new_potato": {
+      "unit": "g",
+      "issued": 800.0,
+      "asset": "task/scene.py#new_potato",
+      "resolution": "sixteen varied skin-on tubers, scale by 1080 kg/m3",
+      "body_masses_g": [
+        40,
+        52,
+        54,
+        41,
+        51,
+        60,
+        56,
+        48,
+        52,
+        56,
+        62,
+        51,
+        39,
+        51,
+        47,
+        40
+      ],
+      "total_g": 800
+    },
+    "shallot": {
+      "unit": "count",
+      "issued": 3.0,
+      "asset": "task/scene.py#shallot",
+      "resolution": "three trimmed diced shallot stocks weighed separately",
+      "body_masses_g": [
+        25,
+        28,
+        23
+      ],
+      "total_g": 76
+    },
+    "capers": {
+      "unit": "tbsp",
+      "issued": 1.0,
+      "asset": "task/scene.py#capers",
+      "resolution": "15 ml drained at .8 g/ml",
+      "body_masses_g": [
+        12
+      ],
+      "total_g": 12
+    },
+    "cornichon": {
+      "unit": "tbsp",
+      "issued": 2.0,
+      "asset": "task/scene.py#cornichon",
+      "resolution": "30 ml diced at .95 g/ml",
+      "body_masses_g": [
+        28.5
+      ],
+      "total_g": 28.5
+    },
+    "potato_water": {
+      "unit": "ml",
+      "issued": 1200.0,
+      "asset": "task/scene.py#potato_water",
+      "resolution": "net cold bath excluding pan",
+      "body_masses_g": [
+        1200
+      ],
+      "total_g": 1200
+    },
+    "mayonnaise": {
+      "unit": "tbsp",
+      "issued": 3.0,
+      "asset": "task/scene.py#mayonnaise",
+      "resolution": "45 ml at .95 g/ml",
+      "body_masses_g": [
+        42.75
+      ],
+      "total_g": 42.75
+    },
+    "olive_oil": {
+      "unit": "tbsp",
+      "issued": 3.0,
+      "asset": "task/scene.py#olive_oil",
+      "resolution": "45 ml at .915 g/ml",
+      "body_masses_g": [
+        41.175
+      ],
+      "total_g": 41.175
+    },
+    "white_wine_vinegar": {
+      "unit": "tbsp",
+      "issued": 1.0,
+      "asset": "task/scene.py#white_wine_vinegar",
+      "resolution": "15 ml at 1.005 g/ml",
+      "body_masses_g": [
+        15.075
+      ],
+      "total_g": 15.075
+    },
+    "parsley": {
+      "unit": "g",
+      "issued": 10.0,
+      "asset": "task/scene.py#parsley",
+      "resolution": "chopped leaves including service pinch",
+      "body_masses_g": [
+        10
+      ],
+      "total_g": 10
+    },
+    "salt": {
+      "unit": "g",
+      "issued": 3.0,
+      "asset": "task/scene.py#salt",
+      "resolution": "dissolved in initial bath",
+      "body_masses_g": [
+        3
+      ],
+      "total_g": 3
+    }
+  }
+}

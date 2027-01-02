@@ -1,0 +1,45 @@
+{
+  "id": "06C2",
+  "revision": "tarts109",
+  "timing": {
+    "control_hz": 20,
+    "release_s": 1.0,
+    "rgb_min_hz": 10,
+    "thermal_min_hz": 10,
+    "stereo_pcm16_hz": 48000
+  },
+  "checkpoints": [
+    {
+      "id": "reset",
+      "limits": {
+        "formed_pies": [
+          0.0,
+          0.0
+        ],
+        "filled_wells": [
+          0.0,
+          0.0
+        ],
+        "empty_wells": [
+          12.0,
+          12.0
+        ]
+      }
+    },
+    {
+      "id": "preparation"
+    },
+    {
+      "id": "transformation"
+    },
+    {
+      "id": "served",
+      "limits": {
+        "finished_pies": [
+          12.0,
+          12.0
+        ]
+      }
+    }
+  ]
+}

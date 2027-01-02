@@ -1,0 +1,73 @@
+{
+  "contract": {
+    "quantities": {
+      "onion": {
+        "quantity": 1.0,
+        "unit": "count",
+        "estimated": false,
+        "control": "piece count or allocated fraction"
+      },
+      "risotto_rice": {
+        "quantity": 175.0,
+        "unit": "g",
+        "estimated": false,
+        "control": "lot mass"
+      },
+      "cherry_tomatoes": {
+        "quantity": 400.0,
+        "unit": "g",
+        "estimated": false,
+        "control": "lot mass"
+      },
+      "vegetable_stock": {
+        "quantity": 600.0,
+        "unit": "ml",
+        "estimated": false,
+        "control": "measured dose"
+      },
+      "parmesan": {
+        "quantity": 20.0,
+        "unit": "g",
+        "estimated": false,
+        "control": "lot mass",
+        "basis": "On-screen 20 g Parmesan, 35.8 s."
+      },
+      "mascarpone": {
+        "quantity": 30.0,
+        "unit": "g",
+        "estimated": false,
+        "control": "lot mass"
+      },
+      "olive_oil": {
+        "quantity": 2.0,
+        "unit": "tbsp",
+        "estimated": false,
+        "control": "measured dose"
+      },
+      "garlic_clove": {
+        "quantity": 1.0,
+        "unit": "count",
+        "estimated": false,
+        "control": "piece count or allocated fraction"
+      },
+      "basil": {
+        "quantity": 10.0,
+        "unit": "g",
+        "estimated": true,
+        "control": "lot mass"
+      },
+      "salt": {
+        "quantity": 0.5,
+        "unit": "g",
+        "estimated": true,
+        "control": "lot mass"
+      },
+      "black_pepper": {
+        "quantity": 0.25,
+        "unit": "g",
+        "estimated": true,
+        "control": "lot mass"
+      }
+    }
+  }
+}

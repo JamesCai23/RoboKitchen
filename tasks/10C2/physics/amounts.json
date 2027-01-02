@@ -1,0 +1,125 @@
+{
+  "id": "10C2",
+  "lots": {
+    "self_raising_flour": {
+      "unit": "g",
+      "issued": 350.0,
+      "asset": "/World/Batch/self_raising_flour",
+      "body_masses_g": [
+        350.0
+      ],
+      "total_g": 350.0,
+      "resolution": "Single issue. Recipe net mass, grams."
+    },
+    "butter": {
+      "unit": "g",
+      "issued": 85.0,
+      "asset": "/World/Batch/butter",
+      "body_masses_g": [
+        85.0
+      ],
+      "total_g": 85.0,
+      "resolution": "Single issue. Recipe net mass, grams."
+    },
+    "milk": {
+      "unit": "ml",
+      "issued": 175.0,
+      "asset": "/World/Batch/milk",
+      "body_masses_g": [
+        180.25
+      ],
+      "total_g": 180.25,
+      "resolution": "Single issue. 1.03 g/ml"
+    },
+    "egg": {
+      "unit": "count",
+      "issued": 1.0,
+      "asset": "/World/Batch/egg",
+      "body_masses_g": [
+        52.0
+      ],
+      "total_g": 52.0,
+      "resolution": "Single issue. One shelled egg, net estimate"
+    },
+    "jam": {
+      "unit": "g",
+      "issued": 100.0,
+      "asset": "/World/Batch/jam",
+      "body_masses_g": [
+        100.0
+      ],
+      "total_g": 100.0,
+      "resolution": "Single issue. Recipe net mass, grams."
+    },
+    "clotted_cream": {
+      "unit": "g",
+      "issued": 100.0,
+      "asset": "/World/Batch/clotted_cream",
+      "body_masses_g": [
+        100.0
+      ],
+      "total_g": 100.0,
+      "resolution": "Single issue. Recipe net mass, grams."
+    },
+    "dusting_flour": {
+      "unit": "g",
+      "issued": 10.0,
+      "asset": "/World/Batch/dusting_flour",
+      "body_masses_g": [
+        10.0
+      ],
+      "total_g": 10.0,
+      "resolution": "Single issue. Recipe net mass, grams."
+    },
+    "baking_powder": {
+      "unit": "tsp",
+      "issued": 1.0,
+      "asset": "/World/Batch/baking_powder",
+      "body_masses_g": [
+        4.0
+      ],
+      "total_g": 4.0,
+      "resolution": "Single issue. 4 g per tsp"
+    },
+    "caster_sugar": {
+      "unit": "tbsp",
+      "issued": 3.0,
+      "asset": "/World/Batch/caster_sugar",
+      "body_masses_g": [
+        37.5
+      ],
+      "total_g": 37.5,
+      "resolution": "Single issue. 12.5 g per tbsp"
+    },
+    "vanilla_extract": {
+      "unit": "tsp",
+      "issued": 1.0,
+      "asset": "/World/Batch/vanilla_extract",
+      "body_masses_g": [
+        4.7
+      ],
+      "total_g": 4.7,
+      "resolution": "Single issue. 5 ml at 0.94 g/ml"
+    },
+    "lemon_juice": {
+      "unit": "ml",
+      "issued": 5.0,
+      "asset": "/World/Batch/lemon_juice",
+      "body_masses_g": [
+        5.1
+      ],
+      "total_g": 5.1,
+      "resolution": "Single issue. 5 ml at 1.02 g/ml"
+    },
+    "salt": {
+      "unit": "tsp",
+      "issued": 0.25,
+      "asset": "/World/Batch/salt",
+      "body_masses_g": [
+        1.5
+      ],
+      "total_g": 1.5,
+      "resolution": "Single issue. 6 g per tsp"
+    }
+  }
+}

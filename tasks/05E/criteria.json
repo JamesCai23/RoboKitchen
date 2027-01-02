@@ -1,0 +1,255 @@
+{
+  "id": "05E",
+  "revision": "egg213",
+  "timing": {
+    "control_hz": 20,
+    "release_s": 1.0,
+    "rgb_min_hz": 10,
+    "thermal_min_hz": 10,
+    "stereo_pcm16_hz": 48000
+  },
+  "checkpoints": [
+    {
+      "id": "reset",
+      "limits": {
+        "whole_count": [
+          2.0,
+          2.0
+        ],
+        "liquid_ml": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "stage_slice",
+      "limits": {
+        "round_count": [
+          16.0,
+          null
+        ],
+        "joined_cuts": [
+          0.0,
+          0.0
+        ],
+        "knife_N": [
+          0.1,
+          null
+        ]
+      },
+      "hold_s": 0.1
+    },
+    {
+      "id": "stage_salt",
+      "limits": {
+        "min_salt_g": [
+          0.03,
+          null
+        ],
+        "max_salt_g": [
+          null,
+          0.6
+        ]
+      },
+      "hold_s": 0.1
+    },
+    {
+      "id": "stage_drain",
+      "limits": {
+        "sieve_clearance_mm": [
+          10.0,
+          null
+        ],
+        "liquid_ml": [
+          3.0,
+          null
+        ]
+      },
+      "hold_s": 0.1
+    },
+    {
+      "id": "stage_blot",
+      "limits": {
+        "sheet_gain_g": [
+          1.0,
+          null
+        ],
+        "blot_N": [
+          0.1,
+          null
+        ]
+      },
+      "hold_s": 0.1
+    },
+    {
+      "id": "released",
+      "limits": {
+        "liquid_ml": [
+          3.0,
+          null
+        ],
+        "joined_cuts": [
+          0.0,
+          0.0
+        ],
+        "sheet_saturation_pct": [
+          null,
+          95.0
+        ],
+        "surface_water_g": [
+          null,
+          2.0
+        ],
+        "max_overlap_pct": [
+          null,
+          5.0
+        ],
+        "thickness_spread_mm": [
+          null,
+          3.0
+        ],
+        "scrap_capture_pct": [
+          98.0,
+          null
+        ]
+      },
+      "hold_s": 1.0
+    }
+  ],
+  "measurements": {
+    "initial": {
+      "whole_count": [
+        2.0,
+        2.0
+      ],
+      "liquid_ml": [
+        0.0,
+        0.0
+      ]
+    },
+    "ordered": [
+      {
+        "stage": "slice",
+        "limits": {
+          "round_count": [
+            16.0,
+            null
+          ],
+          "joined_cuts": [
+            0.0,
+            0.0
+          ],
+          "knife_N": [
+            0.1,
+            null
+          ]
+        },
+        "hold_s": 0.1
+      },
+      {
+        "stage": "salt",
+        "limits": {
+          "min_salt_g": [
+            0.03,
+            null
+          ],
+          "max_salt_g": [
+            null,
+            0.6
+          ]
+        },
+        "hold_s": 0.1
+      },
+      {
+        "stage": "drain",
+        "limits": {
+          "sieve_clearance_mm": [
+            10.0,
+            null
+          ],
+          "liquid_ml": [
+            3.0,
+            null
+          ]
+        },
+        "hold_s": 0.1
+      },
+      {
+        "stage": "blot",
+        "limits": {
+          "sheet_gain_g": [
+            1.0,
+            null
+          ],
+          "blot_N": [
+            0.1,
+            null
+          ]
+        },
+        "hold_s": 0.1
+      }
+    ],
+    "final": {
+      "liquid_ml": [
+        3.0,
+        null
+      ],
+      "joined_cuts": [
+        0.0,
+        0.0
+      ],
+      "sheet_saturation_pct": [
+        null,
+        95.0
+      ],
+      "surface_water_g": [
+        null,
+        2.0
+      ],
+      "max_overlap_pct": [
+        null,
+        5.0
+      ],
+      "thickness_spread_mm": [
+        null,
+        3.0
+      ],
+      "scrap_capture_pct": [
+        98.0,
+        null
+      ]
+    },
+    "always": {
+      "balance_error_g": [
+        null,
+        3.0
+      ]
+    },
+    "groups": [
+      {
+        "kind": "round",
+        "origins": [
+          "aubergine1",
+          "aubergine2"
+        ],
+        "zone": "plate_a",
+        "min": 1,
+        "max": null,
+        "start": "-"
+      },
+      {
+        "kind": "round",
+        "origins": [
+          "aubergine1",
+          "aubergine2"
+        ],
+        "zone": "plate_b",
+        "min": 1,
+        "max": null,
+        "start": "-"
+      }
+    ],
+    "dwell_s": 1.0
+  }
+}

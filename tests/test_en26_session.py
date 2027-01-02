@@ -6,11 +6,11 @@ from unittest.mock import patch
 import pytest
 
 from robokitchen.en26.metrics import outcome
-from robokitchen.en26.registry import ROOT, FINAL, IDS, config
+from robokitchen.en26.registry import TASKS, ROOT, IDS, config
 from robokitchen.en26.session import Preparation
 from robokitchen.en26.physical import scan
 
-pytestmark = pytest.mark.skipif(not (ROOT/FINAL/"selected.json").exists(), reason="requires mounted EN26 workspace")
+pytestmark = pytest.mark.skipif(not (TASKS / "06M" / "criteria.json").is_file(), reason="requires installed task contracts")
 
 
 class Rig:

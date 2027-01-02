@@ -6,7 +6,7 @@ import pytest
 
 from robokitchen.en26.catalog import catalog
 from robokitchen.en26.metrics import settings
-from robokitchen.en26.registry import IDS, ROOT, FINAL, public_text, resolve
+from robokitchen.en26.registry import IDS, ROOT, public_text, resolve
 
 
 def test_catalog():
@@ -25,7 +25,6 @@ def test_catalog():
         assert live == paused and live["review_s"] == 600
 
 
-@pytest.mark.skipif(not (ROOT / FINAL / "selected.json").is_file(), reason="workspace unavailable")
 def test_briefs_match_current_selection():
     rows = resolve()
     for task, item in catalog().items():
@@ -46,11 +45,12 @@ def test_materials():
         if "sample" in item:
             stage = open_sample(key, directory=folder)
             assert stage.GetDefaultPrim().GetName() == "Ingredient"
-    if (ROOT / FINAL / "selected.json").is_file():
+    from robokitchen.data import root
+    if (root() / "scenes/en26/index.json").is_file():
         rows = resolve()
         for key in items:
-            scene = ROOT / rows[key]["paths"]["scene"]
+            scene = root() / rows[key]["paths"]["scene"]
             stage = open_preview(scene, key, directory=folder)
             assert stage.GetSessionLayer().dirty and not stage.GetRootLayer().dirty
         with pytest.raises(ValueError, match="mismatched task"):
-            open_preview(ROOT / rows["01C4"]["paths"]["scene"], "03C2", directory=folder)
+            open_preview(root() / rows["01C4"]["paths"]["scene"], "03C2", directory=folder)

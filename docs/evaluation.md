@@ -4,7 +4,7 @@
 
 ## Trial limits
 
-All 80 tasks use the same protocol, `en26-dual-1`. The physical task selection is `en26-638`.
+All 80 tasks use the same protocol, `en26-dual-2`. The physical task selection is `en26-unified-1`.
 
 | Interval | Maximum | What counts |
 | --- | ---: | --- |
@@ -14,7 +14,7 @@ All 80 tasks use the same protocol, `en26-dual-1`. The physical task selection i
 
 Review precedes both control clocks. Reaching either control limit stops execution. A completed hold may end exactly at the boundary. At 20 Hz the simulation limit is 216,000 ticks. Food process durations follow the instructions for each task.
 
-Live advances physics during deliberation. Paused freezes simulation during reasoning and non-motion tools. In both modes, motion, explicit waits and the final unassisted hold run at 1×. Allow five seconds for 06M and one second for other tasks.
+Live advances physics during deliberation. Paused freezes simulation during reasoning and non-motion tools. In both modes, motion, explicit waits and the final unassisted hold target 1×. Allow five seconds for 06M and one second for other tasks.
 
 ## Observations and actions
 
@@ -24,8 +24,8 @@ The robot client supports `get_robot_state`, `get_scene_state`, `solve_ik`, `pla
 
 ## Host and scoring
 
-Use `robokitchen tasks --check` to validate the portable catalog. Use `robokitchen prompt 06M --mode paused` for a readable task. Opening a scene loads its initial state. Running an interactive episode requires a separate host with the matching simulator, scene, physics instruments and reference media.
+Use `robokitchen tasks --check` to validate the portable catalog. Use `robokitchen prompt 06M --mode paused` for a readable task. Opening a scene loads its initial state. Start the [included host](runtime.md) to load the station, its physical instruments and the selected robot. An approved local clip can be supplied for a video condition.
 
 The [session](../src/robokitchen/en26/session.py) binds the reviewed task and reset. The host records trusted measurements at reset and every 20 Hz control tick. The [judge](../src/robokitchen/en26/task_judge.py) checks the required actions, physical transformations and unassisted end state. Success is binary. Progress reports verified milestones offline. An unfinished timeout scores zero with measured progress retained. Incomplete evidence and infrastructure failures are reported separately.
 
-Measure Live RTF over the episode and Paused RTF over active motion. The acceptance interval is [0.90, 1.10]. Record timing exceptions, mean and peak lag, sample gaps and stalls separately. A synchronized RGB and temperature pair is required at least every two control ticks. Keep full trials distinct from short verification windows.
+Measure Live RTF over the episode and Paused RTF over active motion. The [0.90, 1.10] band is a diagnostic. Speed alone does not invalidate the measured result. Record timing exceptions, mean and peak lag, sample gaps and stalls separately. A synchronized RGB and temperature pair is required at least every two control ticks. Keep full trials distinct from short verification windows.

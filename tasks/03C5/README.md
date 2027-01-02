@@ -49,4 +49,4 @@ Unpeeled apples, cold solid butter, loose flour and sugar.
 
 ---
 
-[All tasks](../) · [Instructions](instructions.json) · [Configuration](config.json) · [OpenUSD reset](https://huggingface.co/datasets/JamesCai678/RoboKitchen/blob/dac3205f5779f4bb399a734ca36f7c94a0ac94ec/scenes/en26/03C5/scene.usda)
+[All tasks](../) · [Instructions](instructions.json) · [Configuration](config.json) · [OpenUSD reset](https://huggingface.co/datasets/JamesCai678/RoboKitchen/blob/e2b26c4d601897d1fcad7c4e9f157bf2ab9a2797/scenes/en26/03C5/scene.usda) · [Station](https://huggingface.co/datasets/JamesCai678/RoboKitchen/blob/e2b26c4d601897d1fcad7c4e9f157bf2ab9a2797/scenes/en26/03C5/station.json) · [Behavior](behavior.py) · [Physics](physics/) · [Criteria](criteria.json) · [Run](../../docs/runtime.md)

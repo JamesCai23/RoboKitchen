@@ -1,0 +1,95 @@
+{
+  "id": "07C2",
+  "lots": {
+    "red_cabbage": {
+      "unit": "g",
+      "issued": 900.0,
+      "asset": "task/kitchen.py:red_cabbage",
+      "body_masses_g": [
+        900
+      ],
+      "total_g": 900,
+      "resolution": "net tare excluded, core inside raw allocation"
+    },
+    "red_onion": {
+      "unit": "count",
+      "issued": 1.0,
+      "asset": "task/kitchen.py:red_onion",
+      "body_masses_g": [
+        144
+      ],
+      "total_g": 144,
+      "resolution": "single model mass estimate from dimensions"
+    },
+    "brown_sugar": {
+      "unit": "g",
+      "issued": 70.0,
+      "asset": "task/kitchen.py:brown_sugar",
+      "body_masses_g": [
+        70
+      ],
+      "total_g": 70,
+      "resolution": "net tare excluded, core inside raw allocation"
+    },
+    "cider_vinegar": {
+      "unit": "ml",
+      "issued": 70.0,
+      "asset": "task/kitchen.py:cider_vinegar",
+      "body_masses_g": [
+        70.7
+      ],
+      "total_g": 70.7,
+      "resolution": "net fill at assumed 1.010 g/mL"
+    },
+    "red_wine": {
+      "unit": "ml",
+      "issued": 150.0,
+      "asset": "task/kitchen.py:red_wine",
+      "body_masses_g": [
+        148.5
+      ],
+      "total_g": 148.5,
+      "resolution": "net fill at assumed 0.990 g/mL"
+    },
+    "butter": {
+      "unit": "g",
+      "issued": 25.0,
+      "asset": "task/kitchen.py:butter",
+      "body_masses_g": [
+        25
+      ],
+      "total_g": 25,
+      "resolution": "net tare excluded, core inside raw allocation"
+    },
+    "cinnamon_stick": {
+      "unit": "count",
+      "issued": 1.0,
+      "asset": "task/kitchen.py:cinnamon_stick",
+      "body_masses_g": [
+        4
+      ],
+      "total_g": 4,
+      "resolution": "single model mass estimate from dimensions"
+    },
+    "salt": {
+      "unit": "g",
+      "issued": 1.0,
+      "asset": "task/kitchen.py:salt",
+      "body_masses_g": [
+        1
+      ],
+      "total_g": 1,
+      "resolution": "net tare excluded, core inside raw allocation"
+    },
+    "black_pepper": {
+      "unit": "g",
+      "issued": 0.25,
+      "asset": "task/kitchen.py:black_pepper",
+      "body_masses_g": [
+        0.25
+      ],
+      "total_g": 0.25,
+      "resolution": "net tare excluded, core inside raw allocation"
+    }
+  }
+}

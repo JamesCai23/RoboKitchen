@@ -1,0 +1,106 @@
+{
+  "tablespoon_ml": 15,
+  "lots": {
+    "ciabatta": {
+      "quantity": 1.0,
+      "unit": "count",
+      "basis": "specified recipe",
+      "line": 1,
+      "status": "required",
+      "issued_g": 275
+    },
+    "chicken_breast": {
+      "quantity": 2.0,
+      "unit": "count",
+      "basis": "specified recipe",
+      "line": 3,
+      "status": "required",
+      "issued_g": 370
+    },
+    "romaine_head": {
+      "quantity": 1.0,
+      "unit": "count",
+      "basis": "specified recipe",
+      "line": 4,
+      "status": "required",
+      "issued_g": 340
+    },
+    "anchovy": {
+      "quantity": 2.0,
+      "unit": "count",
+      "basis": "specified recipe",
+      "line": 6,
+      "status": "required",
+      "issued_g": 9
+    },
+    "parmesan": {
+      "quantity": 120.0,
+      "unit": "g",
+      "basis": "estimated for this batch",
+      "line": 7,
+      "status": "required",
+      "estimated": true,
+      "issued_g": 120
+    },
+    "olive_oil": {
+      "quantity": 3.0,
+      "unit": "tbsp",
+      "basis": "specified recipe",
+      "line": 2,
+      "status": "required",
+      "issued_g": 40.95
+    },
+    "garlic_clove": {
+      "quantity": 1.0,
+      "unit": "count",
+      "basis": "specified recipe",
+      "line": 5,
+      "status": "required",
+      "issued_g": 4.5
+    },
+    "mayonnaise": {
+      "quantity": 5.0,
+      "unit": "tbsp",
+      "basis": "specified recipe",
+      "line": 8,
+      "status": "required",
+      "issued_g": 70.5
+    },
+    "white_wine_vinegar": {
+      "quantity": 1.0,
+      "unit": "tbsp",
+      "basis": "specified recipe",
+      "line": 9,
+      "status": "required",
+      "issued_g": 15.12
+    },
+    "salt": {
+      "quantity": 1.0,
+      "unit": "g",
+      "basis": "estimated for this batch",
+      "line": null,
+      "status": "required",
+      "estimated": true,
+      "issued_g": 1
+    },
+    "black_pepper": {
+      "quantity": 0.2,
+      "unit": "g",
+      "basis": "estimated for this batch",
+      "line": null,
+      "status": "required",
+      "estimated": true,
+      "issued_g": 0.2
+    }
+  },
+  "oil_allocations_ml": {
+    "bread": 30,
+    "chicken": 15
+  },
+  "count_mass_basis": "two supplied breast prototypes at 185 g each, other count-only lots modeled batch weights",
+  "volume_mass_basis_g_ml": {
+    "olive_oil": 0.91,
+    "mayonnaise": 0.94,
+    "white_wine_vinegar": 1.008
+  }
+}

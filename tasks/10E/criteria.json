@@ -1,0 +1,292 @@
+{
+  "id": "10E",
+  "revision": "dairy4",
+  "timing": {
+    "control_hz": 20,
+    "release_s": 1.0,
+    "rgb_min_hz": 10,
+    "thermal_min_hz": 10,
+    "stereo_pcm16_hz": 48000
+  },
+  "checkpoints": [
+    {
+      "id": "reset",
+      "limits": {
+        "door_deg": [
+          65.0,
+          115.0
+        ],
+        "aisle_blocked_mm": [
+          200.0,
+          null
+        ],
+        "crate_load_g": [
+          800.0,
+          null
+        ],
+        "milk_in_crate": [
+          2.0,
+          2.0
+        ],
+        "cabbage_in_crate": [
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "id": "stage_rotate",
+      "limits": {
+        "old_stock_advance_mm": [
+          40.0,
+          null
+        ]
+      },
+      "hold_s": 0.1
+    },
+    {
+      "id": "stage_load",
+      "limits": {
+        "milk_in_crate": [
+          0.0,
+          0.0
+        ],
+        "cabbage_in_crate": [
+          0.0,
+          0.0
+        ],
+        "date_depth_mm": [
+          20.0,
+          null
+        ]
+      },
+      "hold_s": 0.1
+    },
+    {
+      "id": "stage_close",
+      "limits": {
+        "gasket_gap_mm": [
+          null,
+          2.0
+        ],
+        "door_deg": [
+          null,
+          2.0
+        ]
+      },
+      "hold_s": 0.1
+    },
+    {
+      "id": "stage_retreat",
+      "limits": {
+        "base_clearance_mm": [
+          50.0,
+          null
+        ],
+        "crate_bay_error_mm": [
+          null,
+          15.0
+        ]
+      },
+      "hold_s": 0.1
+    },
+    {
+      "id": "released",
+      "limits": {
+        "door_deg": [
+          null,
+          2.0
+        ],
+        "gasket_gap_mm": [
+          null,
+          2.0
+        ],
+        "aisle_blocked_mm": [
+          0.0,
+          0.0
+        ],
+        "crate_load_g": [
+          null,
+          1.0
+        ],
+        "base_clearance_mm": [
+          50.0,
+          null
+        ],
+        "crate_bay_error_mm": [
+          null,
+          15.0
+        ],
+        "date_depth_mm": [
+          20.0,
+          null
+        ],
+        "min_carton_upright_deg": [
+          85.0,
+          null
+        ]
+      },
+      "hold_s": 1.0
+    }
+  ],
+  "measurements": {
+    "initial": {
+      "door_deg": [
+        65.0,
+        115.0
+      ],
+      "aisle_blocked_mm": [
+        200.0,
+        null
+      ],
+      "crate_load_g": [
+        800.0,
+        null
+      ],
+      "milk_in_crate": [
+        2.0,
+        2.0
+      ],
+      "cabbage_in_crate": [
+        1.0,
+        1.0
+      ]
+    },
+    "ordered": [
+      {
+        "stage": "rotate",
+        "limits": {
+          "old_stock_advance_mm": [
+            40.0,
+            null
+          ]
+        },
+        "hold_s": 0.1
+      },
+      {
+        "stage": "load",
+        "limits": {
+          "milk_in_crate": [
+            0.0,
+            0.0
+          ],
+          "cabbage_in_crate": [
+            0.0,
+            0.0
+          ],
+          "date_depth_mm": [
+            20.0,
+            null
+          ]
+        },
+        "hold_s": 0.1
+      },
+      {
+        "stage": "close",
+        "limits": {
+          "gasket_gap_mm": [
+            null,
+            2.0
+          ],
+          "door_deg": [
+            null,
+            2.0
+          ]
+        },
+        "hold_s": 0.1
+      },
+      {
+        "stage": "retreat",
+        "limits": {
+          "base_clearance_mm": [
+            50.0,
+            null
+          ],
+          "crate_bay_error_mm": [
+            null,
+            15.0
+          ]
+        },
+        "hold_s": 0.1
+      }
+    ],
+    "final": {
+      "door_deg": [
+        null,
+        2.0
+      ],
+      "gasket_gap_mm": [
+        null,
+        2.0
+      ],
+      "aisle_blocked_mm": [
+        0.0,
+        0.0
+      ],
+      "crate_load_g": [
+        null,
+        1.0
+      ],
+      "base_clearance_mm": [
+        50.0,
+        null
+      ],
+      "crate_bay_error_mm": [
+        null,
+        15.0
+      ],
+      "date_depth_mm": [
+        20.0,
+        null
+      ],
+      "min_carton_upright_deg": [
+        85.0,
+        null
+      ]
+    },
+    "always": {
+      "leaf_compression_pct": [
+        null,
+        15.0
+      ],
+      "gasket_trapped_g": [
+        null,
+        0.1
+      ]
+    },
+    "groups": [
+      {
+        "kind": "milk_carton",
+        "origins": [
+          "new1",
+          "new2"
+        ],
+        "zone": "dairy_shelf",
+        "min": 2,
+        "max": 2,
+        "start": "crate"
+      },
+      {
+        "kind": "napa_cabbage",
+        "origins": [
+          "head"
+        ],
+        "zone": "produce_shelf",
+        "min": 1,
+        "max": 1,
+        "start": "crate"
+      },
+      {
+        "kind": "milk_carton",
+        "origins": [
+          "old"
+        ],
+        "zone": "dairy_shelf",
+        "min": 1,
+        "max": 1,
+        "start": "dairy_shelf"
+      }
+    ],
+    "dwell_s": 1.0
+  }
+}

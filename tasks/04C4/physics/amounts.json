@@ -1,0 +1,331 @@
+{
+ "id": "04C4",
+ "policy": "One binding amount per lot. A prototype describes one object or a sample. For counts, weigh the actual pieces and sum them. For gram lots, portion or rebuild the assets to the assigned total. For volume or fractional allocations record the measured dose and mass. Track actual transfers and surplus separately. Bind quantities in work/payload/amounts.json before submission.",
+ "lots": {
+  "butter": {
+   "unit": "tbsp",
+   "estimated": false,
+   "control": "measured dose",
+   "issued": 1.0,
+   "asset": "task/surface.py#butter",
+   "resolution": "Metered or individually portioned raw body, tare excluded. 15 ml tbsp. One onion diced, lemon zest taken from one fruit.",
+   "body_masses_g": [
+    14.1
+   ],
+   "total_g": 14.1
+  },
+  "onion": {
+   "unit": "count",
+   "estimated": false,
+   "control": "piece count or allocated fraction",
+   "issued": 1.0,
+   "asset": "task/surface.py#onion",
+   "resolution": "Metered or individually portioned raw body, tare excluded. 15 ml tbsp. One onion diced, lemon zest taken from one fruit.",
+   "body_masses_g": [
+    126.0
+   ],
+   "total_g": 126.0
+  },
+  "chestnut_mushroom": {
+   "unit": "g",
+   "estimated": false,
+   "control": "lot mass",
+   "issued": 250.0,
+   "asset": "task/surface.py#chestnut_mushroom",
+   "resolution": "Metered or individually portioned raw body, tare excluded. 15 ml tbsp. One onion diced, lemon zest taken from one fruit.",
+   "body_masses_g": [
+    19,
+    22,
+    18,
+    24,
+    20,
+    23,
+    18,
+    21,
+    20,
+    22,
+    24,
+    19
+   ],
+   "total_g": 250
+  },
+  "double_cream": {
+   "unit": "ml",
+   "estimated": false,
+   "control": "measured dose",
+   "issued": 200.0,
+   "asset": "task/surface.py#double_cream",
+   "resolution": "Metered or individually portioned raw body, tare excluded. 15 ml tbsp. One onion diced, lemon zest taken from one fruit.",
+   "body_masses_g": [
+    198.0
+   ],
+   "total_g": 198.0
+  },
+  "tagliatelle": {
+   "unit": "g",
+   "estimated": false,
+   "control": "lot mass",
+   "issued": 300.0,
+   "asset": "task/surface.py#tagliatelle",
+   "resolution": "Metered or individually portioned raw body, tare excluded. 15 ml tbsp. One onion diced, lemon zest taken from one fruit.",
+   "body_masses_g": [
+    3.125,
+    3.125,
+    3.125,
+    3.125,
+    3.125,
+    3.125,
+    3.125,
+    3.125,
+    3.125,
+    3.125,
+    3.125,
+    3.125,
+    3.125,
+    3.125,
+    3.125,
+    3.125,
+    3.125,
+    3.125,
+    3.125,
+    3.125,
+    3.125,
+    3.125,
+    3.125,
+    3.125,
+    3.125,
+    3.125,
+    3.125,
+    3.125,
+    3.125,
+    3.125,
+    3.125,
+    3.125,
+    3.125,
+    3.125,
+    3.125,
+    3.125,
+    3.125,
+    3.125,
+    3.125,
+    3.125,
+    3.125,
+    3.125,
+    3.125,
+    3.125,
+    3.125,
+    3.125,
+    3.125,
+    3.125,
+    3.125,
+    3.125,
+    3.125,
+    3.125,
+    3.125,
+    3.125,
+    3.125,
+    3.125,
+    3.125,
+    3.125,
+    3.125,
+    3.125,
+    3.125,
+    3.125,
+    3.125,
+    3.125,
+    3.125,
+    3.125,
+    3.125,
+    3.125,
+    3.125,
+    3.125,
+    3.125,
+    3.125,
+    3.125,
+    3.125,
+    3.125,
+    3.125,
+    3.125,
+    3.125,
+    3.125,
+    3.125,
+    3.125,
+    3.125,
+    3.125,
+    3.125,
+    3.125,
+    3.125,
+    3.125,
+    3.125,
+    3.125,
+    3.125,
+    3.125,
+    3.125,
+    3.125,
+    3.125,
+    3.125,
+    3.125
+   ],
+   "total_g": 300.0
+  },
+  "pasta_water": {
+   "unit": "ml",
+   "estimated": true,
+   "control": "measured dose",
+   "issued": 2000.0,
+   "asset": "task/surface.py#pasta_water",
+   "resolution": "Metered or individually portioned raw body, tare excluded. 15 ml tbsp. One onion diced, lemon zest taken from one fruit.",
+   "body_masses_g": [
+    2000.0
+   ],
+   "total_g": 2000.0
+  },
+  "mixed_leaf_salad": {
+   "unit": "g",
+   "estimated": true,
+   "control": "lot mass",
+   "issued": 100.0,
+   "asset": "task/surface.py#mixed_leaf_salad",
+   "resolution": "Metered or individually portioned raw body, tare excluded. 15 ml tbsp. One onion diced, lemon zest taken from one fruit.",
+   "body_masses_g": [
+    2.5,
+    2.5,
+    2.5,
+    2.5,
+    2.5,
+    2.5,
+    2.5,
+    2.5,
+    2.5,
+    2.5,
+    2.5,
+    2.5,
+    2.5,
+    2.5,
+    2.5,
+    2.5,
+    2.5,
+    2.5,
+    2.5,
+    2.5,
+    2.5,
+    2.5,
+    2.5,
+    2.5,
+    2.5,
+    2.5,
+    2.5,
+    2.5,
+    2.5,
+    2.5,
+    2.5,
+    2.5,
+    2.5,
+    2.5,
+    2.5,
+    2.5,
+    2.5,
+    2.5,
+    2.5,
+    2.5
+   ],
+   "total_g": 100.0
+  },
+  "olive_oil": {
+   "unit": "tbsp",
+   "estimated": false,
+   "control": "measured dose",
+   "issued": 2.0,
+   "asset": "task/surface.py#olive_oil",
+   "resolution": "Metered or individually portioned raw body, tare excluded. 15 ml tbsp. One onion diced, lemon zest taken from one fruit.",
+   "body_masses_g": [
+    27.3
+   ],
+   "total_g": 27.3
+  },
+  "dry_white_wine": {
+   "unit": "ml",
+   "estimated": false,
+   "control": "measured dose",
+   "issued": 100.0,
+   "asset": "task/surface.py#dry_white_wine",
+   "resolution": "Metered or individually portioned raw body, tare excluded. 15 ml tbsp. One onion diced, lemon zest taken from one fruit.",
+   "body_masses_g": [
+    99.0
+   ],
+   "total_g": 99.0
+  },
+  "lemon": {
+   "unit": "count",
+   "estimated": false,
+   "control": "piece count or allocated fraction",
+   "issued": 1.0,
+   "asset": "task/surface.py#lemon",
+   "resolution": "Metered or individually portioned raw body, tare excluded. 15 ml tbsp. One onion diced, lemon zest taken from one fruit.",
+   "body_masses_g": [
+    113.0
+   ],
+   "total_g": 113.0
+  },
+  "parmesan": {
+   "unit": "g",
+   "estimated": false,
+   "control": "lot mass",
+   "issued": 200.0,
+   "asset": "task/surface.py#parmesan",
+   "resolution": "Metered or individually portioned raw body, tare excluded. 15 ml tbsp. One onion diced, lemon zest taken from one fruit.",
+   "body_masses_g": [
+    200.0
+   ],
+   "total_g": 200.0
+  },
+  "parsley": {
+   "unit": "g",
+   "estimated": true,
+   "control": "lot mass",
+   "issued": 10.0,
+   "asset": "task/surface.py#parsley",
+   "resolution": "Metered or individually portioned raw body, tare excluded. 15 ml tbsp. One onion diced, lemon zest taken from one fruit.",
+   "body_masses_g": [
+    10.0
+   ],
+   "total_g": 10.0
+  },
+  "salt": {
+   "unit": "g",
+   "estimated": true,
+   "control": "lot mass",
+   "issued": 2.0,
+   "asset": "task/surface.py#salt",
+   "resolution": "Metered or individually portioned raw body, tare excluded. 15 ml tbsp. One onion diced, lemon zest taken from one fruit.",
+   "body_masses_g": [
+    2.0
+   ],
+   "total_g": 2.0
+  },
+  "black_pepper": {
+   "unit": "g",
+   "estimated": true,
+   "control": "lot mass",
+   "issued": 0.5,
+   "asset": "task/surface.py#black_pepper",
+   "resolution": "Metered or individually portioned raw body, tare excluded. 15 ml tbsp. One onion diced, lemon zest taken from one fruit.",
+   "body_masses_g": [
+    0.5
+   ],
+   "total_g": 0.5
+  },
+  "garlic_clove": {
+   "unit": "count",
+   "estimated": false,
+   "control": "piece count or allocated fraction",
+   "issued": 1.0,
+   "asset": "task/surface.py#garlic_clove",
+   "resolution": "Metered or individually portioned raw body, tare excluded. 15 ml tbsp. One onion diced, lemon zest taken from one fruit.",
+   "body_masses_g": [
+    5.0
+   ],
+   "total_g": 5.0
+  }
+ }
+}

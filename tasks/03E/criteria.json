@@ -1,0 +1,241 @@
+{
+  "id": "03E",
+  "revision": "squash104",
+  "timing": {
+    "control_hz": 20,
+    "release_s": 1.0,
+    "rgb_min_hz": 10,
+    "thermal_min_hz": 10,
+    "stereo_pcm16_hz": 48000
+  },
+  "checkpoints": [
+    {
+      "id": "reset",
+      "limits": {
+        "stock_g": [
+          570.0,
+          630.0
+        ],
+        "seeds_g": [
+          8.0,
+          null
+        ],
+        "stem_g": [
+          1.0,
+          null
+        ],
+        "joined_cuts": [
+          11.0,
+          null
+        ]
+      }
+    },
+    {
+      "id": "stage_scoop",
+      "limits": {
+        "scoop_N": [
+          0.1,
+          null
+        ],
+        "cavity_waste_g": [
+          8.0,
+          null
+        ]
+      },
+      "hold_s": 0.1
+    },
+    {
+      "id": "stage_trim",
+      "limits": {
+        "stem_g": [
+          null,
+          0.1
+        ]
+      },
+      "hold_s": 0.1
+    },
+    {
+      "id": "stage_portion",
+      "limits": {
+        "joined_cuts": [
+          0.0,
+          0.0
+        ],
+        "knife_N": [
+          0.1,
+          null
+        ]
+      },
+      "hold_s": 0.1
+    },
+    {
+      "id": "stage_weigh",
+      "limits": {
+        "net_a_g": [
+          120.0,
+          null
+        ],
+        "net_b_g": [
+          120.0,
+          null
+        ]
+      },
+      "hold_s": 0.1
+    },
+    {
+      "id": "released",
+      "limits": {
+        "seeds_g": [
+          null,
+          0.1
+        ],
+        "stem_g": [
+          null,
+          0.1
+        ],
+        "joined_cuts": [
+          0.0,
+          0.0
+        ],
+        "skinless_count": [
+          0.0,
+          0.0
+        ],
+        "scrap_capture_pct": [
+          98.0,
+          null
+        ]
+      },
+      "hold_s": 1.0
+    }
+  ],
+  "measurements": {
+    "initial": {
+      "stock_g": [
+        570.0,
+        630.0
+      ],
+      "seeds_g": [
+        8.0,
+        null
+      ],
+      "stem_g": [
+        1.0,
+        null
+      ],
+      "joined_cuts": [
+        11.0,
+        null
+      ]
+    },
+    "ordered": [
+      {
+        "stage": "scoop",
+        "limits": {
+          "scoop_N": [
+            0.1,
+            null
+          ],
+          "cavity_waste_g": [
+            8.0,
+            null
+          ]
+        },
+        "hold_s": 0.1
+      },
+      {
+        "stage": "trim",
+        "limits": {
+          "stem_g": [
+            null,
+            0.1
+          ]
+        },
+        "hold_s": 0.1
+      },
+      {
+        "stage": "portion",
+        "limits": {
+          "joined_cuts": [
+            0.0,
+            0.0
+          ],
+          "knife_N": [
+            0.1,
+            null
+          ]
+        },
+        "hold_s": 0.1
+      },
+      {
+        "stage": "weigh",
+        "limits": {
+          "net_a_g": [
+            120.0,
+            null
+          ],
+          "net_b_g": [
+            120.0,
+            null
+          ]
+        },
+        "hold_s": 0.1
+      }
+    ],
+    "final": {
+      "seeds_g": [
+        null,
+        0.1
+      ],
+      "stem_g": [
+        null,
+        0.1
+      ],
+      "joined_cuts": [
+        0.0,
+        0.0
+      ],
+      "skinless_count": [
+        0.0,
+        0.0
+      ],
+      "scrap_capture_pct": [
+        98.0,
+        null
+      ]
+    },
+    "always": {
+      "balance_error_g": [
+        null,
+        3.0
+      ],
+      "scale_error_g": [
+        null,
+        2.0
+      ]
+    },
+    "groups": [
+      {
+        "kind": "wedge",
+        "origins": [
+          "squash"
+        ],
+        "zone": "tray_a",
+        "min": 6,
+        "max": 6,
+        "start": "-"
+      },
+      {
+        "kind": "wedge",
+        "origins": [
+          "squash"
+        ],
+        "zone": "tray_b",
+        "min": 6,
+        "max": 6,
+        "start": "-"
+      }
+    ],
+    "dwell_s": 1.0
+  }
+}

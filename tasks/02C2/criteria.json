@@ -1,0 +1,45 @@
+{
+  "id": "02C2",
+  "revision": "ramen125",
+  "timing": {
+    "control_hz": 20,
+    "release_s": 1.0,
+    "rgb_min_hz": 10,
+    "thermal_min_hz": 10,
+    "stereo_pcm16_hz": 48000
+  },
+  "checkpoints": [
+    {
+      "id": "reset",
+      "limits": {
+        "softened_mushrooms": [
+          0.0,
+          0.0
+        ],
+        "cooked_noodles_g": [
+          0.0,
+          0.0
+        ],
+        "mixed_broth_ml": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "preparation"
+    },
+    {
+      "id": "transformation"
+    },
+    {
+      "id": "served",
+      "limits": {
+        "filled_bowls": [
+          2.0,
+          2.0
+        ]
+      }
+    }
+  ]
+}

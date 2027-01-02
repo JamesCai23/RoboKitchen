@@ -1,0 +1,53 @@
+{
+  "id": "10C5",
+  "revision": "roll110",
+  "timing": {
+    "control_hz": 20,
+    "release_s": 1.0,
+    "rgb_min_hz": 10,
+    "thermal_min_hz": 10,
+    "stereo_pcm16_hz": 48000
+  },
+  "checkpoints": [
+    {
+      "id": "reset",
+      "limits": {
+        "whole_asparagus": [
+          4.0,
+          4.0
+        ],
+        "raw_pork_slices": [
+          8.0,
+          8.0
+        ],
+        "formed_rolls": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "preparation"
+    },
+    {
+      "id": "transformation"
+    },
+    {
+      "id": "served",
+      "limits": {
+        "intact_rolls": [
+          8.0,
+          8.0
+        ],
+        "enclosed_carrot_batons": [
+          16.0,
+          16.0
+        ],
+        "enclosed_asparagus_halves": [
+          8.0,
+          8.0
+        ]
+      }
+    }
+  ]
+}

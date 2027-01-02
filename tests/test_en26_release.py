@@ -10,7 +10,7 @@ def test_release():
     assert len(records) == 80
     budgets = Counter()
     for key, task in records.items():
-        assert task["build"] == "en26-638"
+        assert task["build"] == "en26-unified-1"
         assert task["reset"] == f"scenes/en26/{key}/scene.usda"
         assert task["release_s"] == (5 if key == "06M" else 1)
         brief = instructions(key)

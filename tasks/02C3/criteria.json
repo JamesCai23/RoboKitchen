@@ -1,0 +1,49 @@
+{
+  "id": "02C3",
+  "revision": "cakes105",
+  "timing": {
+    "control_hz": 20,
+    "release_s": 1.0,
+    "rgb_min_hz": 10,
+    "thermal_min_hz": 10,
+    "stereo_pcm16_hz": 48000
+  },
+  "checkpoints": [
+    {
+      "id": "reset",
+      "limits": {
+        "formed_cakes": [
+          0.0,
+          0.0
+        ],
+        "cooked_cod_g": [
+          0.0,
+          0.0
+        ],
+        "cooked_potato_g": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "preparation"
+    },
+    {
+      "id": "transformation"
+    },
+    {
+      "id": "served",
+      "limits": {
+        "intact_cakes": [
+          4.0,
+          4.0
+        ],
+        "broken_cakes": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  ]
+}

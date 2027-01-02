@@ -17,8 +17,27 @@
   "public_procedure": "Read the existing levels and the target marks of 300 mL for pot A and 425 mL for pot B. Measure the deficits, carry the water to the pots, pour and recheck. Shut off the taps, empty and stow the measures and wipe the route dry. Use both measures. Before carrying them to the pots, have at least 100 mL in the jug and 40 mL in the cup.",
   "release_s": 1.0,
   "reset": "scenes/en26/08M/scene.usda",
-  "build": "en26-638",
+  "build": "en26-unified-1",
   "timing_scope": "full",
   "revision": "water05",
-  "protocol": "en26-dual-1"
+  "protocol": "en26-dual-2",
+  "station": "scenes/en26/08M/station.json",
+  "physics": {
+    "integration": "physx",
+    "attach": false,
+    "clock_subdivision": "durations",
+    "ticks_per_second": 20,
+    "render_bounces": [
+      3,
+      6
+    ],
+    "use_fabric": true,
+    "warmup_frames": 0,
+    "build": {
+      "sources": [
+        "task/first_hit.cpp"
+      ],
+      "output": "task/first_hit.so"
+    }
+  }
 }

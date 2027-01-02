@@ -1,9 +1,9 @@
 import pytest
 
-from robokitchen.en26.registry import ROOT, FINAL, IDS, read, resolve
+from robokitchen.en26.registry import TASKS, ROOT, IDS, read, resolve
 from robokitchen.en26.endpoints import boundary_tests, guarded_judge
 
-pytestmark = pytest.mark.skipif(not (ROOT/FINAL/"selected.json").exists(),reason="requires mounted EN26 workspace")
+pytestmark = pytest.mark.skipif(not (TASKS / "06M" / "criteria.json").is_file(),reason="requires installed task contracts")
 
 
 @pytest.fixture(scope="module")

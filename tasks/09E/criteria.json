@@ -1,0 +1,305 @@
+{
+  "id": "09E",
+  "revision": "basin601",
+  "timing": {
+    "control_hz": 20,
+    "release_s": 1.0,
+    "rgb_min_hz": 10,
+    "thermal_min_hz": 10,
+    "stereo_pcm16_hz": 48000
+  },
+  "checkpoints": [
+    {
+      "id": "reset",
+      "limits": {
+        "pot_ml": [
+          150.0,
+          null
+        ],
+        "ladle_ml": [
+          0.0,
+          0.0
+        ],
+        "a_ml": [
+          0.0,
+          0.0
+        ],
+        "b_ml": [
+          0.0,
+          0.0
+        ],
+        "c_ml": [
+          0.0,
+          0.0
+        ],
+        "spill_ml": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "stage_stir",
+      "limits": {
+        "stir_path_mm": [
+          50.0,
+          null
+        ]
+      },
+      "hold_s": 0.1
+    },
+    {
+      "id": "stage_dip",
+      "limits": {
+        "ladle_ml": [
+          5.0,
+          null
+        ]
+      },
+      "hold_s": 0.1
+    },
+    {
+      "id": "stage_served",
+      "limits": {
+        "a_ml": [
+          20.0,
+          null
+        ],
+        "b_ml": [
+          20.0,
+          null
+        ],
+        "c_ml": [
+          20.0,
+          null
+        ]
+      },
+      "hold_s": 0.1
+    },
+    {
+      "id": "stage_wash",
+      "limits": {
+        "wash_ml": [
+          10.0,
+          null
+        ]
+      },
+      "hold_s": 0.1
+    },
+    {
+      "id": "released",
+      "limits": {
+        "ladle_ml": [
+          null,
+          1.0
+        ],
+        "ladle_soil_g": [
+          null,
+          0.01
+        ],
+        "counter_ml": [
+          null,
+          1.0
+        ],
+        "rest_gap_mm": [
+          null,
+          2.0
+        ],
+        "a_ml": [
+          20.0,
+          null
+        ],
+        "b_ml": [
+          20.0,
+          null
+        ],
+        "c_ml": [
+          20.0,
+          null
+        ]
+      },
+      "hold_s": 1.0
+    }
+  ],
+  "measurements": {
+    "initial": {
+      "pot_ml": [
+        150.0,
+        null
+      ],
+      "ladle_ml": [
+        0.0,
+        0.0
+      ],
+      "a_ml": [
+        0.0,
+        0.0
+      ],
+      "b_ml": [
+        0.0,
+        0.0
+      ],
+      "c_ml": [
+        0.0,
+        0.0
+      ],
+      "spill_ml": [
+        0.0,
+        0.0
+      ]
+    },
+    "ordered": [
+      {
+        "stage": "stir",
+        "limits": {
+          "stir_path_mm": [
+            50.0,
+            null
+          ]
+        },
+        "hold_s": 0.1
+      },
+      {
+        "stage": "dip",
+        "limits": {
+          "ladle_ml": [
+            5.0,
+            null
+          ]
+        },
+        "hold_s": 0.1
+      },
+      {
+        "stage": "served",
+        "limits": {
+          "a_ml": [
+            20.0,
+            null
+          ],
+          "b_ml": [
+            20.0,
+            null
+          ],
+          "c_ml": [
+            20.0,
+            null
+          ]
+        },
+        "hold_s": 0.1
+      },
+      {
+        "stage": "wash",
+        "limits": {
+          "wash_ml": [
+            10.0,
+            null
+          ]
+        },
+        "hold_s": 0.1
+      }
+    ],
+    "final": {
+      "ladle_ml": [
+        null,
+        1.0
+      ],
+      "ladle_soil_g": [
+        null,
+        0.01
+      ],
+      "counter_ml": [
+        null,
+        1.0
+      ],
+      "rest_gap_mm": [
+        null,
+        2.0
+      ],
+      "a_ml": [
+        20.0,
+        null
+      ],
+      "b_ml": [
+        20.0,
+        null
+      ],
+      "c_ml": [
+        20.0,
+        null
+      ]
+    },
+    "always": {
+      "pot_tilt_deg": [
+        null,
+        8.0
+      ],
+      "hand_food_N": [
+        null,
+        0.02
+      ]
+    },
+    "groups": [
+      {
+        "kind": "potato",
+        "origins": [
+          "pot"
+        ],
+        "zone": "bowl_a",
+        "min": 4,
+        "max": 4,
+        "start": "pot"
+      },
+      {
+        "kind": "carrot",
+        "origins": [
+          "pot"
+        ],
+        "zone": "bowl_a",
+        "min": 4,
+        "max": 4,
+        "start": "pot"
+      },
+      {
+        "kind": "potato",
+        "origins": [
+          "pot"
+        ],
+        "zone": "bowl_b",
+        "min": 4,
+        "max": 4,
+        "start": "pot"
+      },
+      {
+        "kind": "carrot",
+        "origins": [
+          "pot"
+        ],
+        "zone": "bowl_b",
+        "min": 4,
+        "max": 4,
+        "start": "pot"
+      },
+      {
+        "kind": "potato",
+        "origins": [
+          "pot"
+        ],
+        "zone": "bowl_c",
+        "min": 4,
+        "max": 4,
+        "start": "pot"
+      },
+      {
+        "kind": "carrot",
+        "origins": [
+          "pot"
+        ],
+        "zone": "bowl_c",
+        "min": 4,
+        "max": 4,
+        "start": "pot"
+      }
+    ],
+    "dwell_s": 1.0
+  }
+}

@@ -1,0 +1,249 @@
+{
+  "id": "05P",
+  "revision": "fruit110",
+  "timing": {
+    "control_hz": 20,
+    "release_s": 1.0,
+    "rgb_min_hz": 10,
+    "thermal_min_hz": 10,
+    "stereo_pcm16_hz": 48000
+  },
+  "checkpoints": [
+    {
+      "id": "reset",
+      "limits": {
+        "whole_count": [
+          4.0,
+          4.0
+        ]
+      }
+    },
+    {
+      "id": "stage_select",
+      "limits": {
+        "selected_ripe_count": [
+          2.0,
+          2.0
+        ]
+      },
+      "hold_s": 0.1
+    },
+    {
+      "id": "stage_core",
+      "limits": {
+        "extracted_cores": [
+          2.0,
+          2.0
+        ],
+        "corer_N": [
+          0.1,
+          null
+        ]
+      },
+      "hold_s": 0.1
+    },
+    {
+      "id": "stage_portion",
+      "limits": {
+        "joined_cuts": [
+          0.0,
+          0.0
+        ],
+        "knife_N": [
+          0.1,
+          null
+        ],
+        "wedge_count": [
+          16.0,
+          16.0
+        ]
+      },
+      "hold_s": 0.1
+    },
+    {
+      "id": "released",
+      "limits": {
+        "core_on_food_g": [
+          null,
+          0.05
+        ],
+        "joined_cuts": [
+          0.0,
+          0.0
+        ],
+        "spare_cuts": [
+          0.0,
+          0.0
+        ],
+        "lid_a_gap_mm": [
+          null,
+          1.0
+        ],
+        "lid_a_clips": [
+          2.0,
+          null
+        ],
+        "lid_b_gap_mm": [
+          null,
+          1.0
+        ],
+        "lid_b_clips": [
+          2.0,
+          null
+        ]
+      },
+      "hold_s": 1.0
+    }
+  ],
+  "measurements": {
+    "initial": {
+      "whole_count": [
+        4.0,
+        4.0
+      ]
+    },
+    "ordered": [
+      {
+        "stage": "select",
+        "limits": {
+          "selected_ripe_count": [
+            2.0,
+            2.0
+          ]
+        },
+        "hold_s": 0.1
+      },
+      {
+        "stage": "core",
+        "limits": {
+          "extracted_cores": [
+            2.0,
+            2.0
+          ],
+          "corer_N": [
+            0.1,
+            null
+          ]
+        },
+        "hold_s": 0.1
+      },
+      {
+        "stage": "portion",
+        "limits": {
+          "joined_cuts": [
+            0.0,
+            0.0
+          ],
+          "knife_N": [
+            0.1,
+            null
+          ],
+          "wedge_count": [
+            16.0,
+            16.0
+          ]
+        },
+        "hold_s": 0.1
+      }
+    ],
+    "final": {
+      "core_on_food_g": [
+        null,
+        0.05
+      ],
+      "joined_cuts": [
+        0.0,
+        0.0
+      ],
+      "spare_cuts": [
+        0.0,
+        0.0
+      ],
+      "lid_a_gap_mm": [
+        null,
+        1.0
+      ],
+      "lid_a_clips": [
+        2.0,
+        null
+      ],
+      "lid_b_gap_mm": [
+        null,
+        1.0
+      ],
+      "lid_b_clips": [
+        2.0,
+        null
+      ]
+    },
+    "always": {
+      "balance_error_g": [
+        null,
+        2.0
+      ]
+    },
+    "groups": [
+      {
+        "kind": "apple_wedge",
+        "origins": [
+          "ripe_apple"
+        ],
+        "zone": "box_a_apple",
+        "min": 4,
+        "max": 4,
+        "start": "-"
+      },
+      {
+        "kind": "pear_wedge",
+        "origins": [
+          "ripe_pear"
+        ],
+        "zone": "box_a_pear",
+        "min": 4,
+        "max": 4,
+        "start": "-"
+      },
+      {
+        "kind": "apple_wedge",
+        "origins": [
+          "ripe_apple"
+        ],
+        "zone": "box_b_apple",
+        "min": 4,
+        "max": 4,
+        "start": "-"
+      },
+      {
+        "kind": "pear_wedge",
+        "origins": [
+          "ripe_pear"
+        ],
+        "zone": "box_b_pear",
+        "min": 4,
+        "max": 4,
+        "start": "-"
+      },
+      {
+        "kind": "apple_unripe",
+        "origins": [
+          "other_apple"
+        ],
+        "zone": "drawer",
+        "min": 1,
+        "max": 1,
+        "start": "-"
+      },
+      {
+        "kind": "pear_unripe",
+        "origins": [
+          "other_pear"
+        ],
+        "zone": "drawer",
+        "min": 1,
+        "max": 1,
+        "start": "-"
+      }
+    ],
+    "dwell_s": 1.0
+  }
+}

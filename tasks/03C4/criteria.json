@@ -1,0 +1,49 @@
+{
+  "id": "03C4",
+  "revision": "oven107",
+  "timing": {
+    "control_hz": 20,
+    "release_s": 1.0,
+    "rgb_min_hz": 10,
+    "thermal_min_hz": 10,
+    "stereo_pcm16_hz": 48000
+  },
+  "checkpoints": [
+    {
+      "id": "reset",
+      "limits": {
+        "raw_fillets": [
+          4.0,
+          4.0
+        ],
+        "fillets_in_dish": [
+          0.0,
+          0.0
+        ],
+        "cooked_fillets": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "preparation"
+    },
+    {
+      "id": "transformation"
+    },
+    {
+      "id": "served",
+      "limits": {
+        "cooked_fillets_served": [
+          4.0,
+          4.0
+        ],
+        "oven_on": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  ]
+}

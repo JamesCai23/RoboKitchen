@@ -1,6 +1,6 @@
 """Tests of contracts and controls. Synthetic fixtures never enter policy reports."""
 import pytest
-from robokitchen.en26.registry import IDS,ROOT,FINAL,config
+from robokitchen.en26.registry import TASKS, IDS,ROOT,config
 from robokitchen.en26.session import Preparation
 from robokitchen.en26.decisions import verdict
 from robokitchen.en26.metrics import outcome
@@ -8,7 +8,7 @@ from robokitchen.en26 import task_judge as judge
 from robokitchen.en26 import inventory_judge as inv
 from robokitchen.en26.recipe_rules import RULES
 
-workspace = pytest.mark.skipif(not (ROOT / FINAL / "selected.json").is_file(), reason="needs selected workspace")
+workspace = pytest.mark.skipif(not (TASKS / "06M" / "criteria.json").is_file(), reason="requires installed task contracts")
 
 
 def test_partition():

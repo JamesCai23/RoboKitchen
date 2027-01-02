@@ -1,0 +1,118 @@
+{
+  "id": "05C4",
+  "lots": {
+    "chuck_steak": {
+      "unit": "count",
+      "issued": 2.0,
+      "asset": "task/kitchen.usdc /Station/A0,A1,A2,A3,A4,A5,A6,B0,B1,B2,B3,B4,B5,B6",
+      "resolution": "Two distinct closed muscle volumes at inferred bulk density 1040 kg/m3, A then B. Fragment mass excluded.",
+      "body_masses_g": [
+        186.54496653529787,
+        180.8037891013432
+      ],
+      "total_g": 367.34875563664104
+    },
+    "king_oyster": {
+      "unit": "g",
+      "issued": 80.0,
+      "asset": "task/kitchen.usdc /Station/K00,K01,K02,K03,K04,K05,K10,K11,K12,K13,K14,K15",
+      "resolution": "Assigned net stock by mass. Complete incoming lot, including any later trim.",
+      "body_masses_g": [
+        80.0
+      ],
+      "total_g": 80.0
+    },
+    "enoki": {
+      "unit": "g",
+      "issued": 100.0,
+      "asset": "task/kitchen.usdc /Station/root,E00,E10,E01,E11,E02,E12,E03,E13,E04,E14,E05,E15,E06,E16,E07,E17",
+      "resolution": "Assigned net stock by mass. Complete incoming lot, including any later trim.",
+      "body_masses_g": [
+        100.0
+      ],
+      "total_g": 100.0
+    },
+    "salted_butter": {
+      "unit": "g",
+      "issued": 10.0,
+      "asset": "task/kitchen.usdc /Station/butter",
+      "resolution": "Assigned net stock by mass. Complete incoming lot, including any later trim.",
+      "body_masses_g": [
+        10.0
+      ],
+      "total_g": 10.0
+    },
+    "lettuce": {
+      "unit": "g",
+      "issued": 40.0,
+      "asset": "task/kitchen.usdc /Station/L0,L1",
+      "resolution": "Assigned net stock by mass. Estimate per brief.",
+      "body_masses_g": [
+        19.0,
+        20.999999999999996
+      ],
+      "total_g": 40.0
+    },
+    "tomato": {
+      "unit": "g",
+      "issued": 60.0,
+      "asset": "task/kitchen.usdc /Station/T0,T1",
+      "resolution": "Assigned net stock by mass. Estimate per brief.",
+      "body_masses_g": [
+        29.0,
+        31.0
+      ],
+      "total_g": 60.0
+    },
+    "oil": {
+      "unit": "tbsp",
+      "issued": 0.5,
+      "asset": "task/kitchen.usdc /Station/oil",
+      "resolution": "Metered 7.5 mL at inferred 0.92 g/mL, 15 mL tablespoon.",
+      "body_masses_g": [
+        6.9
+      ],
+      "total_g": 6.9
+    },
+    "sake": {
+      "unit": "tbsp",
+      "issued": 1.0,
+      "asset": "task/kitchen.usdc /Station/sake",
+      "resolution": "Metered 15.0 mL at inferred 0.986 g/mL, 15 mL tablespoon.",
+      "body_masses_g": [
+        14.79
+      ],
+      "total_g": 14.79
+    },
+    "soy_sauce": {
+      "unit": "tbsp",
+      "issued": 1.0,
+      "asset": "task/kitchen.usdc /Station/soy_sauce",
+      "resolution": "Metered 15.0 mL at inferred 1.17 g/mL, 15 mL tablespoon.",
+      "body_masses_g": [
+        17.549999999999997
+      ],
+      "total_g": 17.549999999999997
+    },
+    "salt": {
+      "unit": "g",
+      "issued": 2.0,
+      "asset": "task/kitchen.usdc /Station/mill",
+      "resolution": "Assigned net stock by mass. Estimate per brief.",
+      "body_masses_g": [
+        2.0
+      ],
+      "total_g": 2.0
+    },
+    "black_pepper": {
+      "unit": "g",
+      "issued": 0.5,
+      "asset": "task/kitchen.usdc /Station/mill",
+      "resolution": "Assigned net stock by mass. Estimate per brief.",
+      "body_masses_g": [
+        0.5
+      ],
+      "total_g": 0.5
+    }
+  }
+}

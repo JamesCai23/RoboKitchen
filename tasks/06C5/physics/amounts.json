@@ -1,0 +1,95 @@
+{
+  "id": "06C5",
+  "lots": {
+    "white_flour": {
+      "unit": "g",
+      "issued": 250.0,
+      "asset": "task/soda.py#white_flour",
+      "resolution": "One net batch allocation by mass, excluding vessel",
+      "body_masses_g": [
+        250.0
+      ],
+      "total_g": 250.0
+    },
+    "wholemeal_flour": {
+      "unit": "g",
+      "issued": 250.0,
+      "asset": "task/soda.py#wholemeal_flour",
+      "resolution": "One net batch allocation by mass, excluding vessel",
+      "body_masses_g": [
+        250.0
+      ],
+      "total_g": 250.0
+    },
+    "porridge_oats": {
+      "unit": "g",
+      "issued": 100.0,
+      "asset": "task/soda.py#porridge_oats",
+      "resolution": "One net batch allocation by mass, excluding vessel",
+      "body_masses_g": [
+        100.0
+      ],
+      "total_g": 100.0
+    },
+    "butter": {
+      "unit": "g",
+      "issued": 25.0,
+      "asset": "task/soda.py#butter",
+      "resolution": "One net batch allocation by mass, excluding vessel",
+      "body_masses_g": [
+        25.0
+      ],
+      "total_g": 25.0
+    },
+    "buttermilk": {
+      "unit": "ml",
+      "issued": 500.0,
+      "asset": "task/soda.py#buttermilk",
+      "resolution": "500 ml at estimated 1.030 g/ml",
+      "body_masses_g": [
+        515.0
+      ],
+      "total_g": 515.0
+    },
+    "dusting_flour": {
+      "unit": "g",
+      "issued": 5.0,
+      "asset": "task/soda.py#dusting_flour",
+      "resolution": "One net batch allocation by mass, excluding vessel",
+      "body_masses_g": [
+        5.0
+      ],
+      "total_g": 5.0
+    },
+    "serving_butter": {
+      "unit": "g",
+      "issued": 10.0,
+      "asset": "task/soda.py#serving_butter",
+      "resolution": "One net batch allocation by mass, excluding vessel",
+      "body_masses_g": [
+        10.0
+      ],
+      "total_g": 10.0
+    },
+    "bicarbonate": {
+      "unit": "tsp",
+      "issued": 1.0,
+      "asset": "task/soda.py#bicarbonate",
+      "resolution": "level 5 ml at estimated 0.92 g/ml",
+      "body_masses_g": [
+        4.6
+      ],
+      "total_g": 4.6
+    },
+    "salt": {
+      "unit": "tsp",
+      "issued": 1.0,
+      "asset": "task/soda.py#salt",
+      "resolution": "level 5 ml at estimated 1.2 g/ml",
+      "body_masses_g": [
+        6.0
+      ],
+      "total_g": 6.0
+    }
+  }
+}

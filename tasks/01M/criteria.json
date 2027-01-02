@@ -1,0 +1,231 @@
+{
+  "id": "01M",
+  "revision": "sink8",
+  "timing": {
+    "control_hz": 20,
+    "release_s": 1.0,
+    "rgb_min_hz": 10,
+    "thermal_min_hz": 10,
+    "stereo_pcm16_hz": 48000
+  },
+  "checkpoints": [
+    {
+      "id": "reset",
+      "limits": {
+        "inflow_ml_s": [
+          20.0,
+          null
+        ],
+        "debris_g": [
+          1.0,
+          null
+        ],
+        "initial_drain_ml_s": [
+          null,
+          15.0
+        ]
+      }
+    },
+    {
+      "id": "stage_stop",
+      "limits": {
+        "inflow_ml_s": [
+          0.0,
+          0.0
+        ]
+      },
+      "hold_s": 0.1
+    },
+    {
+      "id": "stage_rescue",
+      "limits": {
+        "sink_mushrooms": [
+          0.0,
+          0.0
+        ],
+        "colander_count": [
+          8.0,
+          8.0
+        ]
+      },
+      "hold_s": 0.1
+    },
+    {
+      "id": "stage_clear",
+      "limits": {
+        "basket_lift_mm": [
+          25.0,
+          null
+        ],
+        "waste_g": [
+          1.0,
+          null
+        ]
+      },
+      "hold_s": 0.1
+    },
+    {
+      "id": "stage_test",
+      "limits": {
+        "basket_gap_mm": [
+          null,
+          2.0
+        ],
+        "inflow_ml_s": [
+          30.0,
+          null
+        ],
+        "drain_ml_s": [
+          25.0,
+          null
+        ]
+      },
+      "hold_s": 1.0
+    },
+    {
+      "id": "released",
+      "limits": {
+        "inflow_ml_s": [
+          0.0,
+          0.0
+        ],
+        "basket_gap_mm": [
+          null,
+          2.0
+        ],
+        "sink_depth_mm": [
+          null,
+          3.0
+        ],
+        "debris_g": [
+          null,
+          0.1
+        ],
+        "colander_pool_ml": [
+          null,
+          2.0
+        ]
+      },
+      "hold_s": 1.0
+    }
+  ],
+  "measurements": {
+    "initial": {
+      "inflow_ml_s": [
+        20.0,
+        null
+      ],
+      "debris_g": [
+        1.0,
+        null
+      ],
+      "initial_drain_ml_s": [
+        null,
+        15.0
+      ]
+    },
+    "ordered": [
+      {
+        "stage": "stop",
+        "limits": {
+          "inflow_ml_s": [
+            0.0,
+            0.0
+          ]
+        },
+        "hold_s": 0.1
+      },
+      {
+        "stage": "rescue",
+        "limits": {
+          "sink_mushrooms": [
+            0.0,
+            0.0
+          ],
+          "colander_count": [
+            8.0,
+            8.0
+          ]
+        },
+        "hold_s": 0.1
+      },
+      {
+        "stage": "clear",
+        "limits": {
+          "basket_lift_mm": [
+            25.0,
+            null
+          ],
+          "waste_g": [
+            1.0,
+            null
+          ]
+        },
+        "hold_s": 0.1
+      },
+      {
+        "stage": "test",
+        "limits": {
+          "basket_gap_mm": [
+            null,
+            2.0
+          ],
+          "inflow_ml_s": [
+            30.0,
+            null
+          ],
+          "drain_ml_s": [
+            25.0,
+            null
+          ]
+        },
+        "hold_s": 1.0
+      }
+    ],
+    "final": {
+      "inflow_ml_s": [
+        0.0,
+        0.0
+      ],
+      "basket_gap_mm": [
+        null,
+        2.0
+      ],
+      "sink_depth_mm": [
+        null,
+        3.0
+      ],
+      "debris_g": [
+        null,
+        0.1
+      ],
+      "colander_pool_ml": [
+        null,
+        2.0
+      ]
+    },
+    "always": {
+      "overflow_ml": [
+        null,
+        1.0
+      ],
+      "lost_scraps_g": [
+        null,
+        0.2
+      ]
+    },
+    "groups": [
+      {
+        "kind": "button_mushroom",
+        "origins": [
+          "sink"
+        ],
+        "zone": "colander",
+        "min": 8,
+        "max": 8,
+        "start": "sink"
+      }
+    ],
+    "dwell_s": 1.0
+  }
+}

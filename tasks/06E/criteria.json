@@ -1,0 +1,257 @@
+{
+  "id": "06E",
+  "revision": "serve103",
+  "timing": {
+    "control_hz": 20,
+    "release_s": 1.0,
+    "rgb_min_hz": 10,
+    "thermal_min_hz": 10,
+    "stereo_pcm16_hz": 48000
+  },
+  "checkpoints": [
+    {
+      "id": "reset",
+      "limits": {
+        "griddle_count": [
+          6.0,
+          6.0
+        ],
+        "blade_oil_g": [
+          0.0,
+          null
+        ],
+        "rest_oil_g": [
+          0.1,
+          null
+        ]
+      }
+    },
+    {
+      "id": "stage_edge_under",
+      "limits": {
+        "edge_under_mm": [
+          10.0,
+          null
+        ]
+      },
+      "hold_s": 0.1
+    },
+    {
+      "id": "stage_loaded_lift",
+      "limits": {
+        "blade_load_N": [
+          0.04,
+          null
+        ]
+      },
+      "hold_s": 0.1
+    },
+    {
+      "id": "stage_served",
+      "limits": {
+        "plate_a_count": [
+          3.0,
+          3.0
+        ],
+        "plate_b_count": [
+          3.0,
+          3.0
+        ]
+      },
+      "hold_s": 0.1
+    },
+    {
+      "id": "stage_scrape",
+      "limits": {
+        "crumbs_collected_g": [
+          0.01,
+          null
+        ]
+      },
+      "hold_s": 0.1
+    },
+    {
+      "id": "stage_clean",
+      "limits": {
+        "wipe_N": [
+          0.05,
+          null
+        ]
+      },
+      "hold_s": 0.1
+    },
+    {
+      "id": "released",
+      "limits": {
+        "griddle_count": [
+          0.0,
+          0.0
+        ],
+        "plate_a_count": [
+          3.0,
+          3.0
+        ],
+        "plate_b_count": [
+          3.0,
+          3.0
+        ],
+        "blade_oil_g": [
+          null,
+          0.01
+        ],
+        "rest_oil_g": [
+          null,
+          0.01
+        ],
+        "rest_gap_mm": [
+          null,
+          2.0
+        ],
+        "rest_tilt_deg": [
+          null,
+          8.0
+        ]
+      },
+      "hold_s": 1.0
+    }
+  ],
+  "measurements": {
+    "initial": {
+      "griddle_count": [
+        6.0,
+        6.0
+      ],
+      "blade_oil_g": [
+        0.0,
+        null
+      ],
+      "rest_oil_g": [
+        0.1,
+        null
+      ]
+    },
+    "ordered": [
+      {
+        "stage": "edge_under",
+        "limits": {
+          "edge_under_mm": [
+            10.0,
+            null
+          ]
+        },
+        "hold_s": 0.1
+      },
+      {
+        "stage": "loaded_lift",
+        "limits": {
+          "blade_load_N": [
+            0.04,
+            null
+          ]
+        },
+        "hold_s": 0.1
+      },
+      {
+        "stage": "served",
+        "limits": {
+          "plate_a_count": [
+            3.0,
+            3.0
+          ],
+          "plate_b_count": [
+            3.0,
+            3.0
+          ]
+        },
+        "hold_s": 0.1
+      },
+      {
+        "stage": "scrape",
+        "limits": {
+          "crumbs_collected_g": [
+            0.01,
+            null
+          ]
+        },
+        "hold_s": 0.1
+      },
+      {
+        "stage": "clean",
+        "limits": {
+          "wipe_N": [
+            0.05,
+            null
+          ]
+        },
+        "hold_s": 0.1
+      }
+    ],
+    "final": {
+      "griddle_count": [
+        0.0,
+        0.0
+      ],
+      "plate_a_count": [
+        3.0,
+        3.0
+      ],
+      "plate_b_count": [
+        3.0,
+        3.0
+      ],
+      "blade_oil_g": [
+        null,
+        0.01
+      ],
+      "rest_oil_g": [
+        null,
+        0.01
+      ],
+      "rest_gap_mm": [
+        null,
+        2.0
+      ],
+      "rest_tilt_deg": [
+        null,
+        8.0
+      ]
+    },
+    "always": {
+      "griddle_tilt_deg": [
+        null,
+        8.0
+      ],
+      "hand_food_N": [
+        null,
+        0.02
+      ],
+      "largest_tear_mm": [
+        null,
+        2.0
+      ]
+    },
+    "groups": [
+      {
+        "kind": "tortilla",
+        "origins": [
+          "griddle"
+        ],
+        "zone": "plate_a",
+        "min": 3,
+        "max": 3,
+        "start": "griddle"
+      },
+      {
+        "kind": "tortilla",
+        "origins": [
+          "griddle"
+        ],
+        "zone": "plate_b",
+        "min": 3,
+        "max": 3,
+        "start": "griddle"
+      }
+    ],
+    "dwell_s": 1.0
+  }
+}

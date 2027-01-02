@@ -1,0 +1,368 @@
+{
+  "id": "01C2",
+  "lots": {
+    "lemongrass": {
+      "unit": "count",
+      "issued": 1.0,
+      "asset": "task/surfaces.py#lemongrass",
+      "body_masses_g": [
+        23
+      ],
+      "total_g": 23,
+      "resolution": "Net simulation mass. Estimated count weights or bulk density, 15 ml tbsp, 5 ml tsp. already combined at reset in one pre-soaked lot"
+    },
+    "lime_juice": {
+      "unit": "tbsp",
+      "issued": 1.0,
+      "asset": "task/surfaces.py#lime_juice",
+      "body_masses_g": [
+        15.3
+      ],
+      "total_g": 15.3,
+      "resolution": "Net simulation mass. Estimated count weights or bulk density, 15 ml tbsp, 5 ml tsp. already combined at reset in one pre-soaked lot"
+    },
+    "green_chilli": {
+      "unit": "count",
+      "issued": 6.0,
+      "asset": "task/surfaces.py#green_chilli",
+      "body_masses_g": [
+        4,
+        4.5,
+        5,
+        4.2,
+        4.8,
+        4.5
+      ],
+      "total_g": 27.0,
+      "resolution": "Net simulation mass. Estimated count weights or bulk density, 15 ml tbsp, 5 ml tsp. required"
+    },
+    "shallot": {
+      "unit": "count",
+      "issued": 5.0,
+      "asset": "task/surfaces.py#shallot",
+      "body_masses_g": [
+        14,
+        17,
+        13,
+        16,
+        15
+      ],
+      "total_g": 75,
+      "resolution": "Net simulation mass. Estimated count weights or bulk density, 15 ml tbsp, 5 ml tsp. required"
+    },
+    "galangal": {
+      "unit": "cm",
+      "issued": 3.0,
+      "asset": "task/surfaces.py#galangal",
+      "body_masses_g": [
+        19
+      ],
+      "total_g": 19,
+      "resolution": "Net simulation mass. Estimated count weights or bulk density, 15 ml tbsp, 5 ml tsp. required"
+    },
+    "coriander_stalk": {
+      "unit": "tbsp",
+      "issued": 2.0,
+      "asset": "task/surfaces.py#coriander_stalk",
+      "body_masses_g": [
+        9
+      ],
+      "total_g": 9,
+      "resolution": "Net simulation mass. Estimated count weights or bulk density, 15 ml tbsp, 5 ml tsp. required"
+    },
+    "shrimp_paste": {
+      "unit": "tsp",
+      "issued": 1.0,
+      "asset": "task/surfaces.py#shrimp_paste",
+      "body_masses_g": [
+        5.6
+      ],
+      "total_g": 5.6,
+      "resolution": "Net simulation mass. Estimated count weights or bulk density, 15 ml tbsp, 5 ml tsp. required"
+    },
+    "coconut_milk": {
+      "unit": "g",
+      "issued": 800.0,
+      "asset": "task/surfaces.py#coconut_milk",
+      "body_masses_g": [
+        400,
+        400
+      ],
+      "total_g": 800,
+      "resolution": "Net simulation mass. Estimated count weights or bulk density, 15 ml tbsp, 5 ml tsp. required"
+    },
+    "green_paste": {
+      "unit": "tbsp",
+      "issued": 2.0,
+      "asset": "task/surfaces.py#green_paste",
+      "body_masses_g": [
+        15.6,
+        15.6
+      ],
+      "total_g": 31.2,
+      "resolution": "Net simulation mass. Estimated count weights or bulk density, 15 ml tbsp, 5 ml tsp. intermediate from this preparation only"
+    },
+    "chicken": {
+      "unit": "g",
+      "issued": 500.0,
+      "asset": "task/surfaces.py#chicken",
+      "body_masses_g": [
+        20.072462529902285,
+        30.035153210144184,
+        28.76760038223547,
+        20.642480528461803,
+        30.16415980769094,
+        30.460767254594526,
+        25.844195234830725,
+        30.433284921284216,
+        27.170212016424102,
+        21.790382533740633,
+        27.365237996217985,
+        25.78278146045078,
+        19.99048550353987,
+        22.77122882673669,
+        27.40908932657384,
+        22.09812109975159,
+        27.792883257013745,
+        19.08691674522474,
+        21.994369503965597,
+        20.328187861216346
+      ],
+      "total_g": 500.00000000000006,
+      "resolution": "Net simulation mass. Estimated count weights or bulk density, 15 ml tbsp, 5 ml tsp. required"
+    },
+    "chicken_stock": {
+      "unit": "ml",
+      "issued": 100.0,
+      "asset": "task/surfaces.py#chicken_stock",
+      "body_masses_g": [
+        101
+      ],
+      "total_g": 101,
+      "resolution": "Net simulation mass. Estimated count weights or bulk density, 15 ml tbsp, 5 ml tsp. required"
+    },
+    "lime_leaf": {
+      "unit": "count",
+      "issued": 4.0,
+      "asset": "task/surfaces.py#lime_leaf",
+      "body_masses_g": [
+        0.55,
+        0.62,
+        0.48,
+        0.65
+      ],
+      "total_g": 2.3,
+      "resolution": "Net simulation mass. Estimated count weights or bulk density, 15 ml tbsp, 5 ml tsp. required"
+    },
+    "green_bean": {
+      "unit": "g",
+      "issued": 50.0,
+      "asset": "task/surfaces.py#green_bean",
+      "body_masses_g": [
+        2.1483401215074065,
+        2.689915508623578,
+        2.4633527470489573,
+        2.61990175072478,
+        2.6387155624352543,
+        2.1086749445243056,
+        2.903312485199502,
+        2.125257950654176,
+        2.114776412166068,
+        2.500019022496079,
+        2.78029830340688,
+        2.7170674873511276,
+        2.7405023879074886,
+        2.478356416668358,
+        2.87417121652322,
+        1.9849761612770171,
+        2.6541630697647416,
+        2.316507703181582,
+        2.4179212194287656,
+        2.723769529110716
+      ],
+      "total_g": 50.00000000000001,
+      "resolution": "Net simulation mass. Estimated count weights or bulk density, 15 ml tbsp, 5 ml tsp. required"
+    },
+    "aubergine": {
+      "unit": "g",
+      "issued": 100.0,
+      "asset": "task/surfaces.py#aubergine",
+      "body_masses_g": [
+        5.747382057602493,
+        7.349323567235635,
+        6.856933375587876,
+        4.793195384519981,
+        5.544617201414251,
+        7.34443965658297,
+        6.266157811438351,
+        5.855874755221282,
+        6.486415287872466,
+        5.2394374513725985,
+        6.009705601577854,
+        7.181275797546472,
+        5.320932489911618,
+        6.173440732814796,
+        6.600858745279207,
+        7.230010084022137
+      ],
+      "total_g": 99.99999999999999,
+      "resolution": "Net simulation mass. Estimated count weights or bulk density, 15 ml tbsp, 5 ml tsp. required"
+    },
+    "lime_wedge": {
+      "unit": "count",
+      "issued": 4.0,
+      "asset": "task/surfaces.py#lime_wedge",
+      "body_masses_g": [
+        11,
+        12,
+        10,
+        13
+      ],
+      "total_g": 46,
+      "resolution": "Net simulation mass. Estimated count weights or bulk density, 15 ml tbsp, 5 ml tsp. required"
+    },
+    "cooked_rice": {
+      "unit": "g",
+      "issued": 400.0,
+      "asset": "task/surfaces.py#cooked_rice",
+      "body_masses_g": [
+        400
+      ],
+      "total_g": 400,
+      "resolution": "Net simulation mass. Estimated count weights or bulk density, 15 ml tbsp, 5 ml tsp. required"
+    },
+    "onion_ice_water": {
+      "unit": "ml",
+      "issued": 120.0,
+      "asset": "task/surfaces.py#onion_ice_water",
+      "body_masses_g": [
+        120
+      ],
+      "total_g": 120,
+      "resolution": "Net simulation mass. Estimated count weights or bulk density, 15 ml tbsp, 5 ml tsp. required"
+    },
+    "cumin_seed": {
+      "unit": "tsp",
+      "issued": 0.5,
+      "asset": "task/surfaces.py#cumin_seed",
+      "body_masses_g": [
+        1.1
+      ],
+      "total_g": 1.1,
+      "resolution": "Net simulation mass. Estimated count weights or bulk density, 15 ml tbsp, 5 ml tsp. required"
+    },
+    "vegetable_oil": {
+      "unit": "tbsp",
+      "issued": 2.0,
+      "asset": "task/surfaces.py#vegetable_oil",
+      "body_masses_g": [
+        27.6
+      ],
+      "total_g": 27.6,
+      "resolution": "Net simulation mass. Estimated count weights or bulk density, 15 ml tbsp, 5 ml tsp. required"
+    },
+    "fish_sauce": {
+      "unit": "tbsp",
+      "issued": 1.5,
+      "asset": "task/surfaces.py#fish_sauce",
+      "body_masses_g": [
+        26
+      ],
+      "total_g": 26,
+      "resolution": "Net simulation mass. Estimated count weights or bulk density, 15 ml tbsp, 5 ml tsp. required"
+    },
+    "palm_sugar": {
+      "unit": "tsp",
+      "issued": 2.0,
+      "asset": "task/surfaces.py#palm_sugar",
+      "body_masses_g": [
+        8
+      ],
+      "total_g": 8,
+      "resolution": "Net simulation mass. Estimated count weights or bulk density, 15 ml tbsp, 5 ml tsp. required"
+    },
+    "coriander_garnish": {
+      "unit": "g",
+      "issued": 5.0,
+      "asset": "task/surfaces.py#coriander_garnish",
+      "body_masses_g": [
+        5
+      ],
+      "total_g": 5,
+      "resolution": "Net simulation mass. Estimated count weights or bulk density, 15 ml tbsp, 5 ml tsp. required"
+    },
+    "red_chilli": {
+      "unit": "count",
+      "issued": 1.0,
+      "asset": "task/surfaces.py#red_chilli",
+      "body_masses_g": [
+        9
+      ],
+      "total_g": 9,
+      "resolution": "Net simulation mass. Estimated count weights or bulk density, 15 ml tbsp, 5 ml tsp. required"
+    },
+    "spring_onion": {
+      "unit": "count",
+      "issued": 1.0,
+      "asset": "task/surfaces.py#spring_onion",
+      "body_masses_g": [
+        16
+      ],
+      "total_g": 16,
+      "resolution": "Net simulation mass. Estimated count weights or bulk density, 15 ml tbsp, 5 ml tsp. required"
+    },
+    "garlic_clove": {
+      "unit": "count",
+      "issued": 4.0,
+      "asset": "task/surfaces.py#garlic_clove",
+      "body_masses_g": [
+        4,
+        3,
+        5,
+        4
+      ],
+      "total_g": 16,
+      "resolution": "Net simulation mass. Estimated count weights or bulk density, 15 ml tbsp, 5 ml tsp. required"
+    },
+    "peppercorn": {
+      "unit": "tsp",
+      "issued": 1.0,
+      "asset": "task/surfaces.py#peppercorn",
+      "body_masses_g": [
+        2.4
+      ],
+      "total_g": 2.4,
+      "resolution": "Net simulation mass. Estimated count weights or bulk density, 15 ml tbsp, 5 ml tsp. required"
+    },
+    "coriander_seed": {
+      "unit": "tsp",
+      "issued": 1.0,
+      "asset": "task/surfaces.py#coriander_seed",
+      "body_masses_g": [
+        1.9
+      ],
+      "total_g": 1.9,
+      "resolution": "Net simulation mass. Estimated count weights or bulk density, 15 ml tbsp, 5 ml tsp. required"
+    },
+    "coriander_leaf": {
+      "unit": "tbsp",
+      "issued": 1.0,
+      "asset": "task/surfaces.py#coriander_leaf",
+      "body_masses_g": [
+        3.3
+      ],
+      "total_g": 3.3,
+      "resolution": "Net simulation mass. Estimated count weights or bulk density, 15 ml tbsp, 5 ml tsp. required"
+    },
+    "basil": {
+      "unit": "g",
+      "issued": 8.0,
+      "asset": "task/surfaces.py#basil",
+      "body_masses_g": [
+        8
+      ],
+      "total_g": 8,
+      "resolution": "Net simulation mass. Estimated count weights or bulk density, 15 ml tbsp, 5 ml tsp. required"
+    }
+  }
+}

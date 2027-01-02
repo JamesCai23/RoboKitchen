@@ -1,0 +1,41 @@
+{
+  "id": "07C4",
+  "revision": "couscous603",
+  "timing": {
+    "control_hz": 20,
+    "release_s": 1.0,
+    "rgb_min_hz": 10,
+    "thermal_min_hz": 10,
+    "stereo_pcm16_hz": 48000
+  },
+  "checkpoints": [
+    {
+      "id": "reset",
+      "limits": {
+        "hydrated_couscous_g": [
+          0.0,
+          0.0
+        ],
+        "dressed_salad_g": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "preparation"
+    },
+    {
+      "id": "transformation"
+    },
+    {
+      "id": "served",
+      "limits": {
+        "servings": [
+          2.0,
+          2.0
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,228 @@
+{
+  "id": "02M",
+  "revision": "basin103",
+  "timing": {
+    "control_hz": 20,
+    "release_s": 1.0,
+    "rgb_min_hz": 10,
+    "thermal_min_hz": 10,
+    "stereo_pcm16_hz": 48000
+  },
+  "checkpoints": [
+    {
+      "id": "reset",
+      "limits": {
+        "jug_residue_g": [
+          0.2,
+          null
+        ],
+        "screen_pulp_g": [
+          0.5,
+          null
+        ],
+        "rack_load_N": [
+          0.1,
+          null
+        ]
+      }
+    },
+    {
+      "id": "stage_remove",
+      "limits": {
+        "screen_gap_mm": [
+          25.0,
+          null
+        ]
+      },
+      "hold_s": 0.1
+    },
+    {
+      "id": "stage_brush",
+      "limits": {
+        "brush_N": [
+          0.1,
+          null
+        ],
+        "waste_g": [
+          0.4,
+          null
+        ]
+      },
+      "hold_s": 0.1
+    },
+    {
+      "id": "stage_rinse",
+      "limits": {
+        "rinse_ml": [
+          120.0,
+          null
+        ]
+      },
+      "hold_s": 0.1
+    },
+    {
+      "id": "stage_flow",
+      "limits": {
+        "screen_gap_mm": [
+          null,
+          1.0
+        ],
+        "test_in_ml_s": [
+          25.0,
+          null
+        ],
+        "test_out_ml_s": [
+          23.0,
+          null
+        ]
+      },
+      "hold_s": 1.0
+    },
+    {
+      "id": "released",
+      "limits": {
+        "screen_gap_mm": [
+          null,
+          1.0
+        ],
+        "screen_pulp_g": [
+          null,
+          0.02
+        ],
+        "jug_residue_g": [
+          null,
+          0.02
+        ],
+        "residual_ml": [
+          null,
+          2.0
+        ],
+        "jug_slot_mm": [
+          null,
+          5.0
+        ],
+        "funnel_slot_mm": [
+          null,
+          5.0
+        ],
+        "slot_spacing_mm": [
+          35.0,
+          null
+        ]
+      },
+      "hold_s": 1.0
+    }
+  ],
+  "measurements": {
+    "initial": {
+      "jug_residue_g": [
+        0.2,
+        null
+      ],
+      "screen_pulp_g": [
+        0.5,
+        null
+      ],
+      "rack_load_N": [
+        0.1,
+        null
+      ]
+    },
+    "ordered": [
+      {
+        "stage": "remove",
+        "limits": {
+          "screen_gap_mm": [
+            25.0,
+            null
+          ]
+        },
+        "hold_s": 0.1
+      },
+      {
+        "stage": "brush",
+        "limits": {
+          "brush_N": [
+            0.1,
+            null
+          ],
+          "waste_g": [
+            0.4,
+            null
+          ]
+        },
+        "hold_s": 0.1
+      },
+      {
+        "stage": "rinse",
+        "limits": {
+          "rinse_ml": [
+            120.0,
+            null
+          ]
+        },
+        "hold_s": 0.1
+      },
+      {
+        "stage": "flow",
+        "limits": {
+          "screen_gap_mm": [
+            null,
+            1.0
+          ],
+          "test_in_ml_s": [
+            25.0,
+            null
+          ],
+          "test_out_ml_s": [
+            23.0,
+            null
+          ]
+        },
+        "hold_s": 1.0
+      }
+    ],
+    "final": {
+      "screen_gap_mm": [
+        null,
+        1.0
+      ],
+      "screen_pulp_g": [
+        null,
+        0.02
+      ],
+      "jug_residue_g": [
+        null,
+        0.02
+      ],
+      "residual_ml": [
+        null,
+        2.0
+      ],
+      "jug_slot_mm": [
+        null,
+        5.0
+      ],
+      "funnel_slot_mm": [
+        null,
+        5.0
+      ],
+      "slot_spacing_mm": [
+        35.0,
+        null
+      ]
+    },
+    "always": {
+      "existing_shift_mm": [
+        null,
+        4.0
+      ],
+      "escaped_pulp_g": [
+        null,
+        0.1
+      ]
+    },
+    "groups": [],
+    "dwell_s": 1.0
+  }
+}

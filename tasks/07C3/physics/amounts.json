@@ -1,0 +1,91 @@
+{
+  "id": "07C3",
+  "policy": "One binding amount per lot. A prototype describes one object or a sample. For counts, weigh the actual pieces and sum them. For gram lots, portion or rebuild the assets to the assigned total. For volume or fractional allocations record the measured dose and mass. Track actual transfers and surplus separately. Bind quantities in work/payload/amounts.json before submission.",
+  "lots": {
+    "onion": {
+      "quantity": 1000.0,
+      "unit": "g",
+      "estimated": false,
+      "control": "lot mass",
+      "issued_g": 1000
+    },
+    "beef_stock": {
+      "quantity": 1300.0,
+      "unit": "ml",
+      "estimated": false,
+      "control": "measured dose",
+      "issued_g": 1300
+    },
+    "baguette_slice": {
+      "quantity": 8,
+      "unit": "count",
+      "estimated": false,
+      "control": "piece count or allocated fraction",
+      "issued_g": [
+        21,
+        23,
+        21.5,
+        22,
+        22.8,
+        21.8,
+        20.7,
+        22.6
+      ]
+    },
+    "gruyere": {
+      "quantity": 140.0,
+      "unit": "g",
+      "estimated": false,
+      "control": "lot mass",
+      "issued_g": 140
+    },
+    "plain_flour": {
+      "quantity": 2.0,
+      "unit": "tbsp",
+      "estimated": false,
+      "control": "measured dose",
+      "issued_g": 16
+    },
+    "butter": {
+      "quantity": 50.0,
+      "unit": "g",
+      "estimated": false,
+      "control": "lot mass",
+      "issued_g": 50
+    },
+    "olive_oil": {
+      "quantity": 1.0,
+      "unit": "tbsp",
+      "estimated": false,
+      "control": "measured dose",
+      "issued_g": 13.65
+    },
+    "sugar": {
+      "quantity": 1.0,
+      "unit": "tsp",
+      "estimated": false,
+      "control": "measured dose",
+      "issued_g": 4
+    },
+    "garlic_clove": {
+      "quantity": 4.0,
+      "unit": "count",
+      "estimated": false,
+      "control": "piece count or allocated fraction",
+      "issued_g": [
+        3.7,
+        4.1,
+        4.3,
+        3.9
+      ]
+    },
+    "dry_white_wine": {
+      "quantity": 250.0,
+      "unit": "ml",
+      "estimated": false,
+      "control": "measured dose",
+      "issued_g": 247.5
+    }
+  },
+  "mass_basis": "model estimates for counts and volumes. 15 ml/tbsp, 5 ml/tsp. Stock 1, oil .91, wine .99 g/ml"
+}

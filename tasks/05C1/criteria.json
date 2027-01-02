@@ -1,0 +1,45 @@
+{
+  "id": "05C1",
+  "revision": "stew110",
+  "timing": {
+    "control_hz": 20,
+    "release_s": 1.0,
+    "rgb_min_hz": 10,
+    "thermal_min_hz": 10,
+    "stereo_pcm16_hz": 48000
+  },
+  "checkpoints": [
+    {
+      "id": "reset",
+      "limits": {
+        "raw_thighs": [
+          8.0,
+          8.0
+        ],
+        "cooked_thighs": [
+          0.0,
+          0.0
+        ],
+        "formed_dumplings": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "preparation"
+    },
+    {
+      "id": "transformation"
+    },
+    {
+      "id": "served",
+      "limits": {
+        "risen_dumplings": [
+          8.0,
+          8.0
+        ]
+      }
+    }
+  ]
+}

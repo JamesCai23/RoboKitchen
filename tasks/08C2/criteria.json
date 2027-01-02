@@ -1,0 +1,45 @@
+{
+  "id": "08C2",
+  "revision": "slice104",
+  "timing": {
+    "control_hz": 20,
+    "release_s": 1.0,
+    "rgb_min_hz": 10,
+    "thermal_min_hz": 10,
+    "stereo_pcm16_hz": 48000
+  },
+  "checkpoints": [
+    {
+      "id": "reset",
+      "limits": {
+        "cooked_rhubarb_g": [
+          0.0,
+          0.0
+        ],
+        "baked_squares": [
+          0.0,
+          0.0
+        ],
+        "mixed_batter_g": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "preparation"
+    },
+    {
+      "id": "transformation"
+    },
+    {
+      "id": "served",
+      "limits": {
+        "squares": [
+          12.0,
+          12.0
+        ]
+      }
+    }
+  ]
+}

@@ -17,8 +17,21 @@
   "public_procedure": "Sort by material, wash and invert the thin glasses, load both racks, check clearance and select the cycle. Place the four bowls in the upper rack and the two metal plates in the lower rack. Close the door and run the marked programme.",
   "release_s": 1.0,
   "reset": "scenes/en26/05M/scene.usda",
-  "build": "en26-638",
+  "build": "en26-unified-1",
   "timing_scope": "window",
   "revision": "rinse118",
-  "protocol": "en26-dual-1"
+  "protocol": "en26-dual-2",
+  "station": "scenes/en26/05M/station.json",
+  "physics": {
+    "integration": "physx",
+    "attach": false,
+    "clock_subdivision": "durations",
+    "ticks_per_second": 20,
+    "render_bounces": [
+      3,
+      6
+    ],
+    "use_fabric": true,
+    "warmup_frames": 0
+  }
 }

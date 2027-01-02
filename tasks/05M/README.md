@@ -27,4 +27,4 @@ Two fragile glasses, four bowls, two metal plates, a padded mat and two dishwash
 
 ---
 
-[All tasks](../) · [Instructions](instructions.json) · [Configuration](config.json) · [OpenUSD reset](https://huggingface.co/datasets/JamesCai678/RoboKitchen/blob/dac3205f5779f4bb399a734ca36f7c94a0ac94ec/scenes/en26/05M/scene.usda)
+[All tasks](../) · [Instructions](instructions.json) · [Configuration](config.json) · [OpenUSD reset](https://huggingface.co/datasets/JamesCai678/RoboKitchen/blob/e2b26c4d601897d1fcad7c4e9f157bf2ab9a2797/scenes/en26/05M/scene.usda) · [Station](https://huggingface.co/datasets/JamesCai678/RoboKitchen/blob/e2b26c4d601897d1fcad7c4e9f157bf2ab9a2797/scenes/en26/05M/station.json) · [Behavior](behavior.py) · [Physics](physics/) · [Criteria](criteria.json) · [Run](../../docs/runtime.md)

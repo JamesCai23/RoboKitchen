@@ -1,0 +1,45 @@
+{
+  "id": "05C5",
+  "revision": "mousse109",
+  "timing": {
+    "control_hz": 20,
+    "release_s": 1.0,
+    "rgb_min_hz": 10,
+    "thermal_min_hz": 10,
+    "stereo_pcm16_hz": 48000
+  },
+  "checkpoints": [
+    {
+      "id": "reset",
+      "limits": {
+        "filled_glasses": [
+          0.0,
+          0.0
+        ],
+        "melted_chocolate_g": [
+          0.0,
+          0.0
+        ],
+        "whipped_whites_g": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "preparation"
+    },
+    {
+      "id": "transformation"
+    },
+    {
+      "id": "served",
+      "limits": {
+        "set_glasses": [
+          4.0,
+          4.0
+        ]
+      }
+    }
+  ]
+}

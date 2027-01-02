@@ -1,0 +1,228 @@
+{
+  "id": "08E",
+  "revision": "dry20",
+  "timing": {
+    "control_hz": 20,
+    "release_s": 1.0,
+    "rgb_min_hz": 10,
+    "thermal_min_hz": 10,
+    "stereo_pcm16_hz": 48000
+  },
+  "checkpoints": [
+    {
+      "id": "reset",
+      "limits": {
+        "dirty_flow_ml_s": [
+          10.0,
+          null
+        ],
+        "clean_flow_ml_s": [
+          10.0,
+          null
+        ],
+        "min_board_oil_g": [
+          0.5,
+          null
+        ]
+      }
+    },
+    {
+      "id": "stage_stop",
+      "limits": {
+        "dirty_flow_ml_s": [
+          0.0,
+          0.0
+        ],
+        "clean_flow_ml_s": [
+          0.0,
+          0.0
+        ]
+      },
+      "hold_s": 0.1
+    },
+    {
+      "id": "stage_protect",
+      "limits": {
+        "dish_dry_clearance_mm": [
+          10.0,
+          null
+        ]
+      },
+      "hold_s": 0.1
+    },
+    {
+      "id": "stage_scrub",
+      "limits": {
+        "min_brush_work_J": [
+          0.02,
+          null
+        ],
+        "max_board_oil_g": [
+          null,
+          0.03
+        ]
+      },
+      "hold_s": 0.1
+    },
+    {
+      "id": "stage_rinse",
+      "limits": {
+        "min_clean_rinse_ml": [
+          100.0,
+          null
+        ]
+      },
+      "hold_s": 0.1
+    },
+    {
+      "id": "released",
+      "limits": {
+        "dirty_flow_ml_s": [
+          0.0,
+          0.0
+        ],
+        "clean_flow_ml_s": [
+          0.0,
+          0.0
+        ],
+        "max_board_oil_g": [
+          null,
+          0.03
+        ],
+        "groove_oil_g": [
+          null,
+          0.01
+        ],
+        "board_spacing_mm": [
+          15.0,
+          null
+        ],
+        "min_board_tilt_deg": [
+          65.0,
+          null
+        ],
+        "rack_contacts": [
+          2.0,
+          null
+        ],
+        "dishes_water_ml": [
+          null,
+          0.2
+        ]
+      },
+      "hold_s": 1.0
+    }
+  ],
+  "measurements": {
+    "initial": {
+      "dirty_flow_ml_s": [
+        10.0,
+        null
+      ],
+      "clean_flow_ml_s": [
+        10.0,
+        null
+      ],
+      "min_board_oil_g": [
+        0.5,
+        null
+      ]
+    },
+    "ordered": [
+      {
+        "stage": "stop",
+        "limits": {
+          "dirty_flow_ml_s": [
+            0.0,
+            0.0
+          ],
+          "clean_flow_ml_s": [
+            0.0,
+            0.0
+          ]
+        },
+        "hold_s": 0.1
+      },
+      {
+        "stage": "protect",
+        "limits": {
+          "dish_dry_clearance_mm": [
+            10.0,
+            null
+          ]
+        },
+        "hold_s": 0.1
+      },
+      {
+        "stage": "scrub",
+        "limits": {
+          "min_brush_work_J": [
+            0.02,
+            null
+          ],
+          "max_board_oil_g": [
+            null,
+            0.03
+          ]
+        },
+        "hold_s": 0.1
+      },
+      {
+        "stage": "rinse",
+        "limits": {
+          "min_clean_rinse_ml": [
+            100.0,
+            null
+          ]
+        },
+        "hold_s": 0.1
+      }
+    ],
+    "final": {
+      "dirty_flow_ml_s": [
+        0.0,
+        0.0
+      ],
+      "clean_flow_ml_s": [
+        0.0,
+        0.0
+      ],
+      "max_board_oil_g": [
+        null,
+        0.03
+      ],
+      "groove_oil_g": [
+        null,
+        0.01
+      ],
+      "board_spacing_mm": [
+        15.0,
+        null
+      ],
+      "min_board_tilt_deg": [
+        65.0,
+        null
+      ],
+      "rack_contacts": [
+        2.0,
+        null
+      ],
+      "dishes_water_ml": [
+        null,
+        0.2
+      ]
+    },
+    "always": {
+      "dirty_brush_dish_N": [
+        null,
+        0.01
+      ],
+      "greasy_crossings": [
+        0.0,
+        0.0
+      ]
+    },
+    "groups": [],
+    "dwell_s": 1.0
+  }
+}

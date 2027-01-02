@@ -16,8 +16,21 @@
   "public_procedure": "Decant over a receiver, scrape into the caddy, fold rack tines where needed and rotate the pot handle clear of the door. Collect at least 95 mL of liquid in the receiver.",
   "release_s": 1.0,
   "reset": "scenes/en26/04M/scene.usda",
-  "build": "en26-638",
+  "build": "en26-unified-1",
   "timing_scope": "full",
   "revision": "broth103",
-  "protocol": "en26-dual-1"
+  "protocol": "en26-dual-2",
+  "station": "scenes/en26/04M/station.json",
+  "physics": {
+    "integration": "physx",
+    "attach": false,
+    "clock_subdivision": "durations",
+    "ticks_per_second": 20,
+    "render_bounces": [
+      3,
+      6
+    ],
+    "use_fabric": true,
+    "warmup_frames": 0
+  }
 }

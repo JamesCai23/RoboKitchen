@@ -16,8 +16,21 @@
   "public_procedure": "Open each pepper, separate the stem, ribs and seeds, slice along the lobes and distribute the strips by colour. Use all eight strips of each colour across the two platters. Collect the discarded parts in the scrap bowl.",
   "release_s": 1.0,
   "reset": "scenes/en26/04E/scene.usda",
-  "build": "en26-638",
+  "build": "en26-unified-1",
   "timing_scope": "full",
   "revision": "peppers103",
-  "protocol": "en26-dual-1"
+  "protocol": "en26-dual-2",
+  "station": "scenes/en26/04E/station.json",
+  "physics": {
+    "integration": "physx",
+    "attach": false,
+    "clock_subdivision": "fixed",
+    "ticks_per_second": 20,
+    "render_bounces": [
+      3,
+      6
+    ],
+    "use_fabric": true,
+    "warmup_frames": 18
+  }
 }

@@ -1,0 +1,337 @@
+{
+  "id": "10P",
+  "revision": "orchard110",
+  "timing": {
+    "control_hz": 20,
+    "release_s": 1.0,
+    "rgb_min_hz": 10,
+    "thermal_min_hz": 10,
+    "stereo_pcm16_hz": 48000
+  },
+  "checkpoints": [
+    {
+      "id": "reset",
+      "limits": {
+        "pears": [
+          2.0,
+          2.0
+        ],
+        "cucumbers": [
+          2.0,
+          2.0
+        ],
+        "min_tare_difference_g": [
+          5.0,
+          null
+        ]
+      }
+    },
+    {
+      "id": "stage_retrieve",
+      "limits": {
+        "retrieved_count": [
+          4.0,
+          4.0
+        ],
+        "door_deg": [
+          null,
+          2.0
+        ]
+      },
+      "hold_s": 0.1
+    },
+    {
+      "id": "stage_tare",
+      "limits": {
+        "tare_a_g": [
+          10.0,
+          null
+        ],
+        "tare_b_g": [
+          10.0,
+          null
+        ]
+      },
+      "hold_s": 0.1
+    },
+    {
+      "id": "stage_wash",
+      "limits": {
+        "pear_rinse_ml": [
+          100.0,
+          null
+        ],
+        "cucumber_rinse_ml": [
+          100.0,
+          null
+        ]
+      },
+      "hold_s": 0.1
+    },
+    {
+      "id": "stage_portion",
+      "limits": {
+        "removed_cores": [
+          2.0,
+          2.0
+        ],
+        "joined_cuts": [
+          0.0,
+          0.0
+        ]
+      },
+      "hold_s": 0.1
+    },
+    {
+      "id": "stage_weigh",
+      "limits": {
+        "net_a_g": [
+          80.0,
+          null
+        ],
+        "net_b_g": [
+          80.0,
+          null
+        ]
+      },
+      "hold_s": 0.1
+    },
+    {
+      "id": "released",
+      "limits": {
+        "removed_cores": [
+          2.0,
+          2.0
+        ],
+        "core_on_food_g": [
+          null,
+          0.1
+        ],
+        "door_deg": [
+          null,
+          2.0
+        ],
+        "joined_cuts": [
+          0.0,
+          0.0
+        ],
+        "lid_a_gap_mm": [
+          null,
+          1.0
+        ],
+        "shelf_offset_a_mm": [
+          null,
+          15.0
+        ],
+        "net_a_g": [
+          80.0,
+          null
+        ],
+        "lid_b_gap_mm": [
+          null,
+          1.0
+        ],
+        "shelf_offset_b_mm": [
+          null,
+          15.0
+        ],
+        "net_b_g": [
+          80.0,
+          null
+        ]
+      },
+      "hold_s": 1.0
+    }
+  ],
+  "measurements": {
+    "initial": {
+      "pears": [
+        2.0,
+        2.0
+      ],
+      "cucumbers": [
+        2.0,
+        2.0
+      ],
+      "min_tare_difference_g": [
+        5.0,
+        null
+      ]
+    },
+    "ordered": [
+      {
+        "stage": "retrieve",
+        "limits": {
+          "retrieved_count": [
+            4.0,
+            4.0
+          ],
+          "door_deg": [
+            null,
+            2.0
+          ]
+        },
+        "hold_s": 0.1
+      },
+      {
+        "stage": "tare",
+        "limits": {
+          "tare_a_g": [
+            10.0,
+            null
+          ],
+          "tare_b_g": [
+            10.0,
+            null
+          ]
+        },
+        "hold_s": 0.1
+      },
+      {
+        "stage": "wash",
+        "limits": {
+          "pear_rinse_ml": [
+            100.0,
+            null
+          ],
+          "cucumber_rinse_ml": [
+            100.0,
+            null
+          ]
+        },
+        "hold_s": 0.1
+      },
+      {
+        "stage": "portion",
+        "limits": {
+          "removed_cores": [
+            2.0,
+            2.0
+          ],
+          "joined_cuts": [
+            0.0,
+            0.0
+          ]
+        },
+        "hold_s": 0.1
+      },
+      {
+        "stage": "weigh",
+        "limits": {
+          "net_a_g": [
+            80.0,
+            null
+          ],
+          "net_b_g": [
+            80.0,
+            null
+          ]
+        },
+        "hold_s": 0.1
+      }
+    ],
+    "final": {
+      "removed_cores": [
+        2.0,
+        2.0
+      ],
+      "core_on_food_g": [
+        null,
+        0.1
+      ],
+      "door_deg": [
+        null,
+        2.0
+      ],
+      "joined_cuts": [
+        0.0,
+        0.0
+      ],
+      "lid_a_gap_mm": [
+        null,
+        1.0
+      ],
+      "shelf_offset_a_mm": [
+        null,
+        15.0
+      ],
+      "net_a_g": [
+        80.0,
+        null
+      ],
+      "lid_b_gap_mm": [
+        null,
+        1.0
+      ],
+      "shelf_offset_b_mm": [
+        null,
+        15.0
+      ],
+      "net_b_g": [
+        80.0,
+        null
+      ]
+    },
+    "always": {
+      "mixed_wash_g": [
+        null,
+        0.1
+      ],
+      "scale_error_g": [
+        null,
+        1.0
+      ],
+      "balance_error_g": [
+        null,
+        2.0
+      ]
+    },
+    "groups": [
+      {
+        "kind": "round",
+        "origins": [
+          "cucumber1",
+          "cucumber2"
+        ],
+        "zone": "box_a_cucumber",
+        "min": 8,
+        "max": 8,
+        "start": "-"
+      },
+      {
+        "kind": "pear_wedge",
+        "origins": [
+          "pear1",
+          "pear2"
+        ],
+        "zone": "box_a_pear",
+        "min": 6,
+        "max": 6,
+        "start": "-"
+      },
+      {
+        "kind": "round",
+        "origins": [
+          "cucumber1",
+          "cucumber2"
+        ],
+        "zone": "box_b_cucumber",
+        "min": 8,
+        "max": 8,
+        "start": "-"
+      },
+      {
+        "kind": "pear_wedge",
+        "origins": [
+          "pear1",
+          "pear2"
+        ],
+        "zone": "box_b_pear",
+        "min": 6,
+        "max": 6,
+        "start": "-"
+      }
+    ],
+    "dwell_s": 1.0
+  }
+}

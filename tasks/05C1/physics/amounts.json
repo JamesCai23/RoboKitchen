@@ -1,0 +1,188 @@
+{
+  "id": "05C1",
+  "policy": "One binding amount per lot. A prototype describes one object or a sample. For counts, weigh the actual pieces and sum them. For gram lots, portion or rebuild the assets to the assigned total. For volume or fractional allocations record the measured dose and mass. Track actual transfers and surplus separately. Bind quantities in work/payload/amounts.json before submission.",
+  "lots": {
+    "onion": {
+      "unit": "count",
+      "issued": 1.0,
+      "total_g": 154,
+      "body_masses_g": [
+        154
+      ],
+      "asset": "task/surfaces.py#onion",
+      "resolution": "One calibrated mass per raw unit in seed order, inferred from size"
+    },
+    "chicken_thigh": {
+      "unit": "count",
+      "issued": 8.0,
+      "total_g": 855,
+      "body_masses_g": [
+        102,
+        110,
+        105,
+        115,
+        99,
+        112,
+        108,
+        104
+      ],
+      "asset": "task/surfaces.py#chicken_thigh",
+      "resolution": "One calibrated mass per raw unit in seed order, inferred from size"
+    },
+    "chicken_stock": {
+      "unit": "ml",
+      "issued": 250.0,
+      "total_g": 252.5,
+      "body_masses_g": [
+        252.5
+      ],
+      "asset": "task/surfaces.py#chicken_stock",
+      "resolution": "Density g/ml 1.01 stock and 1.03 milk"
+    },
+    "chopped_tomatoes": {
+      "unit": "g",
+      "issued": 800.0,
+      "total_g": 800.0,
+      "body_masses_g": [
+        800.0
+      ],
+      "asset": "task/surfaces.py#chopped_tomatoes",
+      "resolution": "Whole allocated lot excluding tare"
+    },
+    "butter": {
+      "unit": "g",
+      "issued": 80.0,
+      "total_g": 80.0,
+      "body_masses_g": [
+        80.0
+      ],
+      "asset": "task/surfaces.py#butter",
+      "resolution": "Whole allocated lot excluding tare"
+    },
+    "self_raising_flour": {
+      "unit": "g",
+      "issued": 150.0,
+      "total_g": 150.0,
+      "body_masses_g": [
+        150.0
+      ],
+      "asset": "task/surfaces.py#self_raising_flour",
+      "resolution": "Whole allocated lot excluding tare"
+    },
+    "parmesan": {
+      "unit": "g",
+      "issued": 80.0,
+      "total_g": 80.0,
+      "body_masses_g": [
+        80.0
+      ],
+      "asset": "task/surfaces.py#parmesan",
+      "resolution": "Whole allocated lot excluding tare"
+    },
+    "milk": {
+      "unit": "ml",
+      "issued": 50.0,
+      "total_g": 51.5,
+      "body_masses_g": [
+        51.5
+      ],
+      "asset": "task/surfaces.py#milk",
+      "resolution": "Density g/ml 1.01 stock and 1.03 milk"
+    },
+    "olive_oil": {
+      "unit": "tbsp",
+      "issued": 2.0,
+      "total_g": 27.3,
+      "body_masses_g": [
+        27.3
+      ],
+      "asset": "task/surfaces.py#olive_oil",
+      "resolution": "15ml per spoon, 0.91 g/ml oil, 1.05 pesto"
+    },
+    "chilli_flakes": {
+      "unit": "tsp",
+      "issued": 1.25,
+      "total_g": 2.25,
+      "body_masses_g": [
+        2.25
+      ],
+      "asset": "task/surfaces.py#chilli_flakes",
+      "resolution": "5ml per spoon, bulk g/ml 0.36 chilli, 0.84 sugar, 1.2 salt"
+    },
+    "tomato_pesto": {
+      "unit": "tbsp",
+      "issued": 4.0,
+      "total_g": 63,
+      "body_masses_g": [
+        63
+      ],
+      "asset": "task/surfaces.py#tomato_pesto",
+      "resolution": "15ml per spoon, 0.91 g/ml oil, 1.05 pesto"
+    },
+    "thyme_sprig": {
+      "unit": "count",
+      "issued": 5.0,
+      "total_g": 4.2,
+      "body_masses_g": [
+        0.88,
+        0.74,
+        0.95,
+        0.8,
+        0.83
+      ],
+      "asset": "task/surfaces.py#thyme_sprig",
+      "resolution": "One calibrated mass per raw unit in seed order, inferred from size"
+    },
+    "sugar": {
+      "unit": "tsp",
+      "issued": 2.0,
+      "total_g": 8.4,
+      "body_masses_g": [
+        8.4
+      ],
+      "asset": "task/surfaces.py#sugar",
+      "resolution": "5ml per spoon, bulk g/ml 0.36 chilli, 0.84 sugar, 1.2 salt"
+    },
+    "parsley": {
+      "unit": "g",
+      "issued": 10.0,
+      "total_g": 10.0,
+      "body_masses_g": [
+        10.0
+      ],
+      "asset": "task/surfaces.py#parsley",
+      "resolution": "Whole allocated lot excluding tare"
+    },
+    "salt": {
+      "unit": "tsp",
+      "issued": 0.5,
+      "total_g": 3,
+      "body_masses_g": [
+        3
+      ],
+      "asset": "task/surfaces.py#salt",
+      "resolution": "5ml per spoon, bulk g/ml 0.36 chilli, 0.84 sugar, 1.2 salt"
+    },
+    "black_pepper": {
+      "unit": "g",
+      "issued": 0.2,
+      "total_g": 0.2,
+      "body_masses_g": [
+        0.2
+      ],
+      "asset": "task/surfaces.py#black_pepper",
+      "resolution": "Whole allocated lot excluding tare"
+    },
+    "garlic_clove": {
+      "unit": "count",
+      "issued": 2.0,
+      "total_g": 7.8999999999999995,
+      "body_masses_g": [
+        4.1,
+        3.8
+      ],
+      "asset": "task/surfaces.py#garlic_clove",
+      "resolution": "One calibrated mass per raw unit in seed order, inferred from size"
+    }
+  }
+}

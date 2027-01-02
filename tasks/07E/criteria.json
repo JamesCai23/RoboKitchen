@@ -1,0 +1,307 @@
+{
+  "id": "07E",
+  "revision": "shelf104",
+  "timing": {
+    "control_hz": 20,
+    "release_s": 1.0,
+    "rgb_min_hz": 10,
+    "thermal_min_hz": 10,
+    "stereo_pcm16_hz": 48000
+  },
+  "checkpoints": [
+    {
+      "id": "reset",
+      "limits": {
+        "shelf_milk_ml": [
+          5.0,
+          null
+        ],
+        "leak_ml_s": [
+          0.1,
+          null
+        ]
+      }
+    },
+    {
+      "id": "stage_isolate",
+      "limits": {
+        "leaker_tray_margin_mm": [
+          4.0,
+          null
+        ]
+      },
+      "hold_s": 0.1
+    },
+    {
+      "id": "stage_stage",
+      "limits": {
+        "temporary_eggs": [
+          6.0,
+          6.0
+        ],
+        "temporary_cartons": [
+          1.0,
+          1.0
+        ]
+      },
+      "hold_s": 0.1
+    },
+    {
+      "id": "stage_remove",
+      "limits": {
+        "shelf_extension_mm": [
+          150.0,
+          null
+        ],
+        "spill_captured_ml": [
+          4.0,
+          null
+        ]
+      },
+      "hold_s": 0.1
+    },
+    {
+      "id": "stage_wash",
+      "limits": {
+        "rinse_ml": [
+          150.0,
+          null
+        ],
+        "shelf_milk_ml": [
+          null,
+          0.1
+        ]
+      },
+      "hold_s": 0.1
+    },
+    {
+      "id": "stage_install",
+      "limits": {
+        "rail_left_mm": [
+          20.0,
+          null
+        ],
+        "rail_right_mm": [
+          20.0,
+          null
+        ],
+        "shelf_water_ml": [
+          null,
+          1.0
+        ]
+      },
+      "hold_s": 0.1
+    },
+    {
+      "id": "released",
+      "limits": {
+        "rail_left_mm": [
+          20.0,
+          null
+        ],
+        "rail_right_mm": [
+          20.0,
+          null
+        ],
+        "shelf_milk_ml": [
+          null,
+          0.1
+        ],
+        "shelf_water_ml": [
+          null,
+          1.0
+        ],
+        "shelf_cartons": [
+          1.0,
+          1.0
+        ],
+        "shelf_eggs": [
+          6.0,
+          6.0
+        ],
+        "door_deg": [
+          null,
+          2.0
+        ],
+        "gasket_gap_mm": [
+          null,
+          2.0
+        ],
+        "rebound_deg": [
+          null,
+          2.0
+        ]
+      },
+      "hold_s": 1.0
+    }
+  ],
+  "measurements": {
+    "initial": {
+      "shelf_milk_ml": [
+        5.0,
+        null
+      ],
+      "leak_ml_s": [
+        0.1,
+        null
+      ]
+    },
+    "ordered": [
+      {
+        "stage": "isolate",
+        "limits": {
+          "leaker_tray_margin_mm": [
+            4.0,
+            null
+          ]
+        },
+        "hold_s": 0.1
+      },
+      {
+        "stage": "stage",
+        "limits": {
+          "temporary_eggs": [
+            6.0,
+            6.0
+          ],
+          "temporary_cartons": [
+            1.0,
+            1.0
+          ]
+        },
+        "hold_s": 0.1
+      },
+      {
+        "stage": "remove",
+        "limits": {
+          "shelf_extension_mm": [
+            150.0,
+            null
+          ],
+          "spill_captured_ml": [
+            4.0,
+            null
+          ]
+        },
+        "hold_s": 0.1
+      },
+      {
+        "stage": "wash",
+        "limits": {
+          "rinse_ml": [
+            150.0,
+            null
+          ],
+          "shelf_milk_ml": [
+            null,
+            0.1
+          ]
+        },
+        "hold_s": 0.1
+      },
+      {
+        "stage": "install",
+        "limits": {
+          "rail_left_mm": [
+            20.0,
+            null
+          ],
+          "rail_right_mm": [
+            20.0,
+            null
+          ],
+          "shelf_water_ml": [
+            null,
+            1.0
+          ]
+        },
+        "hold_s": 0.1
+      }
+    ],
+    "final": {
+      "rail_left_mm": [
+        20.0,
+        null
+      ],
+      "rail_right_mm": [
+        20.0,
+        null
+      ],
+      "shelf_milk_ml": [
+        null,
+        0.1
+      ],
+      "shelf_water_ml": [
+        null,
+        1.0
+      ],
+      "shelf_cartons": [
+        1.0,
+        1.0
+      ],
+      "shelf_eggs": [
+        6.0,
+        6.0
+      ],
+      "door_deg": [
+        null,
+        2.0
+      ],
+      "gasket_gap_mm": [
+        null,
+        2.0
+      ],
+      "rebound_deg": [
+        null,
+        2.0
+      ]
+    },
+    "always": {
+      "egg_milk_ml": [
+        null,
+        0.05
+      ],
+      "egg_cracks": [
+        0.0,
+        0.0
+      ],
+      "escaped_milk_ml": [
+        null,
+        1.0
+      ]
+    },
+    "groups": [
+      {
+        "kind": "egg",
+        "origins": [
+          "tray"
+        ],
+        "zone": "egg_tray",
+        "min": 6,
+        "max": 6,
+        "start": "egg_tray"
+      },
+      {
+        "kind": "milk_carton",
+        "origins": [
+          "intact"
+        ],
+        "zone": "shelf",
+        "min": 1,
+        "max": 1,
+        "start": "shelf"
+      },
+      {
+        "kind": "milk_carton",
+        "origins": [
+          "leaking"
+        ],
+        "zone": "spill_tray",
+        "min": 1,
+        "max": 1,
+        "start": "shelf"
+      }
+    ],
+    "dwell_s": 1.0
+  }
+}

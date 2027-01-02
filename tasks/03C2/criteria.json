@@ -1,0 +1,49 @@
+{
+  "id": "03C2",
+  "revision": "toast154",
+  "timing": {
+    "control_hz": 20,
+    "release_s": 1.0,
+    "rgb_min_hz": 10,
+    "thermal_min_hz": 10,
+    "stereo_pcm16_hz": 48000
+  },
+  "checkpoints": [
+    {
+      "id": "reset",
+      "limits": {
+        "uncracked_eggs": [
+          2.0,
+          2.0
+        ],
+        "bread_slices_cut": [
+          0.0,
+          0.0
+        ],
+        "filled_sandwiches": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "preparation"
+    },
+    {
+      "id": "transformation"
+    },
+    {
+      "id": "served",
+      "limits": {
+        "bread_layers": [
+          4.0,
+          4.0
+        ],
+        "eggs_used": [
+          2.0,
+          2.0
+        ]
+      }
+    }
+  ]
+}

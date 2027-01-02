@@ -1,0 +1,49 @@
+{
+  "id": "08C1",
+  "revision": "smoked108",
+  "timing": {
+    "control_hz": 20,
+    "release_s": 1.0,
+    "rgb_min_hz": 10,
+    "thermal_min_hz": 10,
+    "stereo_pcm16_hz": 48000
+  },
+  "checkpoints": [
+    {
+      "id": "reset",
+      "limits": {
+        "poached_fish_g": [
+          0.0,
+          0.0
+        ],
+        "cooked_rice_g": [
+          0.0,
+          0.0
+        ],
+        "uncracked_eggs": [
+          4.0,
+          4.0
+        ]
+      }
+    },
+    {
+      "id": "preparation"
+    },
+    {
+      "id": "transformation"
+    },
+    {
+      "id": "served",
+      "limits": {
+        "servings": [
+          4.0,
+          4.0
+        ],
+        "eggs_used": [
+          4.0,
+          4.0
+        ]
+      }
+    }
+  ]
+}

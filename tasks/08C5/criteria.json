@@ -1,0 +1,45 @@
+{
+  "id": "08C5",
+  "revision": "thigh157",
+  "timing": {
+    "control_hz": 20,
+    "release_s": 1.0,
+    "rgb_min_hz": 10,
+    "thermal_min_hz": 10,
+    "stereo_pcm16_hz": 48000
+  },
+  "checkpoints": [
+    {
+      "id": "reset",
+      "limits": {
+        "skin_on_raw_thighs": [
+          1.0,
+          1.0
+        ],
+        "piercings": [
+          0.0,
+          0.0
+        ],
+        "cooked_pieces": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "preparation"
+    },
+    {
+      "id": "transformation"
+    },
+    {
+      "id": "served",
+      "limits": {
+        "cooked_skin_on_pieces": [
+          2.0,
+          2.0
+        ]
+      }
+    }
+  ]
+}

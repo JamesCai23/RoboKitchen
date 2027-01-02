@@ -1,0 +1,239 @@
+{
+  "id": "07P",
+  "revision": "harvest103",
+  "timing": {
+    "control_hz": 20,
+    "release_s": 1.0,
+    "rgb_min_hz": 10,
+    "thermal_min_hz": 10,
+    "stereo_pcm16_hz": 48000
+  },
+  "checkpoints": [
+    {
+      "id": "reset",
+      "limits": {
+        "spears": [
+          8.0,
+          8.0
+        ],
+        "carrot_count": [
+          2.0,
+          2.0
+        ],
+        "woody_ends": [
+          8.0,
+          8.0
+        ]
+      }
+    },
+    {
+      "id": "stage_wash",
+      "limits": {
+        "min_rinse_ml": [
+          15.0,
+          null
+        ]
+      },
+      "hold_s": 0.1
+    },
+    {
+      "id": "stage_trim",
+      "limits": {
+        "woody_ends": [
+          0.0,
+          0.0
+        ],
+        "peel_g": [
+          2.0,
+          null
+        ]
+      },
+      "hold_s": 0.1
+    },
+    {
+      "id": "stage_size",
+      "limits": {
+        "joined_cuts": [
+          0.0,
+          0.0
+        ],
+        "baton_count": [
+          16.0,
+          16.0
+        ]
+      },
+      "hold_s": 0.1
+    },
+    {
+      "id": "released",
+      "limits": {
+        "woody_ends": [
+          0.0,
+          0.0
+        ],
+        "max_length_error_mm": [
+          null,
+          10.0
+        ],
+        "grit_g": [
+          null,
+          0.02
+        ],
+        "joined_cuts": [
+          0.0,
+          0.0
+        ],
+        "scrap_capture_pct": [
+          98.0,
+          null
+        ],
+        "pool_a_ml": [
+          null,
+          1.0
+        ],
+        "pool_b_ml": [
+          null,
+          1.0
+        ]
+      },
+      "hold_s": 1.0
+    }
+  ],
+  "measurements": {
+    "initial": {
+      "spears": [
+        8.0,
+        8.0
+      ],
+      "carrot_count": [
+        2.0,
+        2.0
+      ],
+      "woody_ends": [
+        8.0,
+        8.0
+      ]
+    },
+    "ordered": [
+      {
+        "stage": "wash",
+        "limits": {
+          "min_rinse_ml": [
+            15.0,
+            null
+          ]
+        },
+        "hold_s": 0.1
+      },
+      {
+        "stage": "trim",
+        "limits": {
+          "woody_ends": [
+            0.0,
+            0.0
+          ],
+          "peel_g": [
+            2.0,
+            null
+          ]
+        },
+        "hold_s": 0.1
+      },
+      {
+        "stage": "size",
+        "limits": {
+          "joined_cuts": [
+            0.0,
+            0.0
+          ],
+          "baton_count": [
+            16.0,
+            16.0
+          ]
+        },
+        "hold_s": 0.1
+      }
+    ],
+    "final": {
+      "woody_ends": [
+        0.0,
+        0.0
+      ],
+      "max_length_error_mm": [
+        null,
+        10.0
+      ],
+      "grit_g": [
+        null,
+        0.02
+      ],
+      "joined_cuts": [
+        0.0,
+        0.0
+      ],
+      "scrap_capture_pct": [
+        98.0,
+        null
+      ],
+      "pool_a_ml": [
+        null,
+        1.0
+      ],
+      "pool_b_ml": [
+        null,
+        1.0
+      ]
+    },
+    "always": {
+      "balance_error_g": [
+        null,
+        2.0
+      ]
+    },
+    "groups": [
+      {
+        "kind": "spear",
+        "origins": [
+          "bunch"
+        ],
+        "zone": "basket_a",
+        "min": 4,
+        "max": 4,
+        "start": "-"
+      },
+      {
+        "kind": "long_baton",
+        "origins": [
+          "carrot1",
+          "carrot2"
+        ],
+        "zone": "basket_a",
+        "min": 8,
+        "max": 8,
+        "start": "-"
+      },
+      {
+        "kind": "spear",
+        "origins": [
+          "bunch"
+        ],
+        "zone": "basket_b",
+        "min": 4,
+        "max": 4,
+        "start": "-"
+      },
+      {
+        "kind": "long_baton",
+        "origins": [
+          "carrot1",
+          "carrot2"
+        ],
+        "zone": "basket_b",
+        "min": 8,
+        "max": 8,
+        "start": "-"
+      }
+    ],
+    "dwell_s": 1.0
+  }
+}

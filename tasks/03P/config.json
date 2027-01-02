@@ -17,8 +17,21 @@
   "public_procedure": "Inspect and wash the leaves. Fit the basket and lid. Spin the first batch at 150 rpm or faster, stop the spinner, unload and drain the outer bowl. Repeat with the other batch.",
   "release_s": 1.0,
   "reset": "scenes/en26/03P/scene.usda",
-  "build": "en26-638",
+  "build": "en26-unified-1",
   "timing_scope": "full",
   "revision": "green106",
-  "protocol": "en26-dual-1"
+  "protocol": "en26-dual-2",
+  "station": "scenes/en26/03P/station.json",
+  "physics": {
+    "integration": "physx",
+    "attach": false,
+    "clock_subdivision": "durations",
+    "ticks_per_second": 20,
+    "render_bounces": [
+      3,
+      6
+    ],
+    "use_fabric": true,
+    "warmup_frames": 0
+  }
 }

@@ -1,0 +1,175 @@
+{
+  "id": "09C4",
+  "lots": {
+    "onion": {
+      "unit": "count",
+      "issued": 1.0,
+      "asset": "task/model.py Batch / onion",
+      "body_masses_g": [
+        136
+      ],
+      "total_g": 136,
+      "resolution": "one onion, 136 g prepared dice"
+    },
+    "streaky_bacon": {
+      "unit": "g",
+      "issued": 100.0,
+      "asset": "task/model.py Batch / streaky_bacon",
+      "body_masses_g": [
+        100
+      ],
+      "total_g": 100,
+      "resolution": "weighed lot in grams"
+    },
+    "fish_stock": {
+      "unit": "ml",
+      "issued": 600.0,
+      "asset": "task/model.py Batch / fish_stock",
+      "body_masses_g": [
+        606
+      ],
+      "total_g": 606,
+      "resolution": "1.01 g/mL"
+    },
+    "new_potato": {
+      "unit": "g",
+      "issued": 225.0,
+      "asset": "task/model.py Batch / new_potato",
+      "body_masses_g": [
+        225
+      ],
+      "total_g": 225,
+      "resolution": "weighed lot in grams"
+    },
+    "milk": {
+      "unit": "ml",
+      "issued": 300.0,
+      "asset": "task/model.py Batch / milk",
+      "body_masses_g": [
+        309
+      ],
+      "total_g": 309,
+      "resolution": "1.03 g/mL"
+    },
+    "fish_pie_mix": {
+      "unit": "g",
+      "issued": 320.0,
+      "asset": "task/model.py Batch / fish_pie_mix",
+      "body_masses_g": [
+        106,
+        110,
+        104
+      ],
+      "total_g": 320,
+      "resolution": "salmon, haddock, smoked haddock"
+    },
+    "single_cream": {
+      "unit": "tbsp",
+      "issued": 4.0,
+      "asset": "task/model.py Batch / single_cream",
+      "body_masses_g": [
+        60
+      ],
+      "total_g": 60,
+      "resolution": "60 mL at 1 g/mL"
+    },
+    "cooked_shellfish": {
+      "unit": "g",
+      "issued": 250.0,
+      "asset": "task/model.py Batch / cooked_shellfish",
+      "body_masses_g": [
+        94,
+        76,
+        80
+      ],
+      "total_g": 250,
+      "resolution": "prawn, mussel, squid"
+    },
+    "bread_slice": {
+      "unit": "count",
+      "issued": 4.0,
+      "asset": "task/model.py Batch / bread_slice",
+      "body_masses_g": [
+        63,
+        58,
+        61,
+        65
+      ],
+      "total_g": 247,
+      "resolution": "four crusty bread slices, individual tare-free masses"
+    },
+    "plain_flour": {
+      "unit": "tbsp",
+      "issued": 1.0,
+      "asset": "task/model.py Batch / plain_flour",
+      "body_masses_g": [
+        8
+      ],
+      "total_g": 8,
+      "resolution": "8 g in 15 mL"
+    },
+    "vegetable_oil": {
+      "unit": "tbsp",
+      "issued": 1.0,
+      "asset": "task/model.py Batch / vegetable_oil",
+      "body_masses_g": [
+        13.8
+      ],
+      "total_g": 13.8,
+      "resolution": "15 mL x 0.92 g/mL"
+    },
+    "mace": {
+      "unit": "g",
+      "issued": 0.3,
+      "asset": "task/model.py Batch / mace",
+      "body_masses_g": [
+        0.3
+      ],
+      "total_g": 0.3,
+      "resolution": "weighed lot in grams"
+    },
+    "cayenne": {
+      "unit": "g",
+      "issued": 0.3,
+      "asset": "task/model.py Batch / cayenne",
+      "body_masses_g": [
+        0.3
+      ],
+      "total_g": 0.3,
+      "resolution": "weighed lot in grams"
+    },
+    "parsley": {
+      "unit": "g",
+      "issued": 12.0,
+      "asset": "task/model.py Batch / parsley",
+      "body_masses_g": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "total_g": 12,
+      "resolution": "weighed lot in grams"
+    },
+    "salt": {
+      "unit": "g",
+      "issued": 0.5,
+      "asset": "task/model.py Batch / salt",
+      "body_masses_g": [
+        0.5
+      ],
+      "total_g": 0.5,
+      "resolution": "weighed lot in grams"
+    },
+    "black_pepper": {
+      "unit": "g",
+      "issued": 0.2,
+      "asset": "task/model.py Batch / black_pepper",
+      "body_masses_g": [
+        0.2
+      ],
+      "total_g": 0.2,
+      "resolution": "weighed lot in grams"
+    }
+  }
+}

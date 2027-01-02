@@ -1,0 +1,70 @@
+{
+  "id": "01C3",
+  "revision": "prawn116",
+  "timing": {
+    "control_hz": 20,
+    "release_s": 1.0,
+    "rgb_min_hz": 10,
+    "thermal_min_hz": 10,
+    "stereo_pcm16_hz": 48000
+  },
+  "checkpoints": [
+    {
+      "id": "reset",
+      "limits": {
+        "raw_shrimp": [
+          14.0,
+          14.0
+        ],
+        "coated_shrimp": [
+          0.0,
+          0.0
+        ],
+        "cooked_shrimp": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "clean"
+    },
+    {
+      "id": "marinade_start"
+    },
+    {
+      "id": "marinade_end"
+    },
+    {
+      "id": "floured"
+    },
+    {
+      "id": "oil_ready"
+    },
+    {
+      "id": "loaded"
+    },
+    {
+      "id": "turned"
+    },
+    {
+      "id": "seared"
+    },
+    {
+      "id": "finished"
+    },
+    {
+      "id": "served",
+      "limits": {
+        "plated_shrimp": [
+          14.0,
+          14.0
+        ],
+        "plated_lemon_wedges": [
+          1.0,
+          1.0
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,171 @@
+{
+  "id": "08C1",
+  "lots": {
+    "smoked_haddock": {
+      "unit": "g",
+      "issued": 300.0,
+      "body_masses_g": [
+        102,
+        96,
+        102
+      ],
+      "total_g": 300,
+      "asset": "task/shapes.py @ smoked_haddock",
+      "resolution": "Recipe net grams or estimated unit weights. Water 1, milk 1.03, oil 0.92 g/ml. Ground spices 1.9, 3.0, 2.2 g per 5 ml. 15 ml per tbsp."
+    },
+    "milk": {
+      "unit": "ml",
+      "issued": 300.0,
+      "body_masses_g": [
+        309
+      ],
+      "total_g": 309,
+      "asset": "task/shapes.py @ milk",
+      "resolution": "Recipe net grams or estimated unit weights. Water 1, milk 1.03, oil 0.92 g/ml. Ground spices 1.9, 3.0, 2.2 g per 5 ml. 15 ml per tbsp."
+    },
+    "egg": {
+      "unit": "count",
+      "issued": 4.0,
+      "body_masses_g": [
+        61,
+        58,
+        63,
+        60
+      ],
+      "total_g": 242,
+      "asset": "task/shapes.py @ egg",
+      "resolution": "Recipe net grams or estimated unit weights. Water 1, milk 1.03, oil 0.92 g/ml. Ground spices 1.9, 3.0, 2.2 g per 5 ml. 15 ml per tbsp."
+    },
+    "onion": {
+      "unit": "count",
+      "issued": 1.0,
+      "body_masses_g": [
+        165
+      ],
+      "total_g": 165,
+      "asset": "task/shapes.py @ onion",
+      "resolution": "Recipe net grams or estimated unit weights. Water 1, milk 1.03, oil 0.92 g/ml. Ground spices 1.9, 3.0, 2.2 g per 5 ml. 15 ml per tbsp."
+    },
+    "long_grain_rice": {
+      "unit": "g",
+      "issued": 300.0,
+      "body_masses_g": [
+        300
+      ],
+      "total_g": 300,
+      "asset": "task/shapes.py @ long_grain_rice",
+      "resolution": "Recipe net grams or estimated unit weights. Water 1, milk 1.03, oil 0.92 g/ml. Ground spices 1.9, 3.0, 2.2 g per 5 ml. 15 ml per tbsp."
+    },
+    "rice_water": {
+      "unit": "ml",
+      "issued": 600.0,
+      "body_masses_g": [
+        600
+      ],
+      "total_g": 600,
+      "asset": "task/shapes.py @ rice_water",
+      "resolution": "Recipe net grams or estimated unit weights. Water 1, milk 1.03, oil 0.92 g/ml. Ground spices 1.9, 3.0, 2.2 g per 5 ml. 15 ml per tbsp."
+    },
+    "egg_water": {
+      "unit": "ml",
+      "issued": 750.0,
+      "body_masses_g": [
+        750
+      ],
+      "total_g": 750,
+      "asset": "task/shapes.py @ egg_water",
+      "resolution": "Recipe net grams or estimated unit weights. Water 1, milk 1.03, oil 0.92 g/ml. Ground spices 1.9, 3.0, 2.2 g per 5 ml. 15 ml per tbsp."
+    },
+    "cold_bath_water": {
+      "unit": "ml",
+      "issued": 750.0,
+      "body_masses_g": [
+        750
+      ],
+      "total_g": 750,
+      "asset": "task/shapes.py @ cold_bath_water",
+      "resolution": "Recipe net grams or estimated unit weights. Water 1, milk 1.03, oil 0.92 g/ml. Ground spices 1.9, 3.0, 2.2 g per 5 ml. 15 ml per tbsp."
+    },
+    "bay_leaf": {
+      "unit": "count",
+      "issued": 2.0,
+      "body_masses_g": [
+        0.24,
+        0.29
+      ],
+      "total_g": 0.53,
+      "asset": "task/shapes.py @ bay_leaf",
+      "resolution": "Recipe net grams or estimated unit weights. Water 1, milk 1.03, oil 0.92 g/ml. Ground spices 1.9, 3.0, 2.2 g per 5 ml. 15 ml per tbsp."
+    },
+    "parsley": {
+      "unit": "g",
+      "issued": 12.0,
+      "body_masses_g": [
+        12
+      ],
+      "total_g": 12,
+      "asset": "task/shapes.py @ parsley",
+      "resolution": "Recipe net grams or estimated unit weights. Water 1, milk 1.03, oil 0.92 g/ml. Ground spices 1.9, 3.0, 2.2 g per 5 ml. 15 ml per tbsp."
+    },
+    "fresh_coriander": {
+      "unit": "g",
+      "issued": 12.0,
+      "body_masses_g": [
+        12
+      ],
+      "total_g": 12,
+      "asset": "task/shapes.py @ fresh_coriander",
+      "resolution": "Recipe net grams or estimated unit weights. Water 1, milk 1.03, oil 0.92 g/ml. Ground spices 1.9, 3.0, 2.2 g per 5 ml. 15 ml per tbsp."
+    },
+    "vegetable_oil": {
+      "unit": "tbsp",
+      "issued": 2.0,
+      "body_masses_g": [
+        27.6
+      ],
+      "total_g": 27.6,
+      "asset": "task/shapes.py @ vegetable_oil",
+      "resolution": "Recipe net grams or estimated unit weights. Water 1, milk 1.03, oil 0.92 g/ml. Ground spices 1.9, 3.0, 2.2 g per 5 ml. 15 ml per tbsp."
+    },
+    "ground_coriander": {
+      "unit": "tsp",
+      "issued": 1.0,
+      "body_masses_g": [
+        1.9
+      ],
+      "total_g": 1.9,
+      "asset": "task/shapes.py @ ground_coriander",
+      "resolution": "Recipe net grams or estimated unit weights. Water 1, milk 1.03, oil 0.92 g/ml. Ground spices 1.9, 3.0, 2.2 g per 5 ml. 15 ml per tbsp."
+    },
+    "turmeric": {
+      "unit": "tsp",
+      "issued": 1.0,
+      "body_masses_g": [
+        3
+      ],
+      "total_g": 3,
+      "asset": "task/shapes.py @ turmeric",
+      "resolution": "Recipe net grams or estimated unit weights. Water 1, milk 1.03, oil 0.92 g/ml. Ground spices 1.9, 3.0, 2.2 g per 5 ml. 15 ml per tbsp."
+    },
+    "curry_powder": {
+      "unit": "tsp",
+      "issued": 2.0,
+      "body_masses_g": [
+        4.4
+      ],
+      "total_g": 4.4,
+      "asset": "task/shapes.py @ curry_powder",
+      "resolution": "Recipe net grams or estimated unit weights. Water 1, milk 1.03, oil 0.92 g/ml. Ground spices 1.9, 3.0, 2.2 g per 5 ml. 15 ml per tbsp."
+    },
+    "salt": {
+      "unit": "g",
+      "issued": 1.0,
+      "body_masses_g": [
+        1
+      ],
+      "total_g": 1,
+      "asset": "task/shapes.py @ salt",
+      "resolution": "Recipe net grams or estimated unit weights. Water 1, milk 1.03, oil 0.92 g/ml. Ground spices 1.9, 3.0, 2.2 g per 5 ml. 15 ml per tbsp."
+    }
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "version": "en26-dual-1",
+  "version": "en26-dual-2",
   "status": "pilot",
   "review_s": 600,
   "control_hz": 20,
@@ -152,5 +152,17 @@
     "exclude_pilots": true
   },
   "wall_budget_s": 14400,
-  "simulation_budget_s": 10800
+  "simulation_budget_s": 10800,
+  "build": "en26-unified-1",
+  "rtf_policy": "diagnostic_only",
+  "recording": {
+    "required": true,
+    "start": "reset",
+    "stop": "final_physical_tick",
+    "raw_audio_hz": 48000,
+    "raw_audio_channels": 2,
+    "thermal_unit_K": 0.01,
+    "max_frame_gap_ticks": 2,
+    "control_hz": 20
+  }
 }

@@ -5,6 +5,7 @@
 <p align="center">
   <a href="./tasks/"><strong>Browse all 80 tasks</strong></a> ·
   <a href="https://huggingface.co/datasets/JamesCai678/RoboKitchen"><strong>Scenes and assets</strong></a> ·
+  <a href="./docs/runtime.md"><strong>Robot runtime</strong></a> ·
   <a href="./docs/evaluation.md"><strong>Evaluation</strong></a>
 </p>
 
@@ -45,8 +46,22 @@ stage = Usd.Stage.Open(str(reset_path("01C3")))
 print(stage.GetDefaultPrim().GetPath())
 ```
 
+## Run a robot episode
+
+Use a Linux Isaac Sim environment with RTX rendering, FFmpeg and a C++ compiler. Follow the [runtime setup](docs/runtime.md) in that environment.
+
+```sh
+python -m pip install -e '.[data,live]'
+robokitchen fetch
+robokitchen run 06M --mode paused --out /tmp/robo-06m
+```
+
+Connect to the generated `agent/robot.py` client from a second terminal. To drive the same robot with an existing sequence of 20 joint targets per tick, supply `--actions targets.npy`. Both modes use the [same host](src/robokitchen/runtime/host.py), physical models, sensors and judge. Each episode records the complete camera stream, temperature planes, stereo audio, proprioception and control inputs.
+
+Build `en26-unified-1` uses a [pinned Hugging Face release](https://huggingface.co/datasets/JamesCai678/RoboKitchen/tree/e2b26c4d601897d1fcad7c4e9f157bf2ab9a2797). See [06M's station](https://huggingface.co/datasets/JamesCai678/RoboKitchen/blob/e2b26c4d601897d1fcad7c4e9f157bf2ab9a2797/scenes/en26/06M/station.json) and [its behavior](tasks/06M/behavior.py) for the two parts of a task.
+
 ## Run conditions
 
 Agents can review the task for up to **10 minutes**. Control ends at **3 hours of simulation time** or **4 hours of wall time**, whichever comes first. Live keeps cooking during reasoning. Paused freezes physics during reasoning and non-motion calls.
 
-The [evaluator](src/robokitchen/en26/task_judge.py) scores measured physical events and the released result. An interactive run needs an instrumented Isaac Sim host and the approved clip for video conditions. This repository includes task definitions, control interfaces and judges. The [dataset](https://huggingface.co/datasets/JamesCai678/RoboKitchen) supplies reset scenes, robots and models. See the [evaluation guide](docs/evaluation.md) for the host boundary and sensor settings.
+The [evaluator](src/robokitchen/en26/task_judge.py) scores measured physical events and the released result. Video conditions use a reviewed local clip. The [evaluation guide](docs/evaluation.md) covers clocks, sensor profiles and scoring.

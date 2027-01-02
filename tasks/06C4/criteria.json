@@ -1,0 +1,45 @@
+{
+  "id": "06C4",
+  "revision": "scallop107",
+  "timing": {
+    "control_hz": 20,
+    "release_s": 1.0,
+    "rgb_min_hz": 10,
+    "thermal_min_hz": 10,
+    "stereo_pcm16_hz": 48000
+  },
+  "checkpoints": [
+    {
+      "id": "reset",
+      "limits": {
+        "blanched_scallops": [
+          0.0,
+          0.0
+        ],
+        "sliced_scallops": [
+          0.0,
+          0.0
+        ],
+        "dressed_leaves_g": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "preparation"
+    },
+    {
+      "id": "transformation"
+    },
+    {
+      "id": "served",
+      "limits": {
+        "uncut_scallops_served": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  ]
+}

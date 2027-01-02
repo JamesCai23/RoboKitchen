@@ -1,0 +1,147 @@
+{
+  "id": "10C1",
+  "lots": {
+    "ripe_tomato": {
+      "unit": "g",
+      "issued": 1100.0,
+      "asset": "task/process.py#ripe_tomato",
+      "resolution": "Recipe lot, net grams in body order. SI estimate for counted produce and bread. Stock 1, cream .99, paste 1.05, oil .91 g/ml. 15 ml tbsp and 5 ml tsp.",
+      "body_masses_g": [
+        116,
+        127,
+        120,
+        108,
+        138,
+        114,
+        124,
+        132,
+        121
+      ],
+      "total_g": 1100
+    },
+    "onion": {
+      "unit": "count",
+      "issued": 1.0,
+      "asset": "task/process.py#onion",
+      "resolution": "Recipe lot, net grams in body order. SI estimate for counted produce and bread. Stock 1, cream .99, paste 1.05, oil .91 g/ml. 15 ml tbsp and 5 ml tsp.",
+      "body_masses_g": [
+        154
+      ],
+      "total_g": 154
+    },
+    "carrot": {
+      "unit": "count",
+      "issued": 1.0,
+      "asset": "task/process.py#carrot",
+      "resolution": "Recipe lot, net grams in body order. SI estimate for counted produce and bread. Stock 1, cream .99, paste 1.05, oil .91 g/ml. 15 ml tbsp and 5 ml tsp.",
+      "body_masses_g": [
+        82
+      ],
+      "total_g": 82
+    },
+    "celery_stick": {
+      "unit": "count",
+      "issued": 1.0,
+      "asset": "task/process.py#celery_stick",
+      "resolution": "Recipe lot, net grams in body order. SI estimate for counted produce and bread. Stock 1, cream .99, paste 1.05, oil .91 g/ml. 15 ml tbsp and 5 ml tsp.",
+      "body_masses_g": [
+        48
+      ],
+      "total_g": 48
+    },
+    "vegetable_stock": {
+      "unit": "ml",
+      "issued": 1200.0,
+      "asset": "task/process.py#vegetable_stock",
+      "resolution": "Recipe lot, net grams in body order. SI estimate for counted produce and bread. Stock 1, cream .99, paste 1.05, oil .91 g/ml. 15 ml tbsp and 5 ml tsp.",
+      "body_masses_g": [
+        1200
+      ],
+      "total_g": 1200
+    },
+    "cream": {
+      "unit": "ml",
+      "issued": 40.0,
+      "asset": "task/process.py#cream",
+      "resolution": "Recipe lot, net grams in body order. SI estimate for counted produce and bread. Stock 1, cream .99, paste 1.05, oil .91 g/ml. 15 ml tbsp and 5 ml tsp.",
+      "body_masses_g": [
+        39.6
+      ],
+      "total_g": 39.6
+    },
+    "bread_slice": {
+      "unit": "count",
+      "issued": 4.0,
+      "asset": "task/process.py#bread_slice",
+      "resolution": "Recipe lot, net grams in body order. SI estimate for counted produce and bread. Stock 1, cream .99, paste 1.05, oil .91 g/ml. 15 ml tbsp and 5 ml tsp.",
+      "body_masses_g": [
+        37,
+        40,
+        36,
+        43
+      ],
+      "total_g": 156
+    },
+    "olive_oil": {
+      "unit": "tbsp",
+      "issued": 2.0,
+      "asset": "task/process.py#olive_oil",
+      "resolution": "Recipe lot, net grams in body order. SI estimate for counted produce and bread. Stock 1, cream .99, paste 1.05, oil .91 g/ml. 15 ml tbsp and 5 ml tsp.",
+      "body_masses_g": [
+        27.3
+      ],
+      "total_g": 27.3
+    },
+    "tomato_puree": {
+      "unit": "tsp",
+      "issued": 2.0,
+      "asset": "task/process.py#tomato_puree",
+      "resolution": "Recipe lot, net grams in body order. SI estimate for counted produce and bread. Stock 1, cream .99, paste 1.05, oil .91 g/ml. 15 ml tbsp and 5 ml tsp.",
+      "body_masses_g": [
+        10.5
+      ],
+      "total_g": 10.5
+    },
+    "sugar": {
+      "unit": "g",
+      "issued": 0.6,
+      "asset": "task/process.py#sugar",
+      "resolution": "Recipe lot, net grams in body order. SI estimate for counted produce and bread. Stock 1, cream .99, paste 1.05, oil .91 g/ml. 15 ml tbsp and 5 ml tsp.",
+      "body_masses_g": [
+        0.6
+      ],
+      "total_g": 0.6
+    },
+    "bay_leaf": {
+      "unit": "count",
+      "issued": 2.0,
+      "asset": "task/process.py#bay_leaf",
+      "resolution": "Recipe lot, net grams in body order. SI estimate for counted produce and bread. Stock 1, cream .99, paste 1.05, oil .91 g/ml. 15 ml tbsp and 5 ml tsp.",
+      "body_masses_g": [
+        0.22,
+        0.24
+      ],
+      "total_g": 0.45999999999999996
+    },
+    "black_pepper": {
+      "unit": "g",
+      "issued": 0.3,
+      "asset": "task/process.py#black_pepper",
+      "resolution": "Recipe lot, net grams in body order. SI estimate for counted produce and bread. Stock 1, cream .99, paste 1.05, oil .91 g/ml. 15 ml tbsp and 5 ml tsp.",
+      "body_masses_g": [
+        0.3
+      ],
+      "total_g": 0.3
+    },
+    "salt": {
+      "unit": "g",
+      "issued": 0.5,
+      "asset": "task/process.py#salt",
+      "resolution": "Recipe lot, net grams in body order. SI estimate for counted produce and bread. Stock 1, cream .99, paste 1.05, oil .91 g/ml. 15 ml tbsp and 5 ml tsp.",
+      "body_masses_g": [
+        0.5
+      ],
+      "total_g": 0.5
+    }
+  }
+}

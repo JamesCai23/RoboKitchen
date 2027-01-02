@@ -7,11 +7,11 @@ import pytest
 from robokitchen.en26.decisions import verdict
 from robokitchen.en26.operation_judge import BINDINGS, assess, bind
 from robokitchen.en26.physical import STREAMS
-from robokitchen.en26.registry import ROOT, FINAL
+from robokitchen.en26.registry import TASKS, ROOT
 from robokitchen.en26.session import Preparation
 
 
-workspace = pytest.mark.skipif(not (ROOT / FINAL / "selected.json").is_file(),
+workspace = pytest.mark.skipif(not (TASKS / "06M" / "criteria.json").is_file(),
                                reason="needs the selected EN26 workspace")
 
 

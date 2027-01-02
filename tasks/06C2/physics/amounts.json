@@ -1,0 +1,126 @@
+{
+  "id": "06C2",
+  "lots": {
+    "fruit_mincemeat": {
+      "unit": "g",
+      "issued": 450.0,
+      "asset": "task/batch.py#fruit_mincemeat",
+      "body_masses_g": [
+        450.0
+      ],
+      "total_g": 450.0,
+      "resolution": "assigned net grams, already scaled"
+    },
+    "satsuma": {
+      "unit": "count",
+      "issued": 1.5,
+      "asset": "task/batch.py#satsuma",
+      "body_masses_g": [
+        74.0,
+        37.5
+      ],
+      "total_g": 111.5,
+      "resolution": "peeled segments from a 74 g fruit and half of a 75 g fruit"
+    },
+    "apple": {
+      "unit": "count",
+      "issued": 0.75,
+      "asset": "task/batch.py#apple",
+      "body_masses_g": [
+        117.0
+      ],
+      "total_g": 117.0,
+      "resolution": "three quarters of a 156 g net apple, finely chopped"
+    },
+    "plain_flour": {
+      "unit": "g",
+      "issued": 281.25,
+      "asset": "task/batch.py#plain_flour",
+      "body_masses_g": [
+        281.25
+      ],
+      "total_g": 281.25,
+      "resolution": "assigned net grams, already scaled"
+    },
+    "egg": {
+      "unit": "count",
+      "issued": 0.75,
+      "asset": "task/batch.py#egg",
+      "body_masses_g": [
+        45.0
+      ],
+      "total_g": 45.0,
+      "resolution": "0.75 of 60 g net beaten egg weighed for dough"
+    },
+    "glazing_egg": {
+      "unit": "count",
+      "issued": 0.75,
+      "asset": "task/batch.py#glazing_egg",
+      "body_masses_g": [
+        45.0
+      ],
+      "total_g": 45.0,
+      "resolution": "separate brush cup, 0.75 of 60 g net beaten egg"
+    },
+    "dusting_flour": {
+      "unit": "g",
+      "issued": 6.0,
+      "asset": "task/batch.py#dusting_flour",
+      "body_masses_g": [
+        6.0
+      ],
+      "total_g": 6.0,
+      "resolution": "assigned net grams, already scaled"
+    },
+    "unsalted_butter": {
+      "unit": "g",
+      "issued": 195.0,
+      "asset": "task/batch.py#unsalted_butter",
+      "body_masses_g": [
+        195.0
+      ],
+      "total_g": 195.0,
+      "resolution": "assigned net grams, already scaled"
+    },
+    "lemon": {
+      "unit": "count",
+      "issued": 0.75,
+      "asset": "task/batch.py#lemon",
+      "body_masses_g": [
+        3.0
+      ],
+      "total_g": 3.0,
+      "resolution": "0.75 portion from modelled 4 g zest yield, no juice"
+    },
+    "icing_sugar": {
+      "unit": "g",
+      "issued": 3.75,
+      "asset": "task/batch.py#icing_sugar",
+      "body_masses_g": [
+        3.75
+      ],
+      "total_g": 3.75,
+      "resolution": "assigned net grams, already scaled"
+    },
+    "caster_sugar": {
+      "unit": "g",
+      "issued": 93.75,
+      "asset": "task/batch.py#caster_sugar",
+      "body_masses_g": [
+        93.75
+      ],
+      "total_g": 93.75,
+      "resolution": "assigned net grams, already scaled"
+    },
+    "sprinkling_sugar": {
+      "unit": "g",
+      "issued": 6.0,
+      "asset": "task/batch.py#sprinkling_sugar",
+      "body_masses_g": [
+        6.0
+      ],
+      "total_g": 6.0,
+      "resolution": "assigned net grams, already scaled"
+    }
+  }
+}
