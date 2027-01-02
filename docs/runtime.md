@@ -1,6 +1,6 @@
 # Robot runtime
 
-[Tasks](../tasks/) · [Evaluation](evaluation.md) · [Station index](https://huggingface.co/datasets/JamesCai678/RoboKitchen/blob/e2b26c4d601897d1fcad7c4e9f157bf2ab9a2797/scenes/en26/index.json)
+[Tasks](../tasks/) · [Evaluation](evaluation.md) · [Station index](https://huggingface.co/datasets/JamesCai678/RoboKitchen/blob/ecd685820d29848bcba24ad1a23318203fa2fa1f/scenes/en26/index.json)
 
 Use `robokitchen run` for demonstrations and interactive trials. In either case the caller sends 20 robot targets per control tick. The simulator computes contacts, food state and sensor readings. Both inputs go through the same command validation, release period, recorder and physical judge.
 
